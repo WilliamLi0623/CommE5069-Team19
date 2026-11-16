@@ -30,8 +30,9 @@ doing what.
 
 1. Rebase on the latest `main` before opening the PR: `git fetch origin && git rebase origin/main`.
 2. Fill in the PR template: what changed, how you tested it, and what results it affects.
-3. Get at least one approval from another team member.
-4. Merge with **Squash and merge**, then delete the branch.
+3. Approval is not required, so you can merge your own PR. Ask a teammate to look first if
+   the change touches shared code or experiment results.
+4. Merge with **Squash and merge**. The branch is deleted automatically after merging.
 
 ## Worktrees
 

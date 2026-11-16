@@ -43,7 +43,7 @@ results/     small summary tables and plots only; raw logs stay out of git
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before your first push. In short:
 
-- `main` is protected. Every change goes through a pull request with at least one review.
+- `main` is protected. Every change goes through a pull request; you can merge your own PR.
 - Branches are named `<your-prefix>/<topic>`, for example `alice/llf-alfworld-wrapper`.
 - Use `git worktree` to work on several branches at once; worktrees live in `.worktrees/`.
 
