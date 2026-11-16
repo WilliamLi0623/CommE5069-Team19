@@ -1,0 +1,36 @@
+# worktrees and local agent notes
+.worktrees/
+CLAUDE.local.md
+.claude/settings.local.json
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# experiment outputs
+runs/
+outputs/
+wandb/
+checkpoints/
+*.pt
+*.safetensors
+*.ckpt
+logs/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
