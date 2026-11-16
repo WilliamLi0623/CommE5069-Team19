@@ -46,6 +46,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before your first push. In short:
 - `main` is protected. Every change goes through a pull request; you can merge your own PR.
 - Branches are named `<your-prefix>/<topic>`, for example `alice/llf-alfworld-wrapper`.
 - Use `git worktree` to work on several branches at once; worktrees live in `.worktrees/`.
+- All commits must be signed. Set up commit signing before your first push.
 
 AI coding agents (Claude Code, Codex, Cursor, Copilot, ...) follow [AGENTS.md](AGENTS.md).
 

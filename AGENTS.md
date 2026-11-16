@@ -21,6 +21,8 @@ decisions that are not covered by an issue or by the person you are working for.
   `git worktree add .worktrees/<topic> -b <prefix>/<topic> origin/main`.
 - Do not modify, rebase, or delete other people's branches or worktrees.
 - Commit only when asked. Keep commits small, with an imperative subject line.
+- All branches require signed commits. Never pass `--no-gpg-sign` or `-c commit.gpgsign=false`.
+  If signing fails, stop and tell the person instead of committing unsigned.
 - Never commit secrets, `.env` files, model weights, datasets, or large logs.
 
 ## Code

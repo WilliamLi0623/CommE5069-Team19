@@ -26,6 +26,36 @@ doing what.
   datasets, or secrets.
 - Never commit API keys. Put them in `.env` (git-ignored) and read them from the environment.
 
+## Signed commits
+
+Every branch, including your own, only accepts signed commits. GitHub rejects a push that
+contains an unsigned commit. Set up signing once per machine before your first push.
+
+SSH signing is the simplest if you already push over SSH:
+
+```bash
+git config --global gpg.format ssh
+git config --global user.signingkey ~/.ssh/id_ed25519.pub
+git config --global commit.gpgsign true
+git config --global tag.gpgsign true
+```
+
+Then add the same public key on GitHub under **Settings → SSH and GPG keys → New SSH key**,
+with **Key type: Signing Key**. A GPG key works too; see GitHub's guide
+"Managing commit signature verification".
+
+The email in `git config user.email` must be a verified email on your GitHub account (the
+`@users.noreply.github.com` address works). Check a commit with `git log --show-signature -1`;
+on GitHub it should show **Verified**.
+
+If a push is rejected because of an unsigned commit, re-sign the commits on your branch and
+push again:
+
+```bash
+git rebase --exec 'git commit --amend --no-edit -S' origin/main
+git push --force-with-lease
+```
+
 ## Pull requests
 
 1. Rebase on the latest `main` before opening the PR: `git fetch origin && git rebase origin/main`.
