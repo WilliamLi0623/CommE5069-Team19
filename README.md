@@ -14,11 +14,11 @@ code that generates better feedback; we iterate on that code and measure the sma
 | Name | GitHub | Branch prefix |
 |---|---|---|
 | 陳靖晏 | _TBD_ | _TBD_ |
-| 翁瑋廷 | _TBD_ | _TBD_ |
-| 李軒名 | _TBD_ | _TBD_ |
-| 郭彥均 | _TBD_ | _TBD_ |
+| 翁瑋廷 | [@waitingweng](https://github.com/waitingweng) | `waitingweng/` |
+| 李軒名 | [@WilliamLi0623](https://github.com/WilliamLi0623) | `williamli0623/` |
+| 郭彥均 | [@EzekielKuo](https://github.com/EzekielKuo) | `ezekielkuo/` |
 
-Fill in your GitHub username and pick a lowercase ASCII branch prefix (usually the username).
+The branch prefix is your GitHub username in lowercase. Missing rows: send your username in Slack.
 
 ## Key dates
 
