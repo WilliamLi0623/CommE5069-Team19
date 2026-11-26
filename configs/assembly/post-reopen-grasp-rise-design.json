@@ -1,0 +1,63 @@
+{
+  "split": "phase1_dev",
+  "seeds": [12, 13, 14],
+  "model": "gpt-oss-20b-mxfp4",
+  "fault": "empty_close",
+  "base_run": "post-reopen-grasp-cue",
+  "base_arm": "L3-workspace",
+  "rising_mechanism": "Keep the fingers closed and rise.",
+  "rising_trigger": {
+    "type": "feature_state",
+    "aperture": "unknown",
+    "proximity": "near",
+    "definition": "Append the rise mechanism to the rendered feedback exactly when the extracted features satisfy aperture==unknown (normalized aperture in (0.36, 0.75)) and proximity==near (<0.065 m), regardless of which message the renderer selected; at most one cue per step because the L3 grasp cue requires aperture==open.",
+    "excluded_states": [
+      "aperture==closed (<=0.36) near the wrench: the mid-air hover trap needs reopen-and-descend advice, which is a separate mechanism and out of scope this round",
+      "aperture==open far from the wrench: no cue, avoids the mid-air closing failure measured in the grasp-cue probe"
+    ]
+  },
+  "rationale": "L3 produced 14-18 consecutive close commands and up to 10 steps with the reward-derived info.grasp_success flag. The wrench did not meet the 0.025 m lift threshold. In the expert reference, the hand raises its vertical target while preserving closure. The L3 grasping cue fires only for the open-near message. The additional rise cue targets the visible partly closed, near-wrench state.",
+  "arms": ["B3-workspace", "L3-workspace", "L3R-workspace"],
+  "decoder": "workspace for all arms (output-time XYZ clamp into x[-0.5,0.5], y[0.4,1.0], z[0.05,0.5])",
+  "cumulative_cues": "L3R keeps the L3 grasp cue on proximity_only and adds the rise cue; B3 carries neither.",
+  "probe_findings": {
+    "gate_result": "failed, 1 of 3 (threshold 2 of 3); the paired round was not run",
+    "per_seed": {
+      "12": "decision 9: action unchanged (close at the current hand z=0.070); the appended sentence did not move the model",
+      "13": "decision 9: the cue flipped a re-opening action back to closing, but the z target pointed at the wrench observation height (0.019) instead of rising",
+      "14": "decision 3: the only rise-conforming decision (z target 0.019 -> 0.100 with grip 1.0 retained)"
+    },
+    "interpretation": "At temperature 0 the mid-close-near action distribution is dominated by repeating close commands at the wrench coordinates; the rise instruction wins only 1 of 3. No grip was dropped and no byte budget was exceeded, so the abort conditions did not fire.",
+    "probe_file": "grasp-rise-probe.jsonl"
+  },
+  "probe": {
+    "base_tape": "L3-workspace trajectories of post-reopen-grasp-cue",
+    "moment_rule": "For each seed, the first post-prefix decision whose entering features (extracted after the previous executed step) satisfy the rising_trigger state; probe the cue-augmented decision once with the same decoding as the base run and execute the workspace-clamped vector",
+    "record": "original vs cue raw action, grip retention (cue grip >= 0.6), rise signal (cue z target >= measured hand z + 0.02), aperture after execution",
+    "gate": {
+      "run_paired_round_if": "at least 2 of 3 probed decisions keep grip >= 0.6 and issue the rise signal",
+      "abort_if": "any probed decision drops the grip to open at the contact state, or the cue text exceeds the 128-byte rendered feedback budget"
+    }
+  },
+  "paired_run": {
+    "episodes": 9,
+    "arms_per_seed": 3,
+    "decision_budget_including_prefix": 30,
+    "post_reopen_prefix": "3 empty_close steps + 2 scripted reopening holds, aperture >= 0.75 and wrench displacement <= 0.004 after prefix, verified identical across arms"
+  },
+  "primary_outcome": "Post-prefix lift evidence under the existing recovery evaluator; report L3R-workspace vs L3-workspace within-run pairs (marginal effect of the rise cue) and L3R-workspace vs B3-workspace (cumulative effect)",
+  "secondary_outcomes": [
+    "info.success",
+    "steps with the reward-derived info.grasp_success flag",
+    "count of rise commands (z target above measured hand z by > 0.03 with grip >= 0.6)",
+    "max consecutive close commands",
+    "min hand-to-wrench distance after first close"
+  ],
+  "decision_rules": {
+    "if_l3r_lifts_at_least_1_of_3": "Extend to more seeds or move to the Gemini synthesis stage with this feedback program as the candidate",
+    "if_no_lift_but_rise_commands_present": "Check whether the grasp contact is lost during the rise (wrench falls back); if yes the blocker is closing force or contact geometry, and the next experiment is the evaluator-side grip-sustain intervention to separate knowing from doing",
+    "if_no_lift_and_no_rise_commands": "The sentence is ineffective at temperature 0; revise wording or placement before any further paired round"
+  },
+  "verification": "verify_post_reopen.py extended for L3R: grasp cue iff proximity_only in rendered ids; rise cue iff the recorded features satisfy the rising_trigger; both byte budgets enforced by the render check",
+  "determinism_caveat": "llama-server continuous batching makes greedy decoding sensitive to concurrent batch shapes; within-run arm pairs are the comparison basis, cross-run decision-level replication is not guaranteed (measured on seed 12, control arm d04 between the base and cue runs)"
+}

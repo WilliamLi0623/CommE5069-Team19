@@ -1,0 +1,4 @@
+# Install with --no-deps; the pinned runtime dependencies are listed here.
+-r requirements-lock.txt
+llfbench @ git+https://github.com/microsoft/LLF-Bench.git@fce2e11d8ceac33ae81265d09cb3e12a1d9e9030
+metaworld @ git+https://github.com/Farama-Foundation/Metaworld.git@c822f28f582ba1ad49eb5dcf61016566f28003ba

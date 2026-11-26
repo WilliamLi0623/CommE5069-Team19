@@ -1,0 +1,27 @@
+{
+  "protocol": "rise_cue_v1",
+  "train_seeds": [0, 1, 2, 3, 5, 6, 7, 8, 9, 11],
+  "dev_seeds": [12, 13, 14],
+  "training_source": "Phase 0 horizon-30 manual fault transitions and their next consecutive manual transition",
+  "teacher": "gemini-4-hydrogen via Vertex global",
+  "teacher_generation_requests": 1,
+  "teacher_max_output_tokens": 1536,
+  "student": "gpt-oss-20b-mxfp4",
+  "student_parallel_slots": 1,
+  "base_run": "post-reopen-grasp-cue",
+  "base_arm": "L3-workspace",
+  "frozen_moment": "First post-prefix model decision entered with aperture==unknown and proximity==near, recomputed from the preceding transition",
+  "rule_when": {"aperture": "unknown", "proximity": "near"},
+  "arms": ["L3", "L3R", "L3C"],
+  "original_horizon": 30,
+  "primary_gate": {
+    "minimum_grip": 0.6,
+    "minimum_rise_target_m": 0.02,
+    "minimum_passing_seeds": 2,
+    "require_raw_and_workspace_clamped_z": true
+  },
+  "physical_lift_delta_m": 0.025,
+  "physical_lift_definition": "After one action, rise relative to this frozen entering state >0.025 m, measured aperture <0.65 and hand-wrench separation <0.065 m",
+  "followup": "Run full matched candidate versus fixed cue episodes on the three development seeds if the candidate passes the behavioral gate",
+  "variant_order": ["L3/L3R/L3C", "L3R/L3C/L3", "L3C/L3/L3R"]
+}

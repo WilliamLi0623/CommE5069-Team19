@@ -2,7 +2,7 @@
 
 Final project for **CommE5069 Reinforcement Learning** (NTU, Fall 2026).
 
-> **Status:** project direction under discussion (see the team Notion page). No code yet.
+> **Status:** Assembly environment checks and paired feedback probes are available for development.
 
 Working direction (11/16 discussion): improve the text feedback that the
 [LLF-Bench](https://github.com/microsoft/LLF-Bench) environments give to an LLM agent, so that a
@@ -28,13 +28,19 @@ The branch prefix is your GitHub username in lowercase.
 | 12/24 (Thu) | Final presentation, 5 minutes |
 | 12/30 (Wed) 23:59 | Report: English, at most 9 pages excluding references, NeurIPS 2026 template |
 
-## Repository layout (planned)
+## Assembly experiments
+
+The [Assembly runbook](scripts/assembly/RUN.md) covers setup, environment checks, matched feedback
+rollouts and the Gemini synthesis probes. The experiment definitions are in
+[configs/assembly](configs/assembly).
+
+## Repository layout
 
 ```
 envs/        environment wrappers (LLF-Bench, ALFWorld, ...)
 feedback/    feedback generators, one module per version
 agents/      agent policies and prompting
-scripts/     experiment entry points
+scripts/     experiment entry points, including the Assembly pilot
 configs/     experiment configs (one file per run family)
 results/     small summary tables and plots only; raw logs stay out of git
 ```

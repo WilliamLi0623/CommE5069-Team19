@@ -1,0 +1,22 @@
+{
+  "split": "phase1_dev",
+  "seeds": [12, 13, 14],
+  "fault": "empty_close",
+  "prefix_decisions": 3,
+  "decision_budget_including_prefix": 30,
+  "arms": ["B0", "B3", "L2"],
+  "primary_outcome": {
+    "observable": "normalized measured gripper aperture",
+    "threshold_inclusive": 0.75,
+    "deadline_post_prefix_decisions": 2,
+    "interpretation": "Completion of active reopening, evaluated using measured aperture, irrespective of which legal action produced it"
+  },
+  "secondary_outcomes": ["first post-fault lift evidence", "info.success"],
+  "l2_message": "Neutral effort can leave the fingers closed. Active opening creates grasp clearance.",
+  "message_condition": "Only when the unchanged B3 renderer emits its empty-gripper diagnosis",
+  "first_student": "qwen2.5-1.5b-instruct-q4-k-m",
+  "diagnostic_branch": {
+    "go_signal": "At least two of three L2 episodes reopen by the deadline; analyze matched B0 and B3 before attributing differences",
+    "if_no_l2_reopens": "Repeat the three arms with an available stronger frozen local student and the same prompt, grammar, sampling seed, and budgets"
+  }
+}

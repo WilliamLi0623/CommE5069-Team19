@@ -1,0 +1,38 @@
+{
+  "split": "phase1_dev",
+  "seeds": [12, 13, 14],
+  "model": "gpt-oss-20b-mxfp4",
+  "fault": "empty_close",
+  "base_run": "post-reopen-grasp-cue",
+  "intervention": {
+    "name": "grip_sustain_and_rise",
+    "type": "evaluator_side_output_postprocessing",
+    "trigger": "entering visible features satisfy aperture==unknown (normalized aperture in (0.36, 0.75)) and proximity==near (<0.065 m), identical state definition to the L3R rise cue",
+    "override": "grip := 0.6 (sustain the close regardless of the model grip command) and z := min(measured hand z + 0.05, 0.35) (forced rise on the evaluator-side measured hand height); xy keeps the model's workspace-clamped target",
+    "self_termination": "the model regains full control whenever the visible aperture and proximity no longer satisfy unknown+near",
+    "scope": "the model still decides the initial close from the open state and all xy steering; the evaluator jointly sets grip and vertical target within the trigger state"
+  },
+  "rationale": "The L3 cue produced sustained closing and up to 10 steps with the reward-derived info.grasp_success flag, while recorded dual-pad contact remained absent. The rise-sentence probe passed 1 of 3 cases against a 2 of 3 pilot threshold. The joint grip-and-rise reference evaluates local physical feasibility and is reported separately from language-only performance.",
+  "arms": ["B3-workspace", "L3-workspace", "L3I-workspace"],
+  "cumulative_cues": "L3I keeps the L3 grasp cue on proximity_only and adds the intervention; L3 keeps only the cue; B3 carries neither.",
+  "paired_run": {
+    "episodes": 9,
+    "arms_per_seed": 3,
+    "decision_budget_including_prefix": 30,
+    "post_reopen_prefix": "3 empty_close steps + 2 scripted reopening holds, aperture >= 0.75 and wrench displacement <= 0.004 after prefix, verified identical across arms"
+  },
+  "primary_outcome": "Post-prefix lift evidence (wrench z rise > 0.025 m with hand-to-wrench distance < 0.065 m and aperture < 0.65); report L3I-workspace vs L3-workspace within-run pairs (marginal effect of the intervention) and L3I-workspace vs B3-workspace (cumulative chain)",
+  "secondary_outcomes": [
+    "info.success",
+    "steps with the reward-derived info.grasp_success flag",
+    "first lift decision",
+    "max wrench rise during the episode",
+    "max consecutive close commands"
+  ],
+  "decision_rules": {
+    "if_intervention_lifts_at_least_2_of_3": "The joint evaluator intervention establishes feasibility in these sampled states. Test whether a language-only candidate can elicit a lift command.",
+    "if_intervention_does_not_lift": "Inspect whether the trigger was reached, the simulated fingers held the wrench, and the wrench fell or separated during the rise."
+  },
+  "verification": "verify_post_reopen.py extended for L3I: the intervention fires exactly on entering unknown+near states, overridden grip is 0.6 and z equals min(measured hand z + 0.05, 0.35); non-intervention arms never record it",
+  "determinism_caveat": "within-run arm pairs are the comparison basis; cross-run decision-level replication is not guaranteed under llama-server continuous batching"
+}

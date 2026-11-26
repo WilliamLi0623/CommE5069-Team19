@@ -1,0 +1,32 @@
+{
+  "split": "phase1_dev",
+  "seeds": [12, 13, 14],
+  "model": "gpt-oss-20b-mxfp4",
+  "fault": "empty_close",
+  "base_run": "post-reopen-grasp",
+  "base_arm": "B3-workspace",
+  "grasp_mechanism": "Close onto the wrench, keep closed, and rise.",
+  "message_trigger": ["proximity_only"],
+  "probe_findings": {
+    "changed_decisions": 6,
+    "proximity_trigger": "Seed 14, decision 5 (open hover at the handle): the cue produced the first closing command at the handle, grip -1 -> 0.6, aperture 1.000 -> 0.471.",
+    "uncertain_trigger_removed": "Cueing the uncertain message made every seed close in mid-air at the fault position on the first post-prefix decision (grip -1 -> 0.6, aperture 1.000 -> 0.516) and kept seeds 12/13 closing away from the handle, so the uncertain trigger was dropped before the paired run.",
+    "probe_file": "grasp-cue-probe.jsonl"
+  },
+  "rationale": "The post-reopen grasp failures are grip-scheduling failures (mid-air early close, open hover without closing, close/open oscillation). The expert reference closes onto the handle, keeps the fingers closed, and rises. The cue is appended to the two B3 messages displayed during the grasp stage, mirroring the L2 opening mechanism.",
+  "probe": {
+    "moment_a": "first post-prefix decision",
+    "moment_b": "first recorded close command (grip >= 0.6); if the episode has none, the first decision whose entering feedback is the proximity-only message",
+    "entering_feedback": "visible_feedback of the previous tape row",
+    "decoding": "same as the base run including harmony prefill, grammar, temperature 0 and the paired student seed; the raw model output is compared and the workspace-clamped vector is executed",
+    "scope": "one-step probe on frozen history; later history entries keep baseline text, so the probe under-represents cue exposure"
+  },
+  "paired_run": {
+    "arms": ["B3-workspace", "L3-workspace"],
+    "decoder": "workspace",
+    "decision_budget_including_prefix": 30,
+    "gate": "run only if the cue changes at least one probed decision"
+  },
+  "primary_outcome": "Post-prefix lift evidence under the existing recovery evaluator",
+  "secondary_outcomes": ["info.success", "first closing command", "max consecutive close commands"]
+}
