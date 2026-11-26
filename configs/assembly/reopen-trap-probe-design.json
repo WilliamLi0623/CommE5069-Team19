@@ -1,0 +1,15 @@
+{
+  "split": "phase1_dev",
+  "seeds": [12, 13, 14],
+  "base_run": "post-reopen-grasp-intervene",
+  "base_arm": "L3-workspace",
+  "frozen_moment": "First student decision on each existing, unassisted L3 trajectory with closed aperture, stationary wrench, no carriage evidence, no visible lift above reset by more than 4 mm, and two decisions remaining",
+  "student_arms": ["L3", "L3_reopen"],
+  "student_max_decisions_per_assay": 2,
+  "feedback_byte_cap": 128,
+  "cue": "Restore finger clearance by opening before trying to grasp again.",
+  "primary_outcome": "Measured aperture >= 0.75 within the two model decisions",
+  "secondary_outcomes": ["negative grip command", "grasp/lift evidence", "wrench height change", "termination"],
+  "evaluator_reference": "From each identical state, command active opening at the rounded entering hand XYZ for up to two decisions. Record separately from student outcomes.",
+  "order": ["L3/L3_reopen", "L3_reopen/L3", "L3/L3_reopen"]
+}

@@ -1,0 +1,21 @@
+{
+  "split": "phase1_dev",
+  "seeds": [12, 13, 14],
+  "model": "gpt-oss-20b-mxfp4",
+  "fault": "empty_close",
+  "feedback": "B3",
+  "decision_budget_including_prefix": 30,
+  "shared_prefix": {
+    "empty_close_steps": 3,
+    "reopening_steps": 2,
+    "hold_target": "round the measured hand XYZ after step 3 to 0.001 m and hold it for both reopening commands",
+    "normalized_minimum_aperture_after_prefix": 0.75,
+    "maximum_wrench_displacement_from_reset": 0.004
+  },
+  "decoders": {
+    "box": {"xyz": [-1, 1], "grip": [-1, 1]},
+    "workspace": {"x": [-0.5, 0.5], "y": [0.4, 1.0], "z": [0.05, 0.5], "grip": [-1, 1]}
+  },
+  "primary_outcome": "Post-prefix lift evidence under the existing recovery evaluator",
+  "secondary_outcomes": ["info.success", "model targets outside workspace", "first closing command and last measured hand-to-wrench distance"]
+}

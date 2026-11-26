@@ -1,0 +1,3 @@
+Output one JSON array [x,y,z,grip] for the Sawyer arm.
+If Latest suggested action is an array, repeat its four numbers exactly. If it is null, control the robot using Current observation and Latest feedback. Always output an action array only.
+Goal: grasp the wrench and place its ring on the peg. The first three numbers are absolute world coordinates in metres, not offsets. Keep x within [-0.50,0.50], y within [0.40,1.00], and z within [0.05,0.50]. Keep an axis at its measured hand_pos if you do not want to move it. The observed gripper value is aperture. Command -1 to actively open, 0 for neutral, and 0.6 to close and hold.

@@ -1,0 +1,13 @@
+{
+  "environment": "llf-metaworld-assembly-v2",
+  "benchmark_bank_seed": 19026,
+  "primary_horizon": 30,
+  "diagnostic_horizons": [10, 30],
+  "phase0_train": [0, 1, 2, 3, 5, 6, 7, 8, 9, 11],
+  "phase1_dev": [12, 13, 14],
+  "phase1_pilot": [15, 16, 17],
+  "reserved_test": [18, 19, 20, 21, 23, 24, 26, 27, 28, 29],
+  "pilot_faults": ["nominal", "open_at_handle", "empty_close", "drop", "underreach"],
+  "pilot_arms": ["B0", "R", "B1", "B2", "B3", "O1"],
+  "student_seeds": {"15": 3015, "16": 3016, "17": 3017}
+}
