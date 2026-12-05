@@ -1,0 +1,1 @@
+Reminder: g = 1 closes and g = -1 reopens the fingers within one step only if the step runs long (about 15 sub-steps or more); g = 0 reopens closed fingers only slowly; the hand cannot go below about z = 0.046.

@@ -1,0 +1,7 @@
+Simulator facts for this task (where they differ from the gripper description elsewhere in this prompt, these facts are correct):
+- Each step runs up to 20 simulator sub-steps and ends early once the hand is within 0.0001 of the position you sent in every coordinate (never, if that position cannot be reached). The first few steps of an episode run about 20 sub-steps while the hand settles. Later, sending the position the hand is already at often gives a step of only 1 sub-step.
+- g can be any number from -1 to 1. g = 1 closes the fingers in about 15 sub-steps: within one step if the step runs long, but possibly over several steps if the hand is already where you sent it.
+- g = 0 keeps open fingers open but reopens closed fingers very slowly (about 70 sub-steps to reach a reading of 0.5). g = -1 reopens them fully in about 13 sub-steps, with the same dependence on step length.
+- gripper_distance_apart, if shown: about 1.0 = fully open. After g = 1: about 0.30 = closed on nothing; about 0.44-0.46, once the reading is steady = holding something. Values in between while the fingers reopen do not mean anything is held.
+- In this task the hand cannot go lower than about z = 0.046.
+- A far target may take several steps to reach.
