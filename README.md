@@ -2,7 +2,7 @@
 
 Final project for **CommE5069 Reinforcement Learning** (NTU, Fall 2026).
 
-> **Status:** Assembly environment checks and paired feedback probes are available for development.
+> **Status:** Assembly environment checks and paired feedback probes are available for development. The G1 batch (LLF-Bench MetaWorld Pick-place and Push) is finished and written up in [results/g1-batch](results/g1-batch/README.md).
 
 Working direction (11/16 discussion): improve the text feedback that the
 [LLF-Bench](https://github.com/microsoft/LLF-Bench) environments give to an LLM agent, so that a
@@ -33,6 +33,16 @@ The branch prefix is your GitHub username in lowercase.
 The [Assembly runbook](scripts/assembly/RUN.md) covers setup, environment checks, matched feedback
 rollouts and the Gemini synthesis probes. The experiment definitions are in
 [configs/assembly](configs/assembly).
+
+## G1 batch results
+
+A finished, pre-registered experiment on a hint and a factual per-step feedback program (G1) for
+Qwen3.8-27B-FP8 and Qwen3-1.7B on MetaWorld Pick-place and Push. On 27B Pick-place (n = 50 instances per
+condition, this hint and this G1 version) success rose from 20/50 to 50/50 with hint + G1; the hint alone reached
+49/50, so the experiment cannot show whether the per-step sentences add anything (ceiling). Qwen3-1.7B was 0/50 in
+every cell, so nothing can be said about it. G1 is a hand-designed factual program, not an LLM-synthesised one;
+nothing here compares it with distillation or applies to other tasks or models. See [results/g1-batch/README.md](results/g1-batch/README.md); the program
+is in [feedback/g1](feedback/g1) and the summary script in [scripts/g1-batch](scripts/g1-batch).
 
 ## Repository layout
 
