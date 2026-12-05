@@ -1,0 +1,148 @@
+{
+  "budget": {
+    "analysed_episodes": 120,
+    "horizon": 30,
+    "local_budget_seconds": 17400,
+    "seconds_per_episode": 59.4,
+    "seconds_per_step": 1.98,
+    "slurm_minutes": 300,
+    "smoke_episodes": 4,
+    "startup_allowance_seconds": 780,
+    "worst_case_hours": 2.26,
+    "worst_case_seconds": 8145.6
+  },
+  "design_id": "g1-batch-2026-12-03-v8",
+  "episodes": 30,
+  "expected_versions": {
+    "gymnasium": "0.29.1",
+    "llfbench": "0.1.0",
+    "llfbench_commit": "fce2e11d8ceac33ae81265d09cb3e12a1d9e9030",
+    "metaworld": "2.0.0",
+    "metaworld_commit": "c822f28f582ba1ad49eb5dcf61016566f28003ba",
+    "mujoco": "2.3.7",
+    "numpy": "1.23.5",
+    "python": "3.10",
+    "vllm": "0.34.0"
+  },
+  "frozen": null,
+  "hint_file": "llf_eval/texts/hint_v1.txt",
+  "host_rule": {
+    "exclude": "gpu-6-vm"
+  },
+  "job": "s1-27b-pp",
+  "local_budget_seconds": 17400,
+  "make_seed": 14040,
+  "model": {
+    "gpu_memory_utilization": 0.9,
+    "hf_id": "Qwen/Qwen3.8-27B-FP8",
+    "key": "27b",
+    "revision": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81",
+    "tag": "qwen3.8-27b-fp8"
+  },
+  "reminder_file": "llf_eval/texts/reminder_v1-short.txt",
+  "reminder_name": "v1-short",
+  "runner": {
+    "agent": "llm",
+    "distinct_tasks": true,
+    "max_tokens": 512,
+    "temperature": 0
+  },
+  "server": {
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "max_model_len": 32768,
+    "max_num_seqs": 16,
+    "one_runner_at_a_time": true,
+    "seed": 0,
+    "startup_limit_seconds": 1200
+  },
+  "slurm_minutes": 300,
+  "smoke": {
+    "episodes_per_label": 1,
+    "seed": 4040
+  },
+  "stage": 1,
+  "tasks": [
+    {
+      "env": "llf-metaworld-pick-place-v2",
+      "groups": [
+        {
+          "instances": [
+            0,
+            8
+          ],
+          "k": 1,
+          "order": [
+            "A2",
+            "B",
+            "C",
+            "R"
+          ]
+        },
+        {
+          "instances": [
+            8,
+            16
+          ],
+          "k": 2,
+          "order": [
+            "B",
+            "R",
+            "A2",
+            "C"
+          ]
+        },
+        {
+          "instances": [
+            16,
+            23
+          ],
+          "k": 3,
+          "order": [
+            "R",
+            "C",
+            "B",
+            "A2"
+          ]
+        },
+        {
+          "instances": [
+            23,
+            30
+          ],
+          "k": 4,
+          "order": [
+            "C",
+            "A2",
+            "R",
+            "B"
+          ]
+        }
+      ],
+      "labels": [
+        {
+          "condition": "none",
+          "hint_file": null,
+          "label": "A2"
+        },
+        {
+          "condition": "none",
+          "hint_file": "llf_eval/texts/hint_v1.txt",
+          "label": "B"
+        },
+        {
+          "condition": "reminder:v1-short",
+          "hint_file": "llf_eval/texts/hint_v1.txt",
+          "label": "R"
+        },
+        {
+          "condition": "g1",
+          "hint_file": "llf_eval/texts/hint_v1.txt",
+          "label": "C"
+        }
+      ],
+      "task": "pick-place"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Reminder: g = 1 closes within one step only if the step runs long; g = 0 reopens slowly.

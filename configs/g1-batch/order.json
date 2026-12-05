@@ -1,0 +1,483 @@
+{
+  "design_id": "g1-batch-2026-12-03-v8",
+  "jobs": {
+    "s1-27b-pp": {
+      "n": 30,
+      "stage": 1,
+      "tasks": {
+        "pick-place": {
+          "groups": [
+            {
+              "instances": [
+                0,
+                8
+              ],
+              "k": 1,
+              "order": [
+                "A2",
+                "B",
+                "C",
+                "R"
+              ]
+            },
+            {
+              "instances": [
+                8,
+                16
+              ],
+              "k": 2,
+              "order": [
+                "B",
+                "R",
+                "A2",
+                "C"
+              ]
+            },
+            {
+              "instances": [
+                16,
+                23
+              ],
+              "k": 3,
+              "order": [
+                "R",
+                "C",
+                "B",
+                "A2"
+              ]
+            },
+            {
+              "instances": [
+                23,
+                30
+              ],
+              "k": 4,
+              "order": [
+                "C",
+                "A2",
+                "R",
+                "B"
+              ]
+            }
+          ],
+          "labels": [
+            "A2",
+            "B",
+            "R",
+            "C"
+          ]
+        }
+      }
+    },
+    "s1-27b-push": {
+      "n": 30,
+      "stage": 1,
+      "tasks": {
+        "push": {
+          "groups": [
+            {
+              "instances": [
+                0,
+                5
+              ],
+              "k": 1,
+              "order": [
+                "A2",
+                "B",
+                "C"
+              ]
+            },
+            {
+              "instances": [
+                5,
+                10
+              ],
+              "k": 2,
+              "order": [
+                "A2",
+                "C",
+                "B"
+              ]
+            },
+            {
+              "instances": [
+                10,
+                15
+              ],
+              "k": 3,
+              "order": [
+                "B",
+                "A2",
+                "C"
+              ]
+            },
+            {
+              "instances": [
+                15,
+                20
+              ],
+              "k": 4,
+              "order": [
+                "B",
+                "C",
+                "A2"
+              ]
+            },
+            {
+              "instances": [
+                20,
+                25
+              ],
+              "k": 5,
+              "order": [
+                "C",
+                "A2",
+                "B"
+              ]
+            },
+            {
+              "instances": [
+                25,
+                30
+              ],
+              "k": 6,
+              "order": [
+                "C",
+                "B",
+                "A2"
+              ]
+            }
+          ],
+          "labels": [
+            "A2",
+            "B",
+            "C"
+          ]
+        }
+      }
+    },
+    "s2-27b-pp": {
+      "n": 50,
+      "stage": 2,
+      "tasks": {
+        "pick-place": {
+          "groups": [
+            {
+              "instances": [
+                0,
+                13
+              ],
+              "k": 1,
+              "order": [
+                "A",
+                "B",
+                "C",
+                "R"
+              ]
+            },
+            {
+              "instances": [
+                13,
+                26
+              ],
+              "k": 2,
+              "order": [
+                "B",
+                "R",
+                "A",
+                "C"
+              ]
+            },
+            {
+              "instances": [
+                26,
+                38
+              ],
+              "k": 3,
+              "order": [
+                "R",
+                "C",
+                "B",
+                "A"
+              ]
+            },
+            {
+              "instances": [
+                38,
+                50
+              ],
+              "k": 4,
+              "order": [
+                "C",
+                "A",
+                "R",
+                "B"
+              ]
+            }
+          ],
+          "labels": [
+            "A",
+            "B",
+            "R",
+            "C"
+          ]
+        }
+      }
+    },
+    "s2-27b-push": {
+      "n": 50,
+      "stage": 2,
+      "tasks": {
+        "push": {
+          "groups": [
+            {
+              "instances": [
+                0,
+                9
+              ],
+              "k": 1,
+              "order": [
+                "A",
+                "B",
+                "C"
+              ]
+            },
+            {
+              "instances": [
+                9,
+                18
+              ],
+              "k": 2,
+              "order": [
+                "A",
+                "C",
+                "B"
+              ]
+            },
+            {
+              "instances": [
+                18,
+                26
+              ],
+              "k": 3,
+              "order": [
+                "B",
+                "A",
+                "C"
+              ]
+            },
+            {
+              "instances": [
+                26,
+                34
+              ],
+              "k": 4,
+              "order": [
+                "B",
+                "C",
+                "A"
+              ]
+            },
+            {
+              "instances": [
+                34,
+                42
+              ],
+              "k": 5,
+              "order": [
+                "C",
+                "A",
+                "B"
+              ]
+            },
+            {
+              "instances": [
+                42,
+                50
+              ],
+              "k": 6,
+              "order": [
+                "C",
+                "B",
+                "A"
+              ]
+            }
+          ],
+          "labels": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      }
+    },
+    "s2-q17": {
+      "n": 50,
+      "stage": 2,
+      "tasks": {
+        "pick-place": {
+          "groups": [
+            {
+              "instances": [
+                0,
+                9
+              ],
+              "k": 1,
+              "order": [
+                "A",
+                "B",
+                "C"
+              ]
+            },
+            {
+              "instances": [
+                9,
+                18
+              ],
+              "k": 2,
+              "order": [
+                "A",
+                "C",
+                "B"
+              ]
+            },
+            {
+              "instances": [
+                18,
+                26
+              ],
+              "k": 3,
+              "order": [
+                "B",
+                "A",
+                "C"
+              ]
+            },
+            {
+              "instances": [
+                26,
+                34
+              ],
+              "k": 4,
+              "order": [
+                "B",
+                "C",
+                "A"
+              ]
+            },
+            {
+              "instances": [
+                34,
+                42
+              ],
+              "k": 5,
+              "order": [
+                "C",
+                "A",
+                "B"
+              ]
+            },
+            {
+              "instances": [
+                42,
+                50
+              ],
+              "k": 6,
+              "order": [
+                "C",
+                "B",
+                "A"
+              ]
+            }
+          ],
+          "labels": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        "push": {
+          "groups": [
+            {
+              "instances": [
+                0,
+                9
+              ],
+              "k": 1,
+              "order": [
+                "A",
+                "B",
+                "C"
+              ]
+            },
+            {
+              "instances": [
+                9,
+                18
+              ],
+              "k": 2,
+              "order": [
+                "A",
+                "C",
+                "B"
+              ]
+            },
+            {
+              "instances": [
+                18,
+                26
+              ],
+              "k": 3,
+              "order": [
+                "B",
+                "A",
+                "C"
+              ]
+            },
+            {
+              "instances": [
+                26,
+                34
+              ],
+              "k": 4,
+              "order": [
+                "B",
+                "C",
+                "A"
+              ]
+            },
+            {
+              "instances": [
+                34,
+                42
+              ],
+              "k": 5,
+              "order": [
+                "C",
+                "A",
+                "B"
+              ]
+            },
+            {
+              "instances": [
+                42,
+                50
+              ],
+              "k": 6,
+              "order": [
+                "C",
+                "B",
+                "A"
+              ]
+            }
+          ],
+          "labels": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      }
+    }
+  }
+}

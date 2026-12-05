@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="470" viewBox="0 0 880 470" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Stage 2 success rate by condition, 27B agent</title>
+<desc id="d">Success rate with exact 95% Clopper-Pearson intervals for conditions A, B, R and C on Pick-place and A, B, C on Push; 50 instances per cell.</desc>
+<rect x="0" y="0" width="880" height="470" fill="#ffffff"/>
+<text x="24" y="28" font-size="16" fill="#191919" text-anchor="start" font-weight="bold">Stage 2: success rate by condition (27B agent, 50 instances per cell)</text>
+<text x="24" y="48" font-size="12" fill="#5c5c5c" text-anchor="start" font-weight="normal">Confirmatory run, make seed 44040. Whiskers: exact Clopper-Pearson 95% interval.</text>
+<rect x="24" y="64" width="12" height="12" fill="#257de0"/>
+<text x="42" y="74" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">A  nothing added</text>
+<rect x="229" y="64" width="12" height="12" fill="#f47230"/>
+<text x="247" y="74" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">B  simulator-facts hint</text>
+<rect x="434" y="64" width="12" height="12" fill="#00b894"/>
+<text x="452" y="74" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">R  hint + fixed reminder</text>
+<rect x="639" y="64" width="12" height="12" fill="#f2a600"/>
+<text x="657" y="74" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">C  hint + G1 feedback</text>
+<text x="24" y="110" font-size="14" fill="#191919" text-anchor="start" font-weight="bold">Pick-place</text>
+<text x="24" y="126" font-size="11" fill="#5c5c5c" text-anchor="start" font-weight="normal">n = 50 per condition</text>
+<line x1="70" y1="386" x2="454" y2="386" stroke="#b5b5b5" stroke-width="1"/>
+<text x="64" y="390" font-size="11" fill="#5c5c5c" text-anchor="end" font-weight="normal">0%</text>
+<line x1="70" y1="323.5" x2="454" y2="323.5" stroke="#e3e3e3" stroke-width="1"/>
+<text x="64" y="327.5" font-size="11" fill="#5c5c5c" text-anchor="end" font-weight="normal">25%</text>
+<line x1="70" y1="261" x2="454" y2="261" stroke="#e3e3e3" stroke-width="1"/>
+<text x="64" y="265" font-size="11" fill="#5c5c5c" text-anchor="end" font-weight="normal">50%</text>
+<line x1="70" y1="198.5" x2="454" y2="198.5" stroke="#e3e3e3" stroke-width="1"/>
+<text x="64" y="202.5" font-size="11" fill="#5c5c5c" text-anchor="end" font-weight="normal">75%</text>
+<line x1="70" y1="136" x2="454" y2="136" stroke="#e3e3e3" stroke-width="1"/>
+<text x="64" y="140" font-size="11" fill="#5c5c5c" text-anchor="end" font-weight="normal">100%</text>
+<path d="M106 386V290Q106 286 110 286H126Q130 286 130 290V386Z" fill="#257de0"/>
+<line x1="118" y1="320" x2="118" y2="248.9" stroke="#191919" stroke-width="1.5"/>
+<line x1="113" y1="320" x2="123" y2="320" stroke="#191919" stroke-width="1.5"/>
+<line x1="113" y1="248.9" x2="123" y2="248.9" stroke="#191919" stroke-width="1.5"/>
+<text x="118" y="230.9" font-size="12" fill="#191919" text-anchor="middle" font-weight="bold">40%</text>
+<text x="118" y="242.9" font-size="11" fill="#5c5c5c" text-anchor="middle" font-weight="normal">20/50</text>
+<text x="118" y="402" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal">A</text>
+<path d="M202 386V145Q202 141 206 141H222Q226 141 226 145V386Z" fill="#f47230"/>
+<line x1="214" y1="162.6" x2="214" y2="136.1" stroke="#191919" stroke-width="1.5"/>
+<line x1="209" y1="162.6" x2="219" y2="162.6" stroke="#191919" stroke-width="1.5"/>
+<line x1="209" y1="136.1" x2="219" y2="136.1" stroke="#191919" stroke-width="1.5"/>
+<text x="214" y="118.1" font-size="12" fill="#191919" text-anchor="middle" font-weight="bold">98%</text>
+<text x="214" y="130.1" font-size="11" fill="#5c5c5c" text-anchor="middle" font-weight="normal">49/50</text>
+<text x="214" y="402" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal">B</text>
+<path d="M298 386V140Q298 136 302 136H318Q322 136 322 140V386Z" fill="#00b894"/>
+<line x1="310" y1="153.8" x2="310" y2="136" stroke="#191919" stroke-width="1.5"/>
+<line x1="305" y1="153.8" x2="315" y2="153.8" stroke="#191919" stroke-width="1.5"/>
+<line x1="305" y1="136" x2="315" y2="136" stroke="#191919" stroke-width="1.5"/>
+<text x="310" y="118" font-size="12" fill="#191919" text-anchor="middle" font-weight="bold">100%</text>
+<text x="310" y="130" font-size="11" fill="#5c5c5c" text-anchor="middle" font-weight="normal">50/50</text>
+<text x="310" y="402" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal">R</text>
+<path d="M394 386V140Q394 136 398 136H414Q418 136 418 140V386Z" fill="#f2a600"/>
+<line x1="406" y1="153.8" x2="406" y2="136" stroke="#191919" stroke-width="1.5"/>
+<line x1="401" y1="153.8" x2="411" y2="153.8" stroke="#191919" stroke-width="1.5"/>
+<line x1="401" y1="136" x2="411" y2="136" stroke="#191919" stroke-width="1.5"/>
+<text x="406" y="118" font-size="12" fill="#191919" text-anchor="middle" font-weight="bold">100%</text>
+<text x="406" y="130" font-size="11" fill="#5c5c5c" text-anchor="middle" font-weight="normal">50/50</text>
+<text x="406" y="402" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal">C</text>
+<text x="262" y="420" font-size="11" fill="#5c5c5c" text-anchor="middle" font-weight="normal">condition</text>
+<text x="32" y="261" font-size="11" fill="#5c5c5c" text-anchor="middle" font-weight="normal" transform="rotate(-90 32 261)">success rate</text>
+<text x="484" y="110" font-size="14" fill="#191919" text-anchor="start" font-weight="bold">Push</text>
+<text x="484" y="126" font-size="11" fill="#5c5c5c" text-anchor="start" font-weight="normal">n = 50 per condition (no R run)</text>
+<line x1="530" y1="386" x2="854" y2="386" stroke="#b5b5b5" stroke-width="1"/>
+<text x="524" y="390" font-size="11" fill="#5c5c5c" text-anchor="end" font-weight="normal">0%</text>
+<line x1="530" y1="323.5" x2="854" y2="323.5" stroke="#e3e3e3" stroke-width="1"/>
+<text x="524" y="327.5" font-size="11" fill="#5c5c5c" text-anchor="end" font-weight="normal">25%</text>
+<line x1="530" y1="261" x2="854" y2="261" stroke="#e3e3e3" stroke-width="1"/>
+<text x="524" y="265" font-size="11" fill="#5c5c5c" text-anchor="end" font-weight="normal">50%</text>
+<line x1="530" y1="198.5" x2="854" y2="198.5" stroke="#e3e3e3" stroke-width="1"/>
+<text x="524" y="202.5" font-size="11" fill="#5c5c5c" text-anchor="end" font-weight="normal">75%</text>
+<line x1="530" y1="136" x2="854" y2="136" stroke="#e3e3e3" stroke-width="1"/>
+<text x="524" y="140" font-size="11" fill="#5c5c5c" text-anchor="end" font-weight="normal">100%</text>
+<path d="M572 386V345Q572 341 576 341H592Q596 341 596 345V386Z" fill="#257de0"/>
+<line x1="584" y1="364.6" x2="584" y2="307.4" stroke="#191919" stroke-width="1.5"/>
+<line x1="579" y1="364.6" x2="589" y2="364.6" stroke="#191919" stroke-width="1.5"/>
+<line x1="579" y1="307.4" x2="589" y2="307.4" stroke="#191919" stroke-width="1.5"/>
+<text x="584" y="289.4" font-size="12" fill="#191919" text-anchor="middle" font-weight="bold">18%</text>
+<text x="584" y="301.4" font-size="11" fill="#5c5c5c" text-anchor="middle" font-weight="normal">9/50</text>
+<text x="584" y="402" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal">A</text>
+<path d="M680 386V240Q680 236 684 236H700Q704 236 704 240V386Z" fill="#f47230"/>
+<line x1="692" y1="273.1" x2="692" y2="202" stroke="#191919" stroke-width="1.5"/>
+<line x1="687" y1="273.1" x2="697" y2="273.1" stroke="#191919" stroke-width="1.5"/>
+<line x1="687" y1="202" x2="697" y2="202" stroke="#191919" stroke-width="1.5"/>
+<text x="692" y="184" font-size="12" fill="#191919" text-anchor="middle" font-weight="bold">60%</text>
+<text x="692" y="196" font-size="11" fill="#5c5c5c" text-anchor="middle" font-weight="normal">30/50</text>
+<text x="692" y="402" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal">B</text>
+<path d="M788 386V220Q788 216 792 216H808Q812 216 812 220V386Z" fill="#f2a600"/>
+<line x1="800" y1="252.7" x2="800" y2="184.8" stroke="#191919" stroke-width="1.5"/>
+<line x1="795" y1="252.7" x2="805" y2="252.7" stroke="#191919" stroke-width="1.5"/>
+<line x1="795" y1="184.8" x2="805" y2="184.8" stroke="#191919" stroke-width="1.5"/>
+<text x="800" y="166.8" font-size="12" fill="#191919" text-anchor="middle" font-weight="bold">68%</text>
+<text x="800" y="178.8" font-size="11" fill="#5c5c5c" text-anchor="middle" font-weight="normal">34/50</text>
+<text x="800" y="402" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal">C</text>
+<text x="692" y="420" font-size="11" fill="#5c5c5c" text-anchor="middle" font-weight="normal">condition</text>
+<text x="492" y="261" font-size="11" fill="#5c5c5c" text-anchor="middle" font-weight="normal" transform="rotate(-90 492 261)">success rate</text>
+<text x="24" y="452" font-size="11" fill="#5c5c5c" text-anchor="start" font-weight="normal">Agent: Qwen3.8-27B-FP8, thinking off, temperature 0, at most 30 steps. 1.7B agent: 0/50 in every cell (not shown).</text>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="990" height="542" viewBox="0 0 990 542" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Stage 2 discordant pairs between conditions, 27B agent</title>
+<desc id="d">For each pre-registered comparison, the number of instances where only the first or only the second condition succeeded, with exact McNemar p values.</desc>
+<rect x="0" y="0" width="990" height="542" fill="#ffffff"/>
+<text x="24" y="28" font-size="16" fill="#191919" text-anchor="start" font-weight="bold">Stage 2: instances where exactly one of two conditions succeeded (27B agent)</text>
+<text x="24" y="48" font-size="12" fill="#5c5c5c" text-anchor="start" font-weight="normal">Paired on the same 50 instances per task. Right: only the first-named condition succeeded. Left: only the second.</text>
+<text x="24" y="66" font-size="12" fill="#5c5c5c" text-anchor="start" font-weight="normal">p: exact two-sided McNemar test on these discordant pairs; no multiplicity correction except the fixed order of the primary tests.</text>
+<text x="472" y="110" font-size="12" fill="#5c5c5c" text-anchor="end" font-weight="normal">only second succeeds</text>
+<text x="488" y="110" font-size="12" fill="#5c5c5c" text-anchor="start" font-weight="normal">only first succeeds</text>
+<text x="24" y="138" font-size="13" fill="#191919" text-anchor="start" font-weight="bold">Pick-place</text>
+<text x="24" y="171" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">C vs A   (n = 50)</text>
+<path d="M480 158H726Q730 158 730 162V172Q730 176 726 176H480Z" fill="#f2a600"/>
+<text x="736" y="171" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">only C 30</text>
+<text x="474" y="171" font-size="12" fill="#191919" text-anchor="end" font-weight="normal">only A 0</text>
+<text x="840" y="171" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">p = 1.863e-09</text>
+<text x="24" y="205" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">C vs B   (n = 50)</text>
+<path d="M480 192H484.3Q488.3 192 488.3 196V206Q488.3 210 484.3 210H480Z" fill="#f2a600"/>
+<text x="494.3" y="205" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">only C 1</text>
+<text x="474" y="205" font-size="12" fill="#191919" text-anchor="end" font-weight="normal">only B 0</text>
+<text x="840" y="205" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">p = 1</text>
+<text x="24" y="239" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">C vs R   (n = 50)</text>
+<text x="486" y="239" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">only C 0</text>
+<text x="474" y="239" font-size="12" fill="#191919" text-anchor="end" font-weight="normal">only R 0</text>
+<text x="840" y="239" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">p = 1</text>
+<text x="24" y="273" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">R vs B   (n = 50)</text>
+<path d="M480 260H484.3Q488.3 260 488.3 264V274Q488.3 278 484.3 278H480Z" fill="#00b894"/>
+<text x="494.3" y="273" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">only R 1</text>
+<text x="474" y="273" font-size="12" fill="#191919" text-anchor="end" font-weight="normal">only B 0</text>
+<text x="840" y="273" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">p = 1</text>
+<text x="24" y="307" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">B vs A   (n = 50)</text>
+<path d="M480 294H717.7Q721.7 294 721.7 298V308Q721.7 312 717.7 312H480Z" fill="#f47230"/>
+<text x="727.7" y="307" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">only B 29</text>
+<text x="474" y="307" font-size="12" fill="#191919" text-anchor="end" font-weight="normal">only A 0</text>
+<text x="840" y="307" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">p = 3.725e-09</text>
+<text x="24" y="338" font-size="13" fill="#191919" text-anchor="start" font-weight="bold">Push</text>
+<text x="24" y="371" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">C vs A   (n = 50)</text>
+<path d="M480 358H701Q705 358 705 362V372Q705 376 701 376H480Z" fill="#f2a600"/>
+<path d="M480 358H467.3Q463.3 358 463.3 362V372Q463.3 376 467.3 376H480Z" fill="#257de0"/>
+<text x="711" y="371" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">only C 27</text>
+<text x="457.3" y="371" font-size="12" fill="#191919" text-anchor="end" font-weight="normal">only A 2</text>
+<text x="840" y="371" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">p = 1.624e-06</text>
+<text x="24" y="405" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">C vs B   (n = 50)</text>
+<path d="M480 392H534.3Q538.3 392 538.3 396V406Q538.3 410 534.3 410H480Z" fill="#f2a600"/>
+<path d="M480 392H459Q455 392 455 396V406Q455 410 459 410H480Z" fill="#f47230"/>
+<text x="544.3" y="405" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">only C 7</text>
+<text x="449" y="405" font-size="12" fill="#191919" text-anchor="end" font-weight="normal">only B 3</text>
+<text x="840" y="405" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">p = 0.3438</text>
+<text x="24" y="439" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">B vs A   (n = 50)</text>
+<path d="M480 426H676Q680 426 680 430V440Q680 444 676 444H480Z" fill="#f47230"/>
+<path d="M480 426H459Q455 426 455 430V440Q455 444 459 444H480Z" fill="#257de0"/>
+<text x="686" y="439" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">only B 24</text>
+<text x="449" y="439" font-size="12" fill="#191919" text-anchor="end" font-weight="normal">only A 3</text>
+<text x="840" y="439" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">p = 4.923e-05</text>
+<line x1="480" y1="124" x2="480" y2="454" stroke="#b5b5b5" stroke-width="1"/>
+<line x1="230" y1="454" x2="230" y2="459" stroke="#b5b5b5" stroke-width="1"/>
+<text x="230" y="473" font-size="11" fill="#5c5c5c" text-anchor="middle" font-weight="normal">30</text>
+<line x1="313.3" y1="454" x2="313.3" y2="459" stroke="#b5b5b5" stroke-width="1"/>
+<text x="313.3" y="473" font-size="11" fill="#5c5c5c" text-anchor="middle" font-weight="normal">20</text>
+<line x1="396.7" y1="454" x2="396.7" y2="459" stroke="#b5b5b5" stroke-width="1"/>
+<text x="396.7" y="473" font-size="11" fill="#5c5c5c" text-anchor="middle" font-weight="normal">10</text>
+<line x1="480" y1="454" x2="480" y2="459" stroke="#b5b5b5" stroke-width="1"/>
+<text x="480" y="473" font-size="11" fill="#5c5c5c" text-anchor="middle" font-weight="normal">0</text>
+<line x1="563.3" y1="454" x2="563.3" y2="459" stroke="#b5b5b5" stroke-width="1"/>
+<text x="563.3" y="473" font-size="11" fill="#5c5c5c" text-anchor="middle" font-weight="normal">10</text>
+<line x1="646.7" y1="454" x2="646.7" y2="459" stroke="#b5b5b5" stroke-width="1"/>
+<text x="646.7" y="473" font-size="11" fill="#5c5c5c" text-anchor="middle" font-weight="normal">20</text>
+<line x1="730" y1="454" x2="730" y2="459" stroke="#b5b5b5" stroke-width="1"/>
+<text x="730" y="473" font-size="11" fill="#5c5c5c" text-anchor="middle" font-weight="normal">30</text>
+<line x1="230" y1="454" x2="730" y2="454" stroke="#b5b5b5" stroke-width="1"/>
+<text x="480" y="492" font-size="11" fill="#5c5c5c" text-anchor="middle" font-weight="normal">number of instances</text>
+<text x="24" y="518" font-size="11" fill="#5c5c5c" text-anchor="start" font-weight="normal">All 1.7B comparisons (C vs A, B vs A, per task and pooled) have 0 discordant pairs: every 1.7B cell is 0/50.</text>
+</svg>
