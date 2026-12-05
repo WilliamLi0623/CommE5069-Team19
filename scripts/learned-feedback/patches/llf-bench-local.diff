@@ -1,0 +1,9 @@
+diff --git a/llfbench/envs/alfworld/__init__.py b/llfbench/envs/alfworld/__init__.py
+index 9c59df2..a2e761f 100644
+--- a/llfbench/envs/alfworld/__init__.py
++++ b/llfbench/envs/alfworld/__init__.py
+@@ -27,3 +27,4 @@ for env_name in ENVIRONMENTS:
+         entry_point='llfbench.envs.alfworld:make_env',
+         kwargs=dict(env_name=env_name, feedback_type='a', instruction_type='b', visual=False)
+     )
++

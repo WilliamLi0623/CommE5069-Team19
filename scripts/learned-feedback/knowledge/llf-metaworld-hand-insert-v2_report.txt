@@ -1,0 +1,10 @@
+llf-metaworld-hand-insert-v2: 1200 episodes, 28722 transitions
+- controller: targets are ABSOLUTE; a target up to 0.06 away is reached in one step >=50% of the time; the hand moves at most ~0.219 per step, so farther targets take several steps (n=10574)
+- floor: pressing down, the hand stops at z=0.093 on the table (n=1081); within 0.072 of goal xy it goes down to z=0.042 (n=420): the goal is a hole
+- gripper: reading ~1.00 open, ~0.30 closed. From closed, action -1 -> 1.00, -0.5 -> 0.83, +0 -> 0.41, +0.5 -> 0.30, +1 -> 0.30. Best open value -1, close value +1.
+- held: puck follows a pull/lift move most reliably at closed, dz 0.03-0.04, dxy<0.010 (87%, n=151); closed, dz 0.02-0.03, dxy<0.010 (83%, n=417); closed, dz 0.03-0.04, dxy<0.020 (81%, n=228)
+- grasp: closing near the puck gives a hold 70% of the time if the gripper was open before (n=299) vs 44% if it was already closed (n=404) - judged by whether the puck follows the next move. Best target: puck z +0.01; hand within 0.024 of the puck in xy; gripper reading after a hold [0.294, 0.459, 0.685] vs after a miss [0.289, 0.298, 0.592].
+- carry: a held puck keeps following 72% of moves if the gripper action stays closing (n=1906) vs 6% if not (n=1172). Best carry target z ~0.145.
+- insert: with the hand over the puck, pressing down (target below the table) succeeds >=50% of the time when the puck is within 0.02 of the goal in xy (n=536); median successful target z 0.002.
+- success: info success <=> obj_to_target < 0.05 (n=519).
+- info: grasp_success is 1 in only 34% of held states (it is NOT a reliable holding signal); when it is 1 the puck is lifted (z>0.09) 44% of the time. obj_to_target equals |obj_pos-goal_pos| in 100% of steps.

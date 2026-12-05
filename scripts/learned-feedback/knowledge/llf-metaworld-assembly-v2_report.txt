@@ -1,0 +1,9 @@
+llf-metaworld-assembly-v2: 1800 episodes, 50147 transitions
+- controller: targets are absolute; a target up to 0.09 away is reached in one step >=50% of the time; the hand moves at most ~0.25 per step (n=13439)
+- floor: the open hand cannot go below z~0.052 (n=766); a CLOSED hand pressing on the wrench point stops 0.06 above it (n=1153)
+- gripper: reading ~1.00 open, ~0.42 closed. From closed, action -1 -> 1.00, -0.5 -> 0.94, +0 -> 0.40, +0.5 -> 0.30, +1 -> 0.42. Best open value -1, close value +1.
+- held: the wrench follows a pull/lift move most reliably at closed, hand-wrench dz 0.00-0.02, dxy<0.010 (93%, n=146); closed, hand-wrench dz 0.04-0.05, dxy<0.010 (93%, n=315); closed, hand-wrench dz 0.02-0.03, dxy<0.010 (93%, n=819)
+- grasp: closing near the wrench point holds it 74% of the time if the gripper was open before (n=529) vs 13% if already closed (n=536). Close only once the hand is < 0.05 above the wrench point. Best target z: wrench z 0.03; hand within 0.022 in xy. Gripper reading after a hold [0.298, 0.468, 0.533] vs after a miss [0.296, 0.298, 0.39].
+- carry: a held wrench keeps following 92% of moves with the gripper closing (n=5122) vs 8% otherwise (n=707). Best carry target z ~0.225.
+- place: success happens when wrench_pos - peg_pos (x, y) ~ (+0.123, +0.002) [from success; n_success=261; radius 0.039] and the wrench point is [-0.081, -0.054, -0.007] relative to peg z (5/50/95%). Hand z at success [0.054, 0.089, 0.228]. in_place_reward peaks at offset [np.float64(0.12), np.float64(0.03)].
+- info: obj_to_target is constant (0.0) - useless; grasp_success is 1 in 31% of held states and 1% of others; near_object correlates -0.14 with hand-wrench distance (near 0 = it is not a proximity signal); in_place_reward correlates -0.38 with the distance to the learned placement point

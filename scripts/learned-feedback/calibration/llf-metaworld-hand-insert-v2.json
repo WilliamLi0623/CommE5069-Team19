@@ -1,0 +1,76 @@
+{
+  "seed": 1,
+  "observation_type": "dict",
+  "observation_sample": "{\"text\": {\"hand_pos\": \"[0.006 0.6   0.194]\", \"gripper\": \"1.000\", \"obj_pos\": \"[-0.095  0.634  0.05 ]\", \"goal_pos\": \"[ 0.014  0.85  -0.02 ]\"}, \"image\": }",
+  "keys_found": [
+    "goal_pos",
+    "gripper",
+    "hand_pos",
+    "obj_pos"
+  ],
+  "info_keys_reset": [
+    "success",
+    "video"
+  ],
+  "hold_drift": 0.0037416573867739425,
+  "info_keys_step": [
+    "grasp_reward",
+    "grasp_success",
+    "in_place_reward",
+    "near_object",
+    "obj_to_target",
+    "success",
+    "unscaled_reward",
+    "video"
+  ],
+  "action_mode": "absolute",
+  "response_steps": [
+    0.07411477585475112,
+    0.009273618495495703,
+    0.0030000000000000027,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "final_error_to_target": 1.3877787807814457e-17,
+  "first_step_gain": 0.9264346981843891,
+  "gripper_obs": {
+    "1.0": [
+      0.287,
+      0.297,
+      0.297,
+      0.297,
+      0.297,
+      0.297
+    ],
+    "0.0": [
+      0.297,
+      0.298,
+      0.299,
+      0.3,
+      0.302,
+      0.304
+    ]
+  },
+  "closed_below": null,
+  "ws_lo": [
+    -0.501,
+    0.4,
+    0.088
+  ],
+  "ws_hi": [
+    0.501,
+    0.917,
+    0.497
+  ],
+  "max_step_move": 0.20024984394500786,
+  "horizon": {
+    "steps": 30,
+    "terminated": false,
+    "truncated": true
+  },
+  "env": "llf-metaworld-hand-insert-v2",
+  "visual": true
+}
