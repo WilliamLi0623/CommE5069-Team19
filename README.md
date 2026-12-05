@@ -44,6 +44,13 @@ every cell, so nothing can be said about it. G1 is a hand-designed factual progr
 nothing here compares it with distillation or applies to other tasks or models. See [results/g1-batch/README.md](results/g1-batch/README.md); the program
 is in [feedback/g1](feedback/g1) and the summary script in [scripts/g1-batch](scripts/g1-batch).
 
+## Learned-dynamics feedback
+
+Feedback programs for Meta-World hand-insert, assembly and pick-place whose env knowledge is learned from scripted
+play only, at three strict levels (facts, direction, action), run with Gemini and qwen2.5:7b. Code and how to run:
+[scripts/learned-feedback](scripts/learned-feedback/README.md); results:
+[results/learned-feedback](results/learned-feedback/README.md).
+
 ## Repository layout
 
 ```
