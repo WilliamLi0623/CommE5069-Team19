@@ -1,0 +1,56 @@
+{
+  "note": "Task split proposed for 66-distill-baselines. Expert success from the 2026-12-01 census (50 instances each): all listed tasks >= 49/50 with no interface error. Excluded: door-open, door-close, drawer-open, handle-pull (source defects), assembly (observation does not determine the goal), and every task with expert < 45/50.",
+  "train": [
+    "reach",
+    "button-press-topdown",
+    "faucet-open",
+    "window-open",
+    "door-lock",
+    "plate-slide",
+    "coffee-push",
+    "basketball"
+  ],
+  "heldout_near": [
+    "push",
+    "faucet-close",
+    "window-close",
+    "door-unlock",
+    "button-press"
+  ],
+  "heldout_far": [
+    "pick-place",
+    "box-close",
+    "dial-turn",
+    "peg-unplug-side",
+    "drawer-close"
+  ],
+  "make_seed_train_base": 66100,
+  "make_seed_heldout_base": 66200,
+  "make_seed_intask_base": 66300,
+  "n_train": 40,
+  "n_heldout": 30,
+  "n_intask": 10,
+  "dev": [
+    "coffee-pull",
+    "hand-insert",
+    "plate-slide-back-side"
+  ],
+  "make_seed_dev_base": 66400,
+  "n_dev": 20,
+  "stage2": [
+    "pick-place",
+    "push"
+  ],
+  "make_seed_stage2": 44040,
+  "n_stage2": 50,
+  "report_drop": {
+    "intask": {
+      "plate-slide": [
+        66309,
+        66315
+      ]
+    }
+  },
+  "note_stage2": "Role stage2: the 50 instances of stage 2 of the G1 batch (make seed 44040, --distinct-tasks, 50 episodes, condition none, no hint = the 'A' cells of s2-q17, job 8295). One cell per task, same runner flags. Reference first observations: distill/mt_distill_stage2_ref.json.",
+  "note_report_drop": "Episodes the report leaves out: plate-slide intask seeds 66309 and 66315 have the same first observation as two training episodes (build_demo_sft stats)."
+}

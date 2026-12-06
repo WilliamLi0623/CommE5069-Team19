@@ -1,0 +1,106 @@
+item,source,reference,recomputed,match
+cellpool|base-q17|heldout,report.md,"83|300|[0.23, 0.33]|233|0.033|7","83|300|[0.23, 0.33]|233|0.033|7",yes
+cellpool|base-q17|heldout:far,report.md,"17|150|[0.07, 0.17]|223|0.054|7","17|150|[0.07, 0.17]|223|0.054|7",yes
+cellpool|base-q17|heldout:near,report.md,"66|150|[0.36, 0.52]|10|0.003|0","66|150|[0.36, 0.52]|10|0.003|0",yes
+cellpool|base-q17|intask,report.md,"17|78|[0.14, 0.32]|60|0.030|2","17|78|[0.14, 0.32]|60|0.030|2",yes
+cellpool|base-q17|stage2,report.md,"0|100|[0.00, 0.04]|180|0.060|6","0|100|[0.00, 0.04]|180|0.060|6",yes
+cellpool|expert-mt-q17|heldout,report.md,"61|300|[0.16, 0.25]|0|0.000|0","61|300|[0.16, 0.25]|0|0.000|0",yes
+cellpool|expert-mt-q17|heldout:far,report.md,"15|150|[0.06, 0.16]|0|0.000|0","15|150|[0.06, 0.16]|0|0.000|0",yes
+cellpool|expert-mt-q17|heldout:near,report.md,"46|150|[0.24, 0.38]|0|0.000|0","46|150|[0.24, 0.38]|0|0.000|0",yes
+cellpool|expert-mt-q17|intask,report.md,"74|78|[0.88, 0.98]|0|0.000|0","74|78|[0.88, 0.98]|0|0.000|0",yes
+cellpool|expert-mt-q17|stage2,report.md,"0|100|[0.00, 0.04]|0|0.000|0","0|100|[0.00, 0.04]|0|0.000|0",yes
+cell|base-q17|heldout|box-close,report.md,"0|30|[0.00, 0.11]|30.0|90|0.100|3|0","0|30|[0.00, 0.11]|30.0|90|0.100|3|0",yes
+cell|base-q17|heldout|button-press,report.md,"15|30|[0.33, 0.67]|17.6|0|0.000|0|0","15|30|[0.33, 0.67]|17.6|0|0.000|0|0",yes
+cell|base-q17|heldout|dial-turn,report.md,"3|30|[0.03, 0.26]|27.5|0|0.000|0|0","3|30|[0.03, 0.26]|27.5|0|0.000|0|0",yes
+cell|base-q17|heldout|door-unlock,report.md,"14|30|[0.30, 0.64]|17.6|10|0.019|0|0","14|30|[0.30, 0.64]|17.6|10|0.019|0|0",yes
+cell|base-q17|heldout|drawer-close,report.md,"14|30|[0.30, 0.64]|18.9|0|0.000|0|0","14|30|[0.30, 0.64]|18.9|0|0.000|0|0",yes
+cell|base-q17|heldout|faucet-close,report.md,"8|30|[0.14, 0.44]|26.4|0|0.000|0|0","8|30|[0.14, 0.44]|26.4|0|0.000|0|0",yes
+cell|base-q17|heldout|peg-unplug-side,report.md,"0|30|[0.00, 0.11]|30.0|10|0.011|0|0","0|30|[0.00, 0.11]|30.0|10|0.011|0|0",yes
+cell|base-q17|heldout|pick-place,report.md,"0|30|[0.00, 0.11]|30.0|123|0.137|4|0","0|30|[0.00, 0.11]|30.0|123|0.137|4|0",yes
+cell|base-q17|heldout|push,report.md,"0|30|[0.00, 0.11]|30.0|0|0.000|0|0","0|30|[0.00, 0.11]|30.0|0|0.000|0|0",yes
+cell|base-q17|heldout|window-close,report.md,"29|30|[0.83, 0.99]|6.2|0|0.000|0|0","29|30|[0.83, 0.99]|6.2|0|0.000|0|0",yes
+cell|base-q17|intask|basketball,report.md,"0|10|[0.00, 0.28]|30.0|0|0.000|0|0","0|10|[0.00, 0.28]|30.0|0|0.000|0|0",yes
+cell|base-q17|intask|button-press-topdown,report.md,"0|10|[0.00, 0.28]|30.0|0|0.000|0|0","0|10|[0.00, 0.28]|30.0|0|0.000|0|0",yes
+cell|base-q17|intask|coffee-push,report.md,"0|10|[0.00, 0.28]|30.0|30|0.100|1|0","0|10|[0.00, 0.28]|30.0|30|0.100|1|0",yes
+cell|base-q17|intask|door-lock,report.md,"3|10|[0.11, 0.60]|26.6|30|0.113|1|0","3|10|[0.11, 0.60]|26.6|30|0.113|1|0",yes
+cell|base-q17|intask|faucet-open,report.md,"3|10|[0.11, 0.60]|23.2|0|0.000|0|0","3|10|[0.11, 0.60]|23.2|0|0.000|0|0",yes
+cell|base-q17|intask|plate-slide,report.md,"0|8|[0.00, 0.32]|30.0|0|0.000|0|0","0|8|[0.00, 0.32]|30.0|0|0.000|0|0",yes
+cell|base-q17|intask|reach,report.md,"6|10|[0.31, 0.83]|14.1|0|0.000|0|0","6|10|[0.31, 0.83]|14.1|0|0.000|0|0",yes
+cell|base-q17|intask|window-open,report.md,"5|10|[0.24, 0.76]|20.7|0|0.000|0|0","5|10|[0.24, 0.76]|20.7|0|0.000|0|0",yes
+cell|base-q17|stage2|pick-place,report.md,"0|50|[0.00, 0.07]|30.0|180|0.120|6|0","0|50|[0.00, 0.07]|30.0|180|0.120|6|0",yes
+cell|base-q17|stage2|push,report.md,"0|50|[0.00, 0.07]|30.0|0|0.000|0|0","0|50|[0.00, 0.07]|30.0|0|0.000|0|0",yes
+cell|expert-mt-q17|heldout|box-close,report.md,"0|30|[0.00, 0.11]|30.0|0|0.000|0|0","0|30|[0.00, 0.11]|30.0|0|0.000|0|0",yes
+cell|expert-mt-q17|heldout|button-press,report.md,"1|30|[0.01, 0.17]|29.6|0|0.000|0|0","1|30|[0.01, 0.17]|29.6|0|0.000|0|0",yes
+cell|expert-mt-q17|heldout|dial-turn,report.md,"9|30|[0.17, 0.48]|22.8|0|0.000|0|0","9|30|[0.17, 0.48]|22.8|0|0.000|0|0",yes
+cell|expert-mt-q17|heldout|door-unlock,report.md,"17|30|[0.39, 0.73]|19.5|0|0.000|0|0","17|30|[0.39, 0.73]|19.5|0|0.000|0|0",yes
+cell|expert-mt-q17|heldout|drawer-close,report.md,"5|30|[0.07, 0.34]|26.4|0|0.000|0|0","5|30|[0.07, 0.34]|26.4|0|0.000|0|0",yes
+cell|expert-mt-q17|heldout|faucet-close,report.md,"0|30|[0.00, 0.11]|30.0|0|0.000|0|0","0|30|[0.00, 0.11]|30.0|0|0.000|0|0",yes
+cell|expert-mt-q17|heldout|peg-unplug-side,report.md,"1|30|[0.01, 0.17]|29.5|0|0.000|0|0","1|30|[0.01, 0.17]|29.5|0|0.000|0|0",yes
+cell|expert-mt-q17|heldout|pick-place,report.md,"0|30|[0.00, 0.11]|30.0|0|0.000|0|0","0|30|[0.00, 0.11]|30.0|0|0.000|0|0",yes
+cell|expert-mt-q17|heldout|push,report.md,"0|30|[0.00, 0.11]|30.0|0|0.000|0|0","0|30|[0.00, 0.11]|30.0|0|0.000|0|0",yes
+cell|expert-mt-q17|heldout|window-close,report.md,"28|30|[0.79, 0.98]|9.2|0|0.000|0|0","28|30|[0.79, 0.98]|9.2|0|0.000|0|0",yes
+cell|expert-mt-q17|intask|basketball,report.md,"10|10|[0.72, 1.00]|9.3|0|0.000|0|0","10|10|[0.72, 1.00]|9.3|0|0.000|0|0",yes
+cell|expert-mt-q17|intask|button-press-topdown,report.md,"9|10|[0.60, 0.98]|7.5|0|0.000|0|0","9|10|[0.60, 0.98]|7.5|0|0.000|0|0",yes
+cell|expert-mt-q17|intask|coffee-push,report.md,"7|10|[0.40, 0.89]|11.9|0|0.000|0|0","7|10|[0.40, 0.89]|11.9|0|0.000|0|0",yes
+cell|expert-mt-q17|intask|door-lock,report.md,"10|10|[0.72, 1.00]|8.0|0|0.000|0|0","10|10|[0.72, 1.00]|8.0|0|0.000|0|0",yes
+cell|expert-mt-q17|intask|faucet-open,report.md,"10|10|[0.72, 1.00]|5.0|0|0.000|0|0","10|10|[0.72, 1.00]|5.0|0|0.000|0|0",yes
+cell|expert-mt-q17|intask|plate-slide,report.md,"8|8|[0.68, 1.00]|4.0|0|0.000|0|0","8|8|[0.68, 1.00]|4.0|0|0.000|0|0",yes
+cell|expert-mt-q17|intask|reach,report.md,"10|10|[0.72, 1.00]|3.3|0|0.000|0|0","10|10|[0.72, 1.00]|3.3|0|0.000|0|0",yes
+cell|expert-mt-q17|intask|window-open,report.md,"10|10|[0.72, 1.00]|6.1|0|0.000|0|0","10|10|[0.72, 1.00]|6.1|0|0.000|0|0",yes
+cell|expert-mt-q17|stage2|pick-place,report.md,"0|50|[0.00, 0.07]|30.0|0|0.000|0|0","0|50|[0.00, 0.07]|30.0|0|0.000|0|0",yes
+cell|expert-mt-q17|stage2|push,report.md,"0|50|[0.00, 0.07]|30.0|0|0.000|0|0","0|50|[0.00, 0.07]|30.0|0|0.000|0|0",yes
+group|heldout,report.md,"300|22|44|39|195|0.0092|-0.073|[-0.126, -0.020]","300|22|44|39|195|0.0092|-0.073|[-0.126, -0.020]",yes
+group|heldout:far,report.md,"150|10|12|5|123|0.8318|-0.013|[-0.078, +0.051]","150|10|12|5|123|0.8318|-0.013|[-0.078, +0.051]",yes
+group|heldout:near,report.md,"150|12|32|34|72|0.0037|-0.133|[-0.216, -0.048]","150|12|32|34|72|0.0037|-0.133|[-0.216, -0.048]",yes
+group|intask,report.md,"78|57|0|17|4|< 0.0001|+0.731|[+0.607, +0.812]","78|57|0|17|4|< 0.0001|+0.731|[+0.607, +0.812]",yes
+group|stage2,report.md,100|0|0|0|100|descriptive|-|- (counts only; see the caveats below),100|0|0|0|100|descriptive|-|- (counts only; see the caveats below),yes
+pairing|checked,report.md,478|0|0,478|0|0,yes
+pair|heldout|box-close,report.md,0|0|0|30|1.0000|tie,0|0|0|30|1.0000|tie,yes
+pair|heldout|button-press,report.md,1|15|0|14|0.0005|loss,1|15|0|14|0.0005|loss,yes
+pair|heldout|dial-turn,report.md,7|1|2|20|0.0703|win,7|1|2|20|0.0703|win,yes
+pair|heldout|door-unlock,report.md,10|7|7|6|0.6291|win,10|7|7|6|0.6291|win,yes
+pair|heldout|drawer-close,report.md,2|11|3|14|0.0225|loss,2|11|3|14|0.0225|loss,yes
+pair|heldout|faucet-close,report.md,0|8|0|22|0.0078|loss,0|8|0|22|0.0078|loss,yes
+pair|heldout|peg-unplug-side,report.md,1|0|0|29|1.0000|win,1|0|0|29|1.0000|win,yes
+pair|heldout|pick-place,report.md,0|0|0|30|1.0000|tie,0|0|0|30|1.0000|tie,yes
+pair|heldout|push,report.md,0|0|0|30|1.0000|tie,0|0|0|30|1.0000|tie,yes
+pair|heldout|window-close,report.md,1|2|27|0|1.0000|loss,1|2|27|0|1.0000|loss,yes
+pair|intask|basketball,report.md,10|0|0|0|0.0020|win,10|0|0|0|0.0020|win,yes
+pair|intask|button-press-topdown,report.md,9|0|0|1|0.0039|win,9|0|0|1|0.0039|win,yes
+pair|intask|coffee-push,report.md,7|0|0|3|0.0156|win,7|0|0|3|0.0156|win,yes
+pair|intask|door-lock,report.md,7|0|3|0|0.0156|win,7|0|3|0|0.0156|win,yes
+pair|intask|faucet-open,report.md,7|0|3|0|0.0156|win,7|0|3|0|0.0156|win,yes
+pair|intask|plate-slide,report.md,8|0|0|0|0.0078|win,8|0|0|0|0.0078|win,yes
+pair|intask|reach,report.md,4|0|6|0|0.1250|win,4|0|6|0|0.1250|win,yes
+pair|intask|window-open,report.md,5|0|5|0|0.0625|win,5|0|5|0|0.0625|win,yes
+pair|stage2|pick-place,report.md,0|0|0|50|descriptive|tie,0|0|0|50|descriptive|tie,yes
+pair|stage2|push,report.md,0|0|0|50|descriptive|tie,0|0|0|50|descriptive|tie,yes
+primary|difference,report.md,"difference -0.073, Newcombe-style 95% interval [-0.126, -0.020]","difference -0.073, Newcombe-style 95% interval [-0.126, -0.020]",yes
+primary|mcnemar,report.md,"only expert-mt-q17 22, only base-q17 44, p = 0.0092","only expert-mt-q17 22, only base-q17 44, p = 0.0092",yes
+primary|pairs,report.md,"pairs: 300; expert-mt-q17 61 successes, base-q17 83 successes","pairs: 300; expert-mt-q17 61 successes, base-q17 83 successes",yes
+sign|heldout,report.md,"x better in 3 tasks, tied in 3, worse in 4; non-tied 7; not significant, p = 1.0000","x better in 3 tasks, tied in 3, worse in 4; non-tied 7; not significant, p = 1.0000",yes
+sign|heldout:far,report.md,"x better in 2 tasks, tied in 2, worse in 1; non-tied 3; counts only, no test","x better in 2 tasks, tied in 2, worse in 1; non-tied 3; counts only, no test",yes
+sign|heldout:near,report.md,"x better in 1 tasks, tied in 1, worse in 3; non-tied 4; counts only, no test","x better in 1 tasks, tied in 1, worse in 3; non-tied 4; counts only, no test",yes
+sign|intask,report.md,"x better in 8 tasks, tied in 0, worse in 0; non-tied 8; significant, p = 0.0078","x better in 8 tasks, tied in 0, worse in 0; non-tied 8; significant, p = 0.0078",yes
+sign|stage2,report.md,"x better in 0 tasks, tied in 2, worse in 0; non-tied 0; counts only, no test","x better in 0 tasks, tied in 2, worse in 0; non-tied 0; counts only, no test",yes
+"untrained invalid steps, held-out tasks",verified write-up,233/7024,233/7024,yes
+"untrained invalid steps with Action: not at line start, held-out",verified write-up,143/7024,143/7024,yes
+"untrained invalid steps with Action: at line start, held-out",verified write-up,90/7024,90/7024,yes
+"untrained successes with an invalid step, held-out",verified write-up,0/83,0/83,yes
+"untrained successes with an invalid step, in-task",verified write-up,0/17,0/17,yes
+"student valid steps with g < 0, held-out",verified write-up,1818/7707,1818/7707,yes
+"student replies that are one Action line, held-out",verified write-up,7707/7707,7707/7707,yes
+"student first action equals goal_pos, held-out push",verified write-up,29/30,29/30,yes
+"student first action equals goal_pos, stage2 pick-place",verified write-up,49/50,49/50,yes
+"student first action equals goal_pos, stage2 push",verified write-up,48/50,48/50,yes
+"student repeated valid actions, held-out push",verified write-up,869/870,869/870,yes
+"student episodes with one distinct action, stage2",verified write-up,88/100,88/100,yes
+"untrained episodes with one distinct action, stage2",verified write-up,43/100,43/100,yes
+student faucet-close first action g > 0,verified write-up,30/30,30/30,yes
+student faucet-close first action 0.13 above faucet,verified write-up,30/30,30/30,yes
+student faucet-close first action x offset below -0.02,verified write-up,26/30,26/30,yes
+"student door-unlock first action hand + (0, -0.1, 0.1), g < 0",verified write-up,29/30,29/30,yes
+"student button-press first action button + (0, 0, 0.1), g > 0",verified write-up,30/30,30/30,yes
+"student window-close first action window + (0, 0, 0.1)",verified write-up,27/30,27/30,yes
+student box-close first action g < 0,verified write-up,30/30,30/30,yes
+"pairs with identical first observation and system prompt, all 480 pairs incl. the dropped ones",verified write-up,480/480,480/480,yes
