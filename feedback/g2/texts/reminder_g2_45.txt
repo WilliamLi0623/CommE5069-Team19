@@ -1,0 +1,1 @@
+Reminder: g = 1 closes within one step if the step runs long; g = 0 reopens slowly; g = -1 reopens fully; a far target may take several steps.

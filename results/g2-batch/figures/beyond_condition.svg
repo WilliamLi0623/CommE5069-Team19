@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="480" viewBox="0 0 760 480" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Read steps on which the BEYOND condition holds, by condition</title>
+<desc id="d">Share of read steps (steps 1 to T-1) at which the hand is at least 0.040 beyond the object toward the goal, for B, R, C1 and C2, pooled formal stage. Only C2 shows the sentence.</desc>
+<rect x="0" y="0" width="760" height="480" fill="#ffffff"/>
+<text x="24" y="28" font-size="16" fill="#191919" text-anchor="start" font-weight="bold">Formal stage: read steps on which the BEYOND condition holds</text>
+<text x="24" y="48" font-size="12" fill="#5c5c5c" text-anchor="start" font-weight="normal">Hand at least 0.040 beyond the object toward the goal. Only C2 shows the sentence.</text>
+<rect x="24" y="64" width="12" height="12" fill="#f47230"/>
+<text x="42" y="74" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">B  hint only</text>
+<rect x="194" y="64" width="12" height="12" fill="#00b894"/>
+<text x="212" y="74" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">R  hint + fixed reminder</text>
+<rect x="364" y="64" width="12" height="12" fill="#f2a600"/>
+<text x="382" y="74" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">C1  hint + G1</text>
+<rect x="534" y="64" width="12" height="12" fill="#257de0"/>
+<text x="552" y="74" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">C2  hint + G2</text>
+<text x="24" y="110" font-size="14" fill="#191919" text-anchor="start" font-weight="bold">Pooled, both make seeds</text>
+<text x="24" y="126" font-size="11" fill="#5c5c5c" text-anchor="start" font-weight="normal">descriptive; the conditions reach different states</text>
+<line x1="70" y1="386" x2="534" y2="386" stroke="#b5b5b5" stroke-width="1"/>
+<text x="64" y="390" font-size="11" fill="#5c5c5c" text-anchor="end" font-weight="normal">0%</text>
+<line x1="70" y1="323.5" x2="534" y2="323.5" stroke="#e3e3e3" stroke-width="1"/>
+<text x="64" y="327.5" font-size="11" fill="#5c5c5c" text-anchor="end" font-weight="normal">25%</text>
+<line x1="70" y1="261" x2="534" y2="261" stroke="#e3e3e3" stroke-width="1"/>
+<text x="64" y="265" font-size="11" fill="#5c5c5c" text-anchor="end" font-weight="normal">50%</text>
+<line x1="70" y1="198.5" x2="534" y2="198.5" stroke="#e3e3e3" stroke-width="1"/>
+<text x="64" y="202.5" font-size="11" fill="#5c5c5c" text-anchor="end" font-weight="normal">75%</text>
+<line x1="70" y1="136" x2="534" y2="136" stroke="#e3e3e3" stroke-width="1"/>
+<text x="64" y="140" font-size="11" fill="#5c5c5c" text-anchor="end" font-weight="normal">100%</text>
+<path d="M116 386V257.4Q116 253.4 120 253.4H136Q140 253.4 140 257.4V386Z" fill="#f47230"/>
+<text x="128" y="235.4" font-size="12" fill="#191919" text-anchor="middle" font-weight="bold">53%</text>
+<text x="128" y="247.4" font-size="11" fill="#5c5c5c" text-anchor="middle" font-weight="normal">825/1556</text>
+<text x="128" y="402" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal">B</text>
+<path d="M232 386V245.8Q232 241.8 236 241.8H252Q256 241.8 256 245.8V386Z" fill="#00b894"/>
+<text x="244" y="223.8" font-size="12" fill="#191919" text-anchor="middle" font-weight="bold">58%</text>
+<text x="244" y="235.8" font-size="11" fill="#5c5c5c" text-anchor="middle" font-weight="normal">922/1598</text>
+<text x="244" y="402" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal">R</text>
+<path d="M348 386V274Q348 270 352 270H368Q372 270 372 274V386Z" fill="#f2a600"/>
+<text x="360" y="252" font-size="12" fill="#191919" text-anchor="middle" font-weight="bold">46%</text>
+<text x="360" y="264" font-size="11" fill="#5c5c5c" text-anchor="middle" font-weight="normal">834/1798</text>
+<text x="360" y="402" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal">C1</text>
+<path d="M464 386V298.4Q464 294.4 468 294.4H484Q488 294.4 488 298.4V386Z" fill="#257de0"/>
+<text x="476" y="276.4" font-size="12" fill="#191919" text-anchor="middle" font-weight="bold">37%</text>
+<text x="476" y="288.4" font-size="11" fill="#5c5c5c" text-anchor="middle" font-weight="normal">615/1679</text>
+<text x="476" y="402" font-size="12" fill="#191919" text-anchor="middle" font-weight="normal">C2</text>
+<text x="302" y="420" font-size="11" fill="#5c5c5c" text-anchor="middle" font-weight="normal">condition</text>
+<text x="32" y="261" font-size="11" fill="#5c5c5c" text-anchor="middle" font-weight="normal" transform="rotate(-90 32 261)">share of read steps</text>
+<text x="24" y="448" font-size="11" fill="#5c5c5c" text-anchor="start" font-weight="normal">B, R and C1 show nothing; for them the share is what the sentence would have triggered on.</text>
+<text x="24" y="464" font-size="11" fill="#5c5c5c" text-anchor="start" font-weight="normal">Read steps are steps 1 to T-1. The share depends on where the episode goes, so it is not a measure of the feedback.</text>
+</svg>
