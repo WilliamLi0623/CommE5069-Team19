@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Success rate by evaluation role</title>
+<desc id="d">Success rate with exact 95% Clopper-Pearson intervals for the untrained model and the distilled student on the held-out tasks, on new instances of the training tasks, and on the Pick-place and Push instances of stage 2.</desc>
+<rect x="0" y="0" width="900" height="470" fill="#ffffff"/>
+<text x="24" y="28" font-size="16" fill="#191919" text-anchor="start" font-weight="bold">Success rate by evaluation role</text>
+<text x="24" y="48" font-size="12" fill="#5c5c5c" text-anchor="start" font-weight="normal">Whiskers: exact 95% Clopper-Pearson interval over pooled episodes (episodes of one task are not independent).</text>
+<rect x="24" y="64" width="12" height="12" fill="#257de0"/>
+<text x="42" y="74" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">Untrained Qwen3-1.7B</text>
+<rect x="274" y="64" width="12" height="12" fill="#f47230"/>
+<text x="292" y="74" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">Distilled student (Qwen3-1.7B)</text>
+<line x1="70" y1="360" x2="870" y2="360" stroke="#b5b5b5" stroke-width="1"/>
+<text x="64" y="364" font-size="11" fill="#5c5c5c" text-anchor="end" font-weight="normal">0%</text>
+<line x1="70" y1="302.5" x2="870" y2="302.5" stroke="#e3e3e3" stroke-width="1"/>
+<text x="64" y="306.5" font-size="11" fill="#5c5c5c" text-anchor="end" font-weight="normal">25%</text>
+<line x1="70" y1="245" x2="870" y2="245" stroke="#e3e3e3" stroke-width="1"/>
+<text x="64" y="249" font-size="11" fill="#5c5c5c" text-anchor="end" font-weight="normal">50%</text>
+<line x1="70" y1="187.5" x2="870" y2="187.5" stroke="#e3e3e3" stroke-width="1"/>
+<text x="64" y="191.5" font-size="11" fill="#5c5c5c" text-anchor="end" font-weight="normal">75%</text>
+<line x1="70" y1="130" x2="870" y2="130" stroke="#e3e3e3" stroke-width="1"/>
+<text x="64" y="134" font-size="11" fill="#5c5c5c" text-anchor="end" font-weight="normal">100%</text>
+<path d="M128.3 360V300.4Q128.3 296.4 132.3 296.4H184.3Q188.3 296.4 188.3 300.4V360Z" fill="#257de0"/>
+<line x1="158.3" y1="307.8" x2="158.3" y2="283.9" stroke="#191919" stroke-width="1.5"/>
+<line x1="154.3" y1="307.8" x2="162.3" y2="307.8" stroke="#191919" stroke-width="1.5"/>
+<line x1="154.3" y1="283.9" x2="162.3" y2="283.9" stroke="#191919" stroke-width="1.5"/>
+<text x="158.3" y="265.9" font-size="12" fill="#191919" text-anchor="middle" font-weight="bold">28%</text>
+<text x="158.3" y="277.9" font-size="11" fill="#5c5c5c" text-anchor="middle" font-weight="normal">83/300</text>
+<path d="M218.3 360V317.2Q218.3 313.2 222.3 313.2H274.3Q278.3 313.2 278.3 317.2V360Z" fill="#f47230"/>
+<line x1="248.3" y1="323.4" x2="248.3" y2="301.7" stroke="#191919" stroke-width="1.5"/>
+<line x1="244.3" y1="323.4" x2="252.3" y2="323.4" stroke="#191919" stroke-width="1.5"/>
+<line x1="244.3" y1="301.7" x2="252.3" y2="301.7" stroke="#191919" stroke-width="1.5"/>
+<text x="248.3" y="283.7" font-size="12" fill="#191919" text-anchor="middle" font-weight="bold">20%</text>
+<text x="248.3" y="295.7" font-size="11" fill="#5c5c5c" text-anchor="middle" font-weight="normal">61/300</text>
+<text x="203.3" y="380" font-size="12" fill="#191919" text-anchor="middle" font-weight="bold">Held-out tasks</text>
+<text x="203.3" y="396" font-size="11" fill="#5c5c5c" text-anchor="middle" font-weight="normal">10 tasks, 300 pairs</text>
+<path d="M395 360V313.9Q395 309.9 399 309.9H451Q455 309.9 455 313.9V360Z" fill="#257de0"/>
+<line x1="425" y1="329.6" x2="425" y2="285.1" stroke="#191919" stroke-width="1.5"/>
+<line x1="421" y1="329.6" x2="429" y2="329.6" stroke="#191919" stroke-width="1.5"/>
+<line x1="421" y1="285.1" x2="429" y2="285.1" stroke="#191919" stroke-width="1.5"/>
+<text x="425" y="267.1" font-size="12" fill="#191919" text-anchor="middle" font-weight="bold">22%</text>
+<text x="425" y="279.1" font-size="11" fill="#5c5c5c" text-anchor="middle" font-weight="normal">17/78</text>
+<path d="M485 360V145.8Q485 141.8 489 141.8H541Q545 141.8 545 145.8V360Z" fill="#f47230"/>
+<line x1="515" y1="159" x2="515" y2="133.3" stroke="#191919" stroke-width="1.5"/>
+<line x1="511" y1="159" x2="519" y2="159" stroke="#191919" stroke-width="1.5"/>
+<line x1="511" y1="133.3" x2="519" y2="133.3" stroke="#191919" stroke-width="1.5"/>
+<text x="515" y="115.3" font-size="12" fill="#191919" text-anchor="middle" font-weight="bold">95%</text>
+<text x="515" y="127.3" font-size="11" fill="#5c5c5c" text-anchor="middle" font-weight="normal">74/78</text>
+<text x="470" y="380" font-size="12" fill="#191919" text-anchor="middle" font-weight="bold">Training tasks, new instances</text>
+<text x="470" y="396" font-size="11" fill="#5c5c5c" text-anchor="middle" font-weight="normal">8 tasks, 78 pairs</text>
+<line x1="691.7" y1="360" x2="691.7" y2="351.7" stroke="#191919" stroke-width="1.5"/>
+<line x1="687.7" y1="360" x2="695.7" y2="360" stroke="#191919" stroke-width="1.5"/>
+<line x1="687.7" y1="351.7" x2="695.7" y2="351.7" stroke="#191919" stroke-width="1.5"/>
+<text x="691.7" y="333.7" font-size="12" fill="#191919" text-anchor="middle" font-weight="bold">0%</text>
+<text x="691.7" y="345.7" font-size="11" fill="#5c5c5c" text-anchor="middle" font-weight="normal">0/100</text>
+<line x1="781.7" y1="360" x2="781.7" y2="351.7" stroke="#191919" stroke-width="1.5"/>
+<line x1="777.7" y1="360" x2="785.7" y2="360" stroke="#191919" stroke-width="1.5"/>
+<line x1="777.7" y1="351.7" x2="785.7" y2="351.7" stroke="#191919" stroke-width="1.5"/>
+<text x="781.7" y="333.7" font-size="12" fill="#191919" text-anchor="middle" font-weight="bold">0%</text>
+<text x="781.7" y="345.7" font-size="11" fill="#5c5c5c" text-anchor="middle" font-weight="normal">0/100</text>
+<text x="736.7" y="380" font-size="12" fill="#191919" text-anchor="middle" font-weight="bold">Pick-place and Push, stage 2 instances</text>
+<text x="736.7" y="396" font-size="11" fill="#5c5c5c" text-anchor="middle" font-weight="normal">2 tasks, 100 pairs</text>
+<text x="26" y="245" font-size="11" fill="#5c5c5c" text-anchor="middle" font-weight="normal" transform="rotate(-90 26 245)">success rate</text>
+<text x="24" y="436" font-size="11" fill="#5c5c5c" text-anchor="start" font-weight="normal">Registered primary outcome is the held-out column only. The other two roles are descriptive.</text>
+<text x="24" y="454" font-size="11" fill="#5c5c5c" text-anchor="start" font-weight="normal">Stage 2: both arms are at 0/100 (floor), so that column carries no information about the arms.</text>
+</svg>

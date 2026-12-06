@@ -2,7 +2,7 @@
 
 Final project for **CommE5069 Reinforcement Learning** (NTU, Fall 2026).
 
-> **Status:** Assembly environment checks and paired feedback probes are available for development. The G1 batch (LLF-Bench MetaWorld Pick-place and Push) is finished and written up in [results/g1-batch](results/g1-batch/README.md).
+> **Status:** Assembly environment checks and paired feedback probes are available for development. The G1 batch (LLF-Bench MetaWorld Pick-place and Push) is finished and written up in [results/g1-batch](results/g1-batch/README.md). So are the G2 batch (Push, [results/g2-batch](results/g2-batch/README.md)) and the multi-task distillation baseline ([results/mt-distill](results/mt-distill/README.md)).
 
 Working direction (11/16 discussion): improve the text feedback that the
 [LLF-Bench](https://github.com/microsoft/LLF-Bench) environments give to an LLM agent, so that a
@@ -43,6 +43,29 @@ condition, this hint and this G1 version) success rose from 20/50 to 50/50 with 
 every cell, so nothing can be said about it. G1 is a hand-designed factual program, not an LLM-synthesised one;
 nothing here compares it with distillation or applies to other tasks or models. See [results/g1-batch/README.md](results/g1-batch/README.md); the program
 is in [feedback/g1](feedback/g1) and the summary script in [scripts/g1-batch](scripts/g1-batch).
+
+## G2 batch results
+
+A finished, pre-registered experiment on whether G2 (the G1 program plus one new sentence) adds anything to a short
+"simulator facts" hint, for Qwen3.8-27B-FP8 on MetaWorld Push (100 instances, each run once under every condition,
+with the hint in every condition). No improvement of the hint plus G2 over the hint alone was detected: 53/100
+against 54/100, difference -0.010 with a 95% interval of [-0.096, +0.076]. The interval is wide, so this is not
+evidence that G2 has no effect. It applies only to this model, this hint, this task and this G2 version. See
+[results/g2-batch/README.md](results/g2-batch/README.md); the program is in [feedback/g2](feedback/g2) and the summary
+script in [scripts/g2-batch](scripts/g2-batch).
+
+## Multi-task distillation baseline
+
+A finished, pre-registered experiment on a Qwen3-1.7B student fine-tuned on demonstrations of a scripted expert
+(8 training tasks, 283 training conversations), compared with the untrained Qwen3-1.7B on 10 held-out MetaWorld tasks
+(30 instances each, 300 pairs). On these tasks the distilled student was worse than the untrained model: 61/300
+against 83/300 successes, exact McNemar p = 0.0092. The task-level sign test did not pass (3 tasks ahead, 3 ties,
+4 behind, p = 1). The registered conclusion row is "student worse". It covers these 10 held-out tasks, one
+student, one training seed and this evaluation only; the records show fewer successes, not a mechanism, and
+one-line replies and a privileged scripted expert are further limits. No
+feedback-program arm was run, so nothing is concluded about a program compared with distillation. See
+[results/mt-distill/README.md](results/mt-distill/README.md) and the summary script in
+[scripts/mt-distill](scripts/mt-distill).
 
 ## Repository layout
 

@@ -1,0 +1,33 @@
+status,role,scope,name,test,n,student_successes,untrained_successes,only_student,only_untrained,both,neither,task_wins,task_ties,task_losses,p_exact_two_sided,direction,difference,newcombe_low,newcombe_high,note
+registered-primary,heldout,pooled,heldout,"exact McNemar, two-sided",300,61,83,22,44,39,195,,,,0.00921,student worse,-0.0733,-0.1262,-0.0204,"registered primary analysis 1: exact two-sided McNemar on the 300 held-out pairs, passes when p < 0.05"
+registered-primary,heldout,task-level,heldout,task-level sign test (two-sided exact binomial over non-tied tasks),10,,,,,,,3,3,4,1,student worse,,,,"registered primary analysis 2: needs at least 6 non-tied tasks, passes when p < 0.05; 7 non-tied tasks; not significant"
+registered-split,heldout,pooled,heldout:near,"exact McNemar, two-sided",150,46,66,12,32,34,72,,,,0.003658,student worse,-0.1333,-0.2160,-0.0476,"near/far split of the held-out tasks, fixed before the run"
+registered-split,heldout,pooled,heldout:far,"exact McNemar, two-sided",150,15,17,10,12,5,123,,,,0.8318,student worse,-0.0133,-0.0785,0.0513,"near/far split of the held-out tasks, fixed before the run"
+registered-split,heldout,task-level,heldout:near,task win/tie/loss,5,,,,,,,1,1,3,,student worse,,,,"counts only, no test"
+registered-split,heldout,task-level,heldout:far,task win/tie/loss,5,,,,,,,2,2,1,,student better,,,,"counts only, no test"
+descriptive,intask,pooled,intask,"exact McNemar, two-sided",78,74,17,57,0,17,4,,,,1.388e-17,student better,0.7308,0.6070,0.8125,training tasks on new instances (plate-slide seeds 66309 and 66315 left out)
+descriptive,intask,task-level,intask,task-level sign test (two-sided exact binomial over non-tied tasks),8,,,,,,,8,0,0,0.007812,student better,,,,8 non-tied tasks; significant
+descriptive,stage2,pooled,stage2,"counts only, no test",100,0,0,0,0,0,100,,,,,tie,,,,no p value or interval is claimed for this role; both arms are at 0
+descriptive,stage2,task-level,stage2,task win/tie/loss,2,,,,,,,0,2,0,,tie,,,,"counts only, no test"
+descriptive,heldout,task,push,"exact McNemar, two-sided (per task)",30,0,0,0,0,0,30,,,,1,tie,,,,instances of one task are not independent
+descriptive,heldout,task,faucet-close,"exact McNemar, two-sided (per task)",30,0,8,0,8,0,22,,,,0.007812,student worse,,,,instances of one task are not independent
+descriptive,heldout,task,window-close,"exact McNemar, two-sided (per task)",30,28,29,1,2,27,0,,,,1,student worse,,,,instances of one task are not independent
+descriptive,heldout,task,door-unlock,"exact McNemar, two-sided (per task)",30,17,14,10,7,7,6,,,,0.6291,student better,,,,instances of one task are not independent
+descriptive,heldout,task,button-press,"exact McNemar, two-sided (per task)",30,1,15,1,15,0,14,,,,0.0005188,student worse,,,,instances of one task are not independent
+descriptive,heldout,task,pick-place,"exact McNemar, two-sided (per task)",30,0,0,0,0,0,30,,,,1,tie,,,,instances of one task are not independent
+descriptive,heldout,task,box-close,"exact McNemar, two-sided (per task)",30,0,0,0,0,0,30,,,,1,tie,,,,instances of one task are not independent
+descriptive,heldout,task,dial-turn,"exact McNemar, two-sided (per task)",30,9,3,7,1,2,20,,,,0.07031,student better,,,,instances of one task are not independent
+descriptive,heldout,task,peg-unplug-side,"exact McNemar, two-sided (per task)",30,1,0,1,0,0,29,,,,1,student better,,,,instances of one task are not independent
+descriptive,heldout,task,drawer-close,"exact McNemar, two-sided (per task)",30,5,14,2,11,3,14,,,,0.02246,student worse,,,,instances of one task are not independent
+descriptive,intask,task,reach,"exact McNemar, two-sided (per task)",10,10,6,4,0,6,0,,,,0.125,student better,,,,instances of one task are not independent
+descriptive,intask,task,button-press-topdown,"exact McNemar, two-sided (per task)",10,9,0,9,0,0,1,,,,0.003906,student better,,,,instances of one task are not independent
+descriptive,intask,task,faucet-open,"exact McNemar, two-sided (per task)",10,10,3,7,0,3,0,,,,0.01562,student better,,,,instances of one task are not independent
+descriptive,intask,task,window-open,"exact McNemar, two-sided (per task)",10,10,5,5,0,5,0,,,,0.0625,student better,,,,instances of one task are not independent
+descriptive,intask,task,door-lock,"exact McNemar, two-sided (per task)",10,10,3,7,0,3,0,,,,0.01562,student better,,,,instances of one task are not independent
+descriptive,intask,task,plate-slide,"exact McNemar, two-sided (per task)",8,8,0,8,0,0,0,,,,0.007812,student better,,,,instances of one task are not independent
+descriptive,intask,task,coffee-push,"exact McNemar, two-sided (per task)",10,7,0,7,0,0,3,,,,0.01562,student better,,,,instances of one task are not independent
+descriptive,intask,task,basketball,"exact McNemar, two-sided (per task)",10,10,0,10,0,0,0,,,,0.001953,student better,,,,instances of one task are not independent
+descriptive,stage2,task,pick-place,"counts only, no test",50,0,0,0,0,0,50,,,,,tie,,,,instances of one task are not independent
+descriptive,stage2,task,push,"counts only, no test",50,0,0,0,0,0,50,,,,,tie,,,,instances of one task are not independent
+descriptive-sensitivity,heldout,pooled,heldout,"exact McNemar, two-sided",300,64,83,25,44,39,192,,,,0.02949,student worse,-0.0633,-0.1175,-0.0090,counts the environment's internal success flag instead of the registered success field
+descriptive-sensitivity,heldout,task-level,heldout,task-level sign test (two-sided exact binomial over non-tied tasks),10,,,,,,,3,3,4,1,student worse,,,,same internal flag; 7 non-tied tasks; not significant

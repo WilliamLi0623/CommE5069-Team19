@@ -1,0 +1,506 @@
+{
+  "design_id": "g2-batch-2026-12-05-v1",
+  "jobs": {
+    "f1-27b-push": {
+      "n": 50,
+      "role": "formal",
+      "tasks": {
+        "push": {
+          "groups": [
+            {
+              "instances": [
+                0,
+                13
+              ],
+              "k": 1,
+              "order": [
+                "B",
+                "R",
+                "C2",
+                "C1"
+              ]
+            },
+            {
+              "instances": [
+                13,
+                26
+              ],
+              "k": 2,
+              "order": [
+                "R",
+                "C1",
+                "B",
+                "C2"
+              ]
+            },
+            {
+              "instances": [
+                26,
+                38
+              ],
+              "k": 3,
+              "order": [
+                "C1",
+                "C2",
+                "R",
+                "B"
+              ]
+            },
+            {
+              "instances": [
+                38,
+                50
+              ],
+              "k": 4,
+              "order": [
+                "C2",
+                "B",
+                "C1",
+                "R"
+              ]
+            }
+          ],
+          "labels": [
+            "B",
+            "R",
+            "C1",
+            "C2"
+          ]
+        }
+      }
+    },
+    "f1n-27b-push": {
+      "n": 50,
+      "role": "formal",
+      "tasks": {
+        "push": {
+          "groups": [
+            {
+              "instances": [
+                0,
+                9
+              ],
+              "k": 1,
+              "order": [
+                "B",
+                "R",
+                "C2"
+              ]
+            },
+            {
+              "instances": [
+                9,
+                18
+              ],
+              "k": 2,
+              "order": [
+                "B",
+                "C2",
+                "R"
+              ]
+            },
+            {
+              "instances": [
+                18,
+                26
+              ],
+              "k": 3,
+              "order": [
+                "R",
+                "B",
+                "C2"
+              ]
+            },
+            {
+              "instances": [
+                26,
+                34
+              ],
+              "k": 4,
+              "order": [
+                "R",
+                "C2",
+                "B"
+              ]
+            },
+            {
+              "instances": [
+                34,
+                42
+              ],
+              "k": 5,
+              "order": [
+                "C2",
+                "B",
+                "R"
+              ]
+            },
+            {
+              "instances": [
+                42,
+                50
+              ],
+              "k": 6,
+              "order": [
+                "C2",
+                "R",
+                "B"
+              ]
+            }
+          ],
+          "labels": [
+            "B",
+            "R",
+            "C2"
+          ]
+        }
+      }
+    },
+    "f2-27b-push": {
+      "n": 50,
+      "role": "formal",
+      "tasks": {
+        "push": {
+          "groups": [
+            {
+              "instances": [
+                0,
+                13
+              ],
+              "k": 1,
+              "order": [
+                "B",
+                "R",
+                "C2",
+                "C1"
+              ]
+            },
+            {
+              "instances": [
+                13,
+                26
+              ],
+              "k": 2,
+              "order": [
+                "R",
+                "C1",
+                "B",
+                "C2"
+              ]
+            },
+            {
+              "instances": [
+                26,
+                38
+              ],
+              "k": 3,
+              "order": [
+                "C1",
+                "C2",
+                "R",
+                "B"
+              ]
+            },
+            {
+              "instances": [
+                38,
+                50
+              ],
+              "k": 4,
+              "order": [
+                "C2",
+                "B",
+                "C1",
+                "R"
+              ]
+            }
+          ],
+          "labels": [
+            "B",
+            "R",
+            "C1",
+            "C2"
+          ]
+        }
+      }
+    },
+    "f2n-27b-push": {
+      "n": 50,
+      "role": "formal",
+      "tasks": {
+        "push": {
+          "groups": [
+            {
+              "instances": [
+                0,
+                9
+              ],
+              "k": 1,
+              "order": [
+                "B",
+                "R",
+                "C2"
+              ]
+            },
+            {
+              "instances": [
+                9,
+                18
+              ],
+              "k": 2,
+              "order": [
+                "B",
+                "C2",
+                "R"
+              ]
+            },
+            {
+              "instances": [
+                18,
+                26
+              ],
+              "k": 3,
+              "order": [
+                "R",
+                "B",
+                "C2"
+              ]
+            },
+            {
+              "instances": [
+                26,
+                34
+              ],
+              "k": 4,
+              "order": [
+                "R",
+                "C2",
+                "B"
+              ]
+            },
+            {
+              "instances": [
+                34,
+                42
+              ],
+              "k": 5,
+              "order": [
+                "C2",
+                "B",
+                "R"
+              ]
+            },
+            {
+              "instances": [
+                42,
+                50
+              ],
+              "k": 6,
+              "order": [
+                "C2",
+                "R",
+                "B"
+              ]
+            }
+          ],
+          "labels": [
+            "B",
+            "R",
+            "C2"
+          ]
+        }
+      }
+    },
+    "f3-27b-push": {
+      "n": 50,
+      "role": "formal",
+      "tasks": {
+        "push": {
+          "groups": [
+            {
+              "instances": [
+                0,
+                13
+              ],
+              "k": 1,
+              "order": [
+                "B",
+                "R",
+                "C2",
+                "C1"
+              ]
+            },
+            {
+              "instances": [
+                13,
+                26
+              ],
+              "k": 2,
+              "order": [
+                "R",
+                "C1",
+                "B",
+                "C2"
+              ]
+            },
+            {
+              "instances": [
+                26,
+                38
+              ],
+              "k": 3,
+              "order": [
+                "C1",
+                "C2",
+                "R",
+                "B"
+              ]
+            },
+            {
+              "instances": [
+                38,
+                50
+              ],
+              "k": 4,
+              "order": [
+                "C2",
+                "B",
+                "C1",
+                "R"
+              ]
+            }
+          ],
+          "labels": [
+            "B",
+            "R",
+            "C1",
+            "C2"
+          ]
+        }
+      }
+    },
+    "f3n-27b-push": {
+      "n": 50,
+      "role": "formal",
+      "tasks": {
+        "push": {
+          "groups": [
+            {
+              "instances": [
+                0,
+                9
+              ],
+              "k": 1,
+              "order": [
+                "B",
+                "R",
+                "C2"
+              ]
+            },
+            {
+              "instances": [
+                9,
+                18
+              ],
+              "k": 2,
+              "order": [
+                "B",
+                "C2",
+                "R"
+              ]
+            },
+            {
+              "instances": [
+                18,
+                26
+              ],
+              "k": 3,
+              "order": [
+                "R",
+                "B",
+                "C2"
+              ]
+            },
+            {
+              "instances": [
+                26,
+                34
+              ],
+              "k": 4,
+              "order": [
+                "R",
+                "C2",
+                "B"
+              ]
+            },
+            {
+              "instances": [
+                34,
+                42
+              ],
+              "k": 5,
+              "order": [
+                "C2",
+                "B",
+                "R"
+              ]
+            },
+            {
+              "instances": [
+                42,
+                50
+              ],
+              "k": 6,
+              "order": [
+                "C2",
+                "R",
+                "B"
+              ]
+            }
+          ],
+          "labels": [
+            "B",
+            "R",
+            "C2"
+          ]
+        }
+      }
+    },
+    "p-27b-push": {
+      "n": 30,
+      "role": "pilot",
+      "tasks": {
+        "push": {
+          "groups": [
+            {
+              "instances": [
+                0,
+                15
+              ],
+              "k": 1,
+              "order": [
+                "B",
+                "C2"
+              ]
+            },
+            {
+              "instances": [
+                15,
+                30
+              ],
+              "k": 2,
+              "order": [
+                "C2",
+                "B"
+              ]
+            }
+          ],
+          "labels": [
+            "B",
+            "C2"
+          ]
+        }
+      }
+    }
+  }
+}

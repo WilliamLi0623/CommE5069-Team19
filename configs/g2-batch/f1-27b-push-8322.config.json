@@ -1,0 +1,229 @@
+{
+  "budget": {
+    "analysed_episodes": 200,
+    "horizon": 30,
+    "local_budget_seconds": 21000,
+    "seconds_per_episode": 59.4,
+    "seconds_per_step": 1.98,
+    "slurm_minutes": 360,
+    "smoke_episodes": 12,
+    "startup_allowance_seconds": 780,
+    "worst_case_hours": 3.71,
+    "worst_case_seconds": 13372.8
+  },
+  "design_id": "g2-batch-2026-12-05-v1",
+  "episodes": 50,
+  "expected_versions": {
+    "gymnasium": "0.29.1",
+    "llfbench": "0.1.0",
+    "llfbench_commit": "fce2e11d8ceac33ae81265d09cb3e12a1d9e9030",
+    "metaworld": "2.0.0",
+    "metaworld_commit": "c822f28f582ba1ad49eb5dcf61016566f28003ba",
+    "mujoco": "2.3.7",
+    "numpy": "1.23.5",
+    "python": "3.10",
+    "vllm": "0.34.0"
+  },
+  "frozen": {
+    "section": {
+      "hint_file": "llf_eval/texts/hint_v1.txt",
+      "reminder_name": "g2_45"
+    }
+  },
+  "groups": [
+    {
+      "instances": [
+        0,
+        13
+      ],
+      "k": 1,
+      "order": [
+        "B",
+        "R",
+        "C2",
+        "C1"
+      ]
+    },
+    {
+      "instances": [
+        13,
+        26
+      ],
+      "k": 2,
+      "order": [
+        "R",
+        "C1",
+        "B",
+        "C2"
+      ]
+    },
+    {
+      "instances": [
+        26,
+        38
+      ],
+      "k": 3,
+      "order": [
+        "C1",
+        "C2",
+        "R",
+        "B"
+      ]
+    },
+    {
+      "instances": [
+        38,
+        50
+      ],
+      "k": 4,
+      "order": [
+        "C2",
+        "B",
+        "C1",
+        "R"
+      ]
+    }
+  ],
+  "hint_file": "llf_eval/texts/hint_v1.txt",
+  "host_rule": {
+    "exclude": "gpu-6-vm"
+  },
+  "job": "f1-27b-push",
+  "labels": [
+    {
+      "condition": "none",
+      "hint_file": "llf_eval/texts/hint_v1.txt",
+      "label": "B"
+    },
+    {
+      "condition": "reminder:g2_45",
+      "hint_file": "llf_eval/texts/hint_v1.txt",
+      "label": "R"
+    },
+    {
+      "condition": "g1",
+      "hint_file": "llf_eval/texts/hint_v1.txt",
+      "label": "C1"
+    },
+    {
+      "condition": "g2",
+      "hint_file": "llf_eval/texts/hint_v1.txt",
+      "label": "C2"
+    }
+  ],
+  "local_budget_seconds": 21000,
+  "make_seed": 64040,
+  "model": {
+    "gpu_memory_utilization": 0.9,
+    "hf_id": "Qwen/Qwen3.8-27B-FP8",
+    "key": "27b",
+    "revision": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81",
+    "tag": "qwen3.8-27b-fp8"
+  },
+  "reminder_file": "llf_eval/texts/reminder_g2_45.txt",
+  "reminder_name": "g2_45",
+  "role": "formal",
+  "runner": {
+    "agent": "llm",
+    "distinct_tasks": true,
+    "max_tokens": 512,
+    "temperature": 0
+  },
+  "server": {
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "max_model_len": 32768,
+    "max_num_seqs": 16,
+    "one_runner_at_a_time": true,
+    "seed": 0,
+    "startup_limit_seconds": 1200
+  },
+  "slurm_minutes": 360,
+  "smoke": {
+    "episodes_per_label": 3,
+    "seed": 4040
+  },
+  "tasks": [
+    {
+      "env": "llf-metaworld-push-v2",
+      "groups": [
+        {
+          "instances": [
+            0,
+            13
+          ],
+          "k": 1,
+          "order": [
+            "B",
+            "R",
+            "C2",
+            "C1"
+          ]
+        },
+        {
+          "instances": [
+            13,
+            26
+          ],
+          "k": 2,
+          "order": [
+            "R",
+            "C1",
+            "B",
+            "C2"
+          ]
+        },
+        {
+          "instances": [
+            26,
+            38
+          ],
+          "k": 3,
+          "order": [
+            "C1",
+            "C2",
+            "R",
+            "B"
+          ]
+        },
+        {
+          "instances": [
+            38,
+            50
+          ],
+          "k": 4,
+          "order": [
+            "C2",
+            "B",
+            "C1",
+            "R"
+          ]
+        }
+      ],
+      "labels": [
+        {
+          "condition": "none",
+          "hint_file": "llf_eval/texts/hint_v1.txt",
+          "label": "B"
+        },
+        {
+          "condition": "reminder:g2_45",
+          "hint_file": "llf_eval/texts/hint_v1.txt",
+          "label": "R"
+        },
+        {
+          "condition": "g1",
+          "hint_file": "llf_eval/texts/hint_v1.txt",
+          "label": "C1"
+        },
+        {
+          "condition": "g2",
+          "hint_file": "llf_eval/texts/hint_v1.txt",
+          "label": "C2"
+        }
+      ],
+      "task": "push"
+    }
+  ]
+}
