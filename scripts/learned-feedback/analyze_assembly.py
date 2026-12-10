@@ -327,6 +327,10 @@ def analyze(T, eps):
         notes.append(f"in_place_reward correlates {sem['in_place_reward']['corr_with_dist_to_place']:+.2f} with the "
                      f"distance to the learned placement point")
     rep.append("info: " + "; ".join(notes))
+    # how often the object was held in the gripper at the success steps (a fact the instruction states)
+    succ = [t for t in T if t["info"].get("success", 0) > 0.5]
+    K["success_held"] = dict(n=len(succ), rate=round(float(np.mean([t["held1"] for t in succ])), 3) if succ else None)
+    rep.append(f"success_held: the object was held in the gripper at {K['success_held']['rate']} of success steps (n={len(succ)})")
     return K, rep
 
 

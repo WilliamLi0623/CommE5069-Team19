@@ -1,0 +1,635 @@
+=== seed 31
+--- t=0 facts
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.35 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and -0.01 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 30.
+--- t=0 direction
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.35 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and -0.01 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.09 from hand_pos; open the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.35 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and -0.01 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.09 from hand_pos; open the gripper.
+Suggested next action: [0.01, 0.40, 0.28, -1]
+Steps left: 30.
+--- t=1 facts
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.35 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 29.
+--- t=1 direction
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.35 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.06, y +0.35 from hand_pos; open the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.35 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.06, y +0.35 from hand_pos; open the gripper.
+Suggested next action: [-0.05, 0.75, 0.30, -1]
+Steps left: 29.
+--- t=2 facts
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.19 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Your target was 0.36 away; the hand covers at most about 0.23 per step, so it is still on its way.
+Steps left: 28.
+--- t=2 direction
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.19 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.19 from hand_pos; open the gripper.
+Note: Your target was 0.36 away; the hand covers at most about 0.23 per step, so it is still on its way.
+Steps left: 28.
+--- t=2 action
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.19 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.19 from hand_pos; open the gripper.
+Suggested next action: [-0.05, 0.75, 0.30, -1]
+Note: Your target was 0.36 away; the hand covers at most about 0.23 per step, so it is still on its way.
+Steps left: 28.
+--- t=3 facts
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.00 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 27.
+--- t=3 direction
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.00 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.10 from hand_pos; open the gripper.
+Steps left: 27.
+--- t=3 action
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.00 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.10 from hand_pos; open the gripper.
+Suggested next action: [-0.05, 0.75, 0.20, -1]
+Steps left: 27.
+--- t=4 facts
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.24 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Note: wndw_pos has not moved toward the target point for 2 steps (distance 0.24).
+Steps left: 26.
+--- t=4 direction
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.24 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.03, y -0.01, z +0.02 from hand_pos; open the gripper.
+Note: wndw_pos has not moved toward the target point for 2 steps (distance 0.24).
+Steps left: 26.
+--- t=4 action
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.24 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.03, y -0.01, z +0.02 from hand_pos; open the gripper.
+Suggested next action: [-0.01, 0.75, 0.20, -1]
+Note: wndw_pos has not moved toward the target point for 2 steps (distance 0.24).
+Steps left: 26.
+--- t=5 facts
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.15 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Progress: wndw_pos got closer to the target point (0.24 -> 0.15).
+Steps left: 25.
+--- t=5 direction
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.15 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.08 from hand_pos; open the gripper.
+Note: Progress: wndw_pos got closer to the target point (0.24 -> 0.15).
+Steps left: 25.
+--- t=5 action
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.15 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.08 from hand_pos; open the gripper.
+Suggested next action: [0.07, 0.75, 0.20, -1]
+Note: Progress: wndw_pos got closer to the target point (0.24 -> 0.15).
+Steps left: 25.
+--- t=6 facts
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.09 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Progress: wndw_pos got closer to the target point (0.24 -> 0.09).
+Steps left: 24.
+--- t=6 direction
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.09 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.06 from hand_pos; open the gripper.
+Note: Progress: wndw_pos got closer to the target point (0.24 -> 0.09).
+Steps left: 24.
+--- t=6 action
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.09 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.06 from hand_pos; open the gripper.
+Suggested next action: [0.13, 0.75, 0.20, -1]
+Note: Progress: wndw_pos got closer to the target point (0.24 -> 0.09).
+Steps left: 24.
+--- t=7 facts
+Task complete: wndw_pos is 0.038 from the target point (success needs < 0.05).
+--- t=7 direction
+Task complete: wndw_pos is 0.038 from the target point (success needs < 0.05).
+--- t=7 action
+Task complete: wndw_pos is 0.038 from the target point (success needs < 0.05).
+=== seed 47
+--- t=0 facts
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.22 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and -0.01 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 30.
+--- t=0 direction
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.22 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and -0.01 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.09 from hand_pos; open the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.22 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and -0.01 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.09 from hand_pos; open the gripper.
+Suggested next action: [0.01, 0.40, 0.28, -1]
+Steps left: 30.
+--- t=1 facts
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.23 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 29.
+--- t=1 direction
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.23 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.22 from hand_pos; open the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.23 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.22 from hand_pos; open the gripper.
+Suggested next action: [0.00, 0.62, 0.30, -1]
+Steps left: 29.
+--- t=2 facts
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.06 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Your target was 0.22 away; the hand covers at most about 0.23 per step, so it is still on its way.
+Steps left: 28.
+--- t=2 direction
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.06 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06 from hand_pos; open the gripper.
+Note: Your target was 0.22 away; the hand covers at most about 0.23 per step, so it is still on its way.
+Steps left: 28.
+--- t=2 action
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.06 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06 from hand_pos; open the gripper.
+Suggested next action: [0.00, 0.62, 0.30, -1]
+Note: Your target was 0.22 away; the hand covers at most about 0.23 per step, so it is still on its way.
+Steps left: 28.
+--- t=3 facts
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.01 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 27.
+--- t=3 direction
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.01 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.10 from hand_pos; open the gripper.
+Steps left: 27.
+--- t=3 action
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.01 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.10 from hand_pos; open the gripper.
+Suggested next action: [0.00, 0.62, 0.20, -1]
+Steps left: 27.
+--- t=4 facts
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.24 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Note: wndw_pos has not moved toward the target point for 2 steps (distance 0.24).
+Steps left: 26.
+--- t=4 direction
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.24 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.04, z +0.02 from hand_pos; open the gripper.
+Note: wndw_pos has not moved toward the target point for 2 steps (distance 0.24).
+Steps left: 26.
+--- t=4 action
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.24 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.04, z +0.02 from hand_pos; open the gripper.
+Suggested next action: [0.04, 0.62, 0.20, -1]
+Note: wndw_pos has not moved toward the target point for 2 steps (distance 0.24).
+Steps left: 26.
+--- t=5 facts
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.17 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Progress: wndw_pos got closer to the target point (0.24 -> 0.17).
+Steps left: 25.
+--- t=5 direction
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.17 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.07 from hand_pos; open the gripper.
+Note: Progress: wndw_pos got closer to the target point (0.24 -> 0.17).
+Steps left: 25.
+--- t=5 action
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.17 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.07 from hand_pos; open the gripper.
+Suggested next action: [0.11, 0.62, 0.20, -1]
+Note: Progress: wndw_pos got closer to the target point (0.24 -> 0.17).
+Steps left: 25.
+--- t=6 facts
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.11 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Progress: wndw_pos got closer to the target point (0.24 -> 0.11).
+Steps left: 24.
+--- t=6 direction
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.11 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.05 from hand_pos; open the gripper.
+Note: Progress: wndw_pos got closer to the target point (0.24 -> 0.11).
+Steps left: 24.
+--- t=6 action
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.11 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.05 from hand_pos; open the gripper.
+Suggested next action: [0.17, 0.62, 0.20, -1]
+Note: Progress: wndw_pos got closer to the target point (0.24 -> 0.11).
+Steps left: 24.
+--- t=7 facts
+Task complete: wndw_pos is 0.038 from the target point (success needs < 0.05).
+--- t=7 direction
+Task complete: wndw_pos is 0.038 from the target point (success needs < 0.05).
+--- t=7 action
+Task complete: wndw_pos is 0.038 from the target point (success needs < 0.05).
+=== seed 63
+--- t=0 facts
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.26 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and -0.01 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 30.
+--- t=0 direction
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.26 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and -0.01 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.09 from hand_pos; open the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.26 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and -0.01 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.09 from hand_pos; open the gripper.
+Suggested next action: [0.01, 0.40, 0.28, -1]
+Steps left: 30.
+--- t=1 facts
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.26 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 29.
+--- t=1 direction
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.26 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.05, y +0.26 from hand_pos; open the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.26 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.05, y +0.26 from hand_pos; open the gripper.
+Suggested next action: [-0.05, 0.66, 0.30, -1]
+Steps left: 29.
+--- t=2 facts
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.10 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Your target was 0.27 away; the hand covers at most about 0.23 per step, so it is still on its way.
+Steps left: 28.
+--- t=2 direction
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.10 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.10 from hand_pos; open the gripper.
+Note: Your target was 0.27 away; the hand covers at most about 0.23 per step, so it is still on its way.
+Steps left: 28.
+--- t=2 action
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.10 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.10 from hand_pos; open the gripper.
+Suggested next action: [-0.05, 0.66, 0.30, -1]
+Note: Your target was 0.27 away; the hand covers at most about 0.23 per step, so it is still on its way.
+Steps left: 28.
+--- t=3 facts
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.01 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 27.
+--- t=3 direction
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.01 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y -0.01, z -0.10 from hand_pos; open the gripper.
+Steps left: 27.
+--- t=3 action
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.01 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y -0.01, z -0.10 from hand_pos; open the gripper.
+Suggested next action: [-0.05, 0.66, 0.20, -1]
+Steps left: 27.
+--- t=4 facts
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.24 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Note: wndw_pos has not moved toward the target point for 2 steps (distance 0.24).
+Steps left: 26.
+--- t=4 direction
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.24 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.04, z +0.02 from hand_pos; open the gripper.
+Note: wndw_pos has not moved toward the target point for 2 steps (distance 0.24).
+Steps left: 26.
+--- t=4 action
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.24 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.04, z +0.02 from hand_pos; open the gripper.
+Suggested next action: [-0.01, 0.66, 0.20, -1]
+Note: wndw_pos has not moved toward the target point for 2 steps (distance 0.24).
+Steps left: 26.
+--- t=5 facts
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.16 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Progress: wndw_pos got closer to the target point (0.24 -> 0.16).
+Steps left: 25.
+--- t=5 direction
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.16 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.08 from hand_pos; open the gripper.
+Note: Progress: wndw_pos got closer to the target point (0.24 -> 0.16).
+Steps left: 25.
+--- t=5 action
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.16 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.08 from hand_pos; open the gripper.
+Suggested next action: [0.07, 0.66, 0.20, -1]
+Note: Progress: wndw_pos got closer to the target point (0.24 -> 0.16).
+Steps left: 25.
+--- t=6 facts
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.10 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Progress: wndw_pos got closer to the target point (0.24 -> 0.10).
+Steps left: 24.
+--- t=6 direction
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.10 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.05 from hand_pos; open the gripper.
+Note: Progress: wndw_pos got closer to the target point (0.24 -> 0.10).
+Steps left: 24.
+--- t=6 action
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.10 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.05 from hand_pos; open the gripper.
+Suggested next action: [0.13, 0.66, 0.20, -1]
+Note: Progress: wndw_pos got closer to the target point (0.24 -> 0.10).
+Steps left: 24.
+--- t=7 facts
+Task complete: wndw_pos is 0.038 from the target point (success needs < 0.05).
+--- t=7 direction
+Task complete: wndw_pos is 0.038 from the target point (success needs < 0.05).
+--- t=7 action
+Task complete: wndw_pos is 0.038 from the target point (success needs < 0.05).
+=== seed 79
+--- t=0 facts
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.31 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and -0.01 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 30.
+--- t=0 direction
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.31 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and -0.01 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.09 from hand_pos; open the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.31 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and -0.01 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.09 from hand_pos; open the gripper.
+Suggested next action: [0.01, 0.40, 0.28, -1]
+Steps left: 30.
+--- t=1 facts
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.31 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 29.
+--- t=1 direction
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.31 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.02, y +0.31 from hand_pos; open the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.31 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.02, y +0.31 from hand_pos; open the gripper.
+Suggested next action: [0.03, 0.71, 0.30, -1]
+Steps left: 29.
+--- t=2 facts
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.14 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Your target was 0.31 away; the hand covers at most about 0.23 per step, so it is still on its way.
+Steps left: 28.
+--- t=2 direction
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.14 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.14 from hand_pos; open the gripper.
+Note: Your target was 0.31 away; the hand covers at most about 0.23 per step, so it is still on its way.
+Steps left: 28.
+--- t=2 action
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.14 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.14 from hand_pos; open the gripper.
+Suggested next action: [0.03, 0.71, 0.30, -1]
+Note: Your target was 0.31 away; the hand covers at most about 0.23 per step, so it is still on its way.
+Steps left: 28.
+--- t=3 facts
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.01 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 27.
+--- t=3 direction
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.01 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y -0.01, z -0.10 from hand_pos; open the gripper.
+Steps left: 27.
+--- t=3 action
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.01 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y -0.01, z -0.10 from hand_pos; open the gripper.
+Suggested next action: [0.03, 0.71, 0.20, -1]
+Steps left: 27.
+--- t=4 facts
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.24 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Note: wndw_pos has not moved toward the target point for 2 steps (distance 0.24).
+Steps left: 26.
+--- t=4 direction
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.24 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.03, z +0.02 from hand_pos; open the gripper.
+Note: wndw_pos has not moved toward the target point for 2 steps (distance 0.24).
+Steps left: 26.
+--- t=4 action
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.24 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.03, z +0.02 from hand_pos; open the gripper.
+Suggested next action: [0.07, 0.71, 0.20, -1]
+Note: wndw_pos has not moved toward the target point for 2 steps (distance 0.24).
+Steps left: 26.
+--- t=5 facts
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.15 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Progress: wndw_pos got closer to the target point (0.24 -> 0.15).
+Steps left: 25.
+--- t=5 direction
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.15 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.08 from hand_pos; open the gripper.
+Note: Progress: wndw_pos got closer to the target point (0.24 -> 0.15).
+Steps left: 25.
+--- t=5 action
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.15 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.08 from hand_pos; open the gripper.
+Suggested next action: [0.15, 0.71, 0.20, -1]
+Note: Progress: wndw_pos got closer to the target point (0.24 -> 0.15).
+Steps left: 25.
+--- t=6 facts
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.09 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Progress: wndw_pos got closer to the target point (0.24 -> 0.09).
+Steps left: 24.
+--- t=6 direction
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.09 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.06 from hand_pos; open the gripper.
+Note: Progress: wndw_pos got closer to the target point (0.24 -> 0.09).
+Steps left: 24.
+--- t=6 action
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.09 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.06 from hand_pos; open the gripper.
+Suggested next action: [0.22, 0.71, 0.20, -1]
+Note: Progress: wndw_pos got closer to the target point (0.24 -> 0.09).
+Steps left: 24.
+--- t=7 facts
+Task complete: wndw_pos is 0.039 from the target point (success needs < 0.05).
+--- t=7 direction
+Task complete: wndw_pos is 0.039 from the target point (success needs < 0.05).
+--- t=7 action
+Task complete: wndw_pos is 0.039 from the target point (success needs < 0.05).
+=== seed 95
+--- t=0 facts
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.35 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and -0.01 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 30.
+--- t=0 direction
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.35 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and -0.01 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.09 from hand_pos; open the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.35 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and -0.01 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.09 from hand_pos; open the gripper.
+Suggested next action: [0.01, 0.40, 0.28, -1]
+Steps left: 30.
+--- t=1 facts
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.35 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 29.
+--- t=1 direction
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.35 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.35 from hand_pos; open the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.35 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.35 from hand_pos; open the gripper.
+Suggested next action: [0.00, 0.75, 0.30, -1]
+Steps left: 29.
+--- t=2 facts
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.18 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Your target was 0.35 away; the hand covers at most about 0.23 per step, so it is still on its way.
+Steps left: 28.
+--- t=2 direction
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.18 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.18 from hand_pos; open the gripper.
+Note: Your target was 0.35 away; the hand covers at most about 0.23 per step, so it is still on its way.
+Steps left: 28.
+--- t=2 action
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.18 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.18 from hand_pos; open the gripper.
+Suggested next action: [0.00, 0.75, 0.30, -1]
+Note: Your target was 0.35 away; the hand covers at most about 0.23 per step, so it is still on its way.
+Steps left: 28.
+--- t=3 facts
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.00 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 27.
+--- t=3 direction
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.00 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.10 from hand_pos; open the gripper.
+Steps left: 27.
+--- t=3 action
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.00 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and +0.10 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.10 from hand_pos; open the gripper.
+Suggested next action: [0.00, 0.75, 0.20, -1]
+Steps left: 27.
+--- t=4 facts
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.02 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and -0.02 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 26.
+--- t=4 direction
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.02 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and -0.02 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y -0.02, z +0.02 from hand_pos; open the gripper.
+Steps left: 26.
+--- t=4 action
+Stage 1/2 - position: bring the hand to the contact point beside wndw_pos.
+The hand is 0.02 sideways from the contact point (0.02 on the -x side of wndw_pos, 0.04 above it) and -0.02 from it in z; wndw_pos is 0.24 from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y -0.02, z +0.02 from hand_pos; open the gripper.
+Suggested next action: [0.00, 0.75, 0.20, -1]
+Steps left: 26.
+--- t=5 facts
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.24 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Note: wndw_pos has not moved toward the target point for 2 steps (distance 0.24).
+Steps left: 25.
+--- t=5 direction
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.24 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.04 from hand_pos; open the gripper.
+Note: wndw_pos has not moved toward the target point for 2 steps (distance 0.24).
+Steps left: 25.
+--- t=5 action
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.24 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.04 from hand_pos; open the gripper.
+Suggested next action: [0.04, 0.75, 0.20, -1]
+Note: wndw_pos has not moved toward the target point for 2 steps (distance 0.24).
+Steps left: 25.
+--- t=6 facts
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.16 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Progress: wndw_pos got closer to the target point (0.24 -> 0.16).
+Steps left: 24.
+--- t=6 direction
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.16 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.08 from hand_pos; open the gripper.
+Note: Progress: wndw_pos got closer to the target point (0.24 -> 0.16).
+Steps left: 24.
+--- t=6 action
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.16 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.08 from hand_pos; open the gripper.
+Suggested next action: [0.12, 0.75, 0.20, -1]
+Note: Progress: wndw_pos got closer to the target point (0.24 -> 0.16).
+Steps left: 24.
+--- t=7 facts
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.10 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Progress: wndw_pos got closer to the target point (0.24 -> 0.10).
+Steps left: 23.
+--- t=7 direction
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.10 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.06 from hand_pos; open the gripper.
+Note: Progress: wndw_pos got closer to the target point (0.24 -> 0.10).
+Steps left: 23.
+--- t=7 action
+Stage 2/2 - slide: slide wndw_pos to the target point by moving the hand against it.
+wndw_pos is 0.10 sideways from the target point (x = wndw_pos at the start x +0.24, y = wndw_pos at the start y, z = wndw_pos at the start z) and -0.00 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.06 from hand_pos; open the gripper.
+Suggested next action: [0.18, 0.75, 0.20, -1]
+Note: Progress: wndw_pos got closer to the target point (0.24 -> 0.10).
+Steps left: 23.
+--- t=8 facts
+Task complete: wndw_pos is 0.039 from the target point (success needs < 0.05).
+--- t=8 direction
+Task complete: wndw_pos is 0.039 from the target point (success needs < 0.05).
+--- t=8 action
+Task complete: wndw_pos is 0.039 from the target point (success needs < 0.05).

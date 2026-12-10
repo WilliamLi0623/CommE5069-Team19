@@ -1,0 +1,14 @@
+12-07 10:54 explore done
+12-07 10:54 check after explore: RuntimeError: Knowledge file lacks ['contact.gain_ratio', 'contact.obj_step', 'strength.best_cmd']; collect more play and re-run analyze_mw.py.
+12-07 11:01 round 1 done
+12-07 11:07 round 2 done
+12-07 11:07 final check noise 0: RuntimeError: Knowledge file lacks ['contact.gain_ratio', 'contact.obj_step']; collect more play and re-run analyze_mw.py.
+12-07 11:07 final check noise 0.02: RuntimeError: Knowledge file lacks ['contact.gain_ratio', 'contact.obj_step']; collect more play and re-run analyze_mw.py.
+12-07 11:07 DONE
+12-07 11:26 pose probes done (post)
+12-07 11:31 round 1 redone (post)
+12-07 11:35 round 2 redone (post)
+12-07 12:15 pose probes done (post)
+12-07 12:16 round 1 redone (post)
+12-07 12:16 round 2 redone (post)
+12-07 12:45 strength probes done (all contact families)

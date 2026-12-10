@@ -1,0 +1,50 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+ERROR coffee-button perturbed seed 31: UnboundLocalError: local variable 'kn' referenced before assignment
+ERROR coffee-button perturbed seed 32: UnboundLocalError: local variable 'kn' referenced before assignment
+ERROR window-close clean seed 31: RuntimeError: Knowledge file lacks ['strength.best_cmd']; collect more play and re-run analyze_mw.py.
+ERROR window-close clean seed 32: RuntimeError: Knowledge file lacks ['strength.best_cmd']; collect more play and re-run analyze_mw.py.
+ERROR window-close clean seed 33: RuntimeError: Knowledge file lacks ['strength.best_cmd']; collect more play and re-run analyze_mw.py.
+ERROR window-close perturbed seed 31: RuntimeError: Knowledge file lacks ['strength.best_cmd']; collect more play and re-run analyze_mw.py.
+ERROR window-close perturbed seed 32: RuntimeError: Knowledge file lacks ['strength.best_cmd']; collect more play and re-run analyze_mw.py.
+ERROR window-close perturbed seed 33: RuntimeError: Knowledge file lacks ['strength.best_cmd']; collect more play and re-run analyze_mw.py.
+ERROR window-close noise seed 31: RuntimeError: Knowledge file lacks ['strength.best_cmd']; collect more play and re-run analyze_mw.py.
+ERROR window-close noise seed 32: RuntimeError: Knowledge file lacks ['strength.best_cmd']; collect more play and re-run analyze_mw.py.
+ERROR window-close noise seed 33: RuntimeError: Knowledge file lacks ['strength.best_cmd']; collect more play and re-run analyze_mw.py.
+ERROR handle-pull clean seed 31: RuntimeError: Knowledge file lacks ['contact.along', 'contact.vperp', 'contact.closed_rate', 'contact.gain_ratio', 'contact.rel_median', 'contact.obj_step', 'contact.by_offset', 'strength.best_cmd']; collect more play and re-run analyze_mw.py.
+ERROR handle-pull clean seed 32: RuntimeError: Knowledge file lacks ['contact.along', 'contact.vperp', 'contact.closed_rate', 'contact.gain_ratio', 'contact.rel_median', 'contact.obj_step', 'contact.by_offset', 'strength.best_cmd']; collect more play and re-run analyze_mw.py.
+ERROR handle-pull clean seed 33: RuntimeError: Knowledge file lacks ['contact.along', 'contact.vperp', 'contact.closed_rate', 'contact.gain_ratio', 'contact.rel_median', 'contact.obj_step', 'contact.by_offset', 'strength.best_cmd']; collect more play and re-run analyze_mw.py.
+ERROR handle-pull perturbed seed 31: RuntimeError: Knowledge file lacks ['contact.along', 'contact.vperp', 'contact.closed_rate', 'contact.gain_ratio', 'contact.rel_median', 'contact.obj_step', 'contact.by_offset', 'strength.best_cmd']; collect more play and re-run analyze_mw.py.
+ERROR handle-pull perturbed seed 32: RuntimeError: Knowledge file lacks ['contact.along', 'contact.vperp', 'contact.closed_rate', 'contact.gain_ratio', 'contact.rel_median', 'contact.obj_step', 'contact.by_offset', 'strength.best_cmd']; collect more play and re-run analyze_mw.py.
+ERROR handle-pull perturbed seed 33: RuntimeError: Knowledge file lacks ['contact.along', 'contact.vperp', 'contact.closed_rate', 'contact.gain_ratio', 'contact.rel_median', 'contact.obj_step', 'contact.by_offset', 'strength.best_cmd']; collect more play and re-run analyze_mw.py.
+ERROR handle-pull noise seed 31: RuntimeError: Knowledge file lacks ['contact.along', 'contact.vperp', 'contact.closed_rate', 'contact.gain_ratio', 'contact.rel_median', 'contact.obj_step', 'contact.by_offset', 'strength.best_cmd']; collect more play and re-run analyze_mw.py.
+ERROR handle-pull noise seed 32: RuntimeError: Knowledge file lacks ['contact.along', 'contact.vperp', 'contact.closed_rate', 'contact.gain_ratio', 'contact.rel_median', 'contact.obj_step', 'contact.by_offset', 'strength.best_cmd']; collect more play and re-run analyze_mw.py.
+ERROR handle-pull noise seed 33: RuntimeError: Knowledge file lacks ['contact.along', 'contact.vperp', 'contact.closed_rate', 'contact.gain_ratio', 'contact.rel_median', 'contact.obj_step', 'contact.by_offset', 'strength.best_cmd']; collect more play and re-run analyze_mw.py.
+WARNING: Nan, Inf or huge value in QACC at DOF 9. The simulation is unstable. Time = 1.9675.
+
+task                   program                                clean  perturbed (undisturbed; knocked)            noise  gate
+button-press-topdown-wall feedback_mw.py                  70/70 (12.3)  54/54 (10.2) knocked 16/16     65/70 (14.3)  pass
+button-press-wall      feedback_mw.py                  64/70 ( 8.8)  65/65 (11.8) knocked 5/5     43/70 (14.9)  FAIL
+coffee-button          feedback_mw.py                   0/70 (  - )  56/70 ( 2.7) knocked 0/0     40/70 (17.6)  FAIL
+handle-press           feedback_mw.py                  70/70 ( 3.9)  20/22 ( 7.5) knocked 44/48     65/70 ( 7.6)  FAIL
+handle-press-side      feedback_mw.py                  70/70 ( 4.0)  30/35 ( 7.3) knocked 32/35     66/70 ( 8.9)  FAIL
+window-open            feedback_mw.py                  70/70 ( 7.4)  52/52 (10.4) knocked 18/18     70/70 (10.4)  pass
+window-close           feedback_mw.py                   0/70 (  - )   0/70 ( 0.0) knocked 0/0      0/70 (  - )  FAIL
+handle-pull            feedback_mw.py                   0/70 (  - )   0/70 ( 0.0) knocked 0/0      0/70 (  - )  FAIL
+handle-pull-side       feedback_mw.py                   0/70 (  - )   2/46 ( 5.5) knocked 1/24      0/70 (  - )  FAIL
+peg-unplug-side        feedback_mw.py                  70/70 ( 6.1)  28/29 (11.0) knocked 26/41     64/70 ( 9.7)  pass
+failed seeds (clean / perturbed undisturbed / noise): button-press-topdown-wall: [] / [] / 5 seeds; button-press-wall: [32, 46, 49, 66, 67, 72] / [] / 27 seeds; coffee-button: [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100] / [31, 32, 40, 41, 44, 46, 49, 51, 53, 55, 65, 73, 79, 100] / 30 seeds; handle-press: [] / [49, 52] / 5 seeds; handle-press-side: [] / [32, 49, 66, 73, 80] / 4 seeds; window-open: [] / [] / 0 seeds; window-close: [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100] / [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100] / 70 seeds; handle-pull: [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100] / [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100] / 70 seeds; handle-pull-side: [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100] / [31, 32, 33, 35, 36, 37, 38, 39, 42, 44, 45, 47, 48, 49, 51, 53, 54, 55, 57, 60, 61, 63, 66, 67, 69, 71, 72, 73, 74, 75, 77, 78, 79, 82, 84, 86, 88, 90, 91, 94, 95, 97, 98, 100] / 70 seeds; peg-unplug-side: [] / [58] / 6 seeds

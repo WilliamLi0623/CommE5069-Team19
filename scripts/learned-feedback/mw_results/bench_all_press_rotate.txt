@@ -1,0 +1,69 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+WARNING: Nan, Inf or huge value in QACC at DOF 9. The simulation is unstable. Time = 1.9675.
+
+task                   program                                clean  perturbed (undisturbed; knocked)            noise  gate
+reach                  feedback_mw.py                100/100 ( 2.2)  67/67 ( 6.1) knocked 33/33   100/100 ( 2.3)  pass
+reach-wall             feedback_mw.py                100/100 ( 2.7)  60/60 ( 7.9) knocked 40/40   100/100 ( 2.9)  pass
+pick-place             feedback_mw.py                100/100 ( 4.5)  47/48 ( 9.2) knocked 43/52    75/100 ( 9.3)  pass
+pick-place-wall        feedback_mw.py                100/100 ( 5.9)  49/51 (11.3) knocked 38/49    63/100 (14.6)  pass
+bin-picking            feedback_mw.py                100/100 ( 7.7)  68/73 (14.3) knocked 24/27    56/100 (16.9)  FAIL
+basketball             feedback_mw.py                100/100 ( 9.1)  21/23 (13.2) knocked 22/77    23/100 (14.1)  FAIL
+shelf-place            feedback_mw.py                100/100 ( 6.4)  40/40 (11.4) knocked 46/60    70/100 (14.5)  pass
+pick-out-of-hole       feedback_mw.py                100/100 ( 5.6)  38/47 (12.1) knocked 31/53    38/100 (13.2)  FAIL
+hand-insert            feedback_mw.py                100/100 ( 5.9)  38/40 (11.2) knocked 50/60    98/100 (11.3)  pass
+box-close              feedback_mw.py                 30/100 ( 8.0)   0/0 ( 0.0) knocked 53/100    51/100 (12.1)  FAIL
+push                   feedback_mw.py                100/100 ( 4.9)  47/49 (10.1) knocked 44/51    90/100 (11.0)  pass
+push-back              feedback_mw.py                100/100 ( 6.6)  52/53 ( 9.8) knocked 13/47    99/100 (10.3)  pass
+push-wall              feedback_mw.py                 90/100 (11.6)  47/53 (16.6) knocked 31/47    37/100 (17.4)  FAIL
+soccer                 feedback_mw.py                 59/100 ( 4.8)  15/39 ( 9.1) knocked 6/61    27/100 ( 7.7)  FAIL
+sweep                  feedback_mw.py                100/100 ( 5.9)  16/16 (12.4) knocked 83/84    86/100 (13.3)  pass
+sweep-into             feedback_mw.py                100/100 ( 4.9)  39/39 ( 9.8) knocked 55/61    95/100 (10.1)  pass
+plate-slide            feedback_mw.py                100/100 ( 6.7)  20/22 (12.2) knocked 50/78    68/100 (11.6)  FAIL
+plate-slide-back       feedback_mw.py                100/100 (12.0)  11/31 (11.5) knocked 42/69    57/100 (14.3)  FAIL
+plate-slide-side       feedback_mw.py                100/100 ( 6.1)  13/14 ( 8.7) knocked 74/86    90/100 (10.9)  FAIL
+plate-slide-back-side  feedback_mw.py                100/100 ( 5.6)  26/45 (13.4) knocked 27/55    95/100 ( 9.3)  FAIL
+coffee-push            feedback_mw.py                100/100 ( 6.3)  18/20 (11.5) knocked 67/80    89/100 (10.9)  FAIL
+coffee-pull            feedback_mw.py                 87/100 ( 5.1)  13/36 (12.9) knocked 9/64    54/100 ( 9.1)  FAIL
+button-press-topdown   feedback_mw.py                100/100 (11.1)  76/76 ( 9.9) knocked 24/24    96/100 (12.9)  pass
+button-press-topdown-wall feedback_mw.py                100/100 (12.2)  76/76 (10.6) knocked 24/24    95/100 (13.9)  pass
+button-press           feedback_mw.py                100/100 ( 5.6)  73/74 (10.5) knocked 26/26    80/100 (11.2)  pass
+button-press-wall      feedback_mw.py                100/100 (10.4)  86/86 (12.6) knocked 14/14    69/100 (16.0)  pass
+coffee-button          feedback_mw.py                100/100 ( 6.3)  40/40 ( 8.0) knocked 60/60    92/100 (13.5)  pass
+handle-press           feedback_mw.py                100/100 ( 3.9)  31/31 ( 7.8) knocked 66/69    93/100 ( 8.2)  pass
+handle-press-side      feedback_mw.py                100/100 ( 4.0)  44/45 ( 7.9) knocked 53/55    93/100 ( 8.8)  pass
+drawer-open            feedback_mw.py                100/100 (13.0)  95/95 (16.2) knocked 5/5    99/100 (13.7)  pass
+drawer-close           feedback_mw.py                100/100 ( 3.0)  38/38 ( 8.3) knocked 62/62    96/100 (10.4)  pass
+window-open            feedback_mw.py                100/100 ( 7.3)  67/67 (10.6) knocked 33/33   100/100 (11.0)  pass
+window-close           feedback_mw.py                100/100 ( 9.0)  67/67 (12.0) knocked 33/33    80/100 (14.7)  pass
+handle-pull-side       feedback_mw.py                  0/100 (  - )   8/69 (11.8) knocked 2/31     2/100 (20.5)  FAIL
+door-open              feedback_mw.py                100/100 ( 7.2)   0/0 ( 0.0) knocked 81/100    98/100 ( 9.8)  pass
+door-close             feedback_mw.py                100/100 ( 4.5)   0/0 ( 0.0) knocked 100/100    99/100 ( 4.8)  pass
+door-lock              feedback_mw.py                100/100 ( 5.1)  84/84 (10.7) knocked 16/16    98/100 (10.4)  pass
+door-unlock            feedback_mw.py                100/100 ( 8.1)  82/82 (14.8) knocked 17/18    88/100 (13.1)  pass
+faucet-open            feedback_mw.py                100/100 ( 7.3)  42/42 (11.2) knocked 58/58    59/100 (16.8)  pass
+faucet-close           feedback_mw.py                100/100 ( 5.1)  40/40 (10.6) knocked 58/60    99/100 (11.2)  pass
+dial-turn              feedback_mw.py                100/100 ( 7.0)  61/61 ( 9.6) knocked 39/39    99/100 ( 6.0)  pass
+lever-pull             feedback_mw.py                  0/100 (  - )   1/62 ( 8.0) knocked 1/38     1/100 (26.0)  FAIL
+peg-insert-side        feedback_mw.py                100/100 ( 6.5)  28/28 (11.2) knocked 60/72    81/100 (16.3)  pass
+peg-unplug-side        feedback_mw.py                100/100 ( 6.2)  39/42 (10.9) knocked 36/58    88/100 ( 9.9)  FAIL
+assembly               feedback_mw.py                100/100 ( 7.0)  23/26 (12.0) knocked 47/74    80/100 (13.5)  FAIL
+disassemble            feedback_mw.py                 99/100 ( 5.3)  39/40 ( 8.9) knocked 22/60    91/100 (10.5)  pass
+stick-push             feedback_mw.py                100/100 ( 8.3)   0/0 ( 0.0) knocked 84/100    90/100 (15.2)  pass
+stick-pull             feedback_mw.py                  0/100 (  - )   0/4 ( 0.0) knocked 0/96     1/100 (24.0)  FAIL
+hammer                 feedback_mw.py                 45/100 ( 5.3)  10/19 ( 9.8) knocked 26/81    66/100 (11.7)  FAIL
+failed seeds (clean / perturbed undisturbed / noise): reach: [] / [] / 0 seeds; reach-wall: [] / [] / 0 seeds; pick-place: [] / [10] / 25 seeds; pick-place-wall: [] / [10, 11] / 37 seeds; bin-picking: [] / [26, 38, 69, 98, 100] / 44 seeds; basketball: [] / [54, 63] / 77 seeds; shelf-place: [] / [] / 30 seeds; pick-out-of-hole: [] / [11, 13, 23, 27, 33, 56, 79, 83, 84] / 62 seeds; hand-insert: [] / [3, 41] / 2 seeds; box-close: [1, 3, 5, 6, 7, 8, 9, 10, 11, 18, 19, 20, 21, 25, 26, 27, 28, 29, 31, 32, 33, 35, 36, 37, 40, 41, 43, 44, 45, 46, 47, 49, 50, 52, 53, 56, 57, 58, 59, 60, 62, 63, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 78, 79, 80, 81, 82, 84, 85, 87, 88, 89, 91, 92, 95, 97, 98, 99, 100] / [] / 49 seeds; push: [] / [10, 16] / 10 seeds; push-back: [] / [66] / 1 seeds; push-wall: [1, 15, 22, 29, 35, 39, 48, 54, 56, 90] / [10, 35, 36, 61, 95, 100] / 63 seeds; soccer: [5, 7, 9, 12, 13, 19, 20, 21, 25, 26, 30, 36, 37, 38, 40, 41, 42, 50, 53, 61, 64, 68, 69, 71, 74, 77, 78, 79, 81, 82, 83, 84, 85, 87, 88, 93, 94, 95, 97, 99, 100] / [3, 8, 9, 10, 13, 19, 25, 27, 29, 34, 39, 40, 53, 61, 63, 69, 74, 77, 82, 83, 84, 89, 96, 100] / 73 seeds; sweep: [] / [] / 14 seeds; sweep-into: [] / [] / 5 seeds; plate-slide: [] / [1, 69] / 32 seeds; plate-slide-back: [] / [5, 9, 11, 13, 16, 25, 37, 40, 41, 47, 53, 57, 60, 65, 72, 75, 79, 81, 85, 94] / 43 seeds; plate-slide-side: [] / [60] / 10 seeds; plate-slide-back-side: [] / [1, 3, 5, 7, 15, 16, 19, 30, 41, 47, 53, 54, 55, 61, 63, 66, 73, 77, 79] / 5 seeds; coffee-push: [] / [9, 71] / 11 seeds; coffee-pull: [11, 12, 14, 19, 25, 30, 37, 41, 63, 64, 69, 75, 94] / [9, 10, 11, 18, 21, 27, 31, 37, 40, 41, 44, 46, 53, 63, 71, 73, 75, 78, 84, 90, 92, 98, 100] / 46 seeds; button-press-topdown: [] / [] / 4 seeds; button-press-topdown-wall: [] / [] / 5 seeds; button-press: [] / [87] / 20 seeds; button-press-wall: [] / [] / 31 seeds; coffee-button: [] / [] / 8 seeds; handle-press: [] / [] / 7 seeds; handle-press-side: [] / [38] / 7 seeds; drawer-open: [] / [] / 1 seeds; drawer-close: [] / [] / 4 seeds; window-open: [] / [] / 0 seeds; window-close: [] / [] / 20 seeds; handle-pull-side: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100] / [2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 24, 25, 27, 28, 29, 31, 32, 33, 35, 36, 37, 38, 39, 42, 44, 45, 47, 49, 53, 54, 57, 60, 61, 63, 66, 67, 69, 73, 74, 75, 76, 77, 78, 82, 84, 86, 88, 90, 91, 94, 95, 97, 98, 100] / 98 seeds; door-open: [] / [] / 2 seeds; door-close: [] / [] / 1 seeds; door-lock: [] / [] / 2 seeds; door-unlock: [] / [] / 12 seeds; faucet-open: [] / [] / 41 seeds; faucet-close: [] / [] / 1 seeds; dial-turn: [] / [] / 1 seeds; lever-pull: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100] / [1, 3, 4, 6, 7, 8, 9, 10, 11, 14, 15, 16, 18, 20, 22, 23, 24, 25, 26, 28, 29, 30, 31, 32, 34, 36, 37, 38, 39, 40, 44, 45, 49, 51, 52, 53, 55, 58, 60, 61, 62, 63, 64, 69, 71, 72, 73, 75, 77, 78, 79, 80, 81, 84, 86, 87, 90, 94, 98, 99, 100] / 99 seeds; peg-insert-side: [] / [] / 19 seeds; peg-unplug-side: [] / [18, 43, 93] / 12 seeds; assembly: [] / [13, 19, 54] / 20 seeds; disassemble: [87] / [87] / 9 seeds; stick-push: [] / [] / 10 seeds; stick-pull: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100] / [71, 73, 79, 92] / 99 seeds; hammer: [3, 4, 8, 11, 12, 13, 15, 18, 20, 23, 24, 25, 26, 27, 28, 29, 30, 35, 38, 39, 41, 42, 44, 47, 48, 50, 51, 56, 58, 59, 61, 63, 64, 65, 68, 70, 75, 77, 78, 79, 81, 82, 83, 84, 85, 86, 87, 90, 92, 93, 94, 95, 97, 98, 100] / [13, 45, 61, 70, 81, 82, 83, 84, 90] / 34 seeds

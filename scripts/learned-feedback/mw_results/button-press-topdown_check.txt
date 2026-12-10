@@ -1,0 +1,3 @@
+noise 0   : program : success 70/70  mean steps(success) 11.2  failed seeds: []
+noise 0.02: program : success 70/70  mean steps(success) 12.6  failed seeds: []
+levels    : llf-metaworld-button-press-topdown-v2: 263 steps, noisy follower success 19/20, problems: none

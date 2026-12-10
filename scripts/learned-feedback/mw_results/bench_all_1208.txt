@@ -1,0 +1,36 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+
+
+
+task                   program                                clean  perturbed (undisturbed; knocked)            noise  gate
+reach                  feedback_mw.py                  70/70 ( 2.3)  49/49 ( 6.1) knocked 21/21     70/70 ( 2.3)  pass
+reach-wall             feedback_mw.py                  70/70 ( 2.9)  40/40 ( 8.2) knocked 30/30     70/70 ( 3.1)  pass
+pick-place             feedback_mw.py                  70/70 ( 4.5)  30/30 ( 9.3) knocked 33/40     50/70 ( 9.7)  pass
+hand-insert            feedback_mw.py                  70/70 ( 5.9)  27/28 (11.5) knocked 37/42     67/70 (11.3)  pass
+basketball             feedback_mw.py                  70/70 ( 8.5)  15/17 (12.9) knocked 17/53     21/70 (13.1)  FAIL
+push                   feedback_mw.py                  70/70 ( 5.0)  29/30 (10.0) knocked 34/40     60/70 (11.1)  pass
+push-back              feedback_mw.py                  70/70 ( 6.7)  36/37 ( 9.9) knocked 9/33     69/70 (10.8)  pass
+button-press-topdown   feedback_mw.py                  70/70 (11.1)  54/54 ( 9.6) knocked 16/16     67/70 (13.0)  pass
+button-press           feedback_mw.py                  70/70 ( 5.5)  64/64 ( 8.6) knocked 6/6     53/70 (11.5)  pass
+drawer-open            feedback_mw.py                  70/70 (13.0)  67/67 (16.7) knocked 3/3     68/70 (14.6)  pass
+drawer-close           feedback_mw.py                  70/70 ( 3.7)  39/39 ( 6.2) knocked 31/31     70/70 ( 5.0)  pass
+door-open              feedback_mw.py                  70/70 ( 7.2)   0/0 ( 0.0) knocked 56/70     68/70 ( 9.9)  pass
+door-close             feedback_mw.py                  70/70 ( 4.5)   0/0 ( 0.0) knocked 70/70     69/70 ( 4.9)  pass
+peg-insert-side        feedback_mw.py                  70/70 ( 6.5)  21/21 (11.2) knocked 41/49     60/70 (16.2)  pass
+assembly               feedback_mw.py                  70/70 ( 7.0)  13/14 (12.0) knocked 33/56     56/70 (13.5)  FAIL
+disassemble            feedback_mw.py                  69/70 ( 5.2)  26/27 ( 8.9) knocked 20/43     63/70 (11.4)  pass
+stick-push             feedback_mw.py                  70/70 ( 8.3)   0/0 ( 0.0) knocked 60/70     64/70 (15.0)  pass
+stick-pull             feedback_mw.py                   0/70 (  - )   0/4 ( 0.0) knocked 0/66      0/70 (  - )  FAIL
+failed seeds (clean / perturbed undisturbed / noise): reach: [] / [] / 0 seeds; reach-wall: [] / [] / 0 seeds; pick-place: [] / [] / 20 seeds; hand-insert: [] / [41] / 3 seeds; basketball: [] / [54, 63] / 49 seeds; push: [] / [69] / 10 seeds; push-back: [] / [66] / 1 seeds; button-press-topdown: [] / [] / 3 seeds; button-press: [] / [] / 17 seeds; drawer-open: [] / [] / 2 seeds; drawer-close: [] / [] / 0 seeds; door-open: [] / [] / 2 seeds; door-close: [] / [] / 1 seeds; peg-insert-side: [] / [] / 10 seeds; assembly: [] / [54] / 14 seeds; disassemble: [87] / [87] / 7 seeds; stick-push: [] / [] / 6 seeds; stick-pull: [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100] / [71, 73, 79, 92] / 70 seeds

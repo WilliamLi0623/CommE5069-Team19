@@ -1,0 +1,10 @@
+12-07 10:30 explore done
+12-07 10:30 check after explore: RuntimeError: Knowledge file lacks ['strength.best_cmd']; collect more play and re-run analyze_mw.py.
+12-07 10:36 round 1 done
+12-07 10:42 round 2 done
+12-07 10:42 final check noise 0: RuntimeError: Knowledge file lacks ['strength.best_cmd']; collect more play and re-run analyze_mw.py.
+12-07 10:42 final check noise 0.02: RuntimeError: Knowledge file lacks ['strength.best_cmd']; collect more play and re-run analyze_mw.py.
+12-07 10:42 DONE
+12-07 12:52 pose probes done (post)
+12-07 12:58 round 1 redone (post)
+12-07 13:02 round 2 redone (post)

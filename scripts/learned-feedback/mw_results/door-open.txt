@@ -1,0 +1,9 @@
+12-06 01:39 explore done
+12-06 01:42 check after explore: program : success 0/70  mean steps(success) nan  failed seeds: [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
+12-06 01:49 round 1 done
+12-06 01:56 round 2 done
+12-06 01:58 final check noise 0: program : success 0/70  mean steps(success) nan  failed seeds: [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
+12-06 02:00 final check noise 0.02: program : success 0/70  mean steps(success) nan  failed seeds: [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
+12-06 02:00 DONE
+12-07 11:51 pose probes done (post)
+12-07 12:45 strength probes done (all contact families)

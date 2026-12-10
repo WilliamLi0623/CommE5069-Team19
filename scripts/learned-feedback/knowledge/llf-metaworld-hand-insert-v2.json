@@ -699,6 +699,10 @@
   "obj_to_target_equals_obs_distance": 1.0,
   "near_object_max_hand_dist": 0.066
  },
+ "success_held": {
+  "n": 519,
+  "rate": 0.37
+ },
  "env": "llf-metaworld-hand-insert-v2",
  "n_episodes": 1200,
  "n_transitions": 28722

@@ -1,0 +1,15 @@
+llf-metaworld-shelf-place-v2: 1500 episodes, 42793 transitions
+- target: obj is measured; from obj_to_target over 1463 episodes; x = goal +0.000 (spread 0.001), y = const +0.848 (spread 0.026), z = const +0.300 (spread 0.001)
+- success: distance < 0.0703 (n_success=137, obj_to_target)
+- controller: targets are absolute; a target up to 0.03 away is reached in one step >=50% of the time; the hand moves at most ~0.253 per step (n=19179)
+- floor: the open hand cannot go below z~0.052 (n=267); a CLOSED hand pressing on the object point stops 0.059 above it (n=718)
+- gripper: reading ~1.00 open, ~0.30 closed. From closed, action -1 -> 1.00, -0.5 -> 1.00, +0 -> 1.00, +0.5 -> 0.30, +1 -> 0.30. Best open value -1, close value +0.5.
+- held: the object follows a pull/lift move most reliably at closed, hand-object dz 0.02-0.03, dxy<0.010 (85%, n=336); closed, hand-object dz 0.03-0.04, dxy<0.010 (77%, n=393); closed, hand-object dz 0.02-0.03, dxy<0.020 (75%, n=507)
+- grasp: closing near the object point holds it 76% of the time if the gripper was open before (n=800) vs 8% if already closed (n=585). Close only once the hand is < 0.05 above the object point. Best target z: object z 0.03; hand within 0.024 in xy. Gripper reading after a hold [0.3, 0.3, 0.3] vs after a miss [0.3, 0.3, 0.3].
+- carry: a held object keeps following 72% of moves with the gripper closing (n=2189) vs 0% otherwise (n=267). Best carry target z ~0.18.
+- floor: the lowest hand height in play away from the target is z~0.046 (1st percentile, n=24205)
+- walls: none (jammed guided episodes by direction {'-x': 2, '+x': 1, '-y': 2, '+y': 3} of 400)
+- approach: progress of moves toward the target by the side the object came from (rate, rate from other sides, n, n other): {'-y': (0.577, 0.319, 52, 94)} -> no required side
+- release: object within 0.04 of the target in x, y: opening beat keeping closed at heights none above the target ([lo, hi, rate open, rate closed, n open, n closed]: []); by height {'0.07': {'n_open': 0, 'rate_open': None, 'n_closed': 1, 'rate_closed': 1.0}, '0.08': {'n_open': 0, 'rate_open': None, 'n_closed': 1, 'rate_closed': 1.0}, '0.09': {'n_open': 0, 'rate_open': None, 'n_closed': 1, 'rate_closed': 0.0}}
+- place: no rim found (n=2, by bin {'0': {'n': 1, 'rate': 1.0}, '4': {'n': 1, 'rate': 1.0}}): no x, y alignment rule
+- gripper: no reading in this task; response learned from llf-metaworld-pick-place-v2 play

@@ -141,7 +141,7 @@ class Record:
     stage: str = ""
 
 
-_NUM = re.compile(r"-?\d+(?:\.\d+)?(?:e[-+]?\d+)?")
+_NUM = re.compile(r"-?\d+(?:\.\d*)?(?:[eE][-+]?\d+)?")
 
 
 def _vec(x):

@@ -1,0 +1,11 @@
+12-07 10:47 explore done
+12-07 10:47 check after explore: RuntimeError: Knowledge file lacks ['contact.along', 'contact.vperp', 'contact.closed_rate', 'contact.gain_ratio', 'contact.rel_median', 'contact.obj_step', 'contact.by_offset', 'strength.best_cmd']; collect more play and re-run analyze_mw.py.
+12-07 10:50 round 1 done
+12-07 10:52 round 2 done
+12-07 10:52 final check noise 0: program : success 70/70  mean steps(success) 3.2  failed seeds: []
+12-07 10:53 final check noise 0.02: program : success 70/70  mean steps(success) 4.7  failed seeds: []
+12-07 10:53 DONE
+12-07 11:53 pose probes done (post)
+12-07 12:35 strength probes done (all contact families)
+12-07 12:37 round 1 (program-guided) done
+12-07 12:38 round 2 (program-guided) done

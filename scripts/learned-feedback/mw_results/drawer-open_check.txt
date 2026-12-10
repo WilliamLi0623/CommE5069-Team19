@@ -1,0 +1,3 @@
+noise 0   : program : success 70/70  mean steps(success) 11.0  failed seeds: []
+noise 0.02: program : success 65/70  mean steps(success) 15.9  failed seeds: [31, 40, 54, 75, 91]
+levels    : llf-metaworld-drawer-open-v2: 333 steps, noisy follower success 20/20, problems: none

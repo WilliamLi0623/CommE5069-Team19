@@ -452,7 +452,7 @@ for env_name in ENV_NAMES:
     task_dir = RUNS_ROOT / env_name
     task_dir.mkdir(parents=True, exist_ok=True)
 
-    env = gym.make(env_name, visual=True)
+    env = __import__("mw_env").make(env_name, visual=True, text=False)   # fixed layout pool 0 (mw_env.py), same as the bench
     env = gym.envs.env_wrappers.TextWrapper(env)
 
     try:

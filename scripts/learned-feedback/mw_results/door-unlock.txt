@@ -1,0 +1,9 @@
+12-08 00:08 explore done
+12-08 00:15 pose probes done
+12-08 00:19 strength probes done
+12-08 00:20 check after explore: program : success 55/70  mean steps(success) 8.0  failed seeds: [34, 36, 40, 44, 54, 55, 60, 65, 71, 77, 88, 89, 91, 92, 99]
+12-08 00:22 round 1 done
+12-08 00:25 round 2 done
+12-08 00:25 final check noise 0: program : success 48/70  mean steps(success) 5.7  failed seeds: [34, 36, 38, 40, 42, 44, 47, 53, 54, 55, 56, 60, 65, 71, 74]
+12-08 00:26 final check noise 0.02: program : success 56/70  mean steps(success) 10.9  failed seeds: [34, 37, 44, 55, 60, 65, 77, 84, 87, 88, 91, 92, 96, 99]
+12-08 00:26 DONE

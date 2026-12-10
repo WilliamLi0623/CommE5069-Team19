@@ -1,0 +1,13 @@
+llf-metaworld-reach-wall-v2: 800 episodes, 8053 transitions
+- target: hand is measured; from obj_to_target over 444 episodes; x = goal +0.000 (spread 0.002), y = goal -0.002 (spread 0.002), z = goal +0.045 (spread 0.002)
+- success: distance < 0.05 (n_success=716, obj_to_target)
+- sweep: an open hand passing sideways over the object at rest moved it by height above it {} -> pass over it at least None above
+- controller: targets are absolute; a target up to None away is reached in one step >=50% of the time; the hand moves at most ~0.202 per step (n=4355)
+- floor: the open hand cannot go below z~0.158 (n=27); a CLOSED hand pressing on the object point stops None above it (n=1)
+- gripper: reading ~1.00 open, ~0.30 closed. From closed, action -1 -> 1.00, -0.5 -> 1.00, +0 -> 1.00, +0.5 -> 0.30, +1 -> 0.30. Best open value -1, close value +0.5.
+- held: the object follows a pull/lift move most reliably at 
+- grasp: closing near the object point holds it 0% of the time if the gripper was open before (n=0) vs 0% if already closed (n=0). Close only once the hand is < None above the object point. Best target z: object z None; hand within None in xy. Gripper reading after a hold None vs after a miss None.
+- carry: a held object keeps following 0% of moves with the gripper closing (n=0) vs 0% otherwise (n=0). Best carry target z ~None.
+- floor: the lowest hand height in play away from the target is z~0.049 (1st percentile, n=922)
+- walls: guided moves toward +y jammed at y~0.787 (up to 0.002 deeper) in 28 episodes, [-0.021, 0.054] across; stuck hands up to z 0.16 (n=214); hand seen past it 1435 times (jammed guided episodes by direction {'+x': 2, '+y': 28} of 400; carrying moves [n, blocked share] by direction {})
+- gripper: no reading in this task; response learned from llf-metaworld-pick-place-v2 play

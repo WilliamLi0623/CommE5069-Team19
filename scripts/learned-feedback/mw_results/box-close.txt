@@ -1,0 +1,8 @@
+12-08 00:09 explore done
+12-08 00:13 approach probes done
+12-08 00:14 check after explore: program : success 12/70  mean steps(success) 7.7  failed seeds: [31, 32, 34, 35, 37, 38, 39, 41, 42, 43, 44, 45, 46, 48, 49]
+12-08 00:18 round 1 done
+12-08 00:22 round 2 done
+12-08 00:23 final check noise 0: program : success 21/70  mean steps(success) 7.4  failed seeds: [31, 32, 33, 37, 38, 39, 41, 42, 43, 44, 45, 46, 48, 49, 50]
+12-08 00:24 final check noise 0.02: program : success 24/70  mean steps(success) 13.8  failed seeds: [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 44, 45, 46, 47]
+12-08 00:24 DONE

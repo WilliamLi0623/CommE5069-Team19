@@ -1,7 +1,8 @@
 # Learned-dynamics feedback programs (waitingweng)
 
-Feedback programs for LLF-Bench Meta-World tasks (hand-insert, assembly, pick-place) whose knowledge of the env is
-learned from scripted play only. A program never reads the scripted expert, `observation['feedback']`,
+Feedback programs for LLF-Bench Meta-World tasks whose knowledge of the env is learned from scripted play only:
+one generic program for all 50 tasks (`feedback_mw.py`), and the earlier task-specific programs (hand-insert,
+assembly, pick-place). A program never reads the scripted expert, `observation['feedback']`,
 `observation['instruction']` or constants from the env source. Results: [results/learned-feedback](../../results/learned-feedback/README.md).
 `PROJECT_STATUS.md` in this folder is the detailed log (tables, change log); file names there refer to this folder.
 
@@ -13,7 +14,25 @@ learned from scripted play only. A program never reads the scripted expert, `obs
 - Gemini: set `GEMINI_API_KEY` in the environment. Open models: Ollama at `localhost:11434`.
 - Run every command from this folder: scripts find `knowledge/` and each other relative to it.
 
-## Pipeline
+## Generic program (all 50 Meta-World tasks)
+
+`feedback_mw.py` is the entry point; its code is in `mw_feedback/` (knowledge, state, target, hold, contact, route,
+plan, text). One plan per task family (reach, grasp, insert, push, press, linear, rotate, tool), with the values
+for each task learned from play into `knowledge_mw/<env>.json`.
+
+```bash
+bash mw_build.sh <task>                 # play (mw_play.py, seeds >= 1000) -> analyze_mw.py -> knowledge_mw/
+python bench_programs.py <task> ...     # no LLM: clean / perturbed / noise on seeds 1-100
+BENCH_SEEDS=101-130 python bench_programs.py <task> ...   # the same on evaluation seeds (check only)
+python check_frozen.py                  # has the feedback text changed since a task's LLM runs started?
+```
+
+Bench without an LLM (gate: clean >= 99%, perturbed >= 90% of undisturbed episodes): **40/50 tasks pass** on
+seeds 1-100 (`mw_results/bench_all_startpose_sticky.txt`), 38/50 on seeds 101-130
+(`mw_results/bench_all_seeds101-130.txt`). The failures and their causes are in `PROJECT_STATUS.md`.
+`mw_env.py` patches a bug in Meta-World's handle-pull expert that crashed every step of that task.
+
+## Pipeline (task-specific programs)
 
 ```bash
 # 1. play without expert or env feedback (seeds >= 1000; evaluation uses 1-100)
@@ -31,7 +50,7 @@ python optimize_meta.py --env_names pick-place --n_runs 30 --no_display --backen
     --runs_root runs_pick-place_v1_facts_gemini-3.5-flash-lite
 ```
 
-`play_data/` and `runs_*` are not in git (raw logs). Each run folder holds `meta.json` (model, level, program
+`play_data/`, `play_mw/` and `runs_*` are not in git (raw logs). Each run folder holds `meta.json` (model, level, program
 hash) and `steps.jsonl` per seed.
 
 ## Feedback levels (same rule in every program)
@@ -43,12 +62,12 @@ hash) and `steps.jsonl` per seed.
 
 Each level is exactly the level below plus that one line.
 
-## Current programs
+## Task-specific programs (earlier)
 
 | Task | Program | Knowledge from |
 |---|---|---|
-| hand-insert | `feedback_hand_insert_v4.py` | 1,200 play episodes |
-| assembly | `feedback_assembly_v2.py` | 1,800 play episodes |
+| hand-insert | `feedback_hand_insert_v4.py`, `_v5.py` | 1,200 play episodes |
+| assembly | `feedback_assembly_v2.py`, `_v3.py` | 1,800 play episodes |
 | pick-place | `feedback_pick_place_v1.py` | 1,800 play episodes |
 
 `feedback_hand_insert_v3.py` and `feedback_assembly_v1.py` are the earlier versions; their levels are not strict

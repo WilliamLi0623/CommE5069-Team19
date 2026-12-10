@@ -1,0 +1,17 @@
+disassemble probed
+pick-place probed
+peg-insert-side probed
+hand-insert probed
+assembly probed
+pick-place: -> no required side
+hand-insert: -> must come from +z (49% vs 19%); one step before success 0.086 out along it and 0.021 across, 3 steps before 0.09 out
+assembly: -> must come from +z (80% vs 28%); one step before success 0.093 out along it and 0.019 across, 3 steps before 0.128 out
+peg-insert-side: -> must come from +x (71% vs 25%); one step before success 0.06 out along it and 0.027 across, 3 steps before 0.222 out
+disassemble: -> no required side
+task                   program                                clean  perturbed (undisturbed; knocked)            noise  gate
+pick-place             feedback_mw.py                  70/70 ( 4.5)  30/30 ( 9.3) knocked 33/40     50/70 ( 9.9)  pass
+hand-insert            feedback_mw.py                  70/70 ( 5.9)  27/28 (11.5) knocked 37/42     67/70 (11.3)  pass
+assembly               feedback_mw.py                  70/70 ( 7.0)  13/14 (12.0) knocked 33/56     56/70 (13.5)  FAIL
+peg-insert-side        feedback_mw.py                  70/70 ( 6.5)  21/21 (11.2) knocked 41/49     60/70 (16.2)  pass
+disassemble            feedback_mw.py                  69/70 ( 5.2)  26/27 ( 8.9) knocked 20/43     63/70 (11.4)  pass
+failed seeds (clean / perturbed undisturbed / noise): pick-place: [] / [] / 20 seeds; hand-insert: [] / [41] / 3 seeds; assembly: [] / [54] / 14 seeds; peg-insert-side: [] / [] / 10 seeds; disassemble: [87] / [87] / 7 seeds

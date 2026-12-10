@@ -1,0 +1,14 @@
+llf-metaworld-bin-picking-v2: 1100 episodes, 32331 transitions
+- target: obj is measured; from obj_to_target over 984 episodes; x = hand_start +0.114 (spread 0.000), y = hand_start +0.100 (spread 0.000), z = hand_start -0.194 (spread 0.000)
+- success: distance < 0.0498 (n_success=46, obj_to_target)
+- controller: targets are absolute; a target up to 0.06 away is reached in one step >=50% of the time; the hand moves at most ~0.289 per step (n=10697)
+- floor: the open hand cannot go below z~0.093 (n=129); a CLOSED hand pressing on the object point stops 0.047 above it (n=697)
+- gripper: reading ~1.00 open, ~0.30 closed. From closed, action -1 -> 1.00, -0.5 -> 0.94, +0 -> 0.39, +0.5 -> 0.30, +1 -> 0.30. Best open value -1, close value +1.
+- held: the object follows a pull/lift move most reliably at closed, hand-object dz 0.02-0.03, dxy<0.010 (84%, n=19); closed, hand-object dz 0.04-0.05, dxy<0.010 (60%, n=174); closed, hand-object dz 0.02-0.03, dxy<0.020 (60%, n=15)
+- grasp: closing near the object point holds it 46% of the time if the gripper was open before (n=625) vs 20% if already closed (n=539). Close only once the hand is < 0.05 above the object point. Best target z: object z 0.01; hand within 0.022 in xy. Gripper reading after a hold [0.427, 0.461, 0.51] vs after a miss [0.296, 0.438, 0.698].
+- carry: a held object keeps following 42% of moves with the gripper closing (n=1244) vs 10% otherwise (n=97). Best carry target z ~0.18.
+- floor: the lowest hand height in play away from the target is z~0.064 (1st percentile, n=17999)
+- walls: none (jammed guided episodes by direction {} of 400)
+- approach: progress of moves toward the target by the side the object came from (rate, rate from other sides, n, n other): {'+z': (0.72, 0.343, 25, 67)} -> no required side
+- release: object within 0.04 of the target in x, y: opening beat keeping closed at heights none above the target ([lo, hi, rate open, rate closed, n open, n closed]: []); by height {'0.03': {'n_open': 1, 'rate_open': 0.0, 'n_closed': 1, 'rate_closed': 1.0}, '0.04': {'n_open': 1, 'rate_open': 1.0, 'n_closed': 7, 'rate_closed': 0.429}, '0.05': {'n_open': 0, 'rate_open': None, 'n_closed': 8, 'rate_closed': 0.375}, '0.06': {'n_open': 0, 'rate_open': None, 'n_closed': 12, 'rate_closed': 0.25}, '0.07': {'n_open': 0, 'rate_open': None, 'n_closed': 9, 'rate_closed': 0.333}, '0.08': {'n_open': 0, 'rate_open': None, 'n_closed': 5, 'rate_closed': 0.6}, '0.09': {'n_open': 1, 'rate_open': 0.0, 'n_closed': 4, 'rate_closed': 0.25}}
+- place: target below the object: a downward move on it got it down 63% of the time within 0.06 of the target in x, y vs 18% farther (n=95); by bin {'0': {'n': 1, 'rate': 1.0}, '1': {'n': 11, 'rate': 1.0}, '2': {'n': 5, 'rate': 1.0}, '3': {'n': 4, 'rate': 0.75}, '4': {'n': 30, 'rate': 0.4}, '5': {'n': 44, 'rate': 0.182}}

@@ -1,0 +1,10 @@
+12-07 23:51 explore done
+12-07 23:56 grasp exploration done
+12-08 00:02 pose probes done
+12-08 00:08 strength probes done
+12-08 00:08 check after explore: program : success 70/70  mean steps(success) 4.1  failed seeds: []
+12-08 00:13 round 1 done
+12-08 00:18 round 2 done
+12-08 00:18 final check noise 0: program : success 70/70  mean steps(success) 4.1  failed seeds: []
+12-08 00:19 final check noise 0.02: program : success 60/70  mean steps(success) 12.0  failed seeds: [43, 48, 52, 55, 57, 65, 73, 83, 88, 99]
+12-08 00:19 DONE

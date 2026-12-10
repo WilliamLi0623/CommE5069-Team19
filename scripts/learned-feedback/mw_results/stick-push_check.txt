@@ -1,0 +1,3 @@
+noise 0   : program : success 70/70  mean steps(success) 8.2  failed seeds: []
+noise 0.02: program : success 64/70  mean steps(success) 12.2  failed seeds: [55, 58, 70, 84, 90, 91]
+levels    : llf-metaworld-stick-push-v2: 275 steps, noisy follower success 18/20, problems: none

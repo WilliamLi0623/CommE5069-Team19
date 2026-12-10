@@ -1,0 +1,9 @@
+12-07 21:22 explore done
+12-07 21:24 pose probes done
+12-07 21:24 strength probes done
+12-07 21:24 check after explore: RuntimeError: Knowledge file lacks ['contact.along', 'contact.vperp', 'contact.closed_rate', 'contact.gain_ratio', 'contact.rel_median', 'contact.obj_step', 'contact.by_offset', 'strength.best_cmd']; collect more play and re-run analyze_mw.py.
+12-07 21:25 round 1 done
+12-07 21:26 round 2 done
+12-07 21:26 final check noise 0: RuntimeError: Knowledge file lacks ['strength.best_cmd']; collect more play and re-run analyze_mw.py.
+12-07 21:26 final check noise 0.02: RuntimeError: Knowledge file lacks ['strength.best_cmd']; collect more play and re-run analyze_mw.py.
+12-07 21:26 DONE

@@ -1,0 +1,433 @@
+{
+ "env": "llf-metaworld-reach-v2",
+ "family": "reach",
+ "n_episodes": 800,
+ "n_transitions": 6047,
+ "has_gripper_reading": false,
+ "target": {
+  "candidates": {
+   "obj": {
+    "n_episodes": 20,
+    "median_rms": 0.139
+   },
+   "hand": {
+    "n_episodes": 348,
+    "median_rms": 0.0015
+   }
+  },
+  "point": "hand",
+  "source": "obj_to_target",
+  "n_episodes": 348,
+  "axes": {
+   "x": {
+    "anchor": "goal",
+    "offset": 0.0003,
+    "spread": 0.0006
+   },
+   "y": {
+    "anchor": "goal",
+    "offset": -0.0023,
+    "spread": 0.0009
+   },
+   "z": {
+    "anchor": "goal",
+    "offset": 0.0448,
+    "spread": 0.0007
+   }
+  },
+  "pooled_fit": {
+   "err90": 0.003,
+   "point": "hand",
+   "err90_per_episode": 0.0029
+  },
+  "scale_fit": {
+   "weights": [
+    1.003,
+    1.008,
+    1.001
+   ],
+   "err90_weighted": 0.0029,
+   "err90_isotropic": 0.0029
+  },
+  "fixed_axes": []
+ },
+ "success": {
+  "radius": 0.05,
+  "n_success": 771,
+  "success_rate_inside": 1.0,
+  "distance_source": "obj_to_target"
+ },
+ "controller": {
+  "n": 3627,
+  "dist_edges": [
+   0.0,
+   0.03,
+   0.06,
+   0.09,
+   0.12,
+   0.15,
+   0.2,
+   0.3,
+   1.0
+  ],
+  "reach_by_dist": {
+   "0": {
+    "n": 18,
+    "rate": 0.222
+   },
+   "1": {
+    "n": 124,
+    "rate": 0.048
+   },
+   "2": {
+    "n": 266,
+    "rate": 0.0
+   },
+   "3": {
+    "n": 371,
+    "rate": 0.0
+   },
+   "4": {
+    "n": 433,
+    "rate": 0.0
+   },
+   "5": {
+    "n": 562,
+    "rate": 0.0
+   },
+   "6": {
+    "n": 1019,
+    "rate": 0.0
+   },
+   "7": {
+    "n": 834,
+    "rate": 0.0
+   }
+  },
+  "max_step": null,
+  "max_move_per_step": 0.203
+ },
+ "floor": {
+  "n": 27,
+  "hand_min_z": 0.047,
+  "closed_on_wrench_dz": null,
+  "n_closed_on_wrench": 0,
+  "stopped_median": 0.146,
+  "source": "1st percentile of hand z in play more than 0.20 from the target in x, y"
+ },
+ "gripper": {
+  "table": {
+   "-1.0": {
+    "from_closed": {
+     "n": 2337,
+     "median_after": 1.0,
+     "p_open_after": 1.0
+    },
+    "from_open": {
+     "n": 8498,
+     "median_after": 1.0,
+     "p_open_after": 1.0
+    }
+   },
+   "-0.5": {
+    "from_closed": {
+     "n": 1276,
+     "median_after": 0.943,
+     "p_open_after": 0.789
+    },
+    "from_open": {
+     "n": 3976,
+     "median_after": 1.0,
+     "p_open_after": 0.998
+    }
+   },
+   "0.0": {
+    "from_closed": {
+     "n": 2235,
+     "median_after": 0.37,
+     "p_open_after": 0.0
+    },
+    "from_open": {
+     "n": 3060,
+     "median_after": 0.997,
+     "p_open_after": 0.993
+    }
+   },
+   "0.5": {
+    "from_closed": {
+     "n": 3808,
+     "median_after": 0.298,
+     "p_open_after": 0.0
+    },
+    "from_open": {
+     "n": 1653,
+     "median_after": 0.39,
+     "p_open_after": 0.0
+    }
+   },
+   "1.0": {
+    "from_closed": {
+     "n": 5280,
+     "median_after": 0.297,
+     "p_open_after": 0.0
+    },
+    "from_open": {
+     "n": 3278,
+     "median_after": 0.289,
+     "p_open_after": 0.0
+    }
+   }
+  },
+  "open_value": -1.0,
+  "close_value": 1.0,
+  "open_level": 1.0,
+  "closed_level": 0.297,
+  "closed_below": 0.648,
+  "learned_from": "llf-metaworld-pick-place-v2"
+ },
+ "held_model": {
+  "dz_edges": [
+   -0.03,
+   0.0,
+   0.02,
+   0.03,
+   0.04,
+   0.05,
+   0.06,
+   0.08,
+   0.12
+  ],
+  "dxy_edges": [
+   0.0,
+   0.01,
+   0.02,
+   0.03,
+   0.045,
+   0.07
+  ],
+  "n": 4091,
+  "table": {
+   "0,7,4": {
+    "n": 20,
+    "rate": 0.0
+   },
+   "1,7,3": {
+    "n": 6,
+    "rate": 0.0
+   },
+   "1,6,2": {
+    "n": 1,
+    "rate": 0.0
+   },
+   "0,7,2": {
+    "n": 4,
+    "rate": 0.0
+   },
+   "1,4,3": {
+    "n": 2,
+    "rate": 0.0
+   },
+   "1,7,4": {
+    "n": 10,
+    "rate": 0.0
+   },
+   "0,2,3": {
+    "n": 2,
+    "rate": 0.0
+   },
+   "1,6,4": {
+    "n": 4,
+    "rate": 0.0
+   },
+   "0,3,4": {
+    "n": 1,
+    "rate": 0.0
+   },
+   "0,5,4": {
+    "n": 2,
+    "rate": 0.0
+   },
+   "0,2,4": {
+    "n": 5,
+    "rate": 0.0
+   },
+   "0,6,4": {
+    "n": 5,
+    "rate": 0.0
+   },
+   "0,6,3": {
+    "n": 2,
+    "rate": 0.0
+   },
+   "1,2,3": {
+    "n": 2,
+    "rate": 0.0
+   },
+   "1,7,2": {
+    "n": 3,
+    "rate": 0.0
+   },
+   "0,7,1": {
+    "n": 3,
+    "rate": 0.0
+   },
+   "0,7,3": {
+    "n": 4,
+    "rate": 0.0
+   },
+   "1,6,1": {
+    "n": 1,
+    "rate": 0.0
+   },
+   "1,3,4": {
+    "n": 2,
+    "rate": 0.0
+   },
+   "0,6,2": {
+    "n": 3,
+    "rate": 0.0
+   },
+   "0,5,2": {
+    "n": 1,
+    "rate": 0.0
+   },
+   "1,3,3": {
+    "n": 2,
+    "rate": 0.5
+   },
+   "1,5,3": {
+    "n": 1,
+    "rate": 0.0
+   },
+   "0,3,3": {
+    "n": 1,
+    "rate": 0.0
+   },
+   "1,3,2": {
+    "n": 1,
+    "rate": 0.0
+   },
+   "0,4,3": {
+    "n": 1,
+    "rate": 0.0
+   },
+   "1,7,1": {
+    "n": 1,
+    "rate": 0.0
+   },
+   "1,4,2": {
+    "n": 1,
+    "rate": 0.0
+   },
+   "1,2,4": {
+    "n": 1,
+    "rate": 0.0
+   },
+   "1,6,3": {
+    "n": 1,
+    "rate": 0.0
+   }
+  },
+  "held_dz": null,
+  "reading_when_held": [
+   0.3,
+   0.3,
+   0.3
+  ]
+ },
+ "grasp": {
+  "target_dz_edges": [
+   -0.1,
+   -0.02,
+   0.0,
+   0.02,
+   0.04,
+   0.06,
+   0.1,
+   0.2
+  ],
+  "n": 0,
+  "table": {},
+  "rate_if_open_before": 0.0,
+  "n_open_before": 0,
+  "rate_if_closed_before": 0.0,
+  "n_closed_before": 0,
+  "best_target_dz": null,
+  "start_dz_edges": [
+   -0.02,
+   0.02,
+   0.03,
+   0.04,
+   0.05,
+   0.07,
+   0.1,
+   0.2
+  ],
+  "close_max_start_dz": null,
+  "table_by_start_dz": {},
+  "hover_dz": null,
+  "align_xy": null,
+  "reading_after_hold": null,
+  "reading_after_miss": null,
+  "sweep_dz": 0.08,
+  "sweep_by_dz": {
+   "0.06": [
+    0.2,
+    20
+   ],
+   "0.08": [
+    0.0,
+    34
+   ],
+   "0.12": [
+    0.0,
+    26
+   ],
+   "0.14": [
+    0.0,
+    23
+   ]
+  }
+ },
+ "carry": {
+  "z_edges": [
+   0.0,
+   0.06,
+   0.1,
+   0.13,
+   0.16,
+   0.2,
+   0.25,
+   0.3,
+   0.5
+  ],
+  "n": 1,
+  "best_carry_z": null,
+  "table": {
+   "1,2": {
+    "n": 1,
+    "rate": 0.0
+   }
+  },
+  "rate_closing": 0.0,
+  "n_closing": 1,
+  "rate_not_closing": 0.0,
+  "n_not_closing": 0,
+  "max_step_kept": null
+ },
+ "object": {
+  "rest_z": 0.02,
+  "n": 800
+ },
+ "success_held": {
+  "n": 771,
+  "rate": 0.0
+ },
+ "obstacles": {
+  "walls": [],
+  "jammed_episodes_by_dir": {},
+  "n_guided": 400,
+  "pinned": [],
+  "carry_moves_by_dir": {}
+ }
+}

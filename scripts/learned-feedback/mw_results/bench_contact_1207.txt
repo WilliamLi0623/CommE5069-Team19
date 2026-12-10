@@ -1,0 +1,10 @@
+task                   program                                clean  perturbed (undisturbed; knocked)            noise  gate
+push                   feedback_mw.py                  70/70 ( 6.6)  27/30 (11.1) knocked 26/40     57/70 (13.2)  FAIL
+push-back              feedback_mw.py                  67/70 ( 6.2)  26/37 (10.9) knocked 6/33     45/70 (14.5)  FAIL
+button-press-topdown   feedback_mw.py                  70/70 (11.1)  54/54 ( 9.6) knocked 16/16     67/70 (13.0)  pass
+button-press           feedback_mw.py                  70/70 ( 6.4)  64/64 ( 8.8) knocked 6/6     47/70 (14.7)  pass
+drawer-open            feedback_mw.py                  70/70 (13.0)  67/67 (16.7) knocked 3/3     68/70 (14.6)  pass
+drawer-close           feedback_mw.py                  70/70 ( 3.1)  39/39 ( 6.2) knocked 31/31     70/70 ( 4.9)  pass
+door-open              feedback_mw.py                  70/70 ( 7.2)   0/0 ( 0.0) knocked 56/70     68/70 ( 9.9)  pass
+door-close             feedback_mw.py                  70/70 ( 4.5)   0/0 ( 0.0) knocked 70/70     69/70 ( 4.9)  pass
+failed seeds (clean / perturbed undisturbed / noise): push: [] / [61, 69, 95] / 13 seeds; push-back: [33, 41, 62] / [32, 47, 62, 63, 75, 78, 86, 89, 91, 93, 100] / 25 seeds; button-press-topdown: [] / [] / 3 seeds; button-press: [] / [] / 23 seeds; drawer-open: [] / [] / 2 seeds; drawer-close: [] / [] / 0 seeds; door-open: [] / [] / 2 seeds; door-close: [] / [] / 1 seeds

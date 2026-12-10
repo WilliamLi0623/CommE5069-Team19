@@ -1,0 +1,350 @@
+=== seed 31
+--- t=0 facts
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.15 sideways from the contact point (over handle_pos, 0.04 above it) and -0.02 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Steps left: 30.
+--- t=0 direction
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.15 sideways from the contact point (over handle_pos, 0.04 above it) and -0.02 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z +0.10 from hand_pos; close the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.15 sideways from the contact point (over handle_pos, 0.04 above it) and -0.02 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z +0.10 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.60, 0.29, 1]
+Steps left: 30.
+--- t=1 facts
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.15 sideways from the contact point (over handle_pos, 0.04 above it) and +0.09 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 0.29 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Steps left: 29.
+--- t=1 direction
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.15 sideways from the contact point (over handle_pos, 0.04 above it) and +0.09 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 0.29 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x -0.09, y +0.12 from hand_pos; close the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.15 sideways from the contact point (over handle_pos, 0.04 above it) and +0.09 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 0.29 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x -0.09, y +0.12 from hand_pos; close the gripper.
+Suggested next action: [-0.08, 0.72, 0.30, 1]
+Steps left: 29.
+--- t=2 facts
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.01 sideways from the contact point (over handle_pos, 0.04 above it) and +0.09 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 0.30 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Steps left: 28.
+--- t=2 direction
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.01 sideways from the contact point (over handle_pos, 0.04 above it) and +0.09 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 0.30 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.09 from hand_pos; close the gripper.
+Steps left: 28.
+--- t=2 action
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.01 sideways from the contact point (over handle_pos, 0.04 above it) and +0.09 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 0.30 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.09 from hand_pos; close the gripper.
+Suggested next action: [-0.08, 0.72, 0.21, 1]
+Steps left: 28.
+--- t=3 facts
+Stage 2/2 - press: press handle_pos to the target point by moving the hand against it.
+handle_pos is 0.00 sideways from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10) and +0.07 from it in z; gripper reading 0.30 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Note: Progress: handle_pos got closer to the target point (0.10 -> 0.07).
+Steps left: 27.
+--- t=3 direction
+Stage 2/2 - press: press handle_pos to the target point by moving the hand against it.
+handle_pos is 0.00 sideways from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10) and +0.07 from it in z; gripper reading 0.30 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.07 from hand_pos; close the gripper.
+Note: Progress: handle_pos got closer to the target point (0.10 -> 0.07).
+Steps left: 27.
+--- t=3 action
+Stage 2/2 - press: press handle_pos to the target point by moving the hand against it.
+handle_pos is 0.00 sideways from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10) and +0.07 from it in z; gripper reading 0.30 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.07 from hand_pos; close the gripper.
+Suggested next action: [-0.08, 0.72, 0.12, 1]
+Note: Progress: handle_pos got closer to the target point (0.10 -> 0.07).
+Steps left: 27.
+--- t=4 facts
+Task complete: handle_pos is 0.014 from the target point (success needs < 0.02).
+--- t=4 direction
+Task complete: handle_pos is 0.014 from the target point (success needs < 0.02).
+--- t=4 action
+Task complete: handle_pos is 0.014 from the target point (success needs < 0.02).
+=== seed 47
+--- t=0 facts
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.08 sideways from the contact point (over handle_pos, 0.04 above it) and -0.02 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Steps left: 30.
+--- t=0 direction
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.08 sideways from the contact point (over handle_pos, 0.04 above it) and -0.02 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z +0.10 from hand_pos; close the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.08 sideways from the contact point (over handle_pos, 0.04 above it) and -0.02 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z +0.10 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.60, 0.29, 1]
+Steps left: 30.
+--- t=1 facts
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.09 sideways from the contact point (over handle_pos, 0.04 above it) and +0.09 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 0.29 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Steps left: 29.
+--- t=1 direction
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.09 sideways from the contact point (over handle_pos, 0.04 above it) and +0.09 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 0.29 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x -0.06, y +0.06 from hand_pos; close the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.09 sideways from the contact point (over handle_pos, 0.04 above it) and +0.09 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 0.29 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x -0.06, y +0.06 from hand_pos; close the gripper.
+Suggested next action: [-0.05, 0.66, 0.30, 1]
+Steps left: 29.
+--- t=2 facts
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.00 sideways from the contact point (over handle_pos, 0.04 above it) and +0.09 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 0.30 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Steps left: 28.
+--- t=2 direction
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.00 sideways from the contact point (over handle_pos, 0.04 above it) and +0.09 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 0.30 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.09 from hand_pos; close the gripper.
+Steps left: 28.
+--- t=2 action
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.00 sideways from the contact point (over handle_pos, 0.04 above it) and +0.09 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 0.30 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.09 from hand_pos; close the gripper.
+Suggested next action: [-0.05, 0.66, 0.21, 1]
+Steps left: 28.
+--- t=3 facts
+Stage 2/2 - press: press handle_pos to the target point by moving the hand against it.
+handle_pos is 0.00 sideways from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10) and +0.08 from it in z; gripper reading 0.30 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Note: Progress: handle_pos got closer to the target point (0.10 -> 0.08).
+Steps left: 27.
+--- t=3 direction
+Stage 2/2 - press: press handle_pos to the target point by moving the hand against it.
+handle_pos is 0.00 sideways from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10) and +0.08 from it in z; gripper reading 0.30 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.07 from hand_pos; close the gripper.
+Note: Progress: handle_pos got closer to the target point (0.10 -> 0.08).
+Steps left: 27.
+--- t=3 action
+Stage 2/2 - press: press handle_pos to the target point by moving the hand against it.
+handle_pos is 0.00 sideways from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10) and +0.08 from it in z; gripper reading 0.30 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.07 from hand_pos; close the gripper.
+Suggested next action: [-0.05, 0.66, 0.12, 1]
+Note: Progress: handle_pos got closer to the target point (0.10 -> 0.08).
+Steps left: 27.
+--- t=4 facts
+Task complete: handle_pos is 0.016 from the target point (success needs < 0.02).
+--- t=4 direction
+Task complete: handle_pos is 0.016 from the target point (success needs < 0.02).
+--- t=4 action
+Task complete: handle_pos is 0.016 from the target point (success needs < 0.02).
+=== seed 63
+--- t=0 facts
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.11 sideways from the contact point (over handle_pos, 0.04 above it) and -0.02 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Steps left: 30.
+--- t=0 direction
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.11 sideways from the contact point (over handle_pos, 0.04 above it) and -0.02 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z +0.10 from hand_pos; close the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.11 sideways from the contact point (over handle_pos, 0.04 above it) and -0.02 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z +0.10 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.60, 0.29, 1]
+Steps left: 30.
+--- t=1 facts
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.11 sideways from the contact point (over handle_pos, 0.04 above it) and +0.09 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 0.29 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Steps left: 29.
+--- t=1 direction
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.11 sideways from the contact point (over handle_pos, 0.04 above it) and +0.09 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 0.29 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x -0.08, y +0.08 from hand_pos; close the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.11 sideways from the contact point (over handle_pos, 0.04 above it) and +0.09 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 0.29 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x -0.08, y +0.08 from hand_pos; close the gripper.
+Suggested next action: [-0.08, 0.68, 0.30, 1]
+Steps left: 29.
+--- t=2 facts
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.01 sideways from the contact point (over handle_pos, 0.04 above it) and +0.09 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 0.30 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Steps left: 28.
+--- t=2 direction
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.01 sideways from the contact point (over handle_pos, 0.04 above it) and +0.09 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 0.30 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x +0.01, z -0.09 from hand_pos; close the gripper.
+Steps left: 28.
+--- t=2 action
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.01 sideways from the contact point (over handle_pos, 0.04 above it) and +0.09 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 0.30 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x +0.01, z -0.09 from hand_pos; close the gripper.
+Suggested next action: [-0.08, 0.68, 0.21, 1]
+Steps left: 28.
+--- t=3 facts
+Stage 2/2 - press: press handle_pos to the target point by moving the hand against it.
+handle_pos is 0.00 sideways from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10) and +0.07 from it in z; gripper reading 0.30 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Note: Progress: handle_pos got closer to the target point (0.10 -> 0.07).
+Steps left: 27.
+--- t=3 direction
+Stage 2/2 - press: press handle_pos to the target point by moving the hand against it.
+handle_pos is 0.00 sideways from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10) and +0.07 from it in z; gripper reading 0.30 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.01, z -0.07 from hand_pos; close the gripper.
+Note: Progress: handle_pos got closer to the target point (0.10 -> 0.07).
+Steps left: 27.
+--- t=3 action
+Stage 2/2 - press: press handle_pos to the target point by moving the hand against it.
+handle_pos is 0.00 sideways from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10) and +0.07 from it in z; gripper reading 0.30 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.01, z -0.07 from hand_pos; close the gripper.
+Suggested next action: [-0.08, 0.68, 0.12, 1]
+Note: Progress: handle_pos got closer to the target point (0.10 -> 0.07).
+Steps left: 27.
+--- t=4 facts
+Task complete: handle_pos is 0.015 from the target point (success needs < 0.02).
+--- t=4 direction
+Task complete: handle_pos is 0.015 from the target point (success needs < 0.02).
+--- t=4 action
+Task complete: handle_pos is 0.015 from the target point (success needs < 0.02).
+=== seed 79
+--- t=0 facts
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.11 sideways from the contact point (over handle_pos, 0.04 above it) and -0.02 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Steps left: 30.
+--- t=0 direction
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.11 sideways from the contact point (over handle_pos, 0.04 above it) and -0.02 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z +0.10 from hand_pos; close the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.11 sideways from the contact point (over handle_pos, 0.04 above it) and -0.02 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z +0.10 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.60, 0.29, 1]
+Steps left: 30.
+--- t=1 facts
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.11 sideways from the contact point (over handle_pos, 0.04 above it) and +0.09 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 0.29 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Steps left: 29.
+--- t=1 direction
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.11 sideways from the contact point (over handle_pos, 0.04 above it) and +0.09 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 0.29 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x -0.05, y +0.10 from hand_pos; close the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.11 sideways from the contact point (over handle_pos, 0.04 above it) and +0.09 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 0.29 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x -0.05, y +0.10 from hand_pos; close the gripper.
+Suggested next action: [-0.04, 0.70, 0.30, 1]
+Steps left: 29.
+--- t=2 facts
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.01 sideways from the contact point (over handle_pos, 0.04 above it) and +0.09 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 0.30 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Steps left: 28.
+--- t=2 direction
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.01 sideways from the contact point (over handle_pos, 0.04 above it) and +0.09 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 0.30 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.09 from hand_pos; close the gripper.
+Steps left: 28.
+--- t=2 action
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.01 sideways from the contact point (over handle_pos, 0.04 above it) and +0.09 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 0.30 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.09 from hand_pos; close the gripper.
+Suggested next action: [-0.04, 0.70, 0.21, 1]
+Steps left: 28.
+--- t=3 facts
+Stage 2/2 - press: press handle_pos to the target point by moving the hand against it.
+handle_pos is 0.00 sideways from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10) and +0.07 from it in z; gripper reading 0.30 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Note: Progress: handle_pos got closer to the target point (0.10 -> 0.07).
+Steps left: 27.
+--- t=3 direction
+Stage 2/2 - press: press handle_pos to the target point by moving the hand against it.
+handle_pos is 0.00 sideways from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10) and +0.07 from it in z; gripper reading 0.30 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.07 from hand_pos; close the gripper.
+Note: Progress: handle_pos got closer to the target point (0.10 -> 0.07).
+Steps left: 27.
+--- t=3 action
+Stage 2/2 - press: press handle_pos to the target point by moving the hand against it.
+handle_pos is 0.00 sideways from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10) and +0.07 from it in z; gripper reading 0.30 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.07 from hand_pos; close the gripper.
+Suggested next action: [-0.04, 0.70, 0.12, 1]
+Note: Progress: handle_pos got closer to the target point (0.10 -> 0.07).
+Steps left: 27.
+--- t=4 facts
+Task complete: handle_pos is 0.015 from the target point (success needs < 0.02).
+--- t=4 direction
+Task complete: handle_pos is 0.015 from the target point (success needs < 0.02).
+--- t=4 action
+Task complete: handle_pos is 0.015 from the target point (success needs < 0.02).
+=== seed 95
+--- t=0 facts
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.13 sideways from the contact point (over handle_pos, 0.04 above it) and -0.02 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Steps left: 30.
+--- t=0 direction
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.13 sideways from the contact point (over handle_pos, 0.04 above it) and -0.02 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z +0.10 from hand_pos; close the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.13 sideways from the contact point (over handle_pos, 0.04 above it) and -0.02 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z +0.10 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.60, 0.29, 1]
+Steps left: 30.
+--- t=1 facts
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.14 sideways from the contact point (over handle_pos, 0.04 above it) and +0.09 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 0.29 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Steps left: 29.
+--- t=1 direction
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.14 sideways from the contact point (over handle_pos, 0.04 above it) and +0.09 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 0.29 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x -0.06, y +0.12 from hand_pos; close the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.14 sideways from the contact point (over handle_pos, 0.04 above it) and +0.09 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 0.29 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x -0.06, y +0.12 from hand_pos; close the gripper.
+Suggested next action: [-0.05, 0.72, 0.30, 1]
+Steps left: 29.
+--- t=2 facts
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.01 sideways from the contact point (over handle_pos, 0.04 above it) and +0.09 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 0.30 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Steps left: 28.
+--- t=2 direction
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.01 sideways from the contact point (over handle_pos, 0.04 above it) and +0.09 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 0.30 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.09 from hand_pos; close the gripper.
+Steps left: 28.
+--- t=2 action
+Stage 1/2 - position: bring the hand to the contact point beside handle_pos.
+The hand is 0.01 sideways from the contact point (over handle_pos, 0.04 above it) and +0.09 from it in z; handle_pos is 0.10 from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10); gripper reading 0.30 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.09 from hand_pos; close the gripper.
+Suggested next action: [-0.05, 0.72, 0.21, 1]
+Steps left: 28.
+--- t=3 facts
+Stage 2/2 - press: press handle_pos to the target point by moving the hand against it.
+handle_pos is 0.00 sideways from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10) and +0.08 from it in z; gripper reading 0.30 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Note: Progress: handle_pos got closer to the target point (0.10 -> 0.08).
+Steps left: 27.
+--- t=3 direction
+Stage 2/2 - press: press handle_pos to the target point by moving the hand against it.
+handle_pos is 0.00 sideways from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10) and +0.08 from it in z; gripper reading 0.30 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.07 from hand_pos; close the gripper.
+Note: Progress: handle_pos got closer to the target point (0.10 -> 0.08).
+Steps left: 27.
+--- t=3 action
+Stage 2/2 - press: press handle_pos to the target point by moving the hand against it.
+handle_pos is 0.00 sideways from the target point (x = handle_pos at the start x, y = handle_pos at the start y, z = handle_pos at the start z -0.10) and +0.08 from it in z; gripper reading 0.30 = closed (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.07 from hand_pos; close the gripper.
+Suggested next action: [-0.05, 0.72, 0.12, 1]
+Note: Progress: handle_pos got closer to the target point (0.10 -> 0.08).
+Steps left: 27.
+--- t=4 facts
+Task complete: handle_pos is 0.014 from the target point (success needs < 0.02).
+--- t=4 direction
+Task complete: handle_pos is 0.014 from the target point (success needs < 0.02).
+--- t=4 action
+Task complete: handle_pos is 0.014 from the target point (success needs < 0.02).

@@ -1,0 +1,17 @@
+llf-metaworld-faucet-open-v2: 1600 episodes, 41352 transitions
+- target: obj is measured; from obj_to_target over 1476 episodes; x = obj_start +0.230 (spread 0.000), y = obj_start +0.175 (spread 0.000), z = obj_start +0.019 (spread 0.000)
+- success: distance < 0.07 (n_success=483, obj_to_target)
+- controller: targets are absolute; a target up to 0.09 away is reached in one step >=50% of the time; the hand moves at most ~0.2 per step (n=31563)
+- floor: the open hand cannot go below z~0.18 (n=320); a CLOSED hand pressing on the object point stops 0.06899999999999999 above it (n=333)
+- gripper: reading ~1.00 open, ~0.30 closed. From closed, action -1 -> 1.00, -0.5 -> 1.00, +0 -> 1.00, +0.5 -> 0.30, +1 -> 0.30. Best open value -1, close value +0.5.
+- held: the object follows a pull/lift move most reliably at closed, hand-object dz 0.06-0.08, dxy<0.020 (21%, n=202); closed, hand-object dz 0.06-0.08, dxy<0.010 (20%, n=118); open, hand-object dz 0.06-0.08, dxy<0.010 (14%, n=160)
+- grasp: closing near the object point holds it 4% of the time if the gripper was open before (n=73) vs 7% if already closed (n=1372). Close only once the hand is < 0.1 above the object point. Best target z: object z 0.05; hand within None in xy. Gripper reading after a hold [0.3, 0.3, 0.3] vs after a miss [0.3, 0.3, 0.3].
+- carry: a held object keeps following 9% of moves with the gripper closing (n=65) vs 0% otherwise (n=6). Best carry target z ~0.18.
+- floor: the lowest hand height in play away from the target is z~0.04 (1st percentile, n=33014)
+- walls: none (jammed guided episodes by direction {} of 400)
+- gripper: no reading in this task; response learned from llf-metaworld-pick-place-v2 play
+- coast: with nothing touching it the object's next step is 0.308 x its last step (n=9877)
+- hinge: {'n': 1200, 'circle': True, 'center_from_reset': [0.015, 0.1751, 0.0], 'radius': 0.1757, 'normal': [0.0, 0.0, 1.0], 'residual': 0.0005}
+- approach path: reached the contact point by direction {'+x': {'n': 31, 'rate': 0.516}, '+y': {'n': 87, 'rate': 0.241}, '-x': {'n': 68, 'rate': 0.118}, '-y': {'n': 53, 'rate': 0.245}, 'down': {'n': 356, 'rate': 0.374}} -> down
+- contact: from n=5379 moves toward the target direction, the object followed most reliably (0.818, n=33) with the hand -0.02 along the object->target direction and 0.04 up across it, gripper closed; object moves 1.035 per unit of motion; typical contact offset [-0.0149, -0.0134, 0.04]; moved by distance from the contact pose [{'band': [0.0, 0.02], 'n': 131, 'rate': 0.626}, {'band': [0.02, 0.04], 'n': 1071, 'rate': 0.644}, {'band': [0.04, 0.08], 'n': 1584, 'rate': 0.547}]
+- strength: best push = hand sent 0.1125 past the contact point (0.0628 object advance per step); contact tolerance 0.06; curve [[0.01, 0.0139], [0.03, 0.022], [0.05, 0.0339], [0.07, 0.0438], [0.09, 0.056], [0.1125, 0.0628]]

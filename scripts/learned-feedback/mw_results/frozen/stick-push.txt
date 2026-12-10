@@ -1,0 +1,731 @@
+=== seed 31
+--- t=0 facts
+Stage 1/4 - approach: open the gripper and bring the hand above stick_pos.
+The hand is 0.06 sideways from stick_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 30.
+--- t=0 direction
+Stage 1/4 - approach: open the gripper and bring the hand above stick_pos.
+The hand is 0.06 sideways from stick_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.06 from hand_pos; open the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/4 - approach: open the gripper and bring the hand above stick_pos.
+The hand is 0.06 sideways from stick_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.06 from hand_pos; open the gripper.
+Suggested next action: [-0.05, 0.61, 0.19, -1]
+Steps left: 30.
+--- t=1 facts
+Stage 2/4 - grasp: lower the open hand onto stick_pos and close the gripper.
+The open hand is over stick_pos, 0.17 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 29.
+--- t=1 direction
+Stage 2/4 - grasp: lower the open hand onto stick_pos and close the gripper.
+The open hand is over stick_pos, 0.17 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.23 from hand_pos; open the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 2/4 - grasp: lower the open hand onto stick_pos and close the gripper.
+The open hand is over stick_pos, 0.17 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.23 from hand_pos; open the gripper.
+Suggested next action: [-0.05, 0.61, -0.04, -1]
+Steps left: 29.
+--- t=2 facts
+Stage 2/4 - grasp: lower the open hand onto stick_pos and close the gripper.
+The open hand is over stick_pos, 0.04 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Note: The table stops the hand at z~0.05.
+Steps left: 28.
+--- t=2 direction
+Stage 2/4 - grasp: lower the open hand onto stick_pos and close the gripper.
+The open hand is over stick_pos, 0.04 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.10 from hand_pos; close the gripper.
+Note: The table stops the hand at z~0.05.
+Steps left: 28.
+--- t=2 action
+Stage 2/4 - grasp: lower the open hand onto stick_pos and close the gripper.
+The open hand is over stick_pos, 0.04 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.10 from hand_pos; close the gripper.
+Suggested next action: [-0.05, 0.61, -0.04, 1]
+Note: The table stops the hand at z~0.05.
+Steps left: 28.
+--- t=3 facts
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.15 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and -0.15 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: The table stops the hand at z~0.05.
+Steps left: 27.
+--- t=3 direction
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.15 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and -0.15 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.23 from hand_pos; close the gripper.
+Note: The table stops the hand at z~0.05.
+Steps left: 27.
+--- t=3 action
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.15 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and -0.15 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.23 from hand_pos; close the gripper.
+Suggested next action: [-0.05, 0.61, 0.28, 1]
+Note: The table stops the hand at z~0.05.
+Steps left: 27.
+--- t=4 facts
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.16 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and +0.01 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Your target was 0.23 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Steps left: 26.
+--- t=4 direction
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.16 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and +0.01 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.07 from hand_pos; close the gripper.
+Note: Your target was 0.23 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Steps left: 26.
+--- t=4 action
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.16 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and +0.01 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.07 from hand_pos; close the gripper.
+Suggested next action: [-0.05, 0.60, 0.28, 1]
+Note: Your target was 0.23 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Steps left: 26.
+--- t=5 facts
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.16 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and +0.08 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 25.
+--- t=5 direction
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.16 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and +0.08 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.16 from hand_pos; close the gripper.
+Steps left: 25.
+--- t=5 action
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.16 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and +0.08 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.16 from hand_pos; close the gripper.
+Suggested next action: [0.10, 0.61, 0.28, 1]
+Steps left: 25.
+--- t=6 facts
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.02 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and +0.08 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 24.
+--- t=6 direction
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.02 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and +0.08 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.02, z -0.08 from hand_pos; close the gripper.
+Steps left: 24.
+--- t=6 action
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.02 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and +0.08 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.02, z -0.08 from hand_pos; close the gripper.
+Suggested next action: [0.11, 0.61, 0.20, 1]
+Steps left: 24.
+--- t=7 facts
+Stage 4/4 - push: push obj_pos to goal_pos with the held stick.
+obj_pos is 0.15 sideways from goal_pos and +0.00 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Progress: obj_pos got closer to goal_pos (0.20 -> 0.15).
+Steps left: 23.
+--- t=7 direction
+Stage 4/4 - push: push obj_pos to goal_pos with the held stick.
+obj_pos is 0.15 sideways from goal_pos and +0.00 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.15, y -0.02 from hand_pos; close the gripper.
+Note: Progress: obj_pos got closer to goal_pos (0.20 -> 0.15).
+Steps left: 23.
+--- t=7 action
+Stage 4/4 - push: push obj_pos to goal_pos with the held stick.
+obj_pos is 0.15 sideways from goal_pos and +0.00 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.15, y -0.02 from hand_pos; close the gripper.
+Suggested next action: [0.27, 0.59, 0.20, 1]
+Note: Progress: obj_pos got closer to goal_pos (0.20 -> 0.15).
+Steps left: 23.
+--- t=8 facts
+Task complete: obj_pos is 0.033 from goal_pos (success needs < 0.12).
+--- t=8 direction
+Task complete: obj_pos is 0.033 from goal_pos (success needs < 0.12).
+--- t=8 action
+Task complete: obj_pos is 0.033 from goal_pos (success needs < 0.12).
+=== seed 47
+--- t=0 facts
+Stage 1/4 - approach: open the gripper and bring the hand above stick_pos.
+The hand is 0.08 sideways from stick_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 30.
+--- t=0 direction
+Stage 1/4 - approach: open the gripper and bring the hand above stick_pos.
+The hand is 0.08 sideways from stick_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.08 from hand_pos; open the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/4 - approach: open the gripper and bring the hand above stick_pos.
+The hand is 0.08 sideways from stick_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.08 from hand_pos; open the gripper.
+Suggested next action: [-0.07, 0.59, 0.19, -1]
+Steps left: 30.
+--- t=1 facts
+Stage 2/4 - grasp: lower the open hand onto stick_pos and close the gripper.
+The open hand is over stick_pos, 0.17 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 29.
+--- t=1 direction
+Stage 2/4 - grasp: lower the open hand onto stick_pos and close the gripper.
+The open hand is over stick_pos, 0.17 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.23 from hand_pos; open the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 2/4 - grasp: lower the open hand onto stick_pos and close the gripper.
+The open hand is over stick_pos, 0.17 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.23 from hand_pos; open the gripper.
+Suggested next action: [-0.07, 0.59, -0.04, -1]
+Steps left: 29.
+--- t=2 facts
+Stage 2/4 - grasp: lower the open hand onto stick_pos and close the gripper.
+The open hand is over stick_pos, 0.04 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Note: The table stops the hand at z~0.05.
+Steps left: 28.
+--- t=2 direction
+Stage 2/4 - grasp: lower the open hand onto stick_pos and close the gripper.
+The open hand is over stick_pos, 0.04 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.10 from hand_pos; close the gripper.
+Note: The table stops the hand at z~0.05.
+Steps left: 28.
+--- t=2 action
+Stage 2/4 - grasp: lower the open hand onto stick_pos and close the gripper.
+The open hand is over stick_pos, 0.04 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.10 from hand_pos; close the gripper.
+Suggested next action: [-0.07, 0.59, -0.04, 1]
+Note: The table stops the hand at z~0.05.
+Steps left: 28.
+--- t=3 facts
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.18 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and -0.15 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: The table stops the hand at z~0.05.
+Steps left: 27.
+--- t=3 direction
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.18 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and -0.15 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.23 from hand_pos; close the gripper.
+Note: The table stops the hand at z~0.05.
+Steps left: 27.
+--- t=3 action
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.18 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and -0.15 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.23 from hand_pos; close the gripper.
+Suggested next action: [-0.07, 0.59, 0.28, 1]
+Note: The table stops the hand at z~0.05.
+Steps left: 27.
+--- t=4 facts
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.18 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and +0.01 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Your target was 0.23 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Steps left: 26.
+--- t=4 direction
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.18 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and +0.01 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.07 from hand_pos; close the gripper.
+Note: Your target was 0.23 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Steps left: 26.
+--- t=4 action
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.18 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and +0.01 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.07 from hand_pos; close the gripper.
+Suggested next action: [-0.07, 0.58, 0.28, 1]
+Note: Your target was 0.23 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Steps left: 26.
+--- t=5 facts
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.18 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and +0.09 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 25.
+--- t=5 direction
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.18 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and +0.09 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.18, y +0.02 from hand_pos; close the gripper.
+Steps left: 25.
+--- t=5 action
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.18 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and +0.09 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.18, y +0.02 from hand_pos; close the gripper.
+Suggested next action: [0.11, 0.60, 0.28, 1]
+Steps left: 25.
+--- t=6 facts
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.02 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and +0.08 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Your target was 0.18 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Steps left: 24.
+--- t=6 direction
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.02 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and +0.08 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.02 from hand_pos; close the gripper.
+Note: Your target was 0.18 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Steps left: 24.
+--- t=6 action
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.02 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and +0.08 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.02 from hand_pos; close the gripper.
+Suggested next action: [0.11, 0.61, 0.28, 1]
+Note: Your target was 0.18 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Steps left: 24.
+--- t=7 facts
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.01 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and +0.08 from it in z; obj_pos is 0.18 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 23.
+--- t=7 direction
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.01 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and +0.08 from it in z; obj_pos is 0.18 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.01, z -0.08 from hand_pos; close the gripper.
+Steps left: 23.
+--- t=7 action
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.01 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and +0.08 from it in z; obj_pos is 0.18 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.01, z -0.08 from hand_pos; close the gripper.
+Suggested next action: [0.12, 0.61, 0.20, 1]
+Steps left: 23.
+--- t=8 facts
+Stage 4/4 - push: push obj_pos to goal_pos with the held stick.
+obj_pos is 0.17 sideways from goal_pos and +0.00 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Progress: obj_pos got closer to goal_pos (0.20 -> 0.17).
+Steps left: 22.
+--- t=8 direction
+Stage 4/4 - push: push obj_pos to goal_pos with the held stick.
+obj_pos is 0.17 sideways from goal_pos and +0.00 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.12, y -0.02 from hand_pos; close the gripper.
+Note: Progress: obj_pos got closer to goal_pos (0.20 -> 0.17).
+Steps left: 22.
+--- t=8 action
+Stage 4/4 - push: push obj_pos to goal_pos with the held stick.
+obj_pos is 0.17 sideways from goal_pos and +0.00 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.12, y -0.02 from hand_pos; close the gripper.
+Suggested next action: [0.25, 0.60, 0.20, 1]
+Note: Progress: obj_pos got closer to goal_pos (0.20 -> 0.17).
+Steps left: 22.
+--- t=9 facts
+Task complete: obj_pos is 0.009 from goal_pos (success needs < 0.12).
+--- t=9 direction
+Task complete: obj_pos is 0.009 from goal_pos (success needs < 0.12).
+--- t=9 action
+Task complete: obj_pos is 0.009 from goal_pos (success needs < 0.12).
+=== seed 63
+--- t=0 facts
+Stage 1/4 - approach: open the gripper and bring the hand above stick_pos.
+The hand is 0.05 sideways from stick_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 30.
+--- t=0 direction
+Stage 1/4 - approach: open the gripper and bring the hand above stick_pos.
+The hand is 0.05 sideways from stick_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.05, y -0.01 from hand_pos; open the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/4 - approach: open the gripper and bring the hand above stick_pos.
+The hand is 0.05 sideways from stick_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.05, y -0.01 from hand_pos; open the gripper.
+Suggested next action: [-0.04, 0.59, 0.19, -1]
+Steps left: 30.
+--- t=1 facts
+Stage 2/4 - grasp: lower the open hand onto stick_pos and close the gripper.
+The open hand is over stick_pos, 0.17 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 29.
+--- t=1 direction
+Stage 2/4 - grasp: lower the open hand onto stick_pos and close the gripper.
+The open hand is over stick_pos, 0.17 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.23 from hand_pos; open the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 2/4 - grasp: lower the open hand onto stick_pos and close the gripper.
+The open hand is over stick_pos, 0.17 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.23 from hand_pos; open the gripper.
+Suggested next action: [-0.04, 0.59, -0.04, -1]
+Steps left: 29.
+--- t=2 facts
+Stage 2/4 - grasp: lower the open hand onto stick_pos and close the gripper.
+The open hand is over stick_pos, 0.04 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Note: The table stops the hand at z~0.05.
+Steps left: 28.
+--- t=2 direction
+Stage 2/4 - grasp: lower the open hand onto stick_pos and close the gripper.
+The open hand is over stick_pos, 0.04 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.01, z -0.10 from hand_pos; close the gripper.
+Note: The table stops the hand at z~0.05.
+Steps left: 28.
+--- t=2 action
+Stage 2/4 - grasp: lower the open hand onto stick_pos and close the gripper.
+The open hand is over stick_pos, 0.04 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.01, z -0.10 from hand_pos; close the gripper.
+Suggested next action: [-0.04, 0.59, -0.04, 1]
+Note: The table stops the hand at z~0.05.
+Steps left: 28.
+--- t=3 facts
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.15 sideways from the contact point (0.10 on the -x side and 0.02 on the +y side of obj_pos, 0.04 above it) and -0.15 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: The table stops the hand at z~0.05.
+Steps left: 27.
+--- t=3 direction
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.15 sideways from the contact point (0.10 on the -x side and 0.02 on the +y side of obj_pos, 0.04 above it) and -0.15 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.23 from hand_pos; close the gripper.
+Note: The table stops the hand at z~0.05.
+Steps left: 27.
+--- t=3 action
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.15 sideways from the contact point (0.10 on the -x side and 0.02 on the +y side of obj_pos, 0.04 above it) and -0.15 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.23 from hand_pos; close the gripper.
+Suggested next action: [-0.04, 0.59, 0.28, 1]
+Note: The table stops the hand at z~0.05.
+Steps left: 27.
+--- t=4 facts
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.16 sideways from the contact point (0.10 on the -x side and 0.02 on the +y side of obj_pos, 0.04 above it) and +0.01 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Your target was 0.23 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Steps left: 26.
+--- t=4 direction
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.16 sideways from the contact point (0.10 on the -x side and 0.02 on the +y side of obj_pos, 0.04 above it) and +0.01 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.07 from hand_pos; close the gripper.
+Note: Your target was 0.23 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Steps left: 26.
+--- t=4 action
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.16 sideways from the contact point (0.10 on the -x side and 0.02 on the +y side of obj_pos, 0.04 above it) and +0.01 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.07 from hand_pos; close the gripper.
+Suggested next action: [-0.04, 0.58, 0.28, 1]
+Note: Your target was 0.23 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Steps left: 26.
+--- t=5 facts
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.15 sideways from the contact point (0.10 on the -x side and 0.02 on the +y side of obj_pos, 0.04 above it) and +0.09 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 25.
+--- t=5 direction
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.15 sideways from the contact point (0.10 on the -x side and 0.02 on the +y side of obj_pos, 0.04 above it) and +0.09 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.15, y +0.03 from hand_pos; close the gripper.
+Steps left: 25.
+--- t=5 action
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.15 sideways from the contact point (0.10 on the -x side and 0.02 on the +y side of obj_pos, 0.04 above it) and +0.09 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.15, y +0.03 from hand_pos; close the gripper.
+Suggested next action: [0.11, 0.61, 0.28, 1]
+Steps left: 25.
+--- t=6 facts
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.01 sideways from the contact point (0.10 on the -x side and 0.02 on the +y side of obj_pos, 0.04 above it) and +0.08 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 24.
+--- t=6 direction
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.01 sideways from the contact point (0.10 on the -x side and 0.02 on the +y side of obj_pos, 0.04 above it) and +0.08 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.01, z -0.08 from hand_pos; close the gripper.
+Steps left: 24.
+--- t=6 action
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.01 sideways from the contact point (0.10 on the -x side and 0.02 on the +y side of obj_pos, 0.04 above it) and +0.08 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.01, z -0.08 from hand_pos; close the gripper.
+Suggested next action: [0.11, 0.61, 0.20, 1]
+Steps left: 24.
+--- t=7 facts
+Stage 4/4 - push: push obj_pos to goal_pos with the held stick.
+obj_pos is 0.13 sideways from goal_pos and +0.00 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Progress: obj_pos got closer to goal_pos (0.20 -> 0.13).
+Steps left: 23.
+--- t=7 direction
+Stage 4/4 - push: push obj_pos to goal_pos with the held stick.
+obj_pos is 0.13 sideways from goal_pos and +0.00 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.17, y -0.02 from hand_pos; close the gripper.
+Note: Progress: obj_pos got closer to goal_pos (0.20 -> 0.13).
+Steps left: 23.
+--- t=7 action
+Stage 4/4 - push: push obj_pos to goal_pos with the held stick.
+obj_pos is 0.13 sideways from goal_pos and +0.00 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.17, y -0.02 from hand_pos; close the gripper.
+Suggested next action: [0.29, 0.59, 0.20, 1]
+Note: Progress: obj_pos got closer to goal_pos (0.20 -> 0.13).
+Steps left: 23.
+--- t=8 facts
+Task complete: obj_pos is 0.041 from goal_pos (success needs < 0.12).
+--- t=8 direction
+Task complete: obj_pos is 0.041 from goal_pos (success needs < 0.12).
+--- t=8 action
+Task complete: obj_pos is 0.041 from goal_pos (success needs < 0.12).
+=== seed 79
+--- t=0 facts
+Stage 1/4 - approach: open the gripper and bring the hand above stick_pos.
+The hand is 0.08 sideways from stick_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 30.
+--- t=0 direction
+Stage 1/4 - approach: open the gripper and bring the hand above stick_pos.
+The hand is 0.08 sideways from stick_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.08, y -0.01 from hand_pos; open the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/4 - approach: open the gripper and bring the hand above stick_pos.
+The hand is 0.08 sideways from stick_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.08, y -0.01 from hand_pos; open the gripper.
+Suggested next action: [-0.07, 0.59, 0.19, -1]
+Steps left: 30.
+--- t=1 facts
+Stage 2/4 - grasp: lower the open hand onto stick_pos and close the gripper.
+The open hand is over stick_pos, 0.17 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 29.
+--- t=1 direction
+Stage 2/4 - grasp: lower the open hand onto stick_pos and close the gripper.
+The open hand is over stick_pos, 0.17 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.23 from hand_pos; open the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 2/4 - grasp: lower the open hand onto stick_pos and close the gripper.
+The open hand is over stick_pos, 0.17 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.23 from hand_pos; open the gripper.
+Suggested next action: [-0.07, 0.59, -0.04, -1]
+Steps left: 29.
+--- t=2 facts
+Stage 2/4 - grasp: lower the open hand onto stick_pos and close the gripper.
+The open hand is over stick_pos, 0.04 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Note: The table stops the hand at z~0.05.
+Steps left: 28.
+--- t=2 direction
+Stage 2/4 - grasp: lower the open hand onto stick_pos and close the gripper.
+The open hand is over stick_pos, 0.04 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.10 from hand_pos; close the gripper.
+Note: The table stops the hand at z~0.05.
+Steps left: 28.
+--- t=2 action
+Stage 2/4 - grasp: lower the open hand onto stick_pos and close the gripper.
+The open hand is over stick_pos, 0.04 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.10 from hand_pos; close the gripper.
+Suggested next action: [-0.07, 0.59, -0.04, 1]
+Note: The table stops the hand at z~0.05.
+Steps left: 28.
+--- t=3 facts
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.17 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and -0.15 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: The table stops the hand at z~0.05.
+Steps left: 27.
+--- t=3 direction
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.17 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and -0.15 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.23 from hand_pos; close the gripper.
+Note: The table stops the hand at z~0.05.
+Steps left: 27.
+--- t=3 action
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.17 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and -0.15 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.23 from hand_pos; close the gripper.
+Suggested next action: [-0.07, 0.59, 0.28, 1]
+Note: The table stops the hand at z~0.05.
+Steps left: 27.
+--- t=4 facts
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.18 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and +0.01 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Your target was 0.23 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Steps left: 26.
+--- t=4 direction
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.18 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and +0.01 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.07 from hand_pos; close the gripper.
+Note: Your target was 0.23 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Steps left: 26.
+--- t=4 action
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.18 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and +0.01 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.07 from hand_pos; close the gripper.
+Suggested next action: [-0.07, 0.58, 0.28, 1]
+Note: Your target was 0.23 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Steps left: 26.
+--- t=5 facts
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.18 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and +0.09 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 25.
+--- t=5 direction
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.18 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and +0.09 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.17, y +0.02 from hand_pos; close the gripper.
+Steps left: 25.
+--- t=5 action
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.18 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and +0.09 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.17, y +0.02 from hand_pos; close the gripper.
+Suggested next action: [0.10, 0.60, 0.28, 1]
+Steps left: 25.
+--- t=6 facts
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.03 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and +0.08 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Your target was 0.17 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Steps left: 24.
+--- t=6 direction
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.03 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and +0.08 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.02 from hand_pos; close the gripper.
+Note: Your target was 0.17 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Steps left: 24.
+--- t=6 action
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.03 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and +0.08 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.02 from hand_pos; close the gripper.
+Suggested next action: [0.10, 0.61, 0.28, 1]
+Note: Your target was 0.17 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Steps left: 24.
+--- t=7 facts
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.02 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and +0.08 from it in z; obj_pos is 0.19 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 23.
+--- t=7 direction
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.02 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and +0.08 from it in z; obj_pos is 0.19 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.02, z -0.08 from hand_pos; close the gripper.
+Steps left: 23.
+--- t=7 action
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.02 sideways from the contact point (0.10 on the -x side and 0.01 on the +y side of obj_pos, 0.04 above it) and +0.08 from it in z; obj_pos is 0.19 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.02, z -0.08 from hand_pos; close the gripper.
+Suggested next action: [0.12, 0.61, 0.20, 1]
+Steps left: 23.
+--- t=8 facts
+Stage 4/4 - push: push obj_pos to goal_pos with the held stick.
+obj_pos is 0.16 sideways from goal_pos and +0.00 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Progress: obj_pos got closer to goal_pos (0.20 -> 0.16).
+Steps left: 22.
+--- t=8 direction
+Stage 4/4 - push: push obj_pos to goal_pos with the held stick.
+obj_pos is 0.16 sideways from goal_pos and +0.00 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.13, y -0.03 from hand_pos; close the gripper.
+Note: Progress: obj_pos got closer to goal_pos (0.20 -> 0.16).
+Steps left: 22.
+--- t=8 action
+Stage 4/4 - push: push obj_pos to goal_pos with the held stick.
+obj_pos is 0.16 sideways from goal_pos and +0.00 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.13, y -0.03 from hand_pos; close the gripper.
+Suggested next action: [0.25, 0.59, 0.20, 1]
+Note: Progress: obj_pos got closer to goal_pos (0.20 -> 0.16).
+Steps left: 22.
+--- t=9 facts
+Task complete: obj_pos is 0.013 from goal_pos (success needs < 0.12).
+--- t=9 direction
+Task complete: obj_pos is 0.013 from goal_pos (success needs < 0.12).
+--- t=9 action
+Task complete: obj_pos is 0.013 from goal_pos (success needs < 0.12).
+=== seed 95
+--- t=0 facts
+Stage 1/4 - approach: open the gripper and bring the hand above stick_pos.
+The hand is 0.06 sideways from stick_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 30.
+--- t=0 direction
+Stage 1/4 - approach: open the gripper and bring the hand above stick_pos.
+The hand is 0.06 sideways from stick_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.06 from hand_pos; open the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/4 - approach: open the gripper and bring the hand above stick_pos.
+The hand is 0.06 sideways from stick_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.06 from hand_pos; open the gripper.
+Suggested next action: [-0.06, 0.61, 0.19, -1]
+Steps left: 30.
+--- t=1 facts
+Stage 2/4 - grasp: lower the open hand onto stick_pos and close the gripper.
+The open hand is over stick_pos, 0.17 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 29.
+--- t=1 direction
+Stage 2/4 - grasp: lower the open hand onto stick_pos and close the gripper.
+The open hand is over stick_pos, 0.17 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.23 from hand_pos; open the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 2/4 - grasp: lower the open hand onto stick_pos and close the gripper.
+The open hand is over stick_pos, 0.17 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.23 from hand_pos; open the gripper.
+Suggested next action: [-0.06, 0.61, -0.04, -1]
+Steps left: 29.
+--- t=2 facts
+Stage 2/4 - grasp: lower the open hand onto stick_pos and close the gripper.
+The open hand is over stick_pos, 0.04 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Note: The table stops the hand at z~0.05.
+Steps left: 28.
+--- t=2 direction
+Stage 2/4 - grasp: lower the open hand onto stick_pos and close the gripper.
+The open hand is over stick_pos, 0.04 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.10 from hand_pos; close the gripper.
+Note: The table stops the hand at z~0.05.
+Steps left: 28.
+--- t=2 action
+Stage 2/4 - grasp: lower the open hand onto stick_pos and close the gripper.
+The open hand is over stick_pos, 0.04 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.10 from hand_pos; close the gripper.
+Suggested next action: [-0.06, 0.61, -0.04, 1]
+Note: The table stops the hand at z~0.05.
+Steps left: 28.
+--- t=3 facts
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.16 sideways from the contact point (0.10 on the -x side of obj_pos, 0.04 above it) and -0.15 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: The table stops the hand at z~0.05.
+Steps left: 27.
+--- t=3 direction
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.16 sideways from the contact point (0.10 on the -x side of obj_pos, 0.04 above it) and -0.15 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.23 from hand_pos; close the gripper.
+Note: The table stops the hand at z~0.05.
+Steps left: 27.
+--- t=3 action
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.16 sideways from the contact point (0.10 on the -x side of obj_pos, 0.04 above it) and -0.15 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.23 from hand_pos; close the gripper.
+Suggested next action: [-0.06, 0.61, 0.28, 1]
+Note: The table stops the hand at z~0.05.
+Steps left: 27.
+--- t=4 facts
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.16 sideways from the contact point (0.10 on the -x side of obj_pos, 0.04 above it) and +0.01 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Your target was 0.23 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Steps left: 26.
+--- t=4 direction
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.16 sideways from the contact point (0.10 on the -x side of obj_pos, 0.04 above it) and +0.01 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.07 from hand_pos; close the gripper.
+Note: Your target was 0.23 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Steps left: 26.
+--- t=4 action
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.16 sideways from the contact point (0.10 on the -x side of obj_pos, 0.04 above it) and +0.01 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.07 from hand_pos; close the gripper.
+Suggested next action: [-0.06, 0.60, 0.28, 1]
+Note: Your target was 0.23 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Steps left: 26.
+--- t=5 facts
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.16 sideways from the contact point (0.10 on the -x side of obj_pos, 0.04 above it) and +0.08 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 25.
+--- t=5 direction
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.16 sideways from the contact point (0.10 on the -x side of obj_pos, 0.04 above it) and +0.08 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.16 from hand_pos; close the gripper.
+Steps left: 25.
+--- t=5 action
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.16 sideways from the contact point (0.10 on the -x side of obj_pos, 0.04 above it) and +0.08 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.16 from hand_pos; close the gripper.
+Suggested next action: [0.10, 0.60, 0.28, 1]
+Steps left: 25.
+--- t=6 facts
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.02 sideways from the contact point (0.10 on the -x side of obj_pos, 0.04 above it) and +0.08 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 24.
+--- t=6 direction
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.02 sideways from the contact point (0.10 on the -x side of obj_pos, 0.04 above it) and +0.08 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.02, z -0.08 from hand_pos; close the gripper.
+Steps left: 24.
+--- t=6 action
+Stage 3/4 - position: bring the held stick to the contact point beside obj_pos.
+The held stick is 0.02 sideways from the contact point (0.10 on the -x side of obj_pos, 0.04 above it) and +0.08 from it in z; obj_pos is 0.20 from goal_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.02, z -0.08 from hand_pos; close the gripper.
+Suggested next action: [0.10, 0.60, 0.20, 1]
+Steps left: 24.
+--- t=7 facts
+Stage 4/4 - push: push obj_pos to goal_pos with the held stick.
+obj_pos is 0.14 sideways from goal_pos and +0.00 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Progress: obj_pos got closer to goal_pos (0.20 -> 0.14).
+Steps left: 23.
+--- t=7 direction
+Stage 4/4 - push: push obj_pos to goal_pos with the held stick.
+obj_pos is 0.14 sideways from goal_pos and +0.00 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.17 from hand_pos; close the gripper.
+Note: Progress: obj_pos got closer to goal_pos (0.20 -> 0.14).
+Steps left: 23.
+--- t=7 action
+Stage 4/4 - push: push obj_pos to goal_pos with the held stick.
+obj_pos is 0.14 sideways from goal_pos and +0.00 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.17 from hand_pos; close the gripper.
+Suggested next action: [0.27, 0.59, 0.20, 1]
+Note: Progress: obj_pos got closer to goal_pos (0.20 -> 0.14).
+Steps left: 23.
+--- t=8 facts
+Task complete: obj_pos is 0.035 from goal_pos (success needs < 0.12).
+--- t=8 direction
+Task complete: obj_pos is 0.035 from goal_pos (success needs < 0.12).
+--- t=8 action
+Task complete: obj_pos is 0.035 from goal_pos (success needs < 0.12).

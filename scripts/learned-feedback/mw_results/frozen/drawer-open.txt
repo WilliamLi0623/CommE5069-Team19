@@ -1,0 +1,1145 @@
+=== seed 31
+--- t=0 facts
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.14 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.07 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 1.00 = open (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Steps left: 30.
+--- t=0 direction
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.14 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.07 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 1.00 = open (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y +0.14 from hand_pos; close the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.14 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.07 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 1.00 = open (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y +0.14 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.74, 0.20, 1]
+Steps left: 30.
+--- t=1 facts
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.07 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.29 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Your target was 0.14 away; the hand covers at most about 0.12 per step, so it is still on its way.
+Steps left: 29.
+--- t=1 direction
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.07 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.29 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y +0.07 from hand_pos; close the gripper.
+Note: Your target was 0.14 away; the hand covers at most about 0.12 per step, so it is still on its way.
+Steps left: 29.
+--- t=1 action
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.07 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.29 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y +0.07 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.74, 0.20, 1]
+Note: Your target was 0.14 away; the hand covers at most about 0.12 per step, so it is still on its way.
+Steps left: 29.
+--- t=2 facts
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.02 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Steps left: 28.
+--- t=2 direction
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.02 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y +0.02 from hand_pos; close the gripper.
+Steps left: 28.
+--- t=2 action
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.02 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y +0.02 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.74, 0.20, 1]
+Steps left: 28.
+--- t=3 facts
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.00 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Steps left: 27.
+--- t=3 direction
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.00 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.08 from hand_pos; close the gripper.
+Steps left: 27.
+--- t=3 action
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.00 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.08 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.74, 0.12, 1]
+Steps left: 27.
+--- t=4 facts
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.00 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.04 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Steps left: 26.
+--- t=4 direction
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.00 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.04 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.04 from hand_pos; close the gripper.
+Steps left: 26.
+--- t=4 action
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.00 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.04 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.04 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.74, 0.12, 1]
+Steps left: 26.
+--- t=5 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.19 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: drwr_pos has not moved toward the target point for 2 steps (distance 0.19).
+Steps left: 25.
+--- t=5 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.19 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z -0.02 from hand_pos; close the gripper.
+Note: drwr_pos has not moved toward the target point for 2 steps (distance 0.19).
+Steps left: 25.
+--- t=5 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.19 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z -0.02 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.70, 0.12, 1]
+Note: drwr_pos has not moved toward the target point for 2 steps (distance 0.19).
+Steps left: 25.
+--- t=6 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.18 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Progress: drwr_pos got closer to the target point (0.19 -> 0.18).
+Steps left: 24.
+--- t=6 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.18 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z -0.02 from hand_pos; close the gripper.
+Note: Progress: drwr_pos got closer to the target point (0.19 -> 0.18).
+Steps left: 24.
+--- t=6 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.18 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z -0.02 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.68, 0.12, 1]
+Note: Progress: drwr_pos got closer to the target point (0.19 -> 0.18).
+Steps left: 24.
+--- t=7 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.15 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Progress: drwr_pos got closer to the target point (0.19 -> 0.15).
+Steps left: 23.
+--- t=7 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.15 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04 from hand_pos; close the gripper.
+Note: Progress: drwr_pos got closer to the target point (0.19 -> 0.15).
+Steps left: 23.
+--- t=7 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.15 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.66, 0.12, 1]
+Note: Progress: drwr_pos got closer to the target point (0.19 -> 0.15).
+Steps left: 23.
+--- t=8 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.13 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Progress: drwr_pos got closer to the target point (0.18 -> 0.13).
+Steps left: 22.
+--- t=8 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.13 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04 from hand_pos; close the gripper.
+Note: Progress: drwr_pos got closer to the target point (0.18 -> 0.13).
+Steps left: 22.
+--- t=8 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.13 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.64, 0.12, 1]
+Note: Progress: drwr_pos got closer to the target point (0.18 -> 0.13).
+Steps left: 22.
+--- t=9 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.11 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Progress: drwr_pos got closer to the target point (0.15 -> 0.11).
+Steps left: 21.
+--- t=9 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.11 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04 from hand_pos; close the gripper.
+Note: Progress: drwr_pos got closer to the target point (0.15 -> 0.11).
+Steps left: 21.
+--- t=9 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.11 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.62, 0.12, 1]
+Note: Progress: drwr_pos got closer to the target point (0.15 -> 0.11).
+Steps left: 21.
+--- t=10 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.09 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Progress: drwr_pos got closer to the target point (0.13 -> 0.09).
+Steps left: 20.
+--- t=10 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.09 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z +0.01 from hand_pos; close the gripper.
+Note: Progress: drwr_pos got closer to the target point (0.13 -> 0.09).
+Steps left: 20.
+--- t=10 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.09 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z +0.01 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.59, 0.12, 1]
+Note: Progress: drwr_pos got closer to the target point (0.13 -> 0.09).
+Steps left: 20.
+--- t=11 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.06 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Progress: drwr_pos got closer to the target point (0.11 -> 0.06).
+Steps left: 19.
+--- t=11 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.06 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z +0.01 from hand_pos; close the gripper.
+Note: Progress: drwr_pos got closer to the target point (0.11 -> 0.06).
+Steps left: 19.
+--- t=11 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.06 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z +0.01 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.57, 0.12, 1]
+Note: Progress: drwr_pos got closer to the target point (0.11 -> 0.06).
+Steps left: 19.
+--- t=12 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.04 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Progress: drwr_pos got closer to the target point (0.09 -> 0.04).
+Steps left: 18.
+--- t=12 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.04 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z +0.01 from hand_pos; close the gripper.
+Note: Progress: drwr_pos got closer to the target point (0.09 -> 0.04).
+Steps left: 18.
+--- t=12 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.04 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z +0.01 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.55, 0.12, 1]
+Note: Progress: drwr_pos got closer to the target point (0.09 -> 0.04).
+Steps left: 18.
+--- t=13 facts
+Task complete: drwr_pos is 0.026 from the target point (success needs < 0.03).
+--- t=13 direction
+Task complete: drwr_pos is 0.026 from the target point (success needs < 0.03).
+--- t=13 action
+Task complete: drwr_pos is 0.026 from the target point (success needs < 0.03).
+=== seed 47
+--- t=0 facts
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.15 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.07 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 1.00 = open (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Steps left: 30.
+--- t=0 direction
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.15 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.07 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 1.00 = open (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x +0.06, y +0.14 from hand_pos; close the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.15 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.07 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 1.00 = open (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x +0.06, y +0.14 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.74, 0.20, 1]
+Steps left: 30.
+--- t=1 facts
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.07 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.29 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Your target was 0.15 away; the hand covers at most about 0.12 per step, so it is still on its way.
+Steps left: 29.
+--- t=1 direction
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.07 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.29 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x +0.03, y +0.07 from hand_pos; close the gripper.
+Note: Your target was 0.15 away; the hand covers at most about 0.12 per step, so it is still on its way.
+Steps left: 29.
+--- t=1 action
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.07 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.29 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x +0.03, y +0.07 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.74, 0.20, 1]
+Note: Your target was 0.15 away; the hand covers at most about 0.12 per step, so it is still on its way.
+Steps left: 29.
+--- t=2 facts
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.03 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Steps left: 28.
+--- t=2 direction
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.03 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x +0.01, y +0.02 from hand_pos; close the gripper.
+Steps left: 28.
+--- t=2 action
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.03 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x +0.01, y +0.02 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.74, 0.20, 1]
+Steps left: 28.
+--- t=3 facts
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.01 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Steps left: 27.
+--- t=3 direction
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.01 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.08 from hand_pos; close the gripper.
+Steps left: 27.
+--- t=3 action
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.01 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.08 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.74, 0.12, 1]
+Steps left: 27.
+--- t=4 facts
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.01 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.04 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Steps left: 26.
+--- t=4 direction
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.01 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.04 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.04 from hand_pos; close the gripper.
+Steps left: 26.
+--- t=4 action
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.01 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.04 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.04 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.74, 0.12, 1]
+Steps left: 26.
+--- t=5 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.19 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: drwr_pos has not moved toward the target point for 2 steps (distance 0.19).
+Steps left: 25.
+--- t=5 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.19 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z -0.02 from hand_pos; close the gripper.
+Note: drwr_pos has not moved toward the target point for 2 steps (distance 0.19).
+Steps left: 25.
+--- t=5 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.19 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z -0.02 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.70, 0.12, 1]
+Note: drwr_pos has not moved toward the target point for 2 steps (distance 0.19).
+Steps left: 25.
+--- t=6 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.18 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Progress: drwr_pos got closer to the target point (0.19 -> 0.18).
+Steps left: 24.
+--- t=6 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.18 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z -0.02 from hand_pos; close the gripper.
+Note: Progress: drwr_pos got closer to the target point (0.19 -> 0.18).
+Steps left: 24.
+--- t=6 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.18 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z -0.02 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.68, 0.12, 1]
+Note: Progress: drwr_pos got closer to the target point (0.19 -> 0.18).
+Steps left: 24.
+--- t=7 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.15 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Progress: drwr_pos got closer to the target point (0.19 -> 0.15).
+Steps left: 23.
+--- t=7 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.15 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04 from hand_pos; close the gripper.
+Note: Progress: drwr_pos got closer to the target point (0.19 -> 0.15).
+Steps left: 23.
+--- t=7 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.15 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.66, 0.12, 1]
+Note: Progress: drwr_pos got closer to the target point (0.19 -> 0.15).
+Steps left: 23.
+--- t=8 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.13 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Progress: drwr_pos got closer to the target point (0.18 -> 0.13).
+Steps left: 22.
+--- t=8 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.13 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04 from hand_pos; close the gripper.
+Note: Progress: drwr_pos got closer to the target point (0.18 -> 0.13).
+Steps left: 22.
+--- t=8 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.13 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.64, 0.12, 1]
+Note: Progress: drwr_pos got closer to the target point (0.18 -> 0.13).
+Steps left: 22.
+--- t=9 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.11 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Progress: drwr_pos got closer to the target point (0.15 -> 0.11).
+Steps left: 21.
+--- t=9 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.11 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04 from hand_pos; close the gripper.
+Note: Progress: drwr_pos got closer to the target point (0.15 -> 0.11).
+Steps left: 21.
+--- t=9 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.11 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.62, 0.12, 1]
+Note: Progress: drwr_pos got closer to the target point (0.15 -> 0.11).
+Steps left: 21.
+--- t=10 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.09 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Progress: drwr_pos got closer to the target point (0.13 -> 0.09).
+Steps left: 20.
+--- t=10 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.09 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z +0.01 from hand_pos; close the gripper.
+Note: Progress: drwr_pos got closer to the target point (0.13 -> 0.09).
+Steps left: 20.
+--- t=10 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.09 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z +0.01 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.59, 0.12, 1]
+Note: Progress: drwr_pos got closer to the target point (0.13 -> 0.09).
+Steps left: 20.
+--- t=11 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.06 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Progress: drwr_pos got closer to the target point (0.11 -> 0.06).
+Steps left: 19.
+--- t=11 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.06 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z +0.01 from hand_pos; close the gripper.
+Note: Progress: drwr_pos got closer to the target point (0.11 -> 0.06).
+Steps left: 19.
+--- t=11 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.06 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z +0.01 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.57, 0.12, 1]
+Note: Progress: drwr_pos got closer to the target point (0.11 -> 0.06).
+Steps left: 19.
+--- t=12 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.04 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Progress: drwr_pos got closer to the target point (0.09 -> 0.04).
+Steps left: 18.
+--- t=12 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.04 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z +0.01 from hand_pos; close the gripper.
+Note: Progress: drwr_pos got closer to the target point (0.09 -> 0.04).
+Steps left: 18.
+--- t=12 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.04 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z +0.01 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.55, 0.12, 1]
+Note: Progress: drwr_pos got closer to the target point (0.09 -> 0.04).
+Steps left: 18.
+--- t=13 facts
+Task complete: drwr_pos is 0.027 from the target point (success needs < 0.03).
+--- t=13 direction
+Task complete: drwr_pos is 0.027 from the target point (success needs < 0.03).
+--- t=13 action
+Task complete: drwr_pos is 0.027 from the target point (success needs < 0.03).
+=== seed 63
+--- t=0 facts
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.14 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.07 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 1.00 = open (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Steps left: 30.
+--- t=0 direction
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.14 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.07 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 1.00 = open (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y +0.14 from hand_pos; close the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.14 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.07 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 1.00 = open (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y +0.14 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.74, 0.20, 1]
+Steps left: 30.
+--- t=1 facts
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.07 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.29 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Your target was 0.14 away; the hand covers at most about 0.12 per step, so it is still on its way.
+Steps left: 29.
+--- t=1 direction
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.07 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.29 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y +0.07 from hand_pos; close the gripper.
+Note: Your target was 0.14 away; the hand covers at most about 0.12 per step, so it is still on its way.
+Steps left: 29.
+--- t=1 action
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.07 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.29 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y +0.07 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.74, 0.20, 1]
+Note: Your target was 0.14 away; the hand covers at most about 0.12 per step, so it is still on its way.
+Steps left: 29.
+--- t=2 facts
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.02 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Steps left: 28.
+--- t=2 direction
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.02 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y +0.02 from hand_pos; close the gripper.
+Steps left: 28.
+--- t=2 action
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.02 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y +0.02 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.74, 0.20, 1]
+Steps left: 28.
+--- t=3 facts
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.01 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Steps left: 27.
+--- t=3 direction
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.01 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.08 from hand_pos; close the gripper.
+Steps left: 27.
+--- t=3 action
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.01 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.08 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.74, 0.12, 1]
+Steps left: 27.
+--- t=4 facts
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.00 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.04 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Steps left: 26.
+--- t=4 direction
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.00 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.04 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.04 from hand_pos; close the gripper.
+Steps left: 26.
+--- t=4 action
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.00 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.04 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.04 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.74, 0.12, 1]
+Steps left: 26.
+--- t=5 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.19 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: drwr_pos has not moved toward the target point for 2 steps (distance 0.19).
+Steps left: 25.
+--- t=5 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.19 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z -0.02 from hand_pos; close the gripper.
+Note: drwr_pos has not moved toward the target point for 2 steps (distance 0.19).
+Steps left: 25.
+--- t=5 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.19 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z -0.02 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.70, 0.12, 1]
+Note: drwr_pos has not moved toward the target point for 2 steps (distance 0.19).
+Steps left: 25.
+--- t=6 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.18 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Progress: drwr_pos got closer to the target point (0.19 -> 0.18).
+Steps left: 24.
+--- t=6 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.18 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z -0.02 from hand_pos; close the gripper.
+Note: Progress: drwr_pos got closer to the target point (0.19 -> 0.18).
+Steps left: 24.
+--- t=6 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.18 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z -0.02 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.68, 0.12, 1]
+Note: Progress: drwr_pos got closer to the target point (0.19 -> 0.18).
+Steps left: 24.
+--- t=7 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.15 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Progress: drwr_pos got closer to the target point (0.19 -> 0.15).
+Steps left: 23.
+--- t=7 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.15 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04 from hand_pos; close the gripper.
+Note: Progress: drwr_pos got closer to the target point (0.19 -> 0.15).
+Steps left: 23.
+--- t=7 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.15 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.66, 0.12, 1]
+Note: Progress: drwr_pos got closer to the target point (0.19 -> 0.15).
+Steps left: 23.
+--- t=8 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.13 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Progress: drwr_pos got closer to the target point (0.18 -> 0.13).
+Steps left: 22.
+--- t=8 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.13 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04 from hand_pos; close the gripper.
+Note: Progress: drwr_pos got closer to the target point (0.18 -> 0.13).
+Steps left: 22.
+--- t=8 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.13 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.64, 0.12, 1]
+Note: Progress: drwr_pos got closer to the target point (0.18 -> 0.13).
+Steps left: 22.
+--- t=9 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.11 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Progress: drwr_pos got closer to the target point (0.15 -> 0.11).
+Steps left: 21.
+--- t=9 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.11 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04 from hand_pos; close the gripper.
+Note: Progress: drwr_pos got closer to the target point (0.15 -> 0.11).
+Steps left: 21.
+--- t=9 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.11 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.62, 0.12, 1]
+Note: Progress: drwr_pos got closer to the target point (0.15 -> 0.11).
+Steps left: 21.
+--- t=10 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.09 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Progress: drwr_pos got closer to the target point (0.13 -> 0.09).
+Steps left: 20.
+--- t=10 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.09 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z +0.01 from hand_pos; close the gripper.
+Note: Progress: drwr_pos got closer to the target point (0.13 -> 0.09).
+Steps left: 20.
+--- t=10 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.09 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z +0.01 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.59, 0.12, 1]
+Note: Progress: drwr_pos got closer to the target point (0.13 -> 0.09).
+Steps left: 20.
+--- t=11 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.06 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Progress: drwr_pos got closer to the target point (0.11 -> 0.06).
+Steps left: 19.
+--- t=11 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.06 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z +0.01 from hand_pos; close the gripper.
+Note: Progress: drwr_pos got closer to the target point (0.11 -> 0.06).
+Steps left: 19.
+--- t=11 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.06 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z +0.01 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.57, 0.12, 1]
+Note: Progress: drwr_pos got closer to the target point (0.11 -> 0.06).
+Steps left: 19.
+--- t=12 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.04 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Progress: drwr_pos got closer to the target point (0.09 -> 0.04).
+Steps left: 18.
+--- t=12 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.04 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z +0.01 from hand_pos; close the gripper.
+Note: Progress: drwr_pos got closer to the target point (0.09 -> 0.04).
+Steps left: 18.
+--- t=12 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.04 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z +0.01 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.55, 0.12, 1]
+Note: Progress: drwr_pos got closer to the target point (0.09 -> 0.04).
+Steps left: 18.
+--- t=13 facts
+Task complete: drwr_pos is 0.026 from the target point (success needs < 0.03).
+--- t=13 direction
+Task complete: drwr_pos is 0.026 from the target point (success needs < 0.03).
+--- t=13 action
+Task complete: drwr_pos is 0.026 from the target point (success needs < 0.03).
+=== seed 79
+--- t=0 facts
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.16 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.07 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 1.00 = open (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Steps left: 30.
+--- t=0 direction
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.16 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.07 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 1.00 = open (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x +0.08, y +0.14 from hand_pos; close the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.16 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.07 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 1.00 = open (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x +0.08, y +0.14 from hand_pos; close the gripper.
+Suggested next action: [0.09, 0.74, 0.20, 1]
+Steps left: 30.
+--- t=1 facts
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.08 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.29 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Your target was 0.16 away; the hand covers at most about 0.12 per step, so it is still on its way.
+Steps left: 29.
+--- t=1 direction
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.08 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.29 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x +0.04, y +0.07 from hand_pos; close the gripper.
+Note: Your target was 0.16 away; the hand covers at most about 0.12 per step, so it is still on its way.
+Steps left: 29.
+--- t=1 action
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.08 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.29 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x +0.04, y +0.07 from hand_pos; close the gripper.
+Suggested next action: [0.09, 0.74, 0.20, 1]
+Note: Your target was 0.16 away; the hand covers at most about 0.12 per step, so it is still on its way.
+Steps left: 29.
+--- t=2 facts
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.03 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Steps left: 28.
+--- t=2 direction
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.03 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x +0.01, y +0.02 from hand_pos; close the gripper.
+Steps left: 28.
+--- t=2 action
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.03 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x +0.01, y +0.02 from hand_pos; close the gripper.
+Suggested next action: [0.09, 0.74, 0.20, 1]
+Steps left: 28.
+--- t=3 facts
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.01 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Steps left: 27.
+--- t=3 direction
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.01 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.08 from hand_pos; close the gripper.
+Steps left: 27.
+--- t=3 action
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.01 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.08 from hand_pos; close the gripper.
+Suggested next action: [0.09, 0.74, 0.12, 1]
+Steps left: 27.
+--- t=4 facts
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.00 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.04 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Steps left: 26.
+--- t=4 direction
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.00 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.04 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.04 from hand_pos; close the gripper.
+Steps left: 26.
+--- t=4 action
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.00 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.04 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.04 from hand_pos; close the gripper.
+Suggested next action: [0.09, 0.74, 0.12, 1]
+Steps left: 26.
+--- t=5 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.19 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: drwr_pos has not moved toward the target point for 2 steps (distance 0.19).
+Steps left: 25.
+--- t=5 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.19 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z -0.02 from hand_pos; close the gripper.
+Note: drwr_pos has not moved toward the target point for 2 steps (distance 0.19).
+Steps left: 25.
+--- t=5 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.19 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z -0.02 from hand_pos; close the gripper.
+Suggested next action: [0.09, 0.70, 0.12, 1]
+Note: drwr_pos has not moved toward the target point for 2 steps (distance 0.19).
+Steps left: 25.
+--- t=6 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.18 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Progress: drwr_pos got closer to the target point (0.19 -> 0.18).
+Steps left: 24.
+--- t=6 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.18 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z -0.02 from hand_pos; close the gripper.
+Note: Progress: drwr_pos got closer to the target point (0.19 -> 0.18).
+Steps left: 24.
+--- t=6 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.18 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z -0.02 from hand_pos; close the gripper.
+Suggested next action: [0.09, 0.68, 0.12, 1]
+Note: Progress: drwr_pos got closer to the target point (0.19 -> 0.18).
+Steps left: 24.
+--- t=7 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.15 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Progress: drwr_pos got closer to the target point (0.19 -> 0.15).
+Steps left: 23.
+--- t=7 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.15 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04 from hand_pos; close the gripper.
+Note: Progress: drwr_pos got closer to the target point (0.19 -> 0.15).
+Steps left: 23.
+--- t=7 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.15 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04 from hand_pos; close the gripper.
+Suggested next action: [0.09, 0.66, 0.12, 1]
+Note: Progress: drwr_pos got closer to the target point (0.19 -> 0.15).
+Steps left: 23.
+--- t=8 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.13 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Progress: drwr_pos got closer to the target point (0.18 -> 0.13).
+Steps left: 22.
+--- t=8 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.13 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04 from hand_pos; close the gripper.
+Note: Progress: drwr_pos got closer to the target point (0.18 -> 0.13).
+Steps left: 22.
+--- t=8 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.13 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04 from hand_pos; close the gripper.
+Suggested next action: [0.09, 0.64, 0.12, 1]
+Note: Progress: drwr_pos got closer to the target point (0.18 -> 0.13).
+Steps left: 22.
+--- t=9 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.11 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Progress: drwr_pos got closer to the target point (0.15 -> 0.11).
+Steps left: 21.
+--- t=9 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.11 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04 from hand_pos; close the gripper.
+Note: Progress: drwr_pos got closer to the target point (0.15 -> 0.11).
+Steps left: 21.
+--- t=9 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.11 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04 from hand_pos; close the gripper.
+Suggested next action: [0.09, 0.62, 0.12, 1]
+Note: Progress: drwr_pos got closer to the target point (0.15 -> 0.11).
+Steps left: 21.
+--- t=10 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.09 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Progress: drwr_pos got closer to the target point (0.13 -> 0.09).
+Steps left: 20.
+--- t=10 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.09 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z +0.01 from hand_pos; close the gripper.
+Note: Progress: drwr_pos got closer to the target point (0.13 -> 0.09).
+Steps left: 20.
+--- t=10 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.09 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z +0.01 from hand_pos; close the gripper.
+Suggested next action: [0.09, 0.59, 0.12, 1]
+Note: Progress: drwr_pos got closer to the target point (0.13 -> 0.09).
+Steps left: 20.
+--- t=11 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.06 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Progress: drwr_pos got closer to the target point (0.11 -> 0.06).
+Steps left: 19.
+--- t=11 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.06 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z +0.01 from hand_pos; close the gripper.
+Note: Progress: drwr_pos got closer to the target point (0.11 -> 0.06).
+Steps left: 19.
+--- t=11 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.06 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z +0.01 from hand_pos; close the gripper.
+Suggested next action: [0.09, 0.57, 0.12, 1]
+Note: Progress: drwr_pos got closer to the target point (0.11 -> 0.06).
+Steps left: 19.
+--- t=12 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.04 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Progress: drwr_pos got closer to the target point (0.09 -> 0.04).
+Steps left: 18.
+--- t=12 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.04 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z +0.01 from hand_pos; close the gripper.
+Note: Progress: drwr_pos got closer to the target point (0.09 -> 0.04).
+Steps left: 18.
+--- t=12 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.04 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z +0.01 from hand_pos; close the gripper.
+Suggested next action: [0.09, 0.55, 0.12, 1]
+Note: Progress: drwr_pos got closer to the target point (0.09 -> 0.04).
+Steps left: 18.
+--- t=13 facts
+Task complete: drwr_pos is 0.027 from the target point (success needs < 0.03).
+--- t=13 direction
+Task complete: drwr_pos is 0.027 from the target point (success needs < 0.03).
+--- t=13 action
+Task complete: drwr_pos is 0.027 from the target point (success needs < 0.03).
+=== seed 95
+--- t=0 facts
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.15 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.07 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 1.00 = open (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Steps left: 30.
+--- t=0 direction
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.15 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.07 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 1.00 = open (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x +0.06, y +0.14 from hand_pos; close the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.15 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.07 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 1.00 = open (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x +0.06, y +0.14 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.74, 0.20, 1]
+Steps left: 30.
+--- t=1 facts
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.07 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.29 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Your target was 0.15 away; the hand covers at most about 0.12 per step, so it is still on its way.
+Steps left: 29.
+--- t=1 direction
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.07 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.29 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x +0.03, y +0.07 from hand_pos; close the gripper.
+Note: Your target was 0.15 away; the hand covers at most about 0.12 per step, so it is still on its way.
+Steps left: 29.
+--- t=1 action
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.07 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.29 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x +0.03, y +0.07 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.74, 0.20, 1]
+Note: Your target was 0.15 away; the hand covers at most about 0.12 per step, so it is still on its way.
+Steps left: 29.
+--- t=2 facts
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.03 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Steps left: 28.
+--- t=2 direction
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.03 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x +0.01, y +0.02 from hand_pos; close the gripper.
+Steps left: 28.
+--- t=2 action
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.03 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x +0.01, y +0.02 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.74, 0.20, 1]
+Steps left: 28.
+--- t=3 facts
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.01 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Steps left: 27.
+--- t=3 direction
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.01 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.08 from hand_pos; close the gripper.
+Steps left: 27.
+--- t=3 action
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.01 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.08 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.08 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.74, 0.12, 1]
+Steps left: 27.
+--- t=4 facts
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.00 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.04 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Steps left: 26.
+--- t=4 direction
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.00 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.04 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.04 from hand_pos; close the gripper.
+Steps left: 26.
+--- t=4 action
+Stage 1/2 - position: bring the hand to the contact point beside drwr_pos.
+The hand is 0.00 sideways from the contact point (over drwr_pos, 0.03 above it) and +0.04 from it in z; drwr_pos is 0.19 from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z); gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.04 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.74, 0.12, 1]
+Steps left: 26.
+--- t=5 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.19 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: drwr_pos has not moved toward the target point for 2 steps (distance 0.19).
+Steps left: 25.
+--- t=5 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.19 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z -0.02 from hand_pos; close the gripper.
+Note: drwr_pos has not moved toward the target point for 2 steps (distance 0.19).
+Steps left: 25.
+--- t=5 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.19 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z -0.02 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.70, 0.12, 1]
+Note: drwr_pos has not moved toward the target point for 2 steps (distance 0.19).
+Steps left: 25.
+--- t=6 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.18 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Progress: drwr_pos got closer to the target point (0.19 -> 0.18).
+Steps left: 24.
+--- t=6 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.18 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z -0.02 from hand_pos; close the gripper.
+Note: Progress: drwr_pos got closer to the target point (0.19 -> 0.18).
+Steps left: 24.
+--- t=6 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.18 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z -0.02 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.68, 0.12, 1]
+Note: Progress: drwr_pos got closer to the target point (0.19 -> 0.18).
+Steps left: 24.
+--- t=7 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.15 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Progress: drwr_pos got closer to the target point (0.19 -> 0.15).
+Steps left: 23.
+--- t=7 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.15 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04 from hand_pos; close the gripper.
+Note: Progress: drwr_pos got closer to the target point (0.19 -> 0.15).
+Steps left: 23.
+--- t=7 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.15 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.66, 0.12, 1]
+Note: Progress: drwr_pos got closer to the target point (0.19 -> 0.15).
+Steps left: 23.
+--- t=8 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.13 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Progress: drwr_pos got closer to the target point (0.18 -> 0.13).
+Steps left: 22.
+--- t=8 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.13 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04 from hand_pos; close the gripper.
+Note: Progress: drwr_pos got closer to the target point (0.18 -> 0.13).
+Steps left: 22.
+--- t=8 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.13 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.64, 0.12, 1]
+Note: Progress: drwr_pos got closer to the target point (0.18 -> 0.13).
+Steps left: 22.
+--- t=9 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.11 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Progress: drwr_pos got closer to the target point (0.15 -> 0.11).
+Steps left: 21.
+--- t=9 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.11 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04 from hand_pos; close the gripper.
+Note: Progress: drwr_pos got closer to the target point (0.15 -> 0.11).
+Steps left: 21.
+--- t=9 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.11 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.62, 0.12, 1]
+Note: Progress: drwr_pos got closer to the target point (0.15 -> 0.11).
+Steps left: 21.
+--- t=10 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.09 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Progress: drwr_pos got closer to the target point (0.13 -> 0.09).
+Steps left: 20.
+--- t=10 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.09 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z +0.01 from hand_pos; close the gripper.
+Note: Progress: drwr_pos got closer to the target point (0.13 -> 0.09).
+Steps left: 20.
+--- t=10 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.09 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z +0.01 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.59, 0.12, 1]
+Note: Progress: drwr_pos got closer to the target point (0.13 -> 0.09).
+Steps left: 20.
+--- t=11 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.06 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Progress: drwr_pos got closer to the target point (0.11 -> 0.06).
+Steps left: 19.
+--- t=11 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.06 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z +0.01 from hand_pos; close the gripper.
+Note: Progress: drwr_pos got closer to the target point (0.11 -> 0.06).
+Steps left: 19.
+--- t=11 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.06 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z +0.01 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.57, 0.12, 1]
+Note: Progress: drwr_pos got closer to the target point (0.11 -> 0.06).
+Steps left: 19.
+--- t=12 facts
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.04 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Note: Progress: drwr_pos got closer to the target point (0.09 -> 0.04).
+Steps left: 18.
+--- t=12 direction
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.04 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z +0.01 from hand_pos; close the gripper.
+Note: Progress: drwr_pos got closer to the target point (0.09 -> 0.04).
+Steps left: 18.
+--- t=12 action
+Stage 2/2 - slide: slide drwr_pos to the target point by moving the hand against it.
+drwr_pos is 0.04 sideways from the target point (x = drwr_pos at the start x, y = drwr_pos at the start y -0.19, z = drwr_pos at the start z) and +0.00 from it in z; gripper reading 0.30 = closed (actions: -0.5 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y -0.04, z +0.01 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.55, 0.12, 1]
+Note: Progress: drwr_pos got closer to the target point (0.09 -> 0.04).
+Steps left: 18.
+--- t=13 facts
+Task complete: drwr_pos is 0.027 from the target point (success needs < 0.03).
+--- t=13 direction
+Task complete: drwr_pos is 0.027 from the target point (success needs < 0.03).
+--- t=13 action
+Task complete: drwr_pos is 0.027 from the target point (success needs < 0.03).

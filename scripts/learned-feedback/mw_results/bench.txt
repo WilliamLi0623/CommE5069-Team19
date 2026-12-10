@@ -1,0 +1,12 @@
+task                   program                                clean  perturbed (undisturbed; knocked)            noise  gate
+hand-insert            feedback_mw.py                  70/70 ( 5.9)  27/28 (11.5) knocked 37/42     70/70 (11.1)  pass
+assembly               feedback_mw.py                  70/70 ( 7.0)  13/14 (12.2) knocked 34/56     58/70 (14.0)  FAIL
+reach                  feedback_mw.py                  70/70 ( 2.3)  49/49 ( 6.1) knocked 21/21     70/70 ( 2.3)  pass
+pick-place             feedback_mw.py                  70/70 ( 4.5)  30/30 ( 9.4) knocked 32/40     50/70 ( 9.0)  pass
+push                   feedback_mw.py                  70/70 ( 5.0)  30/30 (10.4) knocked 35/40     62/70 (11.3)  pass
+button-press-topdown   feedback_mw.py                  70/70 (11.1)  54/54 ( 9.6) knocked 16/16     67/70 (12.9)  pass
+drawer-open            feedback_mw.py                  70/70 (13.0)  67/67 (16.3) knocked 3/3     69/70 (13.7)  pass
+door-open              feedback_mw.py                  70/70 ( 7.2)   0/0 ( 0.0) knocked 56/70     68/70 ( 9.9)  pass
+peg-insert-side        feedback_mw.py                  70/70 ( 6.5)  21/21 (11.2) knocked 41/49     58/70 (16.1)  pass
+stick-push             feedback_mw.py                  70/70 ( 8.3)   0/0 ( 0.0) knocked 60/70     64/70 (15.0)  pass
+failed seeds (clean / perturbed undisturbed / noise): hand-insert: [] / [41] / 0 seeds; assembly: [] / [54] / 12 seeds; reach: [] / [] / 0 seeds; pick-place: [] / [] / 20 seeds; push: [] / [] / 8 seeds; button-press-topdown: [] / [] / 3 seeds; drawer-open: [] / [] / 1 seeds; door-open: [] / [] / 2 seeds; peg-insert-side: [] / [] / 12 seeds; stick-push: [] / [] / 6 seeds

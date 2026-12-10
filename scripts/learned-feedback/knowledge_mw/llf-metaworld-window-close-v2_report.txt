@@ -1,0 +1,17 @@
+llf-metaworld-window-close-v2: 1801 episodes, 23892 transitions
+- target: obj is measured; from obj_to_target over 1573 episodes; x = const +0.000 (spread 0.000), y = obj_start +0.001 (spread 0.001), z = const +0.201 (spread 0.001)
+- success: distance < 0.05 (n_success=1545, obj_to_target)
+- sweep: an open hand passing sideways over the object at rest moved it by height above it {'0.00': (0.446, 139), '0.02': (0.44, 134), '0.04': (0.346, 136), '0.06': (0.276, 181), '0.08': (0.4, 453), '0.10': (0.13, 230), '0.12': (0.062, 209), '0.14': (0.007, 438), '0.16': (0.012, 249), '0.18': (0.008, 259), '0.20': (0.0, 277), '0.22': (0.0, 214), '0.24': (0.0, 56), '0.26': (0.0, 23)} -> pass over it at least 0.12 above
+- controller: targets are absolute; a target up to 0.03 away is reached in one step >=50% of the time; the hand moves at most ~0.268 per step (n=22426)
+- floor: the open hand cannot go below z~0.3365 (n=230); a CLOSED hand pressing on the object point stops 0.09499999999999997 above it (n=43)
+- gripper: reading ~1.00 open, ~0.30 closed. From closed, action -1 -> 1.00, -0.5 -> 1.00, +0 -> 1.00, +0.5 -> 0.30, +1 -> 0.30. Best open value -1, close value +0.5.
+- held: the object follows a pull/lift move most reliably at closed, hand-object dz 0.02-0.03, dxy<0.030 (33%, n=18); closed, hand-object dz 0.00-0.02, dxy<0.030 (30%, n=27); open, hand-object dz 0.08-0.12, dxy<0.030 (29%, n=365)
+- grasp: closing near the object point holds it 0% of the time if the gripper was open before (n=13) vs 4% if already closed (n=353). Close only once the hand is < 0.2 above the object point. Best target z: object z 0.05; hand within None in xy. Gripper reading after a hold [0.3, 0.3, 0.3] vs after a miss [0.3, 0.3, 0.3].
+- carry: a held object keeps following 54% of moves with the gripper closing (n=26) vs 0% otherwise (n=9). Best carry target z ~None.
+- floor: the lowest hand height in play away from the target is z~0.08 (1st percentile, n=11947)
+- walls: none (jammed guided episodes by direction {} of 200; carrying moves [n, blocked share] by direction {})
+- plan: guided play success by plan {'contact': (0.84, 200), 'hold': (None, 0)} -> contact
+- gripper: no reading in this task; response learned from llf-metaworld-pick-place-v2 play
+- approach path: reached the contact point by direction {'+x': {'n': 15, 'rate': 0.067}, '+y': {'n': 66, 'rate': 0.076}, '-x': {'n': 31, 'rate': 0.161}, '-y': {'n': 5, 'rate': 0.0}, 'down': {'n': 111, 'rate': 0.757}} -> down
+- contact: from n=2381 moves toward the target direction, the object followed most reliably (1.0, n=15) with the hand 0.02 along the object->target direction and 0.1 up across it, gripper closed; object moves 1.0 per unit of motion; typical contact offset [-0.02, 0.0, 0.1]; moved by distance from the contact pose [{'band': [0.0, 0.02], 'n': 229, 'rate': 0.886}, {'band': [0.02, 0.04], 'n': 227, 'rate': 0.762}, {'band': [0.04, 0.08], 'n': 341, 'rate': 0.657}]
+- strength: best push = hand sent 0.1375 past the contact point (0.0599 object advance per step); contact tolerance 0.045; curve [[0.01, 0.0488], [0.03, 0.058], [0.05, 0.058], [0.07, 0.058], [0.09, 0.0605], [0.1125, 0.0605], [0.1375, 0.0605]]

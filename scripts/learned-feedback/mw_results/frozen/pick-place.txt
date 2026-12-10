@@ -1,0 +1,443 @@
+=== seed 31
+--- t=0 facts
+Stage 1/4 - approach: open the gripper and bring the hand above puck_pos.
+The hand is 0.07 sideways from puck_pos; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Steps left: 30.
+--- t=0 direction
+Stage 1/4 - approach: open the gripper and bring the hand above puck_pos.
+The hand is 0.07 sideways from puck_pos; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y +0.07 from hand_pos; open the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/4 - approach: open the gripper and bring the hand above puck_pos.
+The hand is 0.07 sideways from puck_pos; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y +0.07 from hand_pos; open the gripper.
+Suggested next action: [0.01, 0.67, 0.19, -1]
+Steps left: 30.
+--- t=1 facts
+Stage 2/4 - grasp: lower the open hand onto puck_pos and close the gripper.
+The open hand is over puck_pos, 0.17 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Steps left: 29.
+--- t=1 direction
+Stage 2/4 - grasp: lower the open hand onto puck_pos and close the gripper.
+The open hand is over puck_pos, 0.17 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.23 from hand_pos; open the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 2/4 - grasp: lower the open hand onto puck_pos and close the gripper.
+The open hand is over puck_pos, 0.17 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.23 from hand_pos; open the gripper.
+Suggested next action: [0.01, 0.67, -0.04, -1]
+Steps left: 29.
+--- t=2 facts
+Stage 2/4 - grasp: lower the open hand onto puck_pos and close the gripper.
+The open hand is over puck_pos, 0.04 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Note: Your target was 0.23 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Steps left: 28.
+--- t=2 direction
+Stage 2/4 - grasp: lower the open hand onto puck_pos and close the gripper.
+The open hand is over puck_pos, 0.04 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.10 from hand_pos; close the gripper.
+Note: Your target was 0.23 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Steps left: 28.
+--- t=2 action
+Stage 2/4 - grasp: lower the open hand onto puck_pos and close the gripper.
+The open hand is over puck_pos, 0.04 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.10 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.67, -0.04, 1]
+Note: Your target was 0.23 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Steps left: 28.
+--- t=3 facts
+Stage 3/4 - carry: lift the held puck (gripper closed) and carry it toward goal_pos.
+The puck is held; puck_pos is 0.17 sideways from goal_pos and -0.19 from it in z.
+Note: The table stops the hand at z~0.05.
+Note: puck_pos has not moved toward goal_pos for 2 steps (distance 0.26).
+Steps left: 27.
+--- t=3 direction
+Stage 3/4 - carry: lift the held puck (gripper closed) and carry it toward goal_pos.
+The puck is held; puck_pos is 0.17 sideways from goal_pos and -0.19 from it in z.
+Next: move the hand by y +0.17, z +0.19 from hand_pos; close the gripper.
+Note: The table stops the hand at z~0.05.
+Note: puck_pos has not moved toward goal_pos for 2 steps (distance 0.26).
+Steps left: 27.
+--- t=3 action
+Stage 3/4 - carry: lift the held puck (gripper closed) and carry it toward goal_pos.
+The puck is held; puck_pos is 0.17 sideways from goal_pos and -0.19 from it in z.
+Next: move the hand by y +0.17, z +0.19 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.84, 0.23, 1]
+Note: The table stops the hand at z~0.05.
+Note: puck_pos has not moved toward goal_pos for 2 steps (distance 0.26).
+Steps left: 27.
+--- t=4 facts
+Task complete: puck_pos is 0.060 from goal_pos (success needs < 0.07).
+--- t=4 direction
+Task complete: puck_pos is 0.060 from goal_pos (success needs < 0.07).
+--- t=4 action
+Task complete: puck_pos is 0.060 from goal_pos (success needs < 0.07).
+=== seed 47
+--- t=0 facts
+Stage 1/4 - approach: open the gripper and bring the hand above puck_pos.
+The hand is 0.09 sideways from puck_pos; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Steps left: 30.
+--- t=0 direction
+Stage 1/4 - approach: open the gripper and bring the hand above puck_pos.
+The hand is 0.09 sideways from puck_pos; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x +0.06, y +0.07 from hand_pos; open the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/4 - approach: open the gripper and bring the hand above puck_pos.
+The hand is 0.09 sideways from puck_pos; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x +0.06, y +0.07 from hand_pos; open the gripper.
+Suggested next action: [0.06, 0.67, 0.19, -1]
+Steps left: 30.
+--- t=1 facts
+Stage 2/4 - grasp: lower the open hand onto puck_pos and close the gripper.
+The open hand is over puck_pos, 0.17 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Steps left: 29.
+--- t=1 direction
+Stage 2/4 - grasp: lower the open hand onto puck_pos and close the gripper.
+The open hand is over puck_pos, 0.17 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.23 from hand_pos; open the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 2/4 - grasp: lower the open hand onto puck_pos and close the gripper.
+The open hand is over puck_pos, 0.17 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.23 from hand_pos; open the gripper.
+Suggested next action: [0.06, 0.67, -0.04, -1]
+Steps left: 29.
+--- t=2 facts
+Stage 2/4 - grasp: lower the open hand onto puck_pos and close the gripper.
+The open hand is over puck_pos, 0.04 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Note: Your target was 0.23 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Steps left: 28.
+--- t=2 direction
+Stage 2/4 - grasp: lower the open hand onto puck_pos and close the gripper.
+The open hand is over puck_pos, 0.04 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.10 from hand_pos; close the gripper.
+Note: Your target was 0.23 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Steps left: 28.
+--- t=2 action
+Stage 2/4 - grasp: lower the open hand onto puck_pos and close the gripper.
+The open hand is over puck_pos, 0.04 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.10 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.67, -0.04, 1]
+Note: Your target was 0.23 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Steps left: 28.
+--- t=3 facts
+Stage 3/4 - carry: lift the held puck (gripper closed) and carry it toward goal_pos.
+The puck is held; puck_pos is 0.20 sideways from goal_pos and -0.28 from it in z.
+Note: The table stops the hand at z~0.05.
+Note: puck_pos has not moved toward goal_pos for 2 steps (distance 0.34).
+Steps left: 27.
+--- t=3 direction
+Stage 3/4 - carry: lift the held puck (gripper closed) and carry it toward goal_pos.
+The puck is held; puck_pos is 0.20 sideways from goal_pos and -0.28 from it in z.
+Next: move the hand by x +0.02, y +0.15, z +0.20 from hand_pos; close the gripper.
+Note: The table stops the hand at z~0.05.
+Note: puck_pos has not moved toward goal_pos for 2 steps (distance 0.34).
+Steps left: 27.
+--- t=3 action
+Stage 3/4 - carry: lift the held puck (gripper closed) and carry it toward goal_pos.
+The puck is held; puck_pos is 0.20 sideways from goal_pos and -0.28 from it in z.
+Next: move the hand by x +0.02, y +0.15, z +0.20 from hand_pos; close the gripper.
+Suggested next action: [0.08, 0.82, 0.25, 1]
+Note: The table stops the hand at z~0.05.
+Note: puck_pos has not moved toward goal_pos for 2 steps (distance 0.34).
+Steps left: 27.
+--- t=4 facts
+Stage 4/4 - place: bring the held puck onto goal_pos and keep it there.
+The puck is held; puck_pos is 0.08 sideways from goal_pos and -0.12 from it in z.
+Note: Your target was 0.25 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Note: Progress: puck_pos got closer to goal_pos (0.35 -> 0.15).
+Steps left: 26.
+--- t=4 direction
+Stage 4/4 - place: bring the held puck onto goal_pos and keep it there.
+The puck is held; puck_pos is 0.08 sideways from goal_pos and -0.12 from it in z.
+Next: move the hand by y +0.08, z +0.12 from hand_pos; close the gripper.
+Note: Your target was 0.25 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Note: Progress: puck_pos got closer to goal_pos (0.35 -> 0.15).
+Steps left: 26.
+--- t=4 action
+Stage 4/4 - place: bring the held puck onto goal_pos and keep it there.
+The puck is held; puck_pos is 0.08 sideways from goal_pos and -0.12 from it in z.
+Next: move the hand by y +0.08, z +0.12 from hand_pos; close the gripper.
+Suggested next action: [0.09, 0.87, 0.33, 1]
+Note: Your target was 0.25 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Note: Progress: puck_pos got closer to goal_pos (0.35 -> 0.15).
+Steps left: 26.
+--- t=5 facts
+Task complete: puck_pos is 0.025 from goal_pos (success needs < 0.07).
+--- t=5 direction
+Task complete: puck_pos is 0.025 from goal_pos (success needs < 0.07).
+--- t=5 action
+Task complete: puck_pos is 0.025 from goal_pos (success needs < 0.07).
+=== seed 63
+--- t=0 facts
+Stage 1/4 - approach: open the gripper and bring the hand above puck_pos.
+The hand is 0.06 sideways from puck_pos; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Steps left: 30.
+--- t=0 direction
+Stage 1/4 - approach: open the gripper and bring the hand above puck_pos.
+The hand is 0.06 sideways from puck_pos; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y +0.06 from hand_pos; open the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/4 - approach: open the gripper and bring the hand above puck_pos.
+The hand is 0.06 sideways from puck_pos; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by y +0.06 from hand_pos; open the gripper.
+Suggested next action: [0.01, 0.66, 0.19, -1]
+Steps left: 30.
+--- t=1 facts
+Stage 2/4 - grasp: lower the open hand onto puck_pos and close the gripper.
+The open hand is over puck_pos, 0.17 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Steps left: 29.
+--- t=1 direction
+Stage 2/4 - grasp: lower the open hand onto puck_pos and close the gripper.
+The open hand is over puck_pos, 0.17 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.23 from hand_pos; open the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 2/4 - grasp: lower the open hand onto puck_pos and close the gripper.
+The open hand is over puck_pos, 0.17 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.23 from hand_pos; open the gripper.
+Suggested next action: [0.01, 0.66, -0.04, -1]
+Steps left: 29.
+--- t=2 facts
+Stage 2/4 - grasp: lower the open hand onto puck_pos and close the gripper.
+The open hand is over puck_pos, 0.04 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Note: The table stops the hand at z~0.05.
+Steps left: 28.
+--- t=2 direction
+Stage 2/4 - grasp: lower the open hand onto puck_pos and close the gripper.
+The open hand is over puck_pos, 0.04 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.10 from hand_pos; close the gripper.
+Note: The table stops the hand at z~0.05.
+Steps left: 28.
+--- t=2 action
+Stage 2/4 - grasp: lower the open hand onto puck_pos and close the gripper.
+The open hand is over puck_pos, 0.04 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.10 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.66, -0.04, 1]
+Note: The table stops the hand at z~0.05.
+Steps left: 28.
+--- t=3 facts
+Stage 4/4 - place: bring the held puck onto goal_pos and keep it there.
+The puck is held; puck_pos is 0.18 sideways from goal_pos and -0.08 from it in z.
+Note: The table stops the hand at z~0.05.
+Note: puck_pos has not moved toward goal_pos for 2 steps (distance 0.20).
+Steps left: 27.
+--- t=3 direction
+Stage 4/4 - place: bring the held puck onto goal_pos and keep it there.
+The puck is held; puck_pos is 0.18 sideways from goal_pos and -0.08 from it in z.
+Next: move the hand by x -0.04, y +0.18, z +0.08 from hand_pos; close the gripper.
+Note: The table stops the hand at z~0.05.
+Note: puck_pos has not moved toward goal_pos for 2 steps (distance 0.20).
+Steps left: 27.
+--- t=3 action
+Stage 4/4 - place: bring the held puck onto goal_pos and keep it there.
+The puck is held; puck_pos is 0.18 sideways from goal_pos and -0.08 from it in z.
+Next: move the hand by x -0.04, y +0.18, z +0.08 from hand_pos; close the gripper.
+Suggested next action: [-0.04, 0.84, 0.13, 1]
+Note: The table stops the hand at z~0.05.
+Note: puck_pos has not moved toward goal_pos for 2 steps (distance 0.20).
+Steps left: 27.
+--- t=4 facts
+Task complete: puck_pos is 0.055 from goal_pos (success needs < 0.07).
+--- t=4 direction
+Task complete: puck_pos is 0.055 from goal_pos (success needs < 0.07).
+--- t=4 action
+Task complete: puck_pos is 0.055 from goal_pos (success needs < 0.07).
+=== seed 79
+--- t=0 facts
+Stage 1/4 - approach: open the gripper and bring the hand above puck_pos.
+The hand is 0.06 sideways from puck_pos; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Steps left: 30.
+--- t=0 direction
+Stage 1/4 - approach: open the gripper and bring the hand above puck_pos.
+The hand is 0.06 sideways from puck_pos; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x +0.06, y +0.01 from hand_pos; open the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/4 - approach: open the gripper and bring the hand above puck_pos.
+The hand is 0.06 sideways from puck_pos; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x +0.06, y +0.01 from hand_pos; open the gripper.
+Suggested next action: [0.06, 0.61, 0.19, -1]
+Steps left: 30.
+--- t=1 facts
+Stage 2/4 - grasp: lower the open hand onto puck_pos and close the gripper.
+The open hand is over puck_pos, 0.17 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Steps left: 29.
+--- t=1 direction
+Stage 2/4 - grasp: lower the open hand onto puck_pos and close the gripper.
+The open hand is over puck_pos, 0.17 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.23 from hand_pos; open the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 2/4 - grasp: lower the open hand onto puck_pos and close the gripper.
+The open hand is over puck_pos, 0.17 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.23 from hand_pos; open the gripper.
+Suggested next action: [0.06, 0.61, -0.04, -1]
+Steps left: 29.
+--- t=2 facts
+Stage 2/4 - grasp: lower the open hand onto puck_pos and close the gripper.
+The open hand is over puck_pos, 0.04 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Note: The table stops the hand at z~0.05.
+Steps left: 28.
+--- t=2 direction
+Stage 2/4 - grasp: lower the open hand onto puck_pos and close the gripper.
+The open hand is over puck_pos, 0.04 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.10 from hand_pos; close the gripper.
+Note: The table stops the hand at z~0.05.
+Steps left: 28.
+--- t=2 action
+Stage 2/4 - grasp: lower the open hand onto puck_pos and close the gripper.
+The open hand is over puck_pos, 0.04 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.10 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.61, -0.04, 1]
+Note: The table stops the hand at z~0.05.
+Steps left: 28.
+--- t=3 facts
+Stage 3/4 - carry: lift the held puck (gripper closed) and carry it toward goal_pos.
+The puck is held; puck_pos is 0.32 sideways from goal_pos and -0.15 from it in z.
+Note: The table stops the hand at z~0.05.
+Note: puck_pos has not moved toward goal_pos for 2 steps (distance 0.35).
+Steps left: 27.
+--- t=3 direction
+Stage 3/4 - carry: lift the held puck (gripper closed) and carry it toward goal_pos.
+The puck is held; puck_pos is 0.32 sideways from goal_pos and -0.15 from it in z.
+Next: move the hand by x -0.10, y +0.21, z +0.10 from hand_pos; close the gripper.
+Note: The table stops the hand at z~0.05.
+Note: puck_pos has not moved toward goal_pos for 2 steps (distance 0.35).
+Steps left: 27.
+--- t=3 action
+Stage 3/4 - carry: lift the held puck (gripper closed) and carry it toward goal_pos.
+The puck is held; puck_pos is 0.32 sideways from goal_pos and -0.15 from it in z.
+Next: move the hand by x -0.10, y +0.21, z +0.10 from hand_pos; close the gripper.
+Suggested next action: [-0.04, 0.82, 0.15, 1]
+Note: The table stops the hand at z~0.05.
+Note: puck_pos has not moved toward goal_pos for 2 steps (distance 0.35).
+Steps left: 27.
+--- t=4 facts
+Stage 4/4 - place: bring the held puck onto goal_pos and keep it there.
+The puck is held; puck_pos is 0.16 sideways from goal_pos and -0.04 from it in z.
+Note: Your target was 0.25 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Note: Progress: puck_pos got closer to goal_pos (0.35 -> 0.17).
+Steps left: 26.
+--- t=4 direction
+Stage 4/4 - place: bring the held puck onto goal_pos and keep it there.
+The puck is held; puck_pos is 0.16 sideways from goal_pos and -0.04 from it in z.
+Next: move the hand by x -0.05, y +0.15, z +0.04 from hand_pos; close the gripper.
+Note: Your target was 0.25 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Note: Progress: puck_pos got closer to goal_pos (0.35 -> 0.17).
+Steps left: 26.
+--- t=4 action
+Stage 4/4 - place: bring the held puck onto goal_pos and keep it there.
+The puck is held; puck_pos is 0.16 sideways from goal_pos and -0.04 from it in z.
+Next: move the hand by x -0.05, y +0.15, z +0.04 from hand_pos; close the gripper.
+Suggested next action: [-0.08, 0.90, 0.19, 1]
+Note: Your target was 0.25 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Note: Progress: puck_pos got closer to goal_pos (0.35 -> 0.17).
+Steps left: 26.
+--- t=5 facts
+Task complete: puck_pos is 0.038 from goal_pos (success needs < 0.07).
+--- t=5 direction
+Task complete: puck_pos is 0.038 from goal_pos (success needs < 0.07).
+--- t=5 action
+Task complete: puck_pos is 0.038 from goal_pos (success needs < 0.07).
+=== seed 95
+--- t=0 facts
+Stage 1/4 - approach: open the gripper and bring the hand above puck_pos.
+The hand is 0.11 sideways from puck_pos; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Steps left: 30.
+--- t=0 direction
+Stage 1/4 - approach: open the gripper and bring the hand above puck_pos.
+The hand is 0.11 sideways from puck_pos; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x -0.07, y +0.08 from hand_pos; open the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/4 - approach: open the gripper and bring the hand above puck_pos.
+The hand is 0.11 sideways from puck_pos; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x -0.07, y +0.08 from hand_pos; open the gripper.
+Suggested next action: [-0.06, 0.68, 0.19, -1]
+Steps left: 30.
+--- t=1 facts
+Stage 2/4 - grasp: lower the open hand onto puck_pos and close the gripper.
+The open hand is over puck_pos, 0.17 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Steps left: 29.
+--- t=1 direction
+Stage 2/4 - grasp: lower the open hand onto puck_pos and close the gripper.
+The open hand is over puck_pos, 0.17 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.23 from hand_pos; open the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 2/4 - grasp: lower the open hand onto puck_pos and close the gripper.
+The open hand is over puck_pos, 0.17 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.23 from hand_pos; open the gripper.
+Suggested next action: [-0.06, 0.68, -0.04, -1]
+Steps left: 29.
+--- t=2 facts
+Stage 2/4 - grasp: lower the open hand onto puck_pos and close the gripper.
+The open hand is over puck_pos, 0.04 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Note: Your target was 0.23 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Steps left: 28.
+--- t=2 direction
+Stage 2/4 - grasp: lower the open hand onto puck_pos and close the gripper.
+The open hand is over puck_pos, 0.04 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.10 from hand_pos; close the gripper.
+Note: Your target was 0.23 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Steps left: 28.
+--- t=2 action
+Stage 2/4 - grasp: lower the open hand onto puck_pos and close the gripper.
+The open hand is over puck_pos, 0.04 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.10 from hand_pos; close the gripper.
+Suggested next action: [-0.06, 0.68, -0.04, 1]
+Note: Your target was 0.23 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Steps left: 28.
+--- t=3 facts
+Stage 3/4 - carry: lift the held puck (gripper closed) and carry it toward goal_pos.
+The puck is held; puck_pos is 0.22 sideways from goal_pos and -0.22 from it in z.
+Note: The table stops the hand at z~0.05.
+Note: puck_pos has not moved toward goal_pos for 2 steps (distance 0.32).
+Steps left: 27.
+--- t=3 direction
+Stage 3/4 - carry: lift the held puck (gripper closed) and carry it toward goal_pos.
+The puck is held; puck_pos is 0.22 sideways from goal_pos and -0.22 from it in z.
+Next: move the hand by x +0.08, y +0.16, z +0.18 from hand_pos; close the gripper.
+Note: The table stops the hand at z~0.05.
+Note: puck_pos has not moved toward goal_pos for 2 steps (distance 0.32).
+Steps left: 27.
+--- t=3 action
+Stage 3/4 - carry: lift the held puck (gripper closed) and carry it toward goal_pos.
+The puck is held; puck_pos is 0.22 sideways from goal_pos and -0.22 from it in z.
+Next: move the hand by x +0.08, y +0.16, z +0.18 from hand_pos; close the gripper.
+Suggested next action: [0.02, 0.84, 0.22, 1]
+Note: The table stops the hand at z~0.05.
+Note: puck_pos has not moved toward goal_pos for 2 steps (distance 0.32).
+Steps left: 27.
+--- t=4 facts
+Stage 4/4 - place: bring the held puck onto goal_pos and keep it there.
+The puck is held; puck_pos is 0.08 sideways from goal_pos and -0.07 from it in z.
+Note: Your target was 0.25 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Note: Progress: puck_pos got closer to goal_pos (0.32 -> 0.11).
+Steps left: 26.
+--- t=4 direction
+Stage 4/4 - place: bring the held puck onto goal_pos and keep it there.
+The puck is held; puck_pos is 0.08 sideways from goal_pos and -0.07 from it in z.
+Next: move the hand by x +0.03, y +0.08, z +0.07 from hand_pos; close the gripper.
+Note: Your target was 0.25 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Note: Progress: puck_pos got closer to goal_pos (0.32 -> 0.11).
+Steps left: 26.
+--- t=4 action
+Stage 4/4 - place: bring the held puck onto goal_pos and keep it there.
+The puck is held; puck_pos is 0.08 sideways from goal_pos and -0.07 from it in z.
+Next: move the hand by x +0.03, y +0.08, z +0.07 from hand_pos; close the gripper.
+Suggested next action: [0.05, 0.88, 0.27, 1]
+Note: Your target was 0.25 away; the hand covers at most about 0.24 per step, so it is still on its way.
+Note: Progress: puck_pos got closer to goal_pos (0.32 -> 0.11).
+Steps left: 26.
+--- t=5 facts
+Task complete: puck_pos is 0.018 from goal_pos (success needs < 0.07).
+--- t=5 direction
+Task complete: puck_pos is 0.018 from goal_pos (success needs < 0.07).
+--- t=5 action
+Task complete: puck_pos is 0.018 from goal_pos (success needs < 0.07).

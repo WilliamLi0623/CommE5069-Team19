@@ -1,0 +1,52 @@
+task                   program                                clean  perturbed (undisturbed; knocked)            noise  gate
+reach                  feedback_mw.py                  30/30 ( 2.2)  20/20 ( 6.0) knocked 10/10     30/30 ( 2.5)  pass
+reach-wall             feedback_mw.py                  30/30 ( 2.8)  17/17 ( 7.9) knocked 13/13     30/30 ( 2.9)  pass
+pick-place             feedback_mw.py                  30/30 ( 4.5)  10/11 ( 9.7) knocked 19/19     25/30 ( 8.2)  pass
+pick-place-wall        feedback_mw.py                  30/30 ( 6.7)   8/9 (11.8) knocked 16/21     14/30 (13.4)  FAIL
+bin-picking            feedback_mw.py                  30/30 ( 9.8)  18/20 (14.5) knocked 8/10     14/30 (16.0)  pass
+basketball             feedback_mw.py                  30/30 (11.1)   5/7 (14.6) knocked 8/23      5/30 (17.0)  FAIL
+shelf-place            feedback_mw.py                  30/30 ( 7.1)   7/7 (12.4) knocked 17/23     17/30 (17.8)  pass
+pick-out-of-hole       feedback_mw.py                  30/30 ( 6.8)  10/11 (11.9) knocked 9/19      9/30 (16.9)  pass
+hand-insert            feedback_mw.py                  30/30 ( 6.0)   7/7 (10.7) knocked 19/23     26/30 (12.0)  pass
+box-close              feedback_mw.py                  15/30 ( 8.4)   0/0 ( 0.0) knocked 17/30     20/30 (12.1)  FAIL
+push                   feedback_mw.py                  30/30 ( 4.9)  12/13 ( 9.6) knocked 16/17     27/30 (11.3)  pass
+push-back              feedback_mw.py                  30/30 ( 6.2)  14/15 ( 9.6) knocked 7/15     29/30 (12.2)  pass
+push-wall              feedback_mw.py                  30/30 ( 6.8)   8/9 (11.2) knocked 17/21     21/30 (13.3)  FAIL
+soccer                 feedback_mw.py                  17/30 ( 7.6)   1/5 ( 9.0) knocked 8/25     11/30 ( 7.4)  FAIL
+sweep                  feedback_mw.py                  30/30 ( 5.8)   0/0 ( 0.0) knocked 29/30     25/30 (14.8)  pass
+sweep-into             feedback_mw.py                  30/30 ( 4.8)  10/10 (10.5) knocked 19/20     26/30 (11.7)  pass
+plate-slide            feedback_mw.py                  30/30 (13.2)   4/4 (10.8) knocked 13/26     16/30 (16.3)  pass
+plate-slide-back       feedback_mw.py                  30/30 (10.5)  11/11 (15.7) knocked 14/19     28/30 (13.0)  pass
+plate-slide-side       feedback_mw.py                  30/30 ( 4.0)   3/3 (10.7) knocked 22/27     24/30 (11.4)  pass
+plate-slide-back-side  feedback_mw.py                  30/30 ( 5.9)  11/12 (14.8) knocked 14/18     28/30 (10.5)  pass
+coffee-push            feedback_mw.py                  30/30 ( 7.6)   5/5 (14.2) knocked 19/25     27/30 ( 9.6)  pass
+coffee-pull            feedback_mw.py                  30/30 ( 5.1)   3/14 (11.0) knocked 4/16     15/30 (12.7)  FAIL
+button-press-topdown   feedback_mw.py                  30/30 (10.4)  17/17 ( 9.6) knocked 13/13     30/30 (13.2)  pass
+button-press-topdown-wall feedback_mw.py                  30/30 (11.8)  17/17 (10.0) knocked 13/13     29/30 (13.3)  pass
+button-press           feedback_mw.py                  30/30 ( 5.6)  20/20 (11.9) knocked 10/10     27/30 (12.9)  pass
+button-press-wall      feedback_mw.py                  30/30 (10.5)  23/23 (12.5) knocked 7/7     18/30 (15.3)  pass
+coffee-button          feedback_mw.py                  30/30 ( 6.2)  12/12 ( 9.9) knocked 18/18     28/30 (12.0)  pass
+handle-press           feedback_mw.py                  30/30 ( 3.9)   7/7 ( 8.0) knocked 21/23     29/30 ( 9.6)  pass
+handle-press-side      feedback_mw.py                  30/30 ( 4.0)  15/15 ( 7.6) knocked 14/15     29/30 ( 9.6)  pass
+drawer-open            feedback_mw.py                  30/30 (13.0)  29/29 (16.2) knocked 1/1     29/30 (14.3)  pass
+drawer-close           feedback_mw.py                  30/30 ( 4.6)   9/9 (10.1) knocked 20/21     30/30 ( 8.4)  pass
+window-open            feedback_mw.py                  30/30 ( 7.2)  18/18 (10.7) knocked 12/12     30/30 (10.9)  pass
+window-close           feedback_mw.py                  30/30 ( 8.8)  21/21 (11.9) knocked 9/9     25/30 (15.2)  pass
+handle-pull            feedback_mw.py                  30/30 ( 8.8)  20/20 (12.2) knocked 9/10     13/30 (16.0)  pass
+handle-pull-side       feedback_mw.py                  30/30 ( 5.4)  18/18 (15.2) knocked 12/12     15/30 (18.5)  pass
+door-open              feedback_mw.py                  30/30 ( 7.0)   0/0 ( 0.0) knocked 25/30     30/30 (10.9)  pass
+door-close             feedback_mw.py                  30/30 ( 4.4)   0/0 ( 0.0) knocked 29/30     29/30 ( 5.0)  pass
+door-lock              feedback_mw.py                  30/30 ( 3.4)  21/22 (10.1) knocked 8/8     28/30 ( 8.1)  pass
+door-unlock            feedback_mw.py                  30/30 ( 6.9)  22/25 (15.0) knocked 5/5     28/30 (13.2)  FAIL
+faucet-open            feedback_mw.py                  30/30 ( 7.2)   7/7 (11.6) knocked 23/23     14/30 (16.6)  pass
+faucet-close           feedback_mw.py                  30/30 ( 5.1)  12/12 (10.7) knocked 18/18     30/30 (10.7)  pass
+dial-turn              feedback_mw.py                  30/30 ( 7.2)  17/17 ( 9.2) knocked 13/13     30/30 ( 7.5)  pass
+lever-pull             feedback_mw.py                   0/30 (  - )   0/13 ( 0.0) knocked 0/17      0/30 (  - )  FAIL
+peg-insert-side        feedback_mw.py                  30/30 ( 6.7)   9/9 (11.6) knocked 17/21     23/30 (17.1)  pass
+peg-unplug-side        feedback_mw.py                  30/30 ( 5.9)  11/13 (10.6) knocked 14/17     28/30 (11.4)  FAIL
+assembly               feedback_mw.py                  30/30 ( 7.0)   7/7 (11.9) knocked 14/23     22/30 (15.1)  pass
+disassemble            feedback_mw.py                  30/30 ( 5.1)  11/14 ( 8.9) knocked 6/16     29/30 (11.2)  FAIL
+stick-push             feedback_mw.py                  30/30 ( 9.0)   0/0 ( 0.0) knocked 27/30     26/30 (15.0)  pass
+stick-pull             feedback_mw.py                   0/30 (  - )   0/1 ( 0.0) knocked 0/29      0/30 (  - )  FAIL
+hammer                 feedback_mw.py                  10/30 ( 5.2)   2/3 (11.0) knocked 13/27     23/30 (14.0)  FAIL
+failed seeds (clean / perturbed undisturbed / noise): reach: [] / [] / 0 seeds; reach-wall: [] / [] / 0 seeds; pick-place: [] / [105] / 5 seeds; pick-place-wall: [] / [101] / 16 seeds; bin-picking: [] / [117, 123] / 16 seeds; basketball: [] / [101, 105] / 25 seeds; shelf-place: [] / [] / 13 seeds; pick-out-of-hole: [] / [127] / 21 seeds; hand-insert: [] / [] / 4 seeds; box-close: [102, 103, 108, 109, 112, 115, 116, 118, 119, 120, 122, 124, 126, 127, 128] / [] / 10 seeds; push: [] / [105] / 3 seeds; push-back: [] / [130] / 1 seeds; push-wall: [] / [101] / 9 seeds; soccer: [102, 107, 109, 112, 114, 116, 117, 120, 122, 124, 125, 126, 128] / [111, 112, 119, 120] / 19 seeds; sweep: [] / [] / 5 seeds; sweep-into: [] / [] / 4 seeds; plate-slide: [] / [] / 14 seeds; plate-slide-back: [] / [] / 2 seeds; plate-slide-side: [] / [] / 6 seeds; plate-slide-back-side: [] / [118] / 2 seeds; coffee-push: [] / [] / 3 seeds; coffee-pull: [] / [103, 106, 108, 112, 115, 118, 122, 123, 124, 128, 130] / 15 seeds; button-press-topdown: [] / [] / 0 seeds; button-press-topdown-wall: [] / [] / 1 seeds; button-press: [] / [] / 3 seeds; button-press-wall: [] / [] / 12 seeds; coffee-button: [] / [] / 2 seeds; handle-press: [] / [] / 1 seeds; handle-press-side: [] / [] / 1 seeds; drawer-open: [] / [] / 1 seeds; drawer-close: [] / [] / 0 seeds; window-open: [] / [] / 0 seeds; window-close: [] / [] / 5 seeds; handle-pull: [] / [] / 17 seeds; handle-pull-side: [] / [] / 15 seeds; door-open: [] / [] / 0 seeds; door-close: [] / [] / 1 seeds; door-lock: [] / [114] / 2 seeds; door-unlock: [] / [105, 112, 114] / 2 seeds; faucet-open: [] / [] / 16 seeds; faucet-close: [] / [] / 0 seeds; dial-turn: [] / [] / 0 seeds; lever-pull: [101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130] / [103, 106, 107, 108, 111, 112, 118, 119, 120, 122, 123, 124, 130] / 30 seeds; peg-insert-side: [] / [] / 7 seeds; peg-unplug-side: [] / [118, 127] / 2 seeds; assembly: [] / [] / 8 seeds; disassemble: [] / [105, 115, 126] / 1 seeds; stick-push: [] / [] / 4 seeds; stick-pull: [101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130] / [111] / 30 seeds; hammer: [101, 102, 103, 104, 105, 106, 107, 110, 111, 112, 113, 114, 116, 117, 118, 120, 122, 125, 128, 129] / [107] / 7 seeds

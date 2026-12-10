@@ -1,0 +1,7 @@
+12-06 01:18 explore done
+12-06 01:19 check after explore: program : success 70/70  mean steps(success) 2.5  failed seeds: []
+12-06 01:19 round 1 done
+12-06 01:20 round 2 done
+12-06 01:21 final check noise 0: program : success 70/70  mean steps(success) 2.4  failed seeds: []
+12-06 01:21 final check noise 0.02: program : success 70/70  mean steps(success) 2.4  failed seeds: []
+12-06 01:21 DONE

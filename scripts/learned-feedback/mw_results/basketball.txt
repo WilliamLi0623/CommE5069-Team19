@@ -1,0 +1,9 @@
+12-07 10:20 explore done
+12-07 10:23 check after explore: program : success 7/70  mean steps(success) 10.0  failed seeds: [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
+12-07 10:31 round 1 done
+12-07 10:38 round 2 done
+12-07 10:40 final check noise 0: program : success 45/70  mean steps(success) 13.3  failed seeds: [33, 36, 38, 40, 41, 42, 44, 45, 47, 52, 54, 58, 59, 60, 62]
+12-07 10:43 final check noise 0.02: program : success 2/70  mean steps(success) 19.0  failed seeds: [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
+12-07 10:43 DONE
+12-07 11:36 round 1 redone (post)
+12-07 11:39 round 2 redone (post)

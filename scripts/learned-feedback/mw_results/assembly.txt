@@ -1,0 +1,7 @@
+12-07 00:33 explore done
+12-07 00:33 check after explore: RuntimeError: Knowledge file lacks ['target.axes', 'success.radius']; collect more play and re-run analyze_mw.py.
+12-07 00:41 round 1 done
+12-07 00:50 round 2 done
+12-07 00:50 final check noise 0: RuntimeError: Knowledge file lacks ['target.axes', 'success.radius']; collect more play and re-run analyze_mw.py.
+12-07 00:50 final check noise 0.02: RuntimeError: Knowledge file lacks ['target.axes', 'success.radius']; collect more play and re-run analyze_mw.py.
+12-07 00:50 DONE

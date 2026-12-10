@@ -19,10 +19,68 @@ the task goal. It learns everything else from play.
 
 ## 1. Where things stand
 
+**Generic program `feedback_mw.py`, latest full bench (2026-12-10, seeds 1-100, `mw_results/bench_all_startpose_sticky.txt`): 40/50 pass** under the gate clean >= 99/100, perturbed >= 90% of undisturbed episodes (lowered from 95% by the user on 2026-12-09; 36/49 under 95%); noise reported only.
+
+| Family | Passing | Task | Clean | Perturbed (undisturbed) | Noise | Gate |
+|---|---|---|---|---|---|---|
+| reach | 2/2 | reach | 100/100 | 67/67 | 100/100 | pass |
+|  |  | reach-wall | 100/100 | 60/60 | 100/100 | pass |
+| press | 7/7 | button-press-topdown | 100/100 | 76/76 | 96/100 | pass |
+|  |  | button-press-topdown-wall | 100/100 | 76/76 | 92/100 | pass |
+|  |  | button-press | 100/100 | 71/73 | 78/100 | pass |
+|  |  | button-press-wall | 100/100 | 84/86 | 66/100 | pass |
+|  |  | coffee-button | 100/100 | 42/42 | 92/100 | pass |
+|  |  | handle-press | 100/100 | 33/33 | 91/100 | pass |
+|  |  | handle-press-side | 100/100 | 41/42 | 92/100 | pass |
+| linear | **6/6** | drawer-open | 100/100 | 96/96 | 98/100 | pass |
+|  |  | drawer-close | 100/100 | 34/35 | 99/100 | pass |
+|  |  | window-open | 100/100 | 67/67 | 100/100 | pass |
+|  |  | window-close | 100/100 | 65/65 | 77/100 | pass |
+|  |  | handle-pull-side | 100/100 | 65/69 | 38/100 | pass |
+|  |  | handle-pull | 100/100 | 70/70 | 34/100 | pass |
+| rotate | 7/8 | door-open | 100/100 | (all knocked) | 98/100 | pass |
+|  |  | door-close | 100/100 | (all knocked) | 97/100 | pass |
+|  |  | door-lock | 100/100 | 74/74 | 99/100 | pass |
+|  |  | door-unlock | 100/100 | 79/79 | 89/100 | pass |
+|  |  | faucet-open | 100/100 | 43/43 | 59/100 | pass |
+|  |  | faucet-close | 100/100 | 41/41 | 97/100 | pass |
+|  |  | dial-turn | 100/100 | 59/59 | 99/100 | pass |
+|  |  | lever-pull | 0/100 | 0/58 | 0/100 | **fail** |
+| grasp | 5/8 | pick-place | 100/100 | 46/48 | 75/100 | pass |
+|  |  | pick-place-wall | 100/100 | 48/50 | 67/100 | pass |
+|  |  | bin-picking | 100/100 | 68/75 (91%) | 51/100 | pass |
+|  |  | basketball | 100/100 | 20/23 | 19/100 | **fail** |
+|  |  | shelf-place | 100/100 | 41/41 | 61/100 | pass |
+|  |  | pick-out-of-hole | 100/100 | 42/48 | 35/100 | **fail** |
+|  |  | hand-insert | 100/100 | 42/42 | 94/100 | pass |
+|  |  | box-close | 30/100 | (all knocked) | 59/100 | **fail** |
+| push | 8/12 | push | 100/100 | 47/49 | 91/100 | pass |
+|  |  | push-back | 100/100 | 51/52 | 98/100 | pass |
+|  |  | push-wall | 100/100 | 49/50 | 71/100 | pass |
+|  |  | soccer | 50/100 | 18/39 | 24/100 | **fail** |
+|  |  | sweep | 100/100 | 15/15 | 86/100 | pass |
+|  |  | sweep-into | 100/100 | 38/38 | 96/100 | pass |
+|  |  | plate-slide | 100/100 | 21/21 | 53/100 | pass |
+|  |  | plate-slide-back | 100/100 | 24/30 | 91/100 | **fail** |
+|  |  | plate-slide-side | 100/100 | 15/15 | 83/100 | pass |
+|  |  | plate-slide-back-side | 100/100 | 40/46 | 92/100 | **fail** |
+|  |  | coffee-push | 100/100 | 19/19 | 91/100 | pass |
+|  |  | coffee-pull | 100/100 | 22/35 | 71/100 | **fail** |
+| insert | 4/5 | peg-insert-side | 100/100 | 29/29 | 85/100 | pass |
+|  |  | peg-unplug-side | 100/100 | 41/43 | 91/100 | pass |
+|  |  | assembly | 100/100 | 22/24 (92%) | 83/100 | pass |
+|  |  | disassemble | 99/100 | 41/43 | 91/100 | pass |
+|  |  | hammer | 44/100 | 11/19 | 72/100 | **fail** |
+| tool | 1/2 | stick-push | 100/100 | (all knocked) | 91/100 | pass |
+|  |  | stick-pull | 0/100 | 0/4 | 0/100 | **fail** |
+
+Why the 13 still fail (diagnosed): hidden object state the program cannot see - assembly (wrench turned in the grip), pick-out-of-hole (peg tipped over), hammer, box-close (lid orientation), stick-pull (only the stick's centre is observed); contact physics - soccer (pushes deflect the ball ~30 deg, then it rolls), handle-pull-side (the hand slides along the handle on the lift), lever-pull (spring-loaded); after a disturbance only - bin-picking (block against the bin wall, an open finger lands on the wall), plate-slide-back / -back-side (plate pushed deep under the cabinet), coffee-pull (mug against the machine), basketball (ball out of reach or under the hoop).
+
 | Task | Feedback program | Status |
 |---|---|---|
 | hand-insert | `feedback_hand_insert_v4.py` (learned, strict levels) | **Rerunning** all three levels × both models (v3 results below are superseded for level comparisons) |
 | assembly | `feedback_assembly_v2.py` (learned, strict levels) | **Rerunning** all three levels × both models (v1 leaked the placement coordinates at every level) |
+| all 50 Meta-World tasks | `feedback_mw.py` (one program, one plan per family; learned per task) | **Representatives built** (12-06). LLM grid on the representatives only: reach done (Gemini), drawer-open, button-press-topdown, stick-push, door-open, push queued (push after its strength play, 12-06). Other 42 tasks not built yet |
 | pick-place | `feedback_pick_place_v1.py` (learned, strict levels) | **Running** the full grid (Gemini started 23:47; qwen starts after its strict-level queue) |
 
 **Feedback levels (same rule in both v4 and v2, so levels compare across tasks):**
@@ -55,9 +113,9 @@ Runs folders are named `runs_<task>_<feedback version>_<mode>_<model>` (model: `
 | Task / model | original | action | direction | facts |
 |---|---|---|---|---|
 | hand-insert / Gemini | 18/30 | **30/30** (6.0 steps) | **30/30** (6.7 steps) | **30/30** (6.5 steps) |
-| hand-insert / qwen2.5:7b | 23/30 | queued | running | **6/30** (8.5 steps) |
+| hand-insert / qwen2.5:7b | 23/30 | **30/30** (6.5 steps) | **11/30** (10.8 steps) | **6/30** (8.5 steps) |
 | assembly / Gemini | 3/30 | **30/30** (6.4 steps) | **30/30** (6.6 steps) | **4/30** |
-| assembly / qwen2.5:7b | 6/30 | queued | **22/30** (7.0 steps) | **0/30** |
+| assembly / qwen2.5:7b | 6/30 | **30/30** (6.5 steps) | **22/30** (7.0 steps) | **0/30** |
 
 Assembly `facts` failures (checked on the logs): no episode got the wrench onto the peg. During carry Gemini aimed
 the hand at peg_pos itself in 28/30 episodes (qwen 8/30) instead of the placement point 0.12 to its +x, so the
@@ -73,7 +131,7 @@ action → original. Folders `runs_pick-place_v1_<level>_<model>`, `runs_pick-pl
 
 | Model | original | action | direction | facts |
 |---|---|---|---|---|
-| Gemini | queued | queued | queued | running (5/5 so far, ~4 steps) |
+| Gemini | **17/30** (7.7 steps) | **30/30** (3.9 steps) | **29/30** (4.3 steps) | **30/30** (4.7 steps) |
 | qwen2.5:7b | queued | queued | queued | queued |
 
 **Old run grid (hand-insert v3, assembly v1): levels NOT comparable across tasks.** Assembly v1 gave the placement
@@ -137,9 +195,95 @@ across setups: reward is summed per step, so long failing episodes collect more 
   launching shell, never written to a file), one condition at a time: it switches key when one makes no progress
   (daily quota) and waits an hour only when all 6 fail. The first 4 keys ran out at 21:48 on 12-05 (two were partly used earlier
   that day; assembly `facts` took ~29 steps per episode, ~860 requests); quota resets ~16:00 CST 12-06 and the loop resumes itself.
+- **DRAFT, not approved - LLM round 1 on the generic program (`feedback_mw.py`, version label `mw`, e.g. `runs_push_mw_facts_qwen2.5-7b` (user: mw1-mw5 were built very differently and
+  covered few tasks); if a task's feedback text changes later (`check_frozen`), its old folders are renamed before
+  rerunning, so runs never mix versions), seeds 101-130.** One task per family, only tasks that
+  pass the gate on seeds 1-100 AND 101-130 (user, 2026-12-10): reach, hand-insert (grasp), assembly (insert), push,
+  button-press-topdown, drawer-open, door-open, stick-push. hand-insert and assembly replace pick-place and
+  peg-insert-side (user): they also have the task-specific programs' runs (v1-v5, seeds 1-30) to compare with. Full grid (`original`, `action`, `direction`, `facts`) on
+  gemini-3.5-flash-lite and qwen2.5-7b. Estimate from past runs: ~2,000-2,400 requests per task, ~18,000 in all = ~6
+  days of Gemini at 6 keys x 500 per day, one condition at a time; qwen ~6 s per step, ~32 h in all, in parallel.
+  Before a task starts: `check_frozen.py --save <task>`.
 - Possible later: reorganise the scripts into `agents/ feedback/ learning/ eval/ scratch/` (proposed; not done).
 
 ---
+
+### Meta-World representatives (one per family, `feedback_mw.py`, version `mw1`)
+Program check without an LLM: follows its own suggested action, tuning seeds 31–100 (no noise / noise 0.02 on the hand target).
+Level check (`check_levels.py`, seeds 31–50): no coordinates or commands in facts/direction, exact nesting: no problems on all 8.
+
+| Family | Task | Check, no noise | Check, noise 0.02 | Gemini original / action / direction / facts | qwen |
+|---|---|---|---|---|---|
+| reach | reach | 70/70 (2.4 steps) | 70/70 | 30/30 (3.0) / 30/30 (2.3) / 30/30 (2.3) / 30/30 (2.4) (mw2 = mw3 text) | original 25/30; mw2 queued |
+| grasp | pick-place | 70/70 (4.5) | 55/70 | grid via pick-place v1 (above) | via v1 |
+| push | push | 59–69/70 (14–16) | 25–33/70 | paused; mw4 next | queued (mw4) |
+| press | button-press-topdown | 70/70 (11.3) | 67/70 | paused; mw4 next (2 mw2 facts runs kept as record) | queued (mw4) |
+| linear | drawer-open | 70/70 (11.0) | 64/70 | original 28/30; mw2: action 30/30, direction 30/30, facts **0/30**; mw4 pilot next (lanes paused) | queued (mw4) |
+| rotate | door-open | 70/70 (13.7) | 33–39/70 | paused; mw4 next | queued (mw4) |
+| insert | peg-insert-side | 66/70 (4.7) | 51/70 | grid via assembly v2 (above) | via v2 |
+| tool | stick-push | 70/70 (8.0) | 61/70 | paused; mw4 next | queued (mw4) |
+
+### Reliability gate before any LLM run (`bench_programs.py`, no LLM, seeds 1–100; 31–100 before 2026-12-08 night)
+Rule (user, 12-07): no LLM experiments until the program solves every task it covers reliably: a failure means its
+picture of the mechanics is wrong. Modes: **clean** (follow the program) gate ≥ 69/70; **perturbed** (4 random
+moves near the object, random gripper, then the program) gate ≥ 90% (95% until 2026-12-09) of episodes where the object was not knocked
+> 0.05 away (knocked ones reported apart); **noise** (0.02 per axis, 10% gripper flips) reported, not gated.
+Decision (user, 12-07): stop fixing the task-specific programs; move hand-insert (grasp family) and assembly
+(insert family) onto the generic `feedback_mw.py` with knowledge learned by `mw_build.sh`; pick-place already is.
+The v-series programs and their runs stay as a record.
+
+Latest full run (12-08, `mw_results/bench_all_1208.txt`; fixed layouts, all on the generic `feedback_mw.py`; 10 tuned
++ 8 held-out tasks; every knowledge file re-made by the current `analyze_mw.py`). **15 of 18 pass.**
+
+| Task | Family (plan used) | Held out | Clean | Perturbed (not knocked) | Noise | Gate |
+|---|---|---|---|---|---|---|
+| reach | reach | | 70 | 49/49 | 70 | pass |
+| reach-wall | reach | yes | 70 | 40/40 | 70 | pass (learned wall, routed over it) |
+| pick-place | grasp | | 70 | 30/30 | 50 | pass |
+| hand-insert | grasp | | 70 | 27/28 | 67 | pass |
+| basketball | grasp | yes | 70 | **15/17** | 21 | fail (perturbed 88%; seeds 54, 63) |
+| peg-insert-side | insert | | 70 | 21/21 | 60 | pass |
+| assembly | insert | | 70 | **13/14** | 56 | fail (seed 54: recovery runs out of steps) |
+| disassemble | insert | yes | 69 | 26/27 | 63 | pass |
+| push | push (learned: hold) | | 70 | 29/30 | 60 | pass |
+| push-back | push (learned: hold) | yes | 70 | 36/37 | 69 | pass |
+| button-press-topdown | press | | 70 | 54/54 | 67 | pass |
+| button-press | press | yes | 70 | 64/64 | 53 | pass |
+| drawer-open | linear | | 70 | 67/67 | 68 | pass |
+| drawer-close | linear | yes | 70 | 39/39 | 70 | pass |
+| door-open | rotate | | 70 | (always moved) | 68 | pass |
+| door-close | rotate | yes | 70 | (always moved) | 69 | pass |
+| stick-push | tool | | 70 | (always moved) | 64 | pass |
+| stick-pull | tool | yes | **0** | 0 | 0 | fail: tool pose learned from probes does not reproduce (the stick's end must hook the handle; only the stick's centre is observed) |
+
+New tasks, batch 1 (12-08: press, linear, insert). **First try** = built by `mw_build.sh` and benched with the program
+unchanged (`mw_results/bench_firsttry_batch1.txt`); **now** = after the fixes in the change log (`mw_results/bench_all_1208b.txt`).
+
+| Task | Family | First try (clean / perturbed / noise) | Now | Gate now | Fix (kind) |
+|---|---|---|---|---|---|
+| button-press-topdown-wall | press | 70 / 54/54 / 65 pass | 70 / 54/54 / 65 | pass | - |
+| button-press-wall | press | 64 / 65/65 / 43 | 70 / 65/65 / 53 | pass | strength after a failed short press (plan rule) |
+| coffee-button | press | 0 / 56/70 / 40 | 70 / 68/70 / 64 | pass | same |
+| handle-press | press | 70 / 20/22 / 65 | 70 / 20/22 / 65 | **fail** | - (perturbed handle overshoots; no coast learned for it) |
+| handle-press-side | press | 70 / 30/35 / 66 | 70 / 29/35 / 65 | **fail** | - (same) |
+| window-open | linear | 70 / 52/52 / 70 pass | 70 / 52/52 / 70 | pass | - |
+| window-close | linear | no strength (error) | 70 / 49/49 / 59 | pass | build order: strength probes ran before the pose was learned (build bug) |
+| handle-pull | linear | built 2026-12-09 | 100/100 | pass | was excluded for a Meta-World expert bug; patched in `mw_env.py` 2026-12-09 |
+| handle-pull-side | linear | 0 / 2/46 / 0 | same | **fail** | open: same mechanic |
+| peg-unplug-side | insert | 70 / 28/29 / 64 pass | 70 / 28/29 / 64 | pass | - |
+
+First try 3/10 pass; now 6/9 (handle-pull excluded). **Study now 49 tasks: 27 built, 22 pass, 22 not built yet.**
+
+`check_consistency.py --mw_all`: all 27 tasks with a usable model consistent (handle-pull skipped: no contact pose). `check_frozen.py` baselines saved for 17 tasks (12-08).
+
+Peg-insert-side seeds 55, 89, 91 'failing in a full run but succeeding alone' was NOT state carry-over: llfbench builds
+`metaworld.MT1(env)` with no seed, so each `gym.make` draws a new pool of 50 layouts from numpy's global random state
+and `reset(seed)` only picks one of them. The same seed was a different layout in every process (replays ran other
+layouts), and the LLM conditions of a task did not see the same layouts for the same seeds. Fixed 12-07 with
+`mw_env.py` (layout pool 0 for bench / checks / eval / LLM runs; play uses its own pool = its seed_start). The table
+above was measured before the fix; rerun pending. Noise is low for push (36) and door-open (29): the push height window
+is ~5 mm (hand 0.060–0.065 above the puck moved it 98% of the time, 0.070–0.075 above it 33%), so 0.02 noise
+per axis often sends the hand over the puck; this is precision, not mechanics (not gated).
 
 ## 2. Pipeline (how a feedback program gets made)
 
@@ -162,7 +306,7 @@ python eval_feedback_oracle.py --env_name llf-metaworld-assembly-v2 --program fe
 python optimize_meta.py --env_names assembly --n_runs 30 --no_display --feedback_program feedback_assembly_v1.py \
        --fb_level action --instruction program --runs_root runs_assembly_v1_action_gemini-3.5-flash-lite
 ```
-Seeds 1–100 are for evaluation. Play collection uses seeds 1000 and up.
+Seeds (from 2026-12-08): LLM evaluation uses seeds above 100 (101–999); the earlier grids used 1–30. Seeds 1–100 are for program development (bench gate 31–100, traces, `check_frozen`). Play collection uses seeds 1000 and up.
 
 ---
 
@@ -181,6 +325,18 @@ All share one API: `make_spec`, `parse_state`, `infer_stage`, `Record`, `make_fe
 | File | What it is |
 |---|---|
 | `feedback_hand_insert_v4.py` | **Current hand-insert program.** v3 with strict levels (see section 1): same plan and learned values, only the feedback text changed. |
+| `mw_tasks.py` | Task knowledge for all 50 Meta-World tasks: what each observation key means, the family, the task in words (from its name). The only hand-written prior of the generic pipeline. Families: reach, grasp, push, press, linear, rotate, insert, tool. |
+| `mw_play.py` | Generic play collector (any task): exploration per family (random macros / pokes / tool use; grasp / insert aim at the goal key or a random offset from it) or `--program` guided rounds; `--near_success` aims near where the object was at past successes; `--probe strength` (push family) measures push strength: hand at the learned contact pose ± a random offset, a random push of 0–0.15 past the contact point for 1–4 steps, then lift / hold / back off and watch. Writes `play_mw/<env>/`. Play seeds ≥ 1000 (strength probes 6000–6399). |
+| `analyze_mw.py` | Generic analyzer → `knowledge_mw/<env>.json`. Reads all play of the task (`play_mw/<env>/` and, where it exists, `play_data/<env>/`). Robot facts; the table height away from the target (and a lower floor at the target if play shows one, e.g. a hole); the target (from goal keys, or located from `info['obj_to_target']` distances or success states; per axis an anchor + learned offset); success radius; contact model (best cell, then the best 5 mm sub-bin by push efficiency with no cliff next to it); contact tolerance and strength; grasp model (from `analyze_assembly.py`); for grasp / insert: rim (`place.xy_tol`), release heights (`place.release`), approach direction (`place.approach`). |
+| `feedback_assembly_v3.py` | Assembly program v3: same plan and values as v2; step lines say where the placement point is relative to `peg_pos`; the instruction states the hold rate by carry height (96% at z ≥ 0.16 vs 79% below), the wrench held at 69% of successes, and the table line in the shared wording. 70/70 (6.7 steps). |
+| `feedback_hand_insert_v5.py` | Hand-insert program v5: v4 + the two facts every grasp program states by the shared rules (hold rate by carry height: 82% at hand z ≥ 0.11 vs 61% below; puck held at 37% of successes). Plan unchanged (70/70, 5.5 steps). |
+| `check_consistency.py` | Checks that every program states the same kinds of facts by the same rules (templates, R1 table height away from the target, R2 target / placement / contact point named by keys or defined relative to one, R3 gripper readings, R4 hold by carry height, R5 held at success, R6 contact tolerance + strength, R7 rim / release / from-above approach exactly when play showed them). Checks the generic program on the 8 representatives + hand-insert + assembly; `--mw_all` adds every built task. All 10 pass (12-07). |
+| `feedback_mw.py` | One feedback program for every Meta-World task; one plan per family (written from a representative task), learned values per task. Same level rule and sentence templates as the task-specific programs. |
+| `mw_feedback/` | The code of `feedback_mw.py` since the 2026-12-10 refactor, one module per concern: `knowledge` (knowledge file -> spec), `state` (observation parsing), `target`, `hold` (gripper and hold check), `contact` (push / press / slide / turn), `route` (walls, blocked rises), `plan` (stage + waypoint), `text` (instruction, facts, levels). A module imports only from modules above it. `feedback_mw.py` keeps the docstring and re-exports every name, so callers are unchanged. |
+| `mw_check.sh` | Per task: re-analyze existing play, then the checks without an LLM (seeds 31–100, noise 0 and 0.02) and the level check (31–50). Writes `mw_results/<task>_check.txt`. |
+| `mw_build.sh` | Per task: explore 400 → (target not learned yet: up to 3 × 400 near-success exploration) → (contact families: 400 contact-pose probes) → (push family, or a contact family still without a strength: 400 strength probes) → analyze → 2 guided rounds of 200 → analyze → check without an LLM on seeds 31–100. Log in `mw_results/<task>.txt`. |
+| `bench_programs.py` | **Reliability gate** before any LLM run: every task on the generic program, no LLM, seeds 31–100, modes clean / perturbed / noise (see §1); prints the failing seeds. `--trace <task> <mode> <seeds>` prints one line per step (stage, action, hand, object). |
+| `check_levels.py` | Level check for any program (no coordinates or commands below `action`; levels nest exactly), tuning seeds only. |
 | `feedback_pick_place_v1.py` | **Current pick-place program.** Written from hand-insert v4: same plan, hold check, sentences and level rule; only the task parts differ (keys `puck_pos`/`gripper_distance_apart`; goal is a point in the air; last stage brings the held puck onto goal_pos and keeps it there). |
 | `feedback_assembly_v2.py` | **Current assembly program.** v1 with strict levels: same plan and learned values, only the feedback text changed (no placement coordinates or commands below `action`). |
 | `feedback_hand_insert_v3.py` | Previous hand-insert program (used by the `_v3_` runs). Uses learned knowledge only. Stages: approach → grasp → carry → insert. Checks whether the puck is held using this episode's evidence before the learned prior. Writes its own instruction. Like assembly v1, it has no default values: if a learned fact is missing it raises an error. |
@@ -198,6 +354,8 @@ All share one API: `make_spec`, `parse_state`, `infer_stage`, `Record`, `make_fe
 ### Evaluation without an LLM
 | File | What it does |
 |---|---|
+| `check_frozen.py` | Does a change alter the feedback a task's LLM runs got? Replays the program's own actions on seeds 31/47/63/79/95 and records the text at facts / direction / action; `--save <tasks>` snapshots to `mw_results/frozen/`, no flag compares (exit 1 on a change, first diff printed). Run after every change to `feedback_mw.py` / `analyze_mw.py` / knowledge; a CHANGED task's earlier LLM runs no longer describe the program. |
+| `mw_env.py` | `make(env_name, layouts=0)`: every script makes Meta-World envs through it so a seed means the same layout in every process (llfbench otherwise draws the task's 50 layouts from numpy's global random state at `gym.make`). Pool 0 for evaluation, bench, checks and LLM runs (`optimize_meta.py`, `agent_meta.py`); `mw_play.py` uses pool = its `--seed_start` (≥ 1000), so play never holds the evaluation layouts. |
 | `eval_feedback_oracle.py` | Runs the env's expert as a reference, and a script that follows the program's "Suggested next action" exactly or with noise. Checks that the program's advice can succeed at all. |
 | `eval_env_feedback_recovery.py` | Applies the same mistake to two followers, one obeying the env's feedback and one obeying the program (noise, closing early, releasing once, lifting, a 4 cm offset), to see whether each recovers. `--env_name`, `--program`. |
 
@@ -239,6 +397,286 @@ All share one API: `make_spec`, `parse_state`, `infer_stage`, `Record`, `make_fe
 ---
 
 ## 6. Change log
+- **2026-12-10 (later):** **group A (fail only after the random opening moves: coffee-pull, plate-slide-back, -back-side, basketball, pick-out-of-hole).** Traces: in the three contact tasks (all on the learned hold plan) the HAND is trapped - under the cabinet overhang (rise blocked), on the cabinet roof / coffee machine over an object knocked under it - not the object. Kept: (fff) `feedback_mw.last_rise_block` + UNDER_CLEAR 0.06: once the hand was blocked rising, any waypoint that would rise again within 0.06 (x, y) of that place backs out the way it came instead (`rise_blocked` backed out one step, then the plan sent it up into the same overhang every other step). coffee-pull 21 -> 22/35, plate-slide-back-side 38 -> 40/46, plate-slide-back 25 -> 24/30; no task passes. Tried and reverted: hovering just above the blocked height while a grasp shift moves sideways (plate-slide-back 21/30, noise 91 -> 77); falling back from the hold plan to the push plan after 12 approach / grasp steps without a hold (every task worse; plate-slide-back clean 93/100). Start-pose rounds on soccer (seeds 18600-19799): no pose beats the current one (13/18 vs baseline 56% of 234) - not adopted, unchanged. Remaining failures there are geometric traps that differ per seed (mug under the spout, plate deep under the cabinet, ball out of reach, peg tipped). Full bench `mw_results/bench_all_startpose_sticky.txt`: **40/50**, no task changed outside the ones worked on.
+- **2026-12-10 (commit):** program work stopped at 40/50; code, `knowledge_mw/` and `mw_results/` committed on `mw-contact-facts`. Not committed (size): `play_mw/` (1.1 GB play data), `runs_*` LLM run logs, `MUJOCO_LOG.TXT`. Next: refactor (must reproduce the bench exactly), then LLM runs on the 40 passing tasks.
+- **2026-12-10 (held-out seeds):** program-only bench on evaluation seeds 101-130 (`BENCH_SEEDS=101-130 python bench_programs.py <tasks>`, new option; clean gate scales to 30/30), `mw_results/bench_all_seeds101-130.txt`: **38/50** under the same gate. Clean is unchanged: every task that passed on 1-100 is 30/30 clean. The perturbed gate flips on 1-3 episodes because only 5-25 episodes per task stay undisturbed: newly failing pick-place-wall 8/9, push-wall 8/9, door-unlock 22/25, peg-unplug-side 11/13, disassemble 11/14; newly passing pick-out-of-hole 10/11, plate-slide-back 11/11, -back-side 11/12. Report only: per the user, no task is left out of the LLM runs and nothing is tuned on seeds > 100 (the experiment measures program and agent together). Refactor started: `feedback_mw.py` split into the package `mw_feedback/` (knowledge, state, target, hold, contact, route, plan, text) by moving each definition unchanged; being checked side by side against the old file on all 50 tasks. **Result: identical.** Old and new run side by side on all 50 tasks, seeds 1-20, clean / perturbed / noise: 38,274 steps, stage and text at all three levels the same at every step (the checker was first shown to catch a one-word change). `check_frozen` output is byte-identical between old and new code. Its 10 CHANGED tasks (basketball, button-press-topdown-wall, button-press-wall, drawer-close, handle-press, handle-press-side, handle-pull-side, peg-unplug-side, reach-wall, window-close) predate the refactor: snapshots taken before later fixes, none of these tasks has LLM runs yet; re-save each when its LLM runs start.
+- **2026-12-10 (plan):** refactor committed (`cc6d7a1`); step 2 (`analyze_mw.py` split) deferred to the next learner change. Drafted LLM round 1 (seeds 101-130, full grid, both models; revised per user to one passing task per family, 8 tasks: reach, hand-insert, assembly, push, button-press-topdown, drawer-open, door-open, stick-push) in §1 "Running now / next"; awaiting approval.
+- **2026-12-10 (cleanup):** deleted the step screenshots (`frames/`, 2.4 GB, images only) of all 35 `runs_*_mw1..mw5_*` folders (older program versions; user). Kept their `steps.jsonl` (prompts and LLM replies), `meta.json` and `summary.json` (146 MB in all).
+- **2026-12-10 (naming):** runs of the generic program are labelled `mw` (no number), e.g. `runs_push_mw_facts_qwen2.5-7b` (user).
+- **2026-12-10:** **start-pose learner** (user asked for it; `mw_play --probe start`, `analyze_mw.start_trials / start_focus / learn_start_pose`, `feedback_mw.frame_offset / floor_clamp / approach_stalled`, `mw_build.sh` step). The pose learned from single moves pools moves made after the object had moved, so for handles it landed on top of the grip bar. Start probes run ONE trial per episode from rest: offset from the object in the push frame (along u, across 'up' - world x for a vertical push - and sideways), approach (down / +-x / +-y) and gripper drawn; candidates = the 8 best cells of the pose-from-moves table (sideways direction drawn, a third centred), 20% at the current pose (baseline), 20% uniform; later rounds sample around the 10 best distinct neighbourhoods (successive halving); execution noise 5 mm (0.02 hid the precise poses). A trial counts only on env success (half way was too weak: lever-pull). Grouped by the COMMANDED offset + approach + gripper (what a program controls; the reached offset differs where the hand is blocked). Adopted only if the best neighbourhood's Wilson lower bound (>= 15 trials within 1.2 cm) beats the baseline's upper bound. The program uses the full frame and two in-episode rules only when a start pose was adopted: a contact point below the learned floor is aimed at the floor, and a sideways approach blocked going down at its start point moves in from there (the probe does the same). In `mw_build.sh` it runs (4 x 300 episodes, seeds 15000+) only if the clean check still fails. Results, rebuilt from scratch with the final code: **handle-pull 0 -> 100/100, 70/70; handle-pull-side 0 -> 100/100, 65/69** (seeds 15000-16199 / 16200-17399); lever-pull adopted a pose (23/33 in probes) but the program stays 0/100 - the level lever falls when touched and the hand then jams on the hinge housing; needs the rotate family's in-motion handling, not a start pose. Every other contact task's knowledge is unchanged except a new 'candidates' list the program does not read (checked by re-learning all 32). **Study: 40/50 pass; linear family 6/6.**
+- **2026-12-09 (late night):** **handle-pull env bug fixed, task back in the study (50 tasks).** The bug is in Meta-World's scripted expert (installed `metaworld` package, not llfbench): `SawyerHandlePullV2Policy._desired_pos` returns `pos_handle[2]` (a number) instead of `pos_handle`; llfbench calls the expert every step for its feedback, so the step crashed. `mw_env.py` now replaces that method at import with the same logic returning the vector (40/40 probe episodes crashed before, 0/600 steps after). Removed from `mw_tasks.EXCLUDED`; old play (collected while crashing) moved aside; rebuilt with `mw_build.sh` + `pose_grid` (seeds 13800-14199) and `pose_approach` (14200-14599) probes. **Not solved: 0/100.** The learned contact pose swings with the data: 5 cm above the handle point (play counted the handle springing back as following a lift) -> 0/100; 2 cm under it, gripper closed, approached from -x -> **91/100** (55/70 perturbed); after re-running the guided rounds with that pose, 4.5 cm above (during a real lift the hand is above the handle point, which lies below the grip bar; at rest that pose lands on top of the bar) -> 0/100. The contact model cannot say 'come in from the side under the bar' - the same open problem as handle-pull-side. Kept in `analyze_mw.learn_contact`: a pose whose median position at the object's rest height is below the learned floor is not a candidate (it was only seen with the object already raised); this changes only handle-pull and handle-pull-side (all other tasks' knowledge byte-identical, checked). Tried and reverted: ignoring moves where the object springs back toward its start (changed 9 other tasks' poses); a world x, y side-offset learner for vertical pushes (never triggered: too few moves per 1 cm cell). Study: **38/50 pass**.
+- **2026-12-09 (night):** **perturbed gate lowered to 90%** of undisturbed episodes (user; `bench_programs.GATE`). Same bench, now **38/49 pass**: assembly 22/24 (92%) and bin-picking 68/75 (91%) pass; next below the line are pick-out-of-hole 42/48 (87.5%), basketball 20/23 (87%), plate-slide-back 25/30, -back-side 38/46, coffee-pull 21/35. **Orientation checked: not available.** The LLF observation gives positions only (e.g. assembly: hand_pos, gripper, wrench_pos, peg_pos; box-close's box_pos is x, y only), so a program limited to what the agent sees cannot read the wrench's / peg's / hammer's / stick's turn. Only indirect inference is left (how the object's position moves relative to the hand while held), which `grasp_shift` already partly does.
+- **2026-12-09 (evening):** (ccc) **carry-wall top** (`analyze_mw.learn_carry_walls`): the highest blocked hand within 0.03 of the wall's face, not the 90th percentile of all blocked hands. push-wall's top was 0.089 while pucks carried at 0.11 still hit the wall, and rising there while wedged flung the puck off the table; now 0.155. (The max over ALL blocked hands gave basketball 0.40 and broke it, 0/100: blocks far from the face are not the wall.) push-wall 89/100 → **100/100, 49/50 (pass)**; bin-picking, basketball, pick-place-wall, shelf-place re-learned, unchanged. (ddd) `feedback_mw.route`: a waypoint within the learned depth of a wall the EMPTY HAND met is at the face, not beyond it - no routing over (coffee-pull: the mug stands at the machine, 0.003 past the face; the hand hovered at 0.45 above it all episode). Carried-object walls still route (shelf-place's place point is just past the shelf front; exempting those too cost shelf-place 10 clean episodes). coffee-pull clean 96 → 100/100, perturbed 14 → 21/35. Tried and reverted: over-the-top-then-down for such waypoints (95/100, 16/35). (eee) push family: no push is started or continued while the object moves > 5 mm a step more than 30 deg off the push line (`SETTLE`; soccer: the hand nudged the ball coming down beside it and then pushed it while it rolled sideways). plate-slide 19/21 → **99/100, 21/21 (pass)**; soccer unchanged (50-55/100: even lined-up pushes deflect the ball ~30 deg and it rolls away). Tried and reverted: bin-picking grasp shifts cycling through other sides after the toward-target shifts (the open finger lands on the bin's front wall when the block lies against it; +y alone fixed 3 of 7 failing seeds, cycling 0-2). Full bench `mw_results/bench_all_walls_settle.txt`: **36/49 pass** (push-wall, plate-slide new; none flipped to fail; button-press-wall 86 → 84/86, basketball 21 → 20/23). Afterwards tried in copies and not adopted: grasp shift along the target direction's main axis only (plate-slide-back 25 → 26/30, -back-side 38 → 41/46, but bin-picking 68 → 65/75; no gate change); shift limit 0.08 / 0.10 (no change); carry walls ignored by the empty hand (no change: basketball's high travel comes from the learned sweep height). `check_frozen`: 10 tasks' feedback text changed (re-learned knowledge), 16 unchanged.
+- **2026-12-09 (later):** (zz) **fixed axes measured from each episode's start** (`analyze_mw.learn_fixed_axes`): the range test used absolute coordinates, so an object that starts anywhere in a 0.1 box never got its fixed axes. handle-pull-side's handle only moves up, but the push direction pointed 0.047 sideways toward the target point and pulled the hand off the rising handle. Now x, y fixed there; 13 passing tasks gained axes they truly never move along (press, linear, door-lock / unlock); re-learned and benched: no change beyond +-1 episode. (aaa) new play probes in `mw_play.py`: `--probe pose_wide` (sideways offsets uniform +-0.08), `pose_approach` (start at the learned contact pose, approach direction uniform from down / +-x / +-y), `pose_grid` (start offsets uniform +-0.1 in x, y and -0.04..+0.03 in height around the object's point). Run on handle-pull-side and lever-pull (seeds 12000-12399, 12400-12799, 12800-13199, 13200-13799; tags pose_wide, pose2, pose_approach, pose_grid). (bbb) handle-pull-side, findings: the best place for the hand is 4 cm to +x of the handle point, level with it (80% of 25 first lifts from there led to success vs 11% under the point); coming down onto the point lands on the handle. Tried and reverted (no bench change, still 0/100): a learned world-frame side offset for vertical pushes (it found that place), and switching to a sideways approach after two blocked descents (the hand got level with the handle, then slid along it on the lift). Not solved. lever-pull 0 → 2/100. Full bench `mw_results/bench_all_fixedaxes.txt`: **34/49 pass**, unchanged (drawer-close 35 → 34/35, lever-pull 0 → 2/100).
+- **2026-12-09:** (ww) **reset fix in the LLM runner too (user approved):** `mw_env.reset(env, seed)` = reset + clear joint velocities and solver warm start; used by `bench_programs.py` and `agent_meta.py` (runs already in progress keep the old code until restarted). LLM results from before this change are not exactly comparable episode by episode. (xx) carry steps are capped at the learned `max_step_kept` after the carry floor and wall routing (those could raise the waypoint past it; basketball seed 73 made a 0.27 step). Tried and reverted: (1) a sideways line-up after a push jam (plate-slide seed 71: the plate drifted 0.09 sideways and jammed on the cabinet frame; the rule moved it into line but cost coffee-push its pass, 100 → 96 clean, and plate-slide 19 → 17/21); (2) letting the approach-side learner use objects that never leave the table (found no required side in plate-slide's play: play never pushed in from off-axis near the target). Remaining basketball failures: the ball rolls out of the hand's reach (y < 0.4, seed 54) or slips from an off-centre grip during the carry (seed 73). (That full bench was stopped: it loads the program per task and would have mixed in the next change.) (yy) `feedback_mw.drag_count`: seen in the episode (contact plan), if while positioning the object moves with the hand, away from the target, two steps in a row, with the hand 0.03-0.07 above it (on top of it), the hand rises and the contact point moves 0.02 further back per such run (up to 0.06) (plate-slide-side seed 60: the hand landed on the plate's rim and pulled it 0.09 the wrong way). plate-slide-side 14/15 → 15/15 (pass). Narrowed after first tries: any height also caught button-press's spring-back (72 → 58/73); one step also caught a nudge during the random moves (plate-slide 19 → 15/21). Full bench `mw_results/bench_all_drag.txt`: **34/49 pass**, none flipped to fail (button-press 72 → 71/73, plate-slide-back-side 39 → 38/46).
+- **2026-12-08 (night 7):** (tt) **bench made reproducible per seed.** Metaworld's reset leaves MuJoCo joint velocities (`qvel`) and the solver warm start (`qacc_warmstart`) from the previous episode in the same env, so an episode's contacts depended on which seed ran before it (peg-unplug-side seed 43: success alone or after 18, fail after 42). `bench_programs.py` now zeroes both after reset and calls `mj_forward`. **`agent_meta.py` (LLM runs) reuses one env across runs and has the same leak; not changed (needs the user's OK).** Full bench `mw_results/bench_all_reproducible.txt`: 32/49 (coffee-push and peg-unplug-side now pass; pick-place 45/48 and plate-slide 19/21 now fail - their earlier passes partly depended on the previous seed). (uu) hold plan: an object that slid > 0.01 per step for two steps in the same direction (on its own, e.g. a knocked puck rolling) is aimed at where it will be when the hand arrives (distance / learned max move per step, at most 5 steps). pick-place 45 → 46/48 (pass). Variants tried: always leading (bin-picking clean 100 → 96), leading only with the hand > 0.06 away (never fired). Full bench `mw_results/bench_all_lead.txt`: **33/49 pass**, no task flipped to fail (bin-picking 69 → 68/75, push-wall 47 → 46/50).
+  (vv) Tried and reverted: a placement search (when the placed object stops > 0.01 above the target near it in x, y, try 8 sideways offsets of 0.012 / 0.02). It fired in assembly seed 13 but the ring never dropped: the program tracks the wrench's handle, and a knock turns the wrench (rotation is not observed), so the hole is further off. assembly stays 22/24.
+- **2026-12-08 (night 6):** (rr) `feedback_mw.grasp_shift`: seen in the episode, if the hand going down over the object is stopped twice while still above the learned hover height (something above the object, not the object), the grasp point shifts 0.02 toward the target per two such steps, up to 0.06, to grip the part sticking out (plate-slide-back: the plate knocked under the cabinet's overhang); the 'stopped above the closing height, close there' rule no longer fires above hover height. (ss) hold plan: an object whose z is a learned fixed axis is held at the learned grasp height (plate-slide-back-side seed 15: hand 0.15 above the plate, dragging it). Tried and reverted: the travel floor in the approach stage; shifting every blocked step. Full bench `mw_results/bench_all_graspshift.txt`: 32/49 (unchanged); plate-slide-back perturbed 11 → 23/31, plate-slide-back-side 26 → 38/45; small losses in tasks that already fail: bin-picking 68 → 67/73, box-close 30 → 28/100 clean, coffee-pull 15 → 14/36.
+- **2026-12-08 (night 5):** (oo) the learned plan choice (contact vs hold, `learn_plan`) now covers every contact family, not only push; `mw_build.sh` runs grasp exploration and hold rounds for all of them (inert until hold rounds exist). (pp) handle-pull-side diagnosed, not fixed: the handle is a bar along x near the table; in all play the hand was never below it, and lifting moves followed only 11–41% of the time whatever the gripper or sideways offset (its rises were mostly rebounds after being pressed). It needs targeted probing; parked. (qq) `feedback_mw.rise_blocked`: seen in the episode, if the hand was sent straight up twice and rose < 3 mm, it backs out 0.06 toward where it came from (plate-slide seeds 1, 69: pushed past the plate under the overhang). plate-slide 20/22 → 21/22 (**pass**). Diagnosed, not fixed: plate-slide-back (perturbation pushes the plate under the cabinet's overhang, the hold plan's descent is blocked), coffee-push (strong push + coast sends the mug past the target into the machine), plate-slide-side seed 60 (hand lands on the plate's rim and drags it). Full bench `mw_results/bench_all_backout.txt`: **32/49 pass**, no regressions (soccer 15→16/39 and coffee-pull 13→15/36 perturbed also improved).
+- **2026-12-08 (night 4):** (ll) `feedback_mw.dead_point`: a hinged object (learned circle) that has not moved 5 mm after 3 push steps is pushed along its circle instead of toward the target (dial-turn seeds 8, 59: the knob faced the hand, so the push pressed on the axle). dial-turn 98 → 100/100. (mm) `locate_target` also fits a target that never varied in play when the episode's first distance reading contradicts it by > 5 mm (handle-press seed 49: the handle started 0.02 lower than in play). (nn) press / slide steps aim half the success radius short of the target (a press cannot be undone; the handle ran 0.024 past it). handle-press 29/31 → 31/31, handle-press-side 39/45 → 44/45: both pass. First full bench found two regressions, fixed: reach / reach-wall 0/100 (the target fit compared the reading with the object, but reach moves the hand; now only when the object is the mover) and button-press 97/100 (aimed 0.01 short with 0.021 to go, the hand stopped pressing; now shortened only when more than two success radii remain). Re-run `mw_results/bench_all_press_rotate.txt`: **31/49 pass**, no regressions. Fully solved families: reach 2/2, press 7/7. rotate 7/8 (lever-pull), linear 4/5 (handle-pull-side).
+- **2026-12-08 (night 3):** the user freed seeds 1–30 too: the bench gate now runs on seeds **1–100** (`bench_programs.SEEDS`), clean gate ≥ 99/100 (still at most one failure), perturbed ≥ 95% of undisturbed, noise reported only. Full bench running → `mw_results/bench_all_seeds1-100.txt`. Earlier bench files are on 31–100.
+  Bench bug fixed: in perturbed mode, when the random moves themselves solved the task before step 3 (coffee-button: 60 of 100 episodes), the 'knocked' flag was never set for that episode and the previous episode's value was used (on a worker's first episode it crashed). Such episodes now count as disturbed (`kn = True` until step 3). Earlier perturbed counts may include these leaked episodes; full bench re-run on 1–100.
+  Corrected full bench on 1–100 (`mw_results/bench_all_seeds1-100.txt`): **28/49 pass**, no errors. Same pass set as on 31–100 except dial-turn (98/100 clean). Only reach is a fully solved family; rotate 6/8, press 5/7, linear 4/5, grasp 4/8, push 4/12, insert 2/5, tool 1/2.
+- **2026-12-08 (night 2):** (gg) **seed policy:** LLM evaluation moves to seeds above 100 (user's decision); seeds 1–100 are for program development. `CLAUDE.md` updated; the evaluation scripts' default seeds are unchanged, so new runs must pass seeds >100. (hh) checkpoint after the push fixes: full bench in `mw_results/bench_all_push_fixes.txt`, 27/49 pass; the only regression against `bench_all_grasp_fixes.txt` is coffee-push (perturbed 12/13). (ii) the rotate plan now uses the learned sideways approach (`side_approach` in `decide_moving`), plus fresh guided rounds (`play_mw_round3`) for door-unlock, dial-turn and lever-pull: dial-turn 25 → 69/70, 53/53 (**pass**), door-unlock 48 → 55, lever-pull 0.
+  (jj) `feedback_mw.position_floor`: seen in the episode, not learned. If the empty hand is sent sideways while positioning and twice in a row advances < 4 mm, it travels CLEAR above that height until it is over where it is going; never applied when moving in onto the contact point. door-unlock 55 → 70/70, 62/62 (**pass**). Full re-bench `mw_results/bench_all_rotate_fixes.txt`: **29/49 pass**, no regressions; `check_frozen` shows the same 6 changed tasks as after the push fixes (none new).
+  (kk) lever-pull diagnosed, not fixed. The lever is spring-loaded: when the hand loses contact it springs back to rest in one step (a 'setback', after 40–60% of the lifting steps in all 1,800 play episodes, wherever the hand was). The hand loses contact by being flung sideways off the bar while pushing along the straight line to the target, about 45° into the pivot. Tried and reverted: (1) pushing along the learned hinge tangent (lever-pull still 0; door-open 70 → 0); (2) counting a push that is followed by a setback as failed in `learn_contact` (pose moved 5.75 → 3.75 cm toward the pivot, still 0/70). Deferred like stick-pull. `bench_programs.py` gained `BENCH_PROGRAM=<file>` to bench a variant program.
+- **2026-12-08 (evening):** push-family fixes. (cc) contact-pose refinement scores each 5 mm sub-bin by its worst
+  case (lowest of it and its neighbours) - the old 'no cliff next to it' rule dropped plate-slide's best height
+  (0.055-0.060 above the plate, 0.93) and picked 0.0625 where the clean hand slid over it: plate-slide 0 -> pass,
+  soccer 29 -> 40. (dd) walls need jams spread >= 0.04 across their face (`MIN_WALL_SPAN`), and opposite walls on one
+  axis within 0.05 of each other are a pinned hand, not walls (plate-slide-back's and coffee-pull's false walls over
+  the object): coffee-pull 0 -> 63. (ee) approach side to the contact point by a statistical test (side's 95% lower
+  bound above down's upper bound) instead of a fixed 15-point margin. (ff) `locate_target`: where the target varies
+  between episodes and is not observed (learned spread > 0.01) but the env reports the object's distance to it
+  (info obj_to_target), the target is fitted online to this episode's readings, held near the learned point by its
+  spread: plate-slide-back 0 -> 70/70 clean, plate-slide-back-side 60 -> 70. `mechanics_table.py` ->
+  `mw_results/mechanics.md`: per task, the plan skeleton and every learned mechanic switched on, with its evidence.
+  Tried and removed: a sideways re-approach to the grasp point when the descent is blocked (play never showed which
+  side works once blocked). Checkpoint (re-learn all, check_frozen, bench all) running.
+- **2026-12-08 (afternoon):** checkpoint after the grasp fixes: every task re-learned, full bench
+  (`mw_results/bench_all_grasp_fixes.txt`): 28/48 pass. (bb) the stall floor (x) now also covers 'place' steps:
+  push-wall learned a carrying wall whose top (from low carries in play) was too low and fell 48 -> 25; with the
+  floor it is 64/70. Grasp family first try -> now: shelf-place 7 -> pass, pick-place-wall 60 -> pass, bin-picking
+  0 -> 70 (44/48 perturbed), pick-out-of-hole 70 (33/36), box-close 21 -> 18. Feedback text changed (check_frozen)
+  for basketball, peg-unplug-side (new sweep height; perturbed 28/29 -> 27/29, now fails the gate by one episode),
+  reach-wall (wall-crossing check; still passes) and handle-pull-side (rebuilt earlier); the other 22 unchanged.
+- **2026-12-08 (day):** grasp-family fixes (all generic; each switches on only where play or the episode shows it).
+  (x) `feedback_mw.carry_floor`: two carry steps in a row in which the held object did not advance toward where
+  the hand was sent -> carry at least CLEAR above that height for the rest of the episode (bin-picking: the cube
+  dragged into the bin's side). (y) `analyze_mw.learn_carry_walls`: walls from carrying moves that were blocked
+  (shelf-place's shelf front +y 24%, pick-place-wall +y 48%, bin-picking +x 28%, basketball +y 24%; the other
+  grasp tasks <= 8%); `route` now checks the height at which the straight path crosses a wall (it skipped any wall
+  when the destination was above its top). (z) `analyze_mw.learn_sweep`: the height above an object at rest that an
+  open hand must pass sideways not to move it (most tasks 0.06-0.08; box-close 0.14, the lid's handle); used for
+  the sideways part of the approach. (aa) `rose_with_hand`: an object that rose at least half as much as a lifting
+  closed hand counts as held even outside the learned grip offsets (box-close's lid swings on its handle).
+  Results so far: bin-picking 0 -> 70/70 clean (44/48 perturbed), shelf-place 7 -> pass, pick-place-wall 60 -> pass,
+  box-close 21 -> 18 (open: the lid swings over the hand and pries the fingers open), pick-out-of-hole 33/36
+  perturbed (physics jams). Full re-learn + check_frozen + bench of all tasks running.
+- **2026-12-08 (morning):** batch 2 built (all 22 remaining tasks, program frozen); ~41,000 play episodes, none cut
+  short by the env. First-try gate bench (`mw_results/bench_firsttry_batch2.txt`): 6/22 pass - sweep, sweep-into,
+  coffee-push, door-lock, faucet-open, faucet-close. Close: pick-out-of-hole (70 clean, 33/36 perturbed),
+  plate-slide-side (70, 8/9). Failing by family: grasp 0/5 pass (bin-picking 0, shelf-place 7, box-close 21,
+  pick-place-wall 60), push 4/10 (plate-slide, plate-slide-back, coffee-pull 0; soccer 29, push-wall 48), rotate 3/6
+  (lever-pull 9, dial-turn 25, door-unlock 48), hammer 32. **Study: 49 tasks, all built, 28 pass.** Fixes next.
+- **2026-12-08 (late night):** env-bug scan of the 22 unbuilt tasks (40 exploration episodes each, seeds 20000+):
+  no env errors in any. hammer moved from family `tool` to `insert` in `mw_tasks.py`: it has no separate tool key
+  (the hammer is the held object, the nail is not observed), so the tool explorer crashed. All 22 now building with
+  the program frozen (6 parallel queues); first-try results to follow.
+- **2026-12-08 (night):** (u) learned approach path to the contact point (`analyze_mw.learn_approach_path`,
+  `feedback_mw.side_approach`; pose probes now also come in sideways): every current contact task keeps 'down'.
+  (v) **handle-pull excluded** (user decision): Meta-World's scripted expert for it returns a scalar near the handle,
+  llfbench's wrapper computes that expert every step and returns no observation (148 of 400 probe episodes); see
+  `mw_tasks.EXCLUDED`. `mw_play.py` now ends an episode when the env returns no observation and counts it.
+  (w) handle-pull-side still 0/70: an open hand lifts the handle 1-2 cm and slips off; candidate fix: the push
+  family's learned push-vs-hold choice for every contact family (not done yet). 49 tasks: 27 built, 22 pass.
+- **2026-12-08 (later):** batch 1 of the 32 remaining tasks (press 5, linear 4, insert 1) built with the program
+  frozen; first try 3/10 pass (table in section 1). Fixes: (r) press / slide push by one learned object step (precise,
+  a press past the target cannot be undone) and switch to the learned strength only after a step started at the
+  contact point did not move the object (`short_press_failed`): coffee-button 0 -> 70, button-press-wall 64 -> 70;
+  using the strength always broke handle-press (70 -> 36, pressed past its target). (s) `mw_build.sh`: strength
+  probes only once the contact pose is known; if it is learned only from the rounds, late strength probes (11400-11799)
+  and a third round (11800-11999) - window-close now passes. (t) `bench_programs.py` / `check_consistency.py` accept
+  any task (generic program by default; tasks without a usable model skipped). Open: handle-pull / handle-pull-side
+  (lift from below: probes and plan only come down from above), handle-press(-side) perturbed. Full bench 22/28.
+  `mw_build.sh` lost its execute bit when rewritten from Python (builds exited at once); fixed with chmod.
+- **2026-12-08:** (l) **push plan learned from play** (`analyze_mw.learn_plan`, `feedback_mw.plan_choice`): push tasks
+  also get grasp exploration (`mw_play.py --explorer grasp`, seeds 9800-10199) and guided rounds with the grasp plan
+  ('hold', seeds 10200-10599, `FEEDBACK_PLAN`); the plan that reached the target more often in guided play is kept.
+  push contact 0.82 vs hold 0.95, push-back 0.28 vs 0.90 -> both hold. Measured cause: with open fingers the puck
+  followed the hand only toward -y; held (closed around it) it followed every direction. push-back 67/70, 26/37 ->
+  **70/70, 36/37, noise 69**; push 27/30 -> **29/30**. A world-frame contact pose was tried first: push-back 69/70
+  clean but 9 perturbed (a pull fixed toward -y cannot move a knocked puck back), so not used. Hold-plan data is kept
+  out of the contact pose and strength tables (it made 'closed right over the puck' push's contact pose). (m) contact
+  pose cell scored by its worst needed direction (45-degree sectors with >= 5% of moves) only when the pooled best
+  fails some direction (< 0.5): no current task changed. (n) held-model prior pools a thin cell (< 5 moves) with its
+  neighbours. (o) **fixed object axes** (`learn_fixed_axes`): axes the object never moves along are left out of the
+  push direction (stick-pull's thermos point stays at z 0.13, goal at z 0.02: pushes pointed 25 degrees into the
+  table; drawer-close's direction was tilted 16 degrees). (p) **tool probes** (`--probe tool_pose`, `tool_strength`,
+  seeds 10600-11399, in `mw_build.sh`): stick-pull now has a tool pose and strength (all 18 pass the consistency
+  check) but still 0/70 - the learned pose does not reproduce. The tool family now pushes with the learned
+  strength, as push did (stick-push unchanged 70/70). (q) all knowledge re-made with the current analyzer; full bench
+  15/18 (`mw_results/bench_all_1208.txt`); `check_consistency` uses the plan the program uses.
+- **2026-12-07 (after midnight):** (i) **walls** (`analyze_mw.learn_walls`, `feedback_mw.route`): a wall is a
+  place where program-guided play jammed (hand still for 3 steps, sent >= 0.06 away, touching nothing) in >= 2.5% of
+  guided episodes, in one direction, with the hand seen past it. reach-wall: 28/400 episodes jammed toward +y at
+  y~0.79, stuck hands up to z 0.16; the other 17 tasks 0-7 scattered jams at the edge of the reach -> no wall.
+  (Random-play stuck points could not tell walls from the reach edge or fixtures.) Plan, every family: while not past
+  a wall and the waypoint is beyond it, rise to the highest stuck height + 0.04, cross, then go on; always over (width
+  unknown). New fact line (where moves got stuck and how high stuck hands were) and a 'stopped where moves got stuck'
+  note. reach-wall 60/70 -> **70/70, 40/40, noise 70/70 (pass)**. (j) `check_frozen.py` + baselines for the 17 tasks:
+  with routing switched off only reach-wall's text differs - the other 16 are word for word the same. (k) qwen
+  queue2 stopped (it ran the old mw2 program).
+- **2026-12-07 (late night):** (g) **strength probes for every contact family** (only 2 command bins from the pose
+  probes left drawer-close's push too short, 18/70 -> 70/70). (h) **approach probes** (`mw_play.py --probe approach`,
+  grasp / insert, seeds 9500-9799, a `mw_build.sh` step): grasp, carry to a side of the target drawn uniformly, move in.
+  Play never brought basketball's ball in from above; with the probes basketball 60 -> 70/70 clean, and disassemble
+  0 -> 69/70 (enough successes to learn its target: it was a data gap, not a plan gap). Line-up statistics now come
+  only from approaches on the required side. 12 of 18 tasks pass the gate (table in section 1); held-out: 4 of 8 pass
+  with no task-specific code (button-press, drawer-close, door-close, disassemble; basketball clean 70 but perturbed 88%).
+- **2026-12-07 (night):** mechanics added to the generic pipeline, each learned from play (no task names in code):
+  (a) **approach side** (`analyze_mw.learn_approach`, replaces 'from above'): moves toward the target with the object
+  near it, binned by the side it came from; a side is required when it made progress >= 2x as often as other sides
+  (two-proportion z >= 3). peg-insert-side +x (73% vs 24%), assembly +z (80% vs 30%), hand-insert +z (50% vs 22%),
+  pick-place none (-y 91% vs 85%: only where pucks start). The program lines the object up on that side, then moves in
+  (peg-insert-side: carried sideways it hit the box next to the hole). Stated as a fact (R7).
+  (b) **per-axis distance scale** (`analyze_mw.fit_scale`): basketball's env distance counts z twice (pooled fit
+  error 0.0006 vs 0.099 isotropic); the isotropic fit had put the target at z 0.57 instead of 0.30. Stated in the
+  success line; `feedback_mw.tdist` uses it.
+  (c) **push height window** (`contact.vp_window`, `feedback_mw.in_window`): a push starts only with the hand inside
+  the learned height window (push 0.060-0.070 above the puck); a push already moving the object continues.
+  (d) **contact-pose probes** (`mw_play.py --probe pose`, seeds 5000-5399, now a `mw_build.sh` step for every
+  contact family): start offsets uniform in a box around the object in the object->target frame. Exploration alone
+  found button-press's pose only by luck (a 24-move cell 0.16 in front of the button, 0/70); with the probes: 70/70.
+  Strength probes now follow the learned object->target direction (any family, may be vertical).
+  (f) **pooled target fit** (`analyze_mw.pooled_fit`): target = anchor + offset fitted over all play at once from
+  the env distance; mirror solutions resolved toward the anchor, the goal key preferred unless clearly better. When
+  the object stays in one plane, per-episode fits were wrong: door-close had x = goal + 0.997, z = goal - 2.5 (now
+  goal + (0.10, 0.24, 0.20), error 0.0008, in the door's plane); stick-pull z 0.244 (now exactly goal_pos).
+  (e) bench: an object that fell off its support (dropped > 0.02 below its start height) counts as knocked (hand-insert seeds 41,
+  99: the puck fell where the open hand cannot reach).
+  Bench on fixed layouts: peg-insert-side now passes (70/70, perturbed 21/21, noise 63 from 52); push 70 / 28 of 30
+  (seeds 71, 95: an oblique start tips the puck, which rolls away; a stricter start rule fixed 71 but cut noise
+  33 -> 16, so not kept); assembly 13/14 (seed 54: recovery from a bad grasp runs out of steps).
+  Held-out so far: button-press 70/70 (after pose probes); drawer-close 70/70 check; reach-wall 60/70 (wall: no
+  obstacle model, as predicted); basketball 60/70 after the scale fix (rebuild running); push-back 18/70 and door-close
+  (no contact pose) rerunning with pose probes; disassemble 0/70 (15 successes in 400 episodes; success is 'lifted
+  clear', which a point target does not express: plan gap); stick-pull building.
+- **2026-12-07 (evening):** (1) layout fix: same seed = same layout everywhere (`mw_env.py`, used by
+  bench / checks / eval / `optimize_meta.py` / `agent_meta.py` / `mw_play.py`). LLM runs before this saw random layouts per
+  process (still valid samples, but conditions were not seed-matched). The qwen button-press-topdown mw2 facts run in
+  progress started before the fix. (2) Held-out test of the family plans: one task per family the program was never
+  tuned on, built with `mw_build.sh` and benched without changing the program: reach-wall, basketball (grasp), push-back,
+  button-press (press), drawer-close (linear), door-close (rotate), disassemble (insert), stick-pull (tool).
+- **2026-12-07 (later):** generic program fixed by learned mechanics; hand-insert and assembly now run on it (the
+  task-specific programs are a record only; bench and check_consistency use the generic program for every task).
+  New mechanics, each learned from play by `analyze_mw.py`, stated in the instruction (R7) and used by the plan:
+  (1) **contact height cliff** (push): the coarse cell midpoint (hand 0.065 above the puck) sat on a cliff (0.060–0.065:
+  98% moved, 0.070–0.075: 33%); the contact pose is now the best 5 mm sub-bin by object advance per hand advance
+  (lower 95% bound), skipping sub-bins next to a cliff; cells < 100 moves keep the midpoint. Push 0.02/0.065 →
+  0.0275/0.0625 behind/above: clean 59–66 → 70, perturbed 20/29 → 28/28, steps 15.6 → 13.1. Drawer-open 0.04 →
+  0.0325 above the handle (a first version scored plain success rate and picked 0.0475, where the hand rests on the
+  handle and drags it: 0/70; scoring by advance fixed it). (2) **rim** (hand-insert): a downward move got the puck in
+  83% within 0.06 of the target in x, y vs 25% farther → line up over the target first. (3) **release**
+  (hand-insert): 0.05–0.06 above the target, opening the gripper got the puck in 75% vs 10% kept closed (the
+  fingers cannot follow it into the hole) → open there. (4) **approach from above** (assembly, hand-insert): one step
+  before success the object was 0.087 / 0.06 above the target → lift to the learned line-up height (0.13 / 0.09
+  above), line up, then go down (assembly 3/70 → 70/70: carried low, the wrench hit the peg). Pick-place (comes up
+  to a goal in the air) and peg-insert-side (sideways) learn none of these and are unchanged. (5) The table height
+  is measured away from the target (hand-insert: 0.088; within 0.08 of the hole the hand went to 0.037, a separate
+  fact); R1 uses the same definition. Assembly's target needed successes: random play gets ~0.4% (13 in 3,200
+  episodes, scattered); `analyze_mw` now also reads `play_data/<env>/` (older play, 274 successes) → wrench point at
+  peg x +0.122, y +0.002 (spread 0.007 / 0.011); success radius from a learned target = 95th percentile of success
+  distances (was the max: 0.255 → 0.088). Recovery: a held object that does not move for 3 place steps is let go
+  and re-grasped; an open hand that stops above the learned closing height closes there. New play: assembly
+  explore 7000–8199, near-success 8200–9399; hand-insert / assembly `mw_build.sh` (explore 1000–1399, rounds
+  3000–3199 / 4000–4199). Checks: check_consistency ALL CONSISTENT (10 tasks), check_levels no problems. Bench: 8/10
+  pass (table in §1); still failing: assembly perturbed 14/16, peg-insert-side clean 67/70.
+- **2026-12-07:** reliability gate (`bench_programs.py`, table in §1) before any further LLM runs; all Gemini runs
+  stay paused until the programs pass. Generic-program mechanics fixes: grasp approach rises, moves over, then comes
+  down (a low sideways approach swept the object up to 0.7 m away); grasp closes only below the height learned from
+  play (`close_max_start_dz`); numbers in scientific notation parsed. Decision: hand-insert (grasp) and assembly
+  (insert) move onto `feedback_mw.py`; `mw_build.sh hand-insert` / `assembly` started (play seeds ≥ 1000).
+- **2026-12-06 22:30:** contact-family fixes after drawer-open facts kept failing (version names unchanged per the user;
+  contact-family runs go out as `mw4`; reach stays `mw2`, text identical). Findings from the failed Gemini episodes: (1)
+  mw3 facts let Gemini compute the contact point exactly, but (2) it then pulled from 0.03 short: going straight at the
+  handle at its height the hand is stopped in front of it, and in simulation no pull size moves the drawer from there,
+  while from the program's above-then-down approach every pull size works. Changes (all contact families: press,
+  linear, rotate, push, tool): `analyze_mw.learn_contact_tolerance` → instruction states how often a move toward the
+  target moved the object with the hand within 0.02 / 0.02–0.04 / 0.04–0.08 of the contact point (drawer-open
+  95/65/61%); `learn_strength` generalised to every contact family (object→target direction, hand or held tool,
+  closest offset band 0–0.03, cells ≥ 10) and the strength fact is stated for all of them (push's separate tolerance
+  clause removed); new Note when the hand was sent somewhere, moved < 0.01 and stopped short ("…something is in the
+  way there"); program fix `stalled()`: two push/slide steps without the object moving → not in contact, rise and
+  come down onto the point (from Gemini's blocked start the program now succeeds 5/5 in 15–16 steps; before, the
+  drawer never moved). `check_consistency.py` R6 checks the tolerance and strength facts. Checks (no noise / noise
+  0.02, seeds 31–100): drawer-open 70 / 64, button-press-topdown 70 / 69, door-open 70 / 33, push 59 / 30, stick-push
+  70 / 61; check_levels no problems on all five; check_consistency ALL CONSISTENT; reach, pick-place,
+  peg-insert-side texts identical to before. Push no-noise dropped to 59 (was 64–69) — the stall rule may cost
+  push steps; to look at. Partial mw3 / mw4 runs (drawer-open 3 + 4, button-press 1, door-open 0) were on texts now
+  superseded and are kept as a record. Gemini lanes A and B paused; qwen continues (hand-insert v5).
+- **2026-12-06 21:10:** contact-family facts fixed (`feedback_mw.py` → **mw3**). Gemini drawer-open mw2 facts was 0/30:
+  every episode used all 30 steps; the state line said only "the hand is 0.15 from the contact point (just above it)",
+  a distance with no definition, so the contact point could not be found and Gemini moved the hand to the drawer's
+  target point instead. Now the position line defines the contact point relative to the object key, as R2 already
+  required for target points, e.g. "The hand is 0.14 sideways from the contact point (over drwr_pos, 0.04 above it)
+  and +0.06 from it in z" (same 'sideways + z' form as the other stages). `check_consistency.py` R2 now also flags an
+  undefined 'contact point'. Checks: check_levels no problems (drawer-open, button-press-topdown, door-open, push,
+  stick-push); check_consistency ALL CONSISTENT; on identical states, reach, pick-place and peg-insert-side texts and
+  all instructions are unchanged; only position-stage lines of the contact families (press, linear, rotate, push,
+  tool) changed; the plan is unchanged (text only). Version names: contact-family tasks run as mw3; reach stays mw2 (its text is identical).
+  Because direction/action contain the facts lines, drawer-open's mw2 direction/action (30/30, 30/30) are not the
+  same text as mw3; on the user's instruction only drawer-open facts is rerun now. Queues: lane A
+  (`queue3.sh`, a 4th field limits the levels) = drawer-open mw3 facts, then button-press-topdown and stick-push mw3;
+  lane B = door-open and push mw3; qwen's contact tasks switched to mw3. The 2 button-press-topdown mw2 facts runs
+  (both failed at 30 steps) are kept as a record.
+- **2026-12-06 17:40:** push strength learned from new play. `mw_play.py --probe strength`: 400 probe episodes
+  (seeds 6000–6399, `play_mw/llf-metaworld-push-v2/play_strength.jsonl`). `analyze_mw.learn_strength` (push family):
+  per (hand offset from the contact pose, how far past the contact point the hand is sent) the puck's advance and
+  whether contact is kept; each push size scored by expected advance over 20 steps (lost contact = 2 steps to
+  reposition). Result: the program pushed too gently (hand sent ~0.06 past → ~0.015/step); best is ~0.11 past
+  (~0.045/step); 0.14 past loses contact (kept 28% vs 67%); pushes work up to ~0.06 off the pose (old start gate 0.025
+  was tighter than the noise, so the hand dithered). The contact pose is learned without the probe episodes (they are
+  centred on it and biased the pose table). `feedback_mw.py`, push family only: start the push within the learned
+  tolerance, push by the learned best size (smaller when a smaller push covers the remaining distance), and the
+  instruction states the strength fact; `strength.best_cmd` is required knowledge for the push family; `mw_build.sh`
+  runs the probes for push-family tasks. Checks: push 65–69/70 no noise (was 47), 28–33/70 noise 0.02 (was 7); repeat
+  runs of identical code vary (env not reproducible across processes, like reach). Tried and reverted: direct low
+  repositioning (25/70). Other families untouched: on identical states in one process, the 7 other representatives'
+  instructions and all 3,100+ step texts are identical to the pre-change program; check_levels push: no problems;
+  check_consistency: ALL CONSISTENT. Push queued as `mw2` (Gemini lane A, qwen). The coast fact (56%) is an average of
+  two behaviours: a free puck often keeps gliding (~95%/step) or stops at once; left as learned.
+- **2026-12-06 15:52:** push / door-open diagnosed: under noise both lost contact ~2.2 times per
+  episode and spent ~80% of steps re-positioning. Play shows the object keeps moving on its own (no contact: puck next
+  step = 0.57 x last step, door 0.17 x) and the door moves on a circle (hinge 0.48 -x / 0.11 +y of door_pos at reset,
+  radius 0.39, fit error 0.4 mm). `analyze_mw.py` learns `coast` (push, rotate) and `hinge` (rotate); `feedback_mw.py`
+  states both as task facts and gives the rotate family its own plan (`decide_moving`: predict the coast while
+  positioning, no lift unless the path hits the door, gentler pushes near the target). door-open 70/70, noise 39/70
+  (was 12/70); queued. Push: every plan variant tried did worse than the common contact plan, so push keeps it (plus
+  the coast fact): 47/70, noise 7/70; still held back. Other families unchanged: texts of pick-place, button-press-
+  topdown, drawer-open, peg-insert-side, stick-push byte-identical before/after; reach's instruction identical (its
+  step texts vary run to run: the reach env is not reproducible from the seed). `check_consistency.py`: all consistent.
+- **2026-12-06 15:03:** Levels made consistent across ALL programs. One rule list, enforced by the new
+  `check_consistency.py` (all 11 program/task pairs pass): R1 the table height is the lowest hand height in play (the generic
+  program had said 0.14–0.25 for reach, drawer-open, door-open, button-press-topdown: fixtures/slow moves, now ~0.05 and a
+  'stopped above the table' note); R2 step lines name the target by observation keys or restate its learned definition;
+  R3 hold/miss gripper readings only if they differ; R4 hold rate by carry height where the carry table shows ≥ 10 points;
+  R5 held-at-success for grasp/insert. New versions: hand-insert v5, assembly v3, generic program `mw2` (all plans
+  unchanged; checks re-run). The `mw1` runs (reach both models, drawer-open qwen facts/direction, Gemini facts 7/30) used
+  the old text and stay as a record. Queues restarted as `queue2.sh` with 10 keys: Gemini lane A = mw2 reach,
+  drawer-open, button-press-topdown, stick-push; lane B = assembly v3, hand-insert v5; qwen = assembly v3, hand-insert v5,
+  then the mw2 tasks. push and door-open still held back.
+- **2026-12-06 14:32:** Assembly `facts` was not consistent with hand-insert v4 `facts`: hand-insert's
+  step lines name the target by an observation key (`goal_pos`) and its instruction says where the hand can go (table /
+  hole); assembly's said only "the placement point" (defined once in the instruction) and only the floor height. Added
+  `feedback_assembly_v3.py` with both facts (placement point = 0.12 on the +x side of peg_pos in every carry/place line;
+  hold rate 96% at hand z ≥ 0.16 vs 79% below, from the carry table). Plan unchanged (70/70, 6.6 steps, same as v2).
+- **2026-12-06 02:21:** Representative builds finished. Contact model in `analyze_mw.py` is now a
+  success-rate table over the hand's pose relative to the object (failed pushes counted); the target fallback picks the
+  point whose success positions are most consistent (fixed door-open, which had learned a hand target). `feedback_mw.py`
+  describes the contact point in world directions ("just above it", "on its -y side") and pushes by aiming one learned
+  object step ahead. Checks: see the representatives table. Gemini reach grid done: 30/30 at every level (original
+  30/30, 3.0 steps). Queued drawer-open, button-press-topdown, stick-push (Gemini lane A, qwen); push and door-open
+  held back until they are reliable under noise.
+- **2026-12-06 01:42:** Strict grid complete for both models. qwen: hand-insert action 30/30 (6.5 steps),
+  direction 11/30 (10.8), facts 6/30; assembly action 30/30 (6.5), direction 22/30 (7.0), facts 0/30. At `direction`
+  qwen applied the relative move to hand_pos correctly in only 9% (hand-insert) / 4% (assembly) of steps vs 80% for
+  Gemini; it repeated its previous action in 28% / 50% of steps, and in assembly 37% had x, y right but z wrong.
+  Pick-place Gemini original 17/30 (7.7). Gemini now runs 2 lanes with separate keys (9 keys: 5 + 4); lane A started
+  reach (`runs_reach_mw1_<level>_<model>`), lane B waits for the representative builds; qwen continues with pick-place,
+  then the representatives.
+- **2026-12-06 01:14:** Started the all-Meta-World extension: `mw_tasks.py` (keys + family for all 50 tasks,
+  from a probe of one reset observation each), `mw_play.py`, `analyze_mw.py`, `feedback_mw.py`, `mw_build.sh`,
+  `check_levels.py`; `eval_feedback_oracle.py --no_expert`. Generic pipeline writes `play_mw/` and `knowledge_mw/`, so
+  the task-specific `play_data/` and `knowledge/` (used by the running grid) are untouched. Test on 40 play episodes:
+  following the program gives reach 20/20, button-press-topdown 20/20, drawer-open 20/20, push 16/20 (seeds 31–50).
+  Building the 8 representatives (reach, pick-place, push, button-press-topdown, drawer-open, door-open,
+  peg-insert-side, stick-push).
+- **2026-12-06 00:30:** Pick-place Gemini: `facts` 30/30 (4.7 steps), `direction` 29/30 (4.3), `action` 30/30 (3.9);
+  `original` running (4/5 so far). The newest key hit its daily quota; the queue moved to the next key.
+- **2026-12-06 00:22:** Pushed branch `waitingweng/initial` to github.com/WilliamLi0623/CommE5069-Team19 (2 signed
+  commits, both Verified on GitHub; `main` untouched). Code in `scripts/learned-feedback/`, summary in
+  `results/learned-feedback/`. Signing key `~/.ssh/id_ed25519_signing` is set only in that clone's git config.
 - **2026-12-05 23:59:** Corrected hand-insert v4 `facts` Gemini from 7.5 to 6.5 steps (the 7.5 counted every
   episode's t=0 line; all other step numbers are the mean over successful episodes). Copied the code (no runs or
   play data) to the team repo CommE5069-Team19, branch `waitingweng/initial`, folder `scripts/learned-feedback/`.

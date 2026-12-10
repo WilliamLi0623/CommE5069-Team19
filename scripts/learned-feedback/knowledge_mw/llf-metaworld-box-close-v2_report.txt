@@ -1,0 +1,15 @@
+llf-metaworld-box-close-v2: 1100 episodes, 24732 transitions
+- target: obj is measured; from success states over 481 episodes; x = goal -0.003 (spread 0.021), y = const +0.758 (spread 0.023), z = const +0.129 (spread 0.024)
+- success: distance < 0.0792 (n_success=481, learned target)
+- sweep: an open hand passing sideways over the object at rest moved it by height above it {'0.04': (0.617, 201), '0.06': (0.7, 50), '0.08': (0.49, 49), '0.10': (0.536, 69), '0.12': (0.393, 61), '0.14': (0.053, 38)} -> pass over it at least 0.14 above
+- controller: targets are absolute; a target up to 0.06 away is reached in one step >=50% of the time; the hand moves at most ~0.248 per step (n=13868)
+- floor: the open hand cannot go below z~0.075 (n=103); a CLOSED hand pressing on the object point stops 0.052000000000000005 above it (n=285)
+- gripper: reading ~1.00 open, ~0.30 closed. From closed, action -1 -> 1.00, -0.5 -> 0.94, +0 -> 0.37, +0.5 -> 0.30, +1 -> 0.30. Best open value -1, close value +1.
+- held: the object follows a pull/lift move most reliably at open, hand-object dz -0.03-0.00, dxy<0.070 (98%, n=277); open, hand-object dz 0.00-0.02, dxy<0.070 (98%, n=212); open, hand-object dz 0.02-0.03, dxy<0.070 (89%, n=46)
+- grasp: closing near the object point holds it 75% of the time if the gripper was open before (n=471) vs 40% if already closed (n=77). Close only once the hand is < 0.07 above the object point. Best target z: object z 0.05; hand within 0.03 in xy. Gripper reading after a hold [0.279, 0.289, 0.407] vs after a miss [0.281, 0.295, 0.406].
+- carry: a held object keeps following 76% of moves with the gripper closing (n=2256) vs 23% otherwise (n=454). Best carry target z ~0.225.
+- floor: the lowest hand height in play away from the target is z~0.048 (1st percentile, n=13234)
+- walls: none (jammed guided episodes by direction {} of 400; carrying moves [n, blocked share] by direction {'-x': [36, 0.0], '+x': [33, 0.0], '-y': [12, 0.0], '+y': [352, 0.0]})
+- approach: progress of moves toward the target by the side the object came from (rate, rate from other sides, n, n other): {'-y': (0.895, 0.963, 57, 82)} -> no required side
+- release: object within 0.04 of the target in x, y: opening beat keeping closed at heights none above the target ([lo, hi, rate open, rate closed, n open, n closed]: []); by height {'0.07': {'n_open': 0, 'rate_open': None, 'n_closed': 1, 'rate_closed': 1.0}, '0.08': {'n_open': 0, 'rate_open': None, 'n_closed': 3, 'rate_closed': 0.333}, '0.09': {'n_open': 0, 'rate_open': None, 'n_closed': 4, 'rate_closed': 0.25}}
+- place: no rim found (n=19, by bin {'0': {'n': 2, 'rate': 1.0}, '1': {'n': 2, 'rate': 1.0}, '2': {'n': 4, 'rate': 1.0}, '4': {'n': 7, 'rate': 1.0}, '5': {'n': 4, 'rate': 1.0}}): no x, y alignment rule

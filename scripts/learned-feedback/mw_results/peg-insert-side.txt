@@ -1,0 +1,7 @@
+12-06 01:47 explore done
+12-06 01:49 check after explore: program : success 16/70  mean steps(success) 6.5  failed seeds: [32, 33, 35, 36, 37, 39, 40, 41, 43, 45, 46, 47, 48, 49, 50]
+12-06 01:56 round 1 done
+12-06 01:59 round 2 done
+12-06 02:00 final check noise 0: program : success 63/70  mean steps(success) 4.4  failed seeds: [44, 65, 68, 78, 85, 92, 97]
+12-06 02:01 final check noise 0.02: program : success 47/70  mean steps(success) 8.1  failed seeds: [32, 36, 38, 39, 40, 45, 47, 51, 52, 57, 62, 63, 64, 69, 83]
+12-06 02:01 DONE

@@ -1,0 +1,740 @@
+=== seed 31
+--- t=0 facts
+Stage 1/4 - approach: open the gripper and bring the hand above ball_pos.
+The hand is 0.50 sideways from ball_pos; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Steps left: 30.
+--- t=0 direction
+Stage 1/4 - approach: open the gripper and bring the hand above ball_pos.
+The hand is 0.50 sideways from ball_pos; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x +0.45, y -0.23 from hand_pos; open the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/4 - approach: open the gripper and bring the hand above ball_pos.
+The hand is 0.50 sideways from ball_pos; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x +0.45, y -0.23 from hand_pos; open the gripper.
+Suggested next action: [0.00, 0.60, 0.29, -1]
+Steps left: 30.
+--- t=1 facts
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.26 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Steps left: 29.
+--- t=1 direction
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.26 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.27 from hand_pos; open the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.26 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.27 from hand_pos; open the gripper.
+Suggested next action: [0.00, 0.60, 0.02, -1]
+Steps left: 29.
+--- t=2 facts
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.10 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Note: Your target was 0.27 away; the hand covers at most about 0.37 per step, so it is still on its way.
+Steps left: 28.
+--- t=2 direction
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.10 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.11 from hand_pos; open the gripper.
+Note: Your target was 0.27 away; the hand covers at most about 0.37 per step, so it is still on its way.
+Steps left: 28.
+--- t=2 action
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.10 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.11 from hand_pos; open the gripper.
+Suggested next action: [0.00, 0.60, 0.02, -1]
+Note: Your target was 0.27 away; the hand covers at most about 0.37 per step, so it is still on its way.
+Steps left: 28.
+--- t=3 facts
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.02 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Note: The table stops the hand at z~0.05.
+Steps left: 27.
+--- t=3 direction
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.02 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.03 from hand_pos; close the gripper.
+Note: The table stops the hand at z~0.05.
+Steps left: 27.
+--- t=3 action
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.02 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.03 from hand_pos; close the gripper.
+Suggested next action: [0.00, 0.60, 0.02, 1]
+Note: The table stops the hand at z~0.05.
+Steps left: 27.
+--- t=4 facts
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.19 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.27 from it in z.
+Note: The table stops the hand at z~0.05.
+Note: ball_pos has not moved toward the target point for 2 steps (distance 0.33).
+Steps left: 26.
+--- t=4 direction
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.19 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.27 from it in z.
+Next: move the hand by x +0.11 from hand_pos; close the gripper.
+Note: The table stops the hand at z~0.05.
+Note: ball_pos has not moved toward the target point for 2 steps (distance 0.33).
+Steps left: 26.
+--- t=4 action
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.19 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.27 from it in z.
+Next: move the hand by x +0.11 from hand_pos; close the gripper.
+Suggested next action: [0.11, 0.60, 0.05, 1]
+Note: The table stops the hand at z~0.05.
+Note: ball_pos has not moved toward the target point for 2 steps (distance 0.33).
+Steps left: 26.
+--- t=5 facts
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.22 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.27 from it in z.
+Note: ball_pos moved AWAY from the target point (0.33 -> 0.35).
+Steps left: 25.
+--- t=5 direction
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.22 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.27 from it in z.
+Next: move the hand by y +0.07, z +0.10 from hand_pos; close the gripper.
+Note: ball_pos moved AWAY from the target point (0.33 -> 0.35).
+Steps left: 25.
+--- t=5 action
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.22 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.27 from it in z.
+Next: move the hand by y +0.07, z +0.10 from hand_pos; close the gripper.
+Suggested next action: [0.12, 0.67, 0.15, 1]
+Note: ball_pos moved AWAY from the target point (0.33 -> 0.35).
+Steps left: 25.
+--- t=6 facts
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.16 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.15 from it in z.
+Note: Progress: ball_pos got closer to the target point (0.33 -> 0.22).
+Steps left: 24.
+--- t=6 direction
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.16 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.15 from it in z.
+Next: move the hand by y +0.08, z +0.10 from hand_pos; close the gripper.
+Note: Progress: ball_pos got closer to the target point (0.33 -> 0.22).
+Steps left: 24.
+--- t=6 action
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.16 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.15 from it in z.
+Next: move the hand by y +0.08, z +0.10 from hand_pos; close the gripper.
+Suggested next action: [0.11, 0.75, 0.26, 1]
+Note: Progress: ball_pos got closer to the target point (0.33 -> 0.22).
+Steps left: 24.
+--- t=7 facts
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.10 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.04 from it in z.
+Note: Progress: ball_pos got closer to the target point (0.35 -> 0.11).
+Steps left: 23.
+--- t=7 direction
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.10 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.04 from it in z.
+Next: move the hand by y +0.03, z +0.04 from hand_pos; close the gripper.
+Note: Progress: ball_pos got closer to the target point (0.35 -> 0.11).
+Steps left: 23.
+--- t=7 action
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.10 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.04 from it in z.
+Next: move the hand by y +0.03, z +0.04 from hand_pos; close the gripper.
+Suggested next action: [0.11, 0.79, 0.32, 1]
+Note: Progress: ball_pos got closer to the target point (0.35 -> 0.11).
+Steps left: 23.
+--- t=8 facts
+Stage 4/4 - place: bring the held ball onto the target point and keep it there.
+The ball is held; ball_pos is 0.10 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and +0.01 from it in z.
+Note: Progress: ball_pos got closer to the target point (0.22 -> 0.10).
+Steps left: 22.
+--- t=8 direction
+Stage 4/4 - place: bring the held ball onto the target point and keep it there.
+The ball is held; ball_pos is 0.10 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and +0.01 from it in z.
+Next: move the hand by x -0.10, y -0.01 from hand_pos; close the gripper.
+Note: Progress: ball_pos got closer to the target point (0.22 -> 0.10).
+Steps left: 22.
+--- t=8 action
+Stage 4/4 - place: bring the held ball onto the target point and keep it there.
+The ball is held; ball_pos is 0.10 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and +0.01 from it in z.
+Next: move the hand by x -0.10, y -0.01 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.79, 0.32, 1]
+Note: Progress: ball_pos got closer to the target point (0.22 -> 0.10).
+Steps left: 22.
+--- t=9 facts
+Task complete: ball_pos is 0.014 from the target point (success needs < 0.08).
+--- t=9 direction
+Task complete: ball_pos is 0.014 from the target point (success needs < 0.08).
+--- t=9 action
+Task complete: ball_pos is 0.014 from the target point (success needs < 0.08).
+=== seed 47
+--- t=0 facts
+Stage 1/4 - approach: open the gripper and bring the hand above ball_pos.
+The hand is 0.48 sideways from ball_pos; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Steps left: 30.
+--- t=0 direction
+Stage 1/4 - approach: open the gripper and bring the hand above ball_pos.
+The hand is 0.48 sideways from ball_pos; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x +0.41, y -0.25 from hand_pos; open the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/4 - approach: open the gripper and bring the hand above ball_pos.
+The hand is 0.48 sideways from ball_pos; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x +0.41, y -0.25 from hand_pos; open the gripper.
+Suggested next action: [0.00, 0.60, 0.31, -1]
+Steps left: 30.
+--- t=1 facts
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.29 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Steps left: 29.
+--- t=1 direction
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.29 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.29 from hand_pos; open the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.29 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.29 from hand_pos; open the gripper.
+Suggested next action: [0.00, 0.60, 0.02, -1]
+Steps left: 29.
+--- t=2 facts
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.13 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Note: Your target was 0.30 away; the hand covers at most about 0.37 per step, so it is still on its way.
+Steps left: 28.
+--- t=2 direction
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.13 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.14 from hand_pos; open the gripper.
+Note: Your target was 0.30 away; the hand covers at most about 0.37 per step, so it is still on its way.
+Steps left: 28.
+--- t=2 action
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.13 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.14 from hand_pos; open the gripper.
+Suggested next action: [0.00, 0.60, 0.02, -1]
+Note: Your target was 0.30 away; the hand covers at most about 0.37 per step, so it is still on its way.
+Steps left: 28.
+--- t=3 facts
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.02 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Note: The table stops the hand at z~0.05.
+Steps left: 27.
+--- t=3 direction
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.02 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.03 from hand_pos; close the gripper.
+Note: The table stops the hand at z~0.05.
+Steps left: 27.
+--- t=3 action
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.02 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.03 from hand_pos; close the gripper.
+Suggested next action: [0.00, 0.60, 0.02, 1]
+Note: The table stops the hand at z~0.05.
+Steps left: 27.
+--- t=4 facts
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.20 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.27 from it in z.
+Note: The table stops the hand at z~0.05.
+Note: ball_pos has not moved toward the target point for 2 steps (distance 0.33).
+Steps left: 26.
+--- t=4 direction
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.20 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.27 from it in z.
+Next: move the hand by x +0.12 from hand_pos; close the gripper.
+Note: The table stops the hand at z~0.05.
+Note: ball_pos has not moved toward the target point for 2 steps (distance 0.33).
+Steps left: 26.
+--- t=4 action
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.20 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.27 from it in z.
+Next: move the hand by x +0.12 from hand_pos; close the gripper.
+Suggested next action: [0.12, 0.60, 0.05, 1]
+Note: The table stops the hand at z~0.05.
+Note: ball_pos has not moved toward the target point for 2 steps (distance 0.33).
+Steps left: 26.
+--- t=5 facts
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.23 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.27 from it in z.
+Note: ball_pos moved AWAY from the target point (0.33 -> 0.35).
+Steps left: 25.
+--- t=5 direction
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.23 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.27 from it in z.
+Next: move the hand by y +0.07, z +0.10 from hand_pos; close the gripper.
+Note: ball_pos moved AWAY from the target point (0.33 -> 0.35).
+Steps left: 25.
+--- t=5 action
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.23 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.27 from it in z.
+Next: move the hand by y +0.07, z +0.10 from hand_pos; close the gripper.
+Suggested next action: [0.13, 0.68, 0.15, 1]
+Note: ball_pos moved AWAY from the target point (0.33 -> 0.35).
+Steps left: 25.
+--- t=6 facts
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.15 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.15 from it in z.
+Note: Progress: ball_pos got closer to the target point (0.33 -> 0.22).
+Steps left: 24.
+--- t=6 direction
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.15 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.15 from it in z.
+Next: move the hand by y +0.07, z +0.10 from hand_pos; close the gripper.
+Note: Progress: ball_pos got closer to the target point (0.33 -> 0.22).
+Steps left: 24.
+--- t=6 action
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.15 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.15 from it in z.
+Next: move the hand by y +0.07, z +0.10 from hand_pos; close the gripper.
+Suggested next action: [0.12, 0.76, 0.27, 1]
+Note: Progress: ball_pos got closer to the target point (0.33 -> 0.22).
+Steps left: 24.
+--- t=7 facts
+Stage 4/4 - place: bring the held ball onto the target point and keep it there.
+The ball is held; ball_pos is 0.11 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.03 from it in z.
+Note: Progress: ball_pos got closer to the target point (0.35 -> 0.11).
+Steps left: 23.
+--- t=7 direction
+Stage 4/4 - place: bring the held ball onto the target point and keep it there.
+The ball is held; ball_pos is 0.11 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.03 from it in z.
+Next: move the hand by x -0.10, y +0.03, z +0.03 from hand_pos; close the gripper.
+Note: Progress: ball_pos got closer to the target point (0.35 -> 0.11).
+Steps left: 23.
+--- t=7 action
+Stage 4/4 - place: bring the held ball onto the target point and keep it there.
+The ball is held; ball_pos is 0.11 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.03 from it in z.
+Next: move the hand by x -0.10, y +0.03, z +0.03 from hand_pos; close the gripper.
+Suggested next action: [0.02, 0.80, 0.32, 1]
+Note: Progress: ball_pos got closer to the target point (0.35 -> 0.11).
+Steps left: 23.
+--- t=8 facts
+Task complete: ball_pos is 0.016 from the target point (success needs < 0.08).
+--- t=8 direction
+Task complete: ball_pos is 0.016 from the target point (success needs < 0.08).
+--- t=8 action
+Task complete: ball_pos is 0.016 from the target point (success needs < 0.08).
+=== seed 63
+--- t=0 facts
+Stage 1/4 - approach: open the gripper and bring the hand above ball_pos.
+The hand is 0.52 sideways from ball_pos; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Steps left: 30.
+--- t=0 direction
+Stage 1/4 - approach: open the gripper and bring the hand above ball_pos.
+The hand is 0.52 sideways from ball_pos; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x +0.47, y -0.24 from hand_pos; open the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/4 - approach: open the gripper and bring the hand above ball_pos.
+The hand is 0.52 sideways from ball_pos; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x +0.47, y -0.24 from hand_pos; open the gripper.
+Suggested next action: [0.00, 0.60, 0.31, -1]
+Steps left: 30.
+--- t=1 facts
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.29 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Steps left: 29.
+--- t=1 direction
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.29 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.29 from hand_pos; open the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.29 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.29 from hand_pos; open the gripper.
+Suggested next action: [0.00, 0.60, 0.02, -1]
+Steps left: 29.
+--- t=2 facts
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.13 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Note: Your target was 0.30 away; the hand covers at most about 0.37 per step, so it is still on its way.
+Steps left: 28.
+--- t=2 direction
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.13 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.14 from hand_pos; open the gripper.
+Note: Your target was 0.30 away; the hand covers at most about 0.37 per step, so it is still on its way.
+Steps left: 28.
+--- t=2 action
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.13 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.14 from hand_pos; open the gripper.
+Suggested next action: [0.00, 0.60, 0.02, -1]
+Note: Your target was 0.30 away; the hand covers at most about 0.37 per step, so it is still on its way.
+Steps left: 28.
+--- t=3 facts
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.02 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Note: The table stops the hand at z~0.05.
+Steps left: 27.
+--- t=3 direction
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.02 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.03 from hand_pos; close the gripper.
+Note: The table stops the hand at z~0.05.
+Steps left: 27.
+--- t=3 action
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.02 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.03 from hand_pos; close the gripper.
+Suggested next action: [0.00, 0.60, 0.02, 1]
+Note: The table stops the hand at z~0.05.
+Steps left: 27.
+--- t=4 facts
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.20 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.27 from it in z.
+Note: The table stops the hand at z~0.05.
+Note: ball_pos has not moved toward the target point for 2 steps (distance 0.34).
+Steps left: 26.
+--- t=4 direction
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.20 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.27 from it in z.
+Next: move the hand by y +0.07, z +0.11 from hand_pos; close the gripper.
+Note: The table stops the hand at z~0.05.
+Note: ball_pos has not moved toward the target point for 2 steps (distance 0.34).
+Steps left: 26.
+--- t=4 action
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.20 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.27 from it in z.
+Next: move the hand by y +0.07, z +0.11 from hand_pos; close the gripper.
+Suggested next action: [0.00, 0.67, 0.15, 1]
+Note: The table stops the hand at z~0.05.
+Note: ball_pos has not moved toward the target point for 2 steps (distance 0.34).
+Steps left: 26.
+--- t=5 facts
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.14 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.15 from it in z.
+Note: Progress: ball_pos got closer to the target point (0.33 -> 0.20).
+Steps left: 25.
+--- t=5 direction
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.14 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.15 from it in z.
+Next: move the hand by x +0.01, y +0.07, z +0.10 from hand_pos; close the gripper.
+Note: Progress: ball_pos got closer to the target point (0.33 -> 0.20).
+Steps left: 25.
+--- t=5 action
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.14 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.15 from it in z.
+Next: move the hand by x +0.01, y +0.07, z +0.10 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.74, 0.27, 1]
+Note: Progress: ball_pos got closer to the target point (0.33 -> 0.20).
+Steps left: 25.
+--- t=6 facts
+Stage 4/4 - place: bring the held ball onto the target point and keep it there.
+The ball is held; ball_pos is 0.10 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.03 from it in z.
+Note: Progress: ball_pos got closer to the target point (0.34 -> 0.11).
+Steps left: 24.
+--- t=6 direction
+Stage 4/4 - place: bring the held ball onto the target point and keep it there.
+The ball is held; ball_pos is 0.10 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.03 from it in z.
+Next: move the hand by x -0.10, y +0.03, z +0.03 from hand_pos; close the gripper.
+Note: Progress: ball_pos got closer to the target point (0.34 -> 0.11).
+Steps left: 24.
+--- t=6 action
+Stage 4/4 - place: bring the held ball onto the target point and keep it there.
+The ball is held; ball_pos is 0.10 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.03 from it in z.
+Next: move the hand by x -0.10, y +0.03, z +0.03 from hand_pos; close the gripper.
+Suggested next action: [-0.09, 0.78, 0.32, 1]
+Note: Progress: ball_pos got closer to the target point (0.34 -> 0.11).
+Steps left: 24.
+--- t=7 facts
+Task complete: ball_pos is 0.018 from the target point (success needs < 0.08).
+--- t=7 direction
+Task complete: ball_pos is 0.018 from the target point (success needs < 0.08).
+--- t=7 action
+Task complete: ball_pos is 0.018 from the target point (success needs < 0.08).
+=== seed 79
+--- t=0 facts
+Stage 1/4 - approach: open the gripper and bring the hand above ball_pos.
+The hand is 0.49 sideways from ball_pos; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Steps left: 30.
+--- t=0 direction
+Stage 1/4 - approach: open the gripper and bring the hand above ball_pos.
+The hand is 0.49 sideways from ball_pos; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x +0.42, y -0.25 from hand_pos; open the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/4 - approach: open the gripper and bring the hand above ball_pos.
+The hand is 0.49 sideways from ball_pos; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x +0.42, y -0.25 from hand_pos; open the gripper.
+Suggested next action: [0.00, 0.60, 0.32, -1]
+Steps left: 30.
+--- t=1 facts
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.29 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Steps left: 29.
+--- t=1 direction
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.29 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.30 from hand_pos; open the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.29 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.30 from hand_pos; open the gripper.
+Suggested next action: [0.00, 0.60, 0.02, -1]
+Steps left: 29.
+--- t=2 facts
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.14 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Note: Your target was 0.30 away; the hand covers at most about 0.37 per step, so it is still on its way.
+Steps left: 28.
+--- t=2 direction
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.14 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.15 from hand_pos; open the gripper.
+Note: Your target was 0.30 away; the hand covers at most about 0.37 per step, so it is still on its way.
+Steps left: 28.
+--- t=2 action
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.14 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.15 from hand_pos; open the gripper.
+Suggested next action: [0.00, 0.60, 0.02, -1]
+Note: Your target was 0.30 away; the hand covers at most about 0.37 per step, so it is still on its way.
+Steps left: 28.
+--- t=3 facts
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.02 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Note: The table stops the hand at z~0.05.
+Steps left: 27.
+--- t=3 direction
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.02 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.03 from hand_pos; close the gripper.
+Note: The table stops the hand at z~0.05.
+Steps left: 27.
+--- t=3 action
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.02 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.03 from hand_pos; close the gripper.
+Suggested next action: [0.00, 0.60, 0.02, 1]
+Note: The table stops the hand at z~0.05.
+Steps left: 27.
+--- t=4 facts
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.20 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.27 from it in z.
+Note: The table stops the hand at z~0.05.
+Note: ball_pos has not moved toward the target point for 2 steps (distance 0.33).
+Steps left: 26.
+--- t=4 direction
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.20 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.27 from it in z.
+Next: move the hand by x +0.05 from hand_pos; close the gripper.
+Note: The table stops the hand at z~0.05.
+Note: ball_pos has not moved toward the target point for 2 steps (distance 0.33).
+Steps left: 26.
+--- t=4 action
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.20 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.27 from it in z.
+Next: move the hand by x +0.05 from hand_pos; close the gripper.
+Suggested next action: [0.05, 0.60, 0.05, 1]
+Note: The table stops the hand at z~0.05.
+Note: ball_pos has not moved toward the target point for 2 steps (distance 0.33).
+Steps left: 26.
+--- t=5 facts
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.22 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.27 from it in z.
+Note: ball_pos has not moved toward the target point for 2 steps (distance 0.34).
+Steps left: 25.
+--- t=5 direction
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.22 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.27 from it in z.
+Next: move the hand by y +0.07, z +0.10 from hand_pos; close the gripper.
+Note: ball_pos has not moved toward the target point for 2 steps (distance 0.34).
+Steps left: 25.
+--- t=5 action
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.22 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.27 from it in z.
+Next: move the hand by y +0.07, z +0.10 from hand_pos; close the gripper.
+Suggested next action: [0.05, 0.67, 0.15, 1]
+Note: ball_pos has not moved toward the target point for 2 steps (distance 0.34).
+Steps left: 25.
+--- t=6 facts
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.15 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.15 from it in z.
+Note: Progress: ball_pos got closer to the target point (0.33 -> 0.21).
+Steps left: 24.
+--- t=6 direction
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.15 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.15 from it in z.
+Next: move the hand by y +0.08, z +0.10 from hand_pos; close the gripper.
+Note: Progress: ball_pos got closer to the target point (0.33 -> 0.21).
+Steps left: 24.
+--- t=6 action
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.15 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.15 from it in z.
+Next: move the hand by y +0.08, z +0.10 from hand_pos; close the gripper.
+Suggested next action: [0.05, 0.75, 0.27, 1]
+Note: Progress: ball_pos got closer to the target point (0.33 -> 0.21).
+Steps left: 24.
+--- t=7 facts
+Stage 4/4 - place: bring the held ball onto the target point and keep it there.
+The ball is held; ball_pos is 0.10 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.03 from it in z.
+Note: Progress: ball_pos got closer to the target point (0.34 -> 0.11).
+Steps left: 23.
+--- t=7 direction
+Stage 4/4 - place: bring the held ball onto the target point and keep it there.
+The ball is held; ball_pos is 0.10 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.03 from it in z.
+Next: move the hand by x -0.10, y +0.03, z +0.03 from hand_pos; close the gripper.
+Note: Progress: ball_pos got closer to the target point (0.34 -> 0.11).
+Steps left: 23.
+--- t=7 action
+Stage 4/4 - place: bring the held ball onto the target point and keep it there.
+The ball is held; ball_pos is 0.10 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.03 from it in z.
+Next: move the hand by x -0.10, y +0.03, z +0.03 from hand_pos; close the gripper.
+Suggested next action: [-0.05, 0.79, 0.32, 1]
+Note: Progress: ball_pos got closer to the target point (0.34 -> 0.11).
+Steps left: 23.
+--- t=8 facts
+Task complete: ball_pos is 0.017 from the target point (success needs < 0.08).
+--- t=8 direction
+Task complete: ball_pos is 0.017 from the target point (success needs < 0.08).
+--- t=8 action
+Task complete: ball_pos is 0.017 from the target point (success needs < 0.08).
+=== seed 95
+--- t=0 facts
+Stage 1/4 - approach: open the gripper and bring the hand above ball_pos.
+The hand is 0.50 sideways from ball_pos; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Steps left: 30.
+--- t=0 direction
+Stage 1/4 - approach: open the gripper and bring the hand above ball_pos.
+The hand is 0.50 sideways from ball_pos; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x +0.44, y -0.23 from hand_pos; open the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/4 - approach: open the gripper and bring the hand above ball_pos.
+The hand is 0.50 sideways from ball_pos; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by x +0.44, y -0.23 from hand_pos; open the gripper.
+Suggested next action: [0.00, 0.60, 0.29, -1]
+Steps left: 30.
+--- t=1 facts
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.26 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Steps left: 29.
+--- t=1 direction
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.26 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.27 from hand_pos; open the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.26 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.27 from hand_pos; open the gripper.
+Suggested next action: [0.00, 0.60, 0.02, -1]
+Steps left: 29.
+--- t=2 facts
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.10 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Note: Your target was 0.27 away; the hand covers at most about 0.37 per step, so it is still on its way.
+Steps left: 28.
+--- t=2 direction
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.10 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.11 from hand_pos; open the gripper.
+Note: Your target was 0.27 away; the hand covers at most about 0.37 per step, so it is still on its way.
+Steps left: 28.
+--- t=2 action
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.10 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.11 from hand_pos; open the gripper.
+Suggested next action: [0.00, 0.60, 0.02, -1]
+Note: Your target was 0.27 away; the hand covers at most about 0.37 per step, so it is still on its way.
+Steps left: 28.
+--- t=3 facts
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.02 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Note: The table stops the hand at z~0.05.
+Steps left: 27.
+--- t=3 direction
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.02 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.03 from hand_pos; close the gripper.
+Note: The table stops the hand at z~0.05.
+Steps left: 27.
+--- t=3 action
+Stage 2/4 - grasp: lower the open hand onto ball_pos and close the gripper.
+The open hand is over ball_pos, 0.02 above it; gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it).
+Next: move the hand by z -0.03 from hand_pos; close the gripper.
+Suggested next action: [0.00, 0.60, 0.02, 1]
+Note: The table stops the hand at z~0.05.
+Steps left: 27.
+--- t=4 facts
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.22 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.27 from it in z.
+Note: The table stops the hand at z~0.05.
+Note: ball_pos has not moved toward the target point for 2 steps (distance 0.35).
+Steps left: 26.
+--- t=4 direction
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.22 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.27 from it in z.
+Next: move the hand by y +0.08, z +0.10 from hand_pos; close the gripper.
+Note: The table stops the hand at z~0.05.
+Note: ball_pos has not moved toward the target point for 2 steps (distance 0.35).
+Steps left: 26.
+--- t=4 action
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.22 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.27 from it in z.
+Next: move the hand by y +0.08, z +0.10 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.68, 0.15, 1]
+Note: The table stops the hand at z~0.05.
+Note: ball_pos has not moved toward the target point for 2 steps (distance 0.35).
+Steps left: 26.
+--- t=5 facts
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.15 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.15 from it in z.
+Note: Progress: ball_pos got closer to the target point (0.35 -> 0.21).
+Steps left: 25.
+--- t=5 direction
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.15 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.15 from it in z.
+Next: move the hand by x +0.01, y +0.08, z +0.10 from hand_pos; close the gripper.
+Note: Progress: ball_pos got closer to the target point (0.35 -> 0.21).
+Steps left: 25.
+--- t=5 action
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.15 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.15 from it in z.
+Next: move the hand by x +0.01, y +0.08, z +0.10 from hand_pos; close the gripper.
+Suggested next action: [0.02, 0.76, 0.26, 1]
+Note: Progress: ball_pos got closer to the target point (0.35 -> 0.21).
+Steps left: 25.
+--- t=6 facts
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.10 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.04 from it in z.
+Note: Progress: ball_pos got closer to the target point (0.35 -> 0.11).
+Steps left: 24.
+--- t=6 direction
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.10 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.04 from it in z.
+Next: move the hand by y +0.04, z +0.04 from hand_pos; close the gripper.
+Note: Progress: ball_pos got closer to the target point (0.35 -> 0.11).
+Steps left: 24.
+--- t=6 action
+Stage 3/4 - carry: lift the held ball (gripper closed) and carry it toward the target point.
+The ball is held; ball_pos is 0.10 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and -0.04 from it in z.
+Next: move the hand by y +0.04, z +0.04 from hand_pos; close the gripper.
+Suggested next action: [0.03, 0.81, 0.32, 1]
+Note: Progress: ball_pos got closer to the target point (0.35 -> 0.11).
+Steps left: 24.
+--- t=7 facts
+Stage 4/4 - place: bring the held ball onto the target point and keep it there.
+The ball is held; ball_pos is 0.10 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and +0.01 from it in z.
+Note: Progress: ball_pos got closer to the target point (0.21 -> 0.10).
+Steps left: 23.
+--- t=7 direction
+Stage 4/4 - place: bring the held ball onto the target point and keep it there.
+The ball is held; ball_pos is 0.10 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and +0.01 from it in z.
+Next: move the hand by x -0.10, y -0.01 from hand_pos; close the gripper.
+Note: Progress: ball_pos got closer to the target point (0.21 -> 0.10).
+Steps left: 23.
+--- t=7 action
+Stage 4/4 - place: bring the held ball onto the target point and keep it there.
+The ball is held; ball_pos is 0.10 sideways from the target point (x = hoop_x x, y = hoop_yz y, z = 0.30) and +0.01 from it in z.
+Next: move the hand by x -0.10, y -0.01 from hand_pos; close the gripper.
+Suggested next action: [-0.07, 0.81, 0.32, 1]
+Note: Progress: ball_pos got closer to the target point (0.21 -> 0.10).
+Steps left: 23.
+--- t=8 facts
+Task complete: ball_pos is 0.010 from the target point (success needs < 0.08).
+--- t=8 direction
+Task complete: ball_pos is 0.010 from the target point (success needs < 0.08).
+--- t=8 action
+Task complete: ball_pos is 0.010 from the target point (success needs < 0.08).

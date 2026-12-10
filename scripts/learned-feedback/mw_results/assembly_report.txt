@@ -1,0 +1,9 @@
+llf-metaworld-assembly-v2: 800 episodes, 23955 transitions
+- target: NOT learned ({'candidates': {'obj': {'n_episodes': 800, 'median_rms': 0.2285}, 'hand': {'n_episodes': 800, 'median_rms': 0.2893}}, 'point': 'obj', 'source': 'success states', 'n_episodes': 0, 'axes': None})
+- controller: targets are absolute; a target up to 0.06 away is reached in one step >=50% of the time; the hand moves at most ~0.253 per step (n=10237)
+- floor: the open hand cannot go below z~0.048 (n=155); a CLOSED hand pressing on the wrench point stops 0.061 above it (n=681)
+- gripper: reading ~1.00 open, ~0.30 closed. From closed, action -1 -> 1.00, -0.5 -> 0.94, +0 -> 0.38, +0.5 -> 0.30, +1 -> 0.30. Best open value -1, close value +1.
+- held: the wrench follows a pull/lift move most reliably at closed, hand-wrench dz 0.00-0.02, dxy<0.010 (94%, n=17); closed, hand-wrench dz 0.03-0.04, dxy<0.010 (86%, n=78); closed, hand-wrench dz 0.03-0.04, dxy<0.020 (83%, n=66)
+- grasp: closing near the wrench point holds it 61% of the time if the gripper was open before (n=189) vs 13% if already closed (n=465). Close only once the hand is < 0.05 above the wrench point. Best target z: wrench z -0.06; hand within 0.026 in xy. Gripper reading after a hold [0.297, 0.46, 0.493] vs after a miss [0.295, 0.297, 0.306].
+- carry: a held wrench keeps following 69% of moves with the gripper closing (n=477) vs 7% otherwise (n=137). Best carry target z ~0.275.
+- floor: the lowest hand height in play is z~0.046 (1st percentile, n=23955)

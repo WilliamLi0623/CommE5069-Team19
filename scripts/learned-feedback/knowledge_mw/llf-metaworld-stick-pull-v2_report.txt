@@ -1,0 +1,15 @@
+llf-metaworld-stick-pull-v2: 1600 episodes, 47936 transitions
+- target: obj is measured; from obj_to_target over 1339 episodes; x = goal +0.000 (spread 0.000), y = goal -0.000 (spread 0.000), z = goal +0.000 (spread 0.000)
+- success: distance < 0.1192 (n_success=6, obj_to_target)
+- controller: targets are absolute; a target up to 0.06 away is reached in one step >=50% of the time; the hand moves at most ~0.25 per step (n=32485)
+- floor: the open hand cannot go below z~0.056 (n=164); a CLOSED hand pressing on the object point stops 0.023999999999999994 above it (n=1221)
+- gripper: reading ~1.00 open, ~0.30 closed. From closed, action -1 -> 1.00, -0.5 -> 1.00, +0 -> 1.00, +0.5 -> 0.30, +1 -> 0.30. Best open value -1, close value +0.5.
+- held: the object follows a pull/lift move most reliably at closed, hand-object dz -0.03-0.00, dxy<0.010 (99%, n=282); closed, hand-object dz -0.03-0.00, dxy<0.020 (97%, n=287); closed, hand-object dz 0.00-0.02, dxy<0.010 (97%, n=712)
+- grasp: closing near the object point holds it 74% of the time if the gripper was open before (n=745) vs 15% if already closed (n=340). Close only once the hand is < 0.04 above the object point. Best target z: object z 0.03; hand within 0.026 in xy. Gripper reading after a hold [0.3, 0.3, 0.3] vs after a miss [0.3, 0.3, 0.3].
+- carry: a held object keeps following 93% of moves with the gripper closing (n=9511) vs 0% otherwise (n=209). Best carry target z ~0.18.
+- floor: the lowest hand height in play away from the target is z~0.046 (1st percentile, n=33534)
+- walls: none (jammed guided episodes by direction {} of 0; carrying moves [n, blocked share] by direction {})
+- gripper: no reading in this task; response learned from llf-metaworld-pick-place-v2 play
+- approach path: reached the contact point by direction {'+x': {'n': 599, 'rate': 0.005}, '+y': {'n': 44, 'rate': 0.0}, '-x': {'n': 7, 'rate': 0.0}, '-y': {'n': 19, 'rate': 0.0}, 'down': {'n': 9, 'rate': 0.222}} -> +x
+- contact: from n=1793 moves toward the target direction, the object followed most reliably (1.0, n=23) with the tool 0.0 along the object->target direction and 0.1 up across it, gripper closed; object moves 0.969 per unit of motion; typical contact offset [0.0, 0.0, 0.1]; moved by distance from the contact pose [{'band': [0.0, 0.02], 'n': 28, 'rate': 1.0}, {'band': [0.02, 0.04], 'n': 67, 'rate': 0.881}, {'band': [0.04, 0.08], 'n': 88, 'rate': 0.557}]
+- strength: best push = hand sent 0.1375 past the contact point (0.0903 object advance per step); contact tolerance 0.06; curve [[0.07, 0.0356], [0.09, 0.0533], [0.1125, 0.0737], [0.1375, 0.0903]]

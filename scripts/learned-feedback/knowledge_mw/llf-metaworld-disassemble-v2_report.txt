@@ -1,0 +1,15 @@
+llf-metaworld-disassemble-v2: 1100 episodes, 27708 transitions
+- target: obj is measured; from success states over 271 episodes; x = goal +0.114 (spread 0.019), y = goal -0.003 (spread 0.027), z = const +0.248 (spread 0.019)
+- success: distance < 0.3261 (n_success=271, learned target)
+- sweep: an open hand passing sideways over the object at rest moved it by height above it {'0.02': (0.526, 363), '0.04': (0.696, 240), '0.06': (0.31, 145), '0.08': (0.0, 103), '0.10': (0.005, 194), '0.12': (0.0, 169), '0.14': (0.0, 92), '0.16': (0.0, 44), '0.18': (0.0, 36), '0.20': (0.0, 28), '0.24': (0.0, 22), '0.26': (0.0, 39), '0.28': (0.0, 47), '0.30': (0.0, 41), '0.32': (0.0, 20)} -> pass over it at least 0.08 above
+- controller: targets are absolute; a target up to 0.12 away is reached in one step >=50% of the time; the hand moves at most ~0.25 per step (n=10644)
+- floor: the open hand cannot go below z~0.063 (n=141); a CLOSED hand pressing on the object point stops 0.052000000000000005 above it (n=993)
+- gripper: reading ~1.00 open, ~0.30 closed. From closed, action -1 -> 1.00, -0.5 -> 0.94, +0 -> 0.39, +0.5 -> 0.30, +1 -> 0.30. Best open value -1, close value +0.5.
+- held: the object follows a pull/lift move most reliably at closed, hand-object dz 0.03-0.04, dxy<0.010 (73%, n=328); closed, hand-object dz 0.03-0.04, dxy<0.020 (61%, n=183); closed, hand-object dz 0.04-0.05, dxy<0.010 (58%, n=143)
+- grasp: closing near the object point holds it 51% of the time if the gripper was open before (n=773) vs 40% if already closed (n=433). Close only once the hand is < 0.1 above the object point. Best target z: object z 0.05; hand within 0.024 in xy. Gripper reading after a hold [0.463, 0.471, 0.5] vs after a miss [0.297, 0.463, 0.565].
+- carry: a held object keeps following 46% of moves with the gripper closing (n=784) vs 0% otherwise (n=179). Best carry target z ~0.18.
+- floor: the lowest hand height in play away from the target is z~0.046 (1st percentile, n=6589)
+- walls: none (jammed guided episodes by direction {} of 400; carrying moves [n, blocked share] by direction {'-x': [185, 0.0], '+x': [4, 0.0], '-y': [3, 0.0], '+y': [7, 0.0]})
+- approach: progress of moves toward the target by the side the object came from (rate, rate from other sides, n, n other): {} -> no required side
+- release: object within 0.04 of the target in x, y: opening beat keeping closed at heights none above the target ([lo, hi, rate open, rate closed, n open, n closed]: []); by height {}
+- place: no rim found (n=0, by bin {}): no x, y alignment rule

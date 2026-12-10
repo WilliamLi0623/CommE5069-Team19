@@ -844,6 +844,10 @@
    "mean": 0.653
   }
  },
+ "success_held": {
+  "n": 261,
+  "rate": 0.693
+ },
  "env": "llf-metaworld-assembly-v2",
  "n_episodes": 1800,
  "n_transitions": 50147

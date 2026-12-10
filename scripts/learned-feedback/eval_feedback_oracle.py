@@ -87,13 +87,14 @@ def main():
     ap.add_argument("--max_steps", type=int, default=30)
     ap.add_argument("--noise", type=float, default=0.0)
     ap.add_argument("--verbose", type=int, default=0, help="print traces for the first N seeds")
+    ap.add_argument("--no_expert", action="store_true", help="skip the expert reference run")
     a = ap.parse_args()
     lo, hi = (int(x) for x in a.seeds.split("-"))
     seeds = list(range(lo, hi + 1))
-    env = gym.envs.env_wrappers.TextWrapper(gym.make(a.env_name, visual=False))
+    env = __import__("mw_env").make(a.env_name)
     prog = load(a.program) if a.program else None
     rng = np.random.default_rng(0)
-    policies = ["expert"] + (["program"] if prog else [])
+    policies = ([] if a.no_expert and prog else ["expert"]) + (["program"] if prog else [])
     for pol in policies:
         res = []
         for k, s in enumerate(seeds):

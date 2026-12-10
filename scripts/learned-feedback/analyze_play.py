@@ -355,6 +355,10 @@ def analyze(T):
     rep.append(f"info: grasp_success is 1 in only {gs:.0%} of held states ({verdict}); when it is 1 the puck is "
                f"lifted (z>0.09) {lifted:.0%} of the time. obj_to_target equals |obj_pos-goal_pos| in "
                f"{o2t_match:.0%} of steps.")
+    # how often the object was held in the gripper at the success steps (a fact the instruction states)
+    succ = [t for t in T if t["info"].get("success", 0) > 0.5]
+    K["success_held"] = dict(n=len(succ), rate=round(float(np.mean([t["held1"] for t in succ])), 3) if succ else None)
+    rep.append(f"success_held: the object was held in the gripper at {K['success_held']['rate']} of success steps (n={len(succ)})")
     return K, rep
 
 

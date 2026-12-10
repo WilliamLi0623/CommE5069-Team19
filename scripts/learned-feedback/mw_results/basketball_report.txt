@@ -1,0 +1,13 @@
+llf-metaworld-basketball-v2: 800 episodes, 22278 transitions
+- target: obj is measured; from obj_to_target over 556 episodes; x = goal -0.000 (spread 0.001), y = goal -0.000 (spread 0.002), z = const +0.300 (spread 0.001)
+- success: distance < 0.0801 (n_success=102, obj_to_target)
+- controller: targets are absolute; a target up to 0.06 away is reached in one step >=50% of the time; the hand moves at most ~0.432 per step (n=11790)
+- floor: the open hand cannot go below z~0.096 (n=122); a CLOSED hand pressing on the object point stops 0.07 above it (n=96)
+- gripper: reading ~1.00 open, ~0.30 closed. From closed, action -1 -> 1.00, -0.5 -> 0.94, +0 -> 0.38, +0.5 -> 0.30, +1 -> 0.30. Best open value -1, close value +1.
+- held: the object follows a pull/lift move most reliably at closed, hand-object dz 0.02-0.03, dxy<0.010 (94%, n=268); closed, hand-object dz 0.00-0.02, dxy<0.010 (92%, n=205); closed, hand-object dz 0.03-0.04, dxy<0.010 (87%, n=85)
+- grasp: closing near the object point holds it 89% of the time if the gripper was open before (n=292) vs 12% if already closed (n=138). Close only once the hand is < 0.1 above the object point. Best target z: object z -0.01; hand within 0.016 in xy. Gripper reading after a hold [0.609, 0.629, 0.63] vs after a miss [0.297, 0.298, 0.402].
+- carry: a held object keeps following 78% of moves with the gripper closing (n=1114) vs 0% otherwise (n=130). Best carry target z ~0.115.
+- floor: the lowest hand height in play away from the target is z~0.046 (1st percentile, n=12768)
+- approach: progress of moves toward the target by the side the object came from (rate, rate from other sides, n, n other): {'-y': (0.298, 0.293, 57, 157)} -> no required side
+- release: object within 0.04 of the target in x, y: opening beat keeping closed at heights none above the target ([lo, hi, rate open, rate closed, n open, n closed]: []); by height {'0.07': {'n_open': 1, 'rate_open': 1.0, 'n_closed': 1, 'rate_closed': 0.0}, '0.08': {'n_open': 0, 'rate_open': None, 'n_closed': 1, 'rate_closed': 1.0}}
+- place: no rim found (n=10, by bin {'2': {'n': 2, 'rate': 1.0}, '3': {'n': 2, 'rate': 1.0}, '4': {'n': 6, 'rate': 0.667}}): no x, y alignment rule

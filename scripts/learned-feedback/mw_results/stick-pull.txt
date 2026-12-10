@@ -1,0 +1,7 @@
+12-07 11:14 explore done
+12-07 11:14 check after explore: RuntimeError: Knowledge file lacks ['contact.along', 'contact.vperp', 'contact.closed_rate', 'contact.gain_ratio', 'contact.rel_median', 'contact.obj_step', 'contact.by_offset', 'strength.best_cmd']; collect more play and re-run analyze_mw.py.
+12-07 11:21 round 1 done
+12-07 11:28 round 2 done
+12-07 11:28 final check noise 0: RuntimeError: Knowledge file lacks ['contact.along', 'contact.vperp', 'contact.closed_rate', 'contact.gain_ratio', 'contact.rel_median', 'contact.obj_step', 'contact.by_offset', 'strength.best_cmd']; collect more play and re-run analyze_mw.py.
+12-07 11:29 final check noise 0.02: RuntimeError: Knowledge file lacks ['contact.along', 'contact.vperp', 'contact.closed_rate', 'contact.gain_ratio', 'contact.rel_median', 'contact.obj_step', 'contact.by_offset', 'strength.best_cmd']; collect more play and re-run analyze_mw.py.
+12-07 11:29 DONE

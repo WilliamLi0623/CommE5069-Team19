@@ -1,0 +1,12 @@
+llf-metaworld-button-press-v2: 2000 episodes, 48937 transitions
+- target: obj is measured; from obj_to_target over 1741 episodes; x = obj_start +0.000 (spread 0.000), y = obj_start +0.093 (spread 0.000), z = obj_start +0.002 (spread 0.000)
+- success: distance < 0.02 (n_success=672, obj_to_target)
+- controller: targets are absolute; a target up to 0.06 away is reached in one step >=50% of the time; the hand moves at most ~0.23 per step (n=26025)
+- floor: the open hand cannot go below z~0.05 (n=985); a CLOSED hand pressing on the object point stops 0.06399999999999999 above it (n=713)
+- gripper: reading ~1.00 open, ~0.30 closed. From closed, action -1 -> 1.00, -0.5 -> 0.94, +0 -> 0.34, +0.5 -> 0.30, +1 -> 0.30. Best open value -1, close value +1.
+- held: the object follows a pull/lift move most reliably at closed, hand-object dz 0.05-0.06, dxy<0.010 (7%, n=41); open, hand-object dz 0.02-0.03, dxy<0.030 (6%, n=16); open, hand-object dz 0.05-0.06, dxy<0.010 (6%, n=33)
+- grasp: closing near the object point holds it 4% of the time if the gripper was open before (n=141) vs 1% if already closed (n=3457). Close only once the hand is < 0.02 above the object point. Best target z: object z 0.05; hand within None in xy. Gripper reading after a hold [0.289, 0.297, 0.297] vs after a miss [0.296, 0.297, 0.297].
+- carry: a held object keeps following 8% of moves with the gripper closing (n=37) vs 0% otherwise (n=4). Best carry target z ~None.
+- floor: the lowest hand height in play away from the target is z~0.046 (1st percentile, n=13644)
+- contact: from n=5984 moves toward the target direction, the object followed most reliably (1.0, n=75) with the hand -0.02 along the object->target direction and 0.02 up across it, gripper closed; object moves 0.91 per unit of motion; typical contact offset [0.0, -0.0205, 0.0194]; moved by distance from the contact pose [{'band': [0.0, 0.02], 'n': 161, 'rate': 0.981}, {'band': [0.02, 0.04], 'n': 394, 'rate': 0.916}, {'band': [0.04, 0.08], 'n': 1182, 'rate': 0.723}]
+- strength: best push = hand sent 0.05 past the contact point (0.0301 object advance per step); contact tolerance 0.06; curve [[0.01, 0.0221], [0.03, 0.0256], [0.05, 0.0301], [0.07, 0.0348], [0.09, 0.0379], [0.1125, 0.0379]]

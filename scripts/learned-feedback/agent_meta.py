@@ -151,7 +151,7 @@ def run_episode(env, env_name, run_dir, seed, run_idx):
         log_f.write(json.dumps(entry, cls=NpEncoder) + "\n")
         log_f.flush()
 
-    observation, info = env.reset(seed=seed)
+    observation, info = __import__("mw_env").reset(env, seed)   # clears physics left by the previous run (order-independent)
     first_instruction = str(observation['instruction'])
 
     with open(run_dir / "meta.json", "w") as f:
@@ -258,7 +258,7 @@ for env_name in ENV_NAMES:
     task_dir = RUNS_ROOT / env_name
     task_dir.mkdir(parents=True, exist_ok=True)
 
-    env = gym.make(env_name, visual=True)
+    env = __import__("mw_env").make(env_name, visual=True, text=False)   # fixed layout pool 0 (mw_env.py), same as the bench
     env = gym.envs.env_wrappers.TextWrapper(env)
 
     try:

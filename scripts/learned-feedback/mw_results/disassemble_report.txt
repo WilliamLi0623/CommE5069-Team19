@@ -1,0 +1,13 @@
+llf-metaworld-disassemble-v2: 800 episodes, 23646 transitions
+- target: hand is measured; from success states over 24 episodes; x = const +0.026 (spread 0.210), y = goal +0.009 (spread 0.015), z = const +0.269 (spread 0.043)
+- success: distance < 0.4228 (n_success=24, learned target)
+- controller: targets are absolute; a target up to 0.15 away is reached in one step >=50% of the time; the hand moves at most ~0.258 per step (n=8975)
+- floor: the open hand cannot go below z~0.063 (n=137); a CLOSED hand pressing on the object point stops 0.057999999999999996 above it (n=956)
+- gripper: reading ~1.00 open, ~0.30 closed. From closed, action -1 -> 1.00, -0.5 -> 0.94, +0 -> 0.39, +0.5 -> 0.30, +1 -> 0.30. Best open value -1, close value +1.
+- held: the object follows a pull/lift move most reliably at closed, hand-object dz 0.03-0.04, dxy<0.010 (66%, n=242); closed, hand-object dz 0.04-0.05, dxy<0.010 (43%, n=98); closed, hand-object dz 0.04-0.05, dxy<0.020 (24%, n=94)
+- grasp: closing near the object point holds it 41% of the time if the gripper was open before (n=604) vs 10% if already closed (n=277). Close only once the hand is < 0.1 above the object point. Best target z: object z 0.01; hand within 0.023 in xy. Gripper reading after a hold [0.463, 0.469, 0.554] vs after a miss [0.297, 0.464, 0.573].
+- carry: a held object keeps following 35% of moves with the gripper closing (n=497) vs 0% otherwise (n=62). Best carry target z ~0.275.
+- floor: the lowest hand height in play away from the target is z~0.046 (1st percentile, n=5767)
+- approach: progress of moves toward the target by the side the object came from (rate, rate from other sides, n, n other): {} -> no required side
+- release: object within 0.04 of the target in x, y: opening beat keeping closed at heights none above the target ([lo, hi, rate open, rate closed, n open, n closed]: []); by height {}
+- place: no rim found (n=0, by bin {}): no x, y alignment rule
