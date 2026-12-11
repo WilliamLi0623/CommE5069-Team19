@@ -6,7 +6,7 @@ Cross-model evaluation of the MetaWorld learned-dynamics feedback program (`feed
 `action`), paired with matched-size scripted-expert distillation baselines (`Qwen3-1.7B` full SFT,
 `Gemma-4-E4B-it` LoRA SFT, and `Qwen3.5-9B` LoRA SFT).
 
-Contents: [1 Protocol](#1-evaluation-protocol--scope) | [2 Matched-Size Summary](#2-matched-size-comparison-feedback-levels-vs-scripted-expert-distillation) | [3 Per-Task Results](#3-per-task-results) | [4 SFT & Resource Cost](#4-sft-training--resource-cost) | [5 Caveats](#5-caveats--limits) | [6 Artifacts](#6-tables--reproduction)
+Contents: [1 Protocol](#1-evaluation-protocol--scope) | [2 Matched-Size Summary](#2-matched-size-comparison-feedback-levels-vs-scripted-expert-distillation) | [3 Seen vs. Unseen Split](#3-generalization-split-seen-vs-unseen-tasks) | [4 Pareto Cost](#4-performance-vs-resource-cost-pareto-view) | [5 Failure Analysis](#5-failure-analysis--original-feedback-confound) | [6 Per-Task Results](#6-per-task-results) | [7 SFT & Resource Cost](#7-sft-training--resource-cost) | [8 Caveats](#8-caveats--limits) | [9 Artifacts](#9-tables--reproduction)
 
 ---
 
@@ -46,7 +46,57 @@ Key empirical observations (within this evaluation protocol):
 
 ---
 
-## 3. Per-Task Results
+## 3. Generalization Split: Seen vs. Unseen Tasks
+
+Against the distillation training set (`configs/mt-distill/mt_distill_split.json`: 8 training tasks),
+**only `reach` and `button-press-topdown` overlap with our 12 evaluated tasks**, while the remaining
+10 tasks are unseen during SFT. Splitting Original 8 into **Seen (2 tasks, 60 episodes)** and
+**Unseen (6 tasks, 180 episodes)** reveals the core generalization gap ([tables/generalization_split.csv](tables/generalization_split.csv)):
+
+![Seen vs. Unseen Task Generalization across Qwen3-1.7B, Gemma-4-E4B-it, and Qwen3.5-9B on Original 8](figures/seen_vs_unseen_generalization.svg)
+
+| Split | Model Family | `none` | `original`* | `facts` | `direction` | `action` | `distill/none` |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **Seen (2 tasks, 60 eps)** | Qwen3-1.7B | 16/60 (26.7%) | 18/60 (30.0%) | 19/60 (31.7%) | 4/60 (6.7%) | 40/60 (66.7%) | **60/60 (100.0%)** |
+| **Seen (2 tasks, 60 eps)** | Gemma-4-E4B-it | 36/60 (60.0%) | 60/60 (100.0%) | 30/60 (50.0%) | 41/60 (68.3%) | 55/60 (91.7%) | **60/60 (100.0%)** |
+| **Seen (2 tasks, 60 eps)** | Qwen3.5-9B | 29/60 (48.3%) | 60/60 (100.0%) | 31/60 (51.7%) | 55/60 (91.7%) | 60/60 (100.0%) | **60/60 (100.0%)** |
+| **Original 8 — Unseen (6 tasks, 180 eps)** | Qwen3-1.7B | 0/180 (0.0%) | 6/180 (3.3%) | 0/180 (0.0%) | 0/180 (0.0%) | 88/180 (48.9%) | **3/180 (1.7%)** |
+| **Original 8 — Unseen (6 tasks, 180 eps)** | Gemma-4-E4B-it | 5/180 (2.8%) | 98/180 (54.4%) | 28/180 (15.6%) | 64/180 (35.6%) | 148/180 (82.2%) | **41/180 (22.8%)** |
+| **Original 8 — Unseen (6 tasks, 180 eps)** | Qwen3.5-9B | 8/180 (4.4%) | 66/180 (36.7%) | **63/180 (35.0%)** | **100/180 (55.6%)** | 180/180 (100.0%) | **21/180 (11.7%)** |
+| **Original 8 — Unseen (6 tasks, 180 eps)** | Qwen3-14B | 0/180 (0.0%) | 107/180 (59.4%) | 15/180 (8.3%) | 72/180 (40.0%) | 167/180 (92.8%) | - |
+| **Oracle-Pass Unseen (7 tasks, 210 eps)** | Qwen3-1.7B | 6/210 (2.9%) | 17/210 (8.1%) | 8/210 (3.8%) | 9/210 (4.3%) | 112/210 (53.3%) | **16/210 (7.6%)** |
+| **Oracle-Pass Unseen (7 tasks, 210 eps)** | Gemma-4-E4B-it | 15/210 (7.1%) | 127/210 (60.5%) | 30/210 (14.3%) | 82/210 (39.0%) | 178/210 (84.8%) | **42/210 (20.0%)** |
+| **Oracle-Pass Unseen (7 tasks, 210 eps)** | Qwen3.5-9B | 27/210 (12.9%) | 96/210 (45.7%) | **85/210 (40.5%)** | **124/210 (59.0%)** | 210/210 (100.0%) | **40/210 (19.0%)** |
+
+- **Distillation memorizes seen tasks (`100.0%` at all sizes) and collapses on unseen tasks (`1.7%–22.8%` on Original 8 Unseen):** Across all 10 unseen tasks (`All 12 — Unseen`, 300 episodes), `Qwen3.5-9B distill` drops to `48/300 (16.0%)`, below the unguided `Qwen3.5-9B/none` baseline (`54/300 = 18.0%`).
+- **`facts` and `direction` feedback generalize 3x–4.7x better than distillation on `Qwen3.5-9B`:** On Original 8 Unseen (6 tasks), `Qwen3.5-9B` reaches `35.0%` with `facts` and `55.6%` with `direction` vs. `11.7%` for `Qwen3.5-9B distill`.
+
+---
+
+## 4. Performance vs. Resource Cost (Pareto View)
+
+Source: [tables/pareto_cost.csv](tables/pareto_cost.csv). Plotting **Original 8 Unseen (6 tasks)** success rate against inference tokens per episode alongside the **no-LLM Oracle (`0` tokens, `100.0%`)** separates autonomous feedback reasoning from scripted action delivery:
+
+![Unseen-6 Success Rate vs. Inference Tokens per Episode](figures/pareto_success_vs_tokens.svg)
+
+- **Why an LLM is needed vs. Oracle:** Pure scripted `Oracle` uses `0` tokens and solves `100%` of the 7 Oracle-passing unseen tasks; `action` mode embeds an explicit suggested 4-D action every step (`Qwen3.5-9B/action` achieves `100.0%` at `16.6k` tok/ep, `602.2 s` eval wall). Among non-action-leaked conditions (`none`, `distill/none`, `facts`, `direction`), **`Gemma-4-E4B distill`** (`22.8%` at `48.5k` tok/ep; `1,456.0 s` SFT + `1,787.7 s` eval), **`Qwen3.5-9B facts`** (`35.0%` at `93.3k` tok/ep; `0 s` SFT + `1,795.7 s` eval), and **`Qwen3.5-9B direction`** (`55.6%` at `77.0k` tok/ep; `0 s` SFT + `1,665.5 s` eval) define the empirical trade-off curve.
+
+---
+
+## 5. Failure Analysis & `original` Feedback Confound
+
+Quantitative audit of all **2,880** `original` + `facts` trajectories ([FAILURE-ANALYSIS.md](FAILURE-ANALYSIS.md), [tables/original_leakage.csv](tables/original_leakage.csv), [tables/facts_failure_modes.csv](tables/facts_failure_modes.csv)):
+
+1. **`original` is action-leaked privilege (`99.19%–99.80%`):** Across all 12 tasks and 4 models (`26,405` steps), `99.19%–99.80%` of `original` feedback messages explicitly emit a scripted target action vector (`I would try the target [x y z g]`), explaining why `Gemma-4-E4B` and `Qwen3-14B` score much higher on `original` than `facts`.
+2. **Four `facts` failure mechanisms driving `Gen-1` feedback redesign:**
+   - *Vertical-clearance collisions (`button-press-topdown`):* `24–30/30` failed episodes hit front-wall collisions at low `z` and stay pinned in Stage 1 (`98.7%–99.3%` of steps) without linking collision to height deficit.
+   - *Contact offset arithmetic (`drawer-open`, `door-open`):* models copy raw `obj_pos` in Stage 1 (`39.21%` for `9B` on `drawer-open`, `96.73%` for `14B` and `33.41%` for `9B` on `door-open`) instead of applying prose offsets.
+   - *Unsigned `"sideways"` distance (`assembly`):* `0/30` failed `9B`/`E4B`/`14B` episodes get stuck in Stage 1, yet unsigned Euclidean `"sideways"` hides `x` vs. `y` attribution during Stage-3 carry.
+   - *Action-repetition loops:* across all 12 tasks under `facts`, `51.9%` (`14B`), `60.3%` (`E4B`), `64.7%` (`9B`), and `96.1%` (`1.7B`) of steps repeat the exact prior failed action.
+
+---
+
+## 6. Per-Task Results
 
 Source: [tables/per_task_summary.csv](tables/per_task_summary.csv) and [tables/suite_summary.csv](tables/suite_summary.csv). Each cell reports `success_count/30 (success_rate%)`.
 
@@ -80,7 +130,7 @@ Source: [tables/per_task_summary.csv](tables/per_task_summary.csv) and [tables/s
 
 ---
 
-## 4. SFT Training & Resource Cost
+## 7. SFT Training & Resource Cost
 
 ### SFT Training (`sft_info.json`)
 
@@ -178,7 +228,7 @@ Source: [tables/slurm_jobs.csv](tables/slurm_jobs.csv). All 14 jobs ran on `gpu-
 
 ---
 
-## 5. Caveats & Limits
+## 8. Caveats & Limits
 
 - **Zero invalid actions / no context-limit truncation:** With `enable_thinking=False` and `max_steps=30`, `total_invalid = 0` across all 23 model/level columns (including all 12 tasks × 30 seeds).
 - **Cleaned 8 Oracle failure:** `box-close` (`15/30 FAIL`), `door-unlock` (`30/30 FAIL`), and `hammer` (`10/30 FAIL`) did not pass the Oracle gate in `feedback_mw.py`'s benchmark, so low `facts`/`direction` scores on those tasks reflect feedback-program limits as well as model capability.
@@ -187,10 +237,17 @@ Source: [tables/slurm_jobs.csv](tables/slurm_jobs.csv). All 14 jobs ran on `gpu-
 
 ---
 
-## 6. Tables & Reproduction
+## 9. Tables & Reproduction
 
+- [FAILURE-ANALYSIS.md](FAILURE-ANALYSIS.md) — `original` action-leakage audit and quantitative `facts` failure diagnosis (`Gen-0 -> Gen-1` redesign spec)
+- [figures/seen_vs_unseen_generalization.svg](figures/seen_vs_unseen_generalization.svg) — Seen (2 tasks) vs. Unseen (6 tasks) grouped comparison chart
+- [figures/pareto_success_vs_tokens.svg](figures/pareto_success_vs_tokens.svg) — Unseen-6 success rate vs. inference tokens/episode scatter and frontier
 - [tables/per_task_summary.csv](tables/per_task_summary.csv) — all 23 `(model, level)` pairs across all 12 tasks (`276` rows)
 - [tables/suite_summary.csv](tables/suite_summary.csv) — aggregated success rates, mean steps, tokens, and wall-clock time for Original 8 and Cleaned 8 (`46` rows)
+- [tables/generalization_split.csv](tables/generalization_split.csv) — Seen vs. Unseen splits (`138` rows across 6 splits × 23 arms)
+- [tables/pareto_cost.csv](tables/pareto_cost.csv) — token, inference wall-time, SFT training-time, and Pareto flags (`72` rows)
+- [tables/original_leakage.csv](tables/original_leakage.csv) — step-level `original` action-vector leakage rates (`48` rows)
+- [tables/facts_failure_modes.csv](tables/facts_failure_modes.csv) — per-task `facts` Stage-1 lock, `obj_pos` copying, collision blocks, and action repetition stats (`48` rows)
 - [tables/sft_summary.csv](tables/sft_summary.csv) — SFT hyperparameters, validation losses, and training times (`3` checkpoints)
 - [tables/slurm_jobs.csv](tables/slurm_jobs.csv) — Slurm `sacct` accounting for jobs `8367–8372` and `8377–8384` (`14` jobs)
 - Runner and summary scripts: [../../scripts/learned-feedback-eval/README.md](../../scripts/learned-feedback-eval/README.md)

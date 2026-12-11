@@ -1,0 +1,73 @@
+split,arm,model,level,eval_wall_s,sft_train_s,total_gpu_s,total_tokens,tokens_per_episode,success_count,total_episodes,success_rate,is_pareto_tokens
+Original 8 (All 8),oracle/scripted,oracle,scripted,0.00,0.00,0.00,0,0.00,240,240,1.000000,reference
+Original 8 (All 8),qwen3-1.7b/none,qwen3-1.7b,none,1262.43,0.00,1262.43,14474115,60308.81,16,240,0.066667,false
+Original 8 (All 8),qwen3-1.7b/original,qwen3-1.7b,original,1207.37,0.00,1207.37,20686276,86192.82,24,240,0.100000,false
+Original 8 (All 8),qwen3-1.7b/facts,qwen3-1.7b,facts,1260.07,0.00,1260.07,27340072,113916.97,19,240,0.079167,false
+Original 8 (All 8),qwen3-1.7b/direction,qwen3-1.7b,direction,1369.30,0.00,1369.30,32549986,135624.94,4,240,0.016667,false
+Original 8 (All 8),qwen3-1.7b/action,qwen3-1.7b,action,861.32,0.00,861.32,20067816,83615.90,128,240,0.533333,false
+Original 8 (All 8),qwen3-1.7b-distill/none,qwen3-1.7b-distill,none,1176.36,683.37,1859.73,10980384,45751.60,63,240,0.262500,false
+Original 8 (All 8),gemma-4-e4b-it/none,gemma-4-e4b-it,none,2073.85,0.00,2073.85,13539161,56413.17,41,240,0.170833,false
+Original 8 (All 8),gemma-4-e4b-it/original,gemma-4-e4b-it,original,1236.56,0.00,1236.56,9471137,39463.07,158,240,0.658333,false
+Original 8 (All 8),gemma-4-e4b-it/facts,gemma-4-e4b-it,facts,2074.62,0.00,2074.62,25491334,106213.89,58,240,0.241667,false
+Original 8 (All 8),gemma-4-e4b-it/direction,gemma-4-e4b-it,direction,1690.79,0.00,1690.79,21312012,88800.05,105,240,0.437500,false
+Original 8 (All 8),gemma-4-e4b-it/action,gemma-4-e4b-it,action,950.05,0.00,950.05,10002792,41678.30,203,240,0.845833,false
+Original 8 (All 8),gemma-4-e4b-distill/none,gemma-4-e4b-distill,none,1882.47,1455.97,3338.44,8858871,36911.96,101,240,0.420833,false
+Original 8 (All 8),qwen3.5-9b/none,qwen3.5-9b,none,2853.57,0.00,2853.57,13872778,57803.24,37,240,0.154167,false
+Original 8 (All 8),qwen3.5-9b/original,qwen3.5-9b,original,2021.84,0.00,2021.84,12621878,52591.16,126,240,0.525000,false
+Original 8 (All 8),qwen3.5-9b/facts,qwen3.5-9b,facts,2246.08,0.00,2246.08,21181645,88256.85,94,240,0.391667,false
+Original 8 (All 8),qwen3.5-9b/direction,qwen3.5-9b,direction,1895.92,0.00,1895.92,15420687,64252.86,155,240,0.645833,false
+Original 8 (All 8),qwen3.5-9b/action,qwen3.5-9b,action,748.99,0.00,748.99,3750643,15627.68,240,240,1.000000,true
+Original 8 (All 8),qwen3.5-9b-distill/none,qwen3.5-9b-distill,none,2772.15,2722.07,5494.22,9992534,41635.56,81,240,0.337500,false
+Original 8 (All 8),qwen3-14b/none,qwen3-14b,none,4278.64,0.00,4278.64,14051445,58547.69,27,240,0.112500,false
+Original 8 (All 8),qwen3-14b/original,qwen3-14b,original,2374.56,0.00,2374.56,9147057,38112.74,167,240,0.695833,false
+Original 8 (All 8),qwen3-14b/facts,qwen3-14b,facts,4162.08,0.00,4162.08,25473389,106139.12,45,240,0.187500,false
+Original 8 (All 8),qwen3-14b/direction,qwen3-14b,direction,3164.65,0.00,3164.65,18006578,75027.41,129,240,0.537500,false
+Original 8 (All 8),qwen3-14b/action,qwen3-14b,action,1567.38,0.00,1567.38,7291378,30380.74,220,240,0.916667,false
+Original 8 — Unseen (6 tasks),oracle/scripted,oracle,scripted,0.00,0.00,0.00,0,0.00,180,180,1.000000,reference
+Original 8 — Unseen (6 tasks),qwen3-1.7b/none,qwen3-1.7b,none,1039.63,0.00,1039.63,11772874,65404.86,0,180,0.000000,false
+Original 8 — Unseen (6 tasks),qwen3-1.7b/original,qwen3-1.7b,original,966.91,0.00,966.91,16797221,93317.89,6,180,0.033333,false
+Original 8 — Unseen (6 tasks),qwen3-1.7b/facts,qwen3-1.7b,facts,1004.74,0.00,1004.74,21732339,120735.22,0,180,0.000000,false
+Original 8 — Unseen (6 tasks),qwen3-1.7b/direction,qwen3-1.7b,direction,1067.57,0.00,1067.57,24733545,137408.58,0,180,0.000000,false
+Original 8 — Unseen (6 tasks),qwen3-1.7b/action,qwen3-1.7b,action,725.32,0.00,725.32,16728700,92937.22,88,180,0.488889,false
+Original 8 — Unseen (6 tasks),qwen3-1.7b-distill/none,qwen3-1.7b-distill,none,1126.42,683.37,1809.79,10860115,60333.97,3,180,0.016667,false
+Original 8 — Unseen (6 tasks),gemma-4-e4b-it/none,gemma-4-e4b-it,none,1745.10,0.00,1745.10,11723844,65132.47,5,180,0.027778,false
+Original 8 — Unseen (6 tasks),gemma-4-e4b-it/original,gemma-4-e4b-it,original,1127.48,0.00,1127.48,9123108,50683.93,98,180,0.544444,false
+Original 8 — Unseen (6 tasks),gemma-4-e4b-it/facts,gemma-4-e4b-it,facts,1731.29,0.00,1731.29,20935641,116309.12,28,180,0.155556,false
+Original 8 — Unseen (6 tasks),gemma-4-e4b-it/direction,gemma-4-e4b-it,direction,1443.12,0.00,1443.12,18239691,101331.62,64,180,0.355556,false
+Original 8 — Unseen (6 tasks),gemma-4-e4b-it/action,gemma-4-e4b-it,action,792.55,0.00,792.55,8353328,46407.38,148,180,0.822222,false
+Original 8 — Unseen (6 tasks),gemma-4-e4b-distill/none,gemma-4-e4b-distill,none,1787.71,1455.97,3243.68,8738812,48548.96,41,180,0.227778,false
+Original 8 — Unseen (6 tasks),qwen3.5-9b/none,qwen3.5-9b,none,2349.71,0.00,2349.71,11681687,64898.26,8,180,0.044444,false
+Original 8 — Unseen (6 tasks),qwen3.5-9b/original,qwen3.5-9b,original,1888.58,0.00,1888.58,12296223,68312.35,66,180,0.366667,false
+Original 8 — Unseen (6 tasks),qwen3.5-9b/facts,qwen3.5-9b,facts,1795.71,0.00,1795.71,16786525,93258.47,63,180,0.350000,false
+Original 8 — Unseen (6 tasks),qwen3.5-9b/direction,qwen3.5-9b,direction,1665.48,0.00,1665.48,13853463,76963.68,100,180,0.555556,false
+Original 8 — Unseen (6 tasks),qwen3.5-9b/action,qwen3.5-9b,action,602.23,0.00,602.23,2986797,16593.32,180,180,1.000000,true
+Original 8 — Unseen (6 tasks),qwen3.5-9b-distill/none,qwen3.5-9b-distill,none,2642.85,2722.07,5364.92,9865223,54806.79,21,180,0.116667,false
+Original 8 — Unseen (6 tasks),qwen3-14b/none,qwen3-14b,none,3482.61,0.00,3482.61,11710840,65060.22,0,180,0.000000,false
+Original 8 — Unseen (6 tasks),qwen3-14b/original,qwen3-14b,original,2189.62,0.00,2189.62,8891568,49397.60,107,180,0.594444,false
+Original 8 — Unseen (6 tasks),qwen3-14b/facts,qwen3-14b,facts,3452.02,0.00,3452.02,20962729,116459.61,15,180,0.083333,false
+Original 8 — Unseen (6 tasks),qwen3-14b/direction,qwen3-14b,direction,2864.51,0.00,2864.51,16756393,93091.07,72,180,0.400000,false
+Original 8 — Unseen (6 tasks),qwen3-14b/action,qwen3-14b,action,1164.92,0.00,1164.92,4971831,27621.28,167,180,0.927778,false
+Oracle-Pass Unseen (7 tasks),oracle/scripted,oracle,scripted,0.00,0.00,0.00,0,0.00,210,210,1.000000,reference
+Oracle-Pass Unseen (7 tasks),qwen3-1.7b/none,qwen3-1.7b,none,1151.29,0.00,1151.29,13044430,62116.33,6,210,0.028571,false
+Oracle-Pass Unseen (7 tasks),qwen3-1.7b/original,qwen3-1.7b,original,1071.12,0.00,1071.12,18420755,87717.88,17,210,0.080952,false
+Oracle-Pass Unseen (7 tasks),qwen3-1.7b/facts,qwen3-1.7b,facts,1124.32,0.00,1124.32,24481572,116578.91,8,210,0.038095,false
+Oracle-Pass Unseen (7 tasks),qwen3-1.7b/direction,qwen3-1.7b,direction,1193.79,0.00,1193.79,27927183,132986.59,9,210,0.042857,false
+Oracle-Pass Unseen (7 tasks),qwen3-1.7b/action,qwen3-1.7b,action,774.25,0.00,774.25,17762233,84582.06,112,210,0.533333,false
+Oracle-Pass Unseen (7 tasks),qwen3-1.7b-distill/none,qwen3-1.7b-distill,none,1237.00,683.37,1920.37,11721522,55816.77,16,210,0.076190,false
+Oracle-Pass Unseen (7 tasks),gemma-4-e4b-it/none,gemma-4-e4b-it,none,1969.42,0.00,1969.42,13010032,61952.53,15,210,0.071429,false
+Oracle-Pass Unseen (7 tasks),gemma-4-e4b-it/original,gemma-4-e4b-it,original,1199.94,0.00,1199.94,9400152,44762.63,127,210,0.604762,false
+Oracle-Pass Unseen (7 tasks),gemma-4-e4b-it/facts,gemma-4-e4b-it,facts,2011.33,0.00,2011.33,24660566,117431.27,30,210,0.142857,false
+Oracle-Pass Unseen (7 tasks),gemma-4-e4b-it/direction,gemma-4-e4b-it,direction,1580.49,0.00,1580.49,20005283,95263.25,82,210,0.390476,false
+Oracle-Pass Unseen (7 tasks),gemma-4-e4b-it/action,gemma-4-e4b-it,action,834.13,0.00,834.13,8591888,40913.75,178,210,0.847619,false
+Oracle-Pass Unseen (7 tasks),gemma-4-e4b-distill/none,gemma-4-e4b-distill,none,2111.75,1455.97,3567.72,10152378,48344.66,42,210,0.200000,false
+Oracle-Pass Unseen (7 tasks),qwen3.5-9b/none,qwen3.5-9b,none,2637.25,0.00,2637.25,12762306,60772.89,27,210,0.128571,false
+Oracle-Pass Unseen (7 tasks),qwen3.5-9b/original,qwen3.5-9b,original,1988.09,0.00,1988.09,12512948,59585.47,96,210,0.457143,false
+Oracle-Pass Unseen (7 tasks),qwen3.5-9b/facts,qwen3.5-9b,facts,1959.79,0.00,1959.79,18215247,86739.27,85,210,0.404762,false
+Oracle-Pass Unseen (7 tasks),qwen3.5-9b/direction,qwen3.5-9b,direction,1835.42,0.00,1835.42,15043664,71636.50,124,210,0.590476,false
+Oracle-Pass Unseen (7 tasks),qwen3.5-9b/action,qwen3.5-9b,action,659.05,0.00,659.05,3208714,15279.59,210,210,1.000000,true
+Oracle-Pass Unseen (7 tasks),qwen3.5-9b-distill/none,qwen3.5-9b-distill,none,2933.02,2722.07,5655.09,10607721,50512.96,40,210,0.190476,false
+Oracle-Pass Unseen (7 tasks),qwen3-14b/none,qwen3-14b,none,4019.92,0.00,4019.92,13244240,63067.81,1,210,0.004762,false
+Oracle-Pass Unseen (7 tasks),qwen3-14b/original,qwen3-14b,original,2320.37,0.00,2320.37,9080225,43239.17,137,210,0.652381,false
+Oracle-Pass Unseen (7 tasks),qwen3-14b/facts,qwen3-14b,facts,3897.88,0.00,3897.88,23299535,110950.17,31,210,0.147619,false
+Oracle-Pass Unseen (7 tasks),qwen3-14b/direction,qwen3-14b,direction,3167.51,0.00,3167.51,18413545,87683.55,92,210,0.438095,false
+Oracle-Pass Unseen (7 tasks),qwen3-14b/action,qwen3-14b,action,1247.26,0.00,1247.26,5196020,24742.95,197,210,0.938095,false

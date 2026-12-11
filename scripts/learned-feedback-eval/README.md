@@ -11,6 +11,8 @@ Headless Slurm + `vllm` evaluation runner and LoRA supervised fine-tuning (SFT) 
 | `distill_lora.py` | BF16 LoRA SFT script (`peft` `r=16`, `alpha=32`) for `Qwen3.5` and `Gemma-4` checkpoints on multi-turn scripted-expert trajectories, saving merged BF16 weights + `sft_info.json`. Supports `--render-only` and `--smoke` checks. |
 | `run_lora_train.sbatch` | Slurm batch wrapper invoking `distill_lora.py` with `enable_thinking=false` and `sft_expert_mt.jsonl`. |
 | `summarize_runs.py` | Aggregates per-task Oracle results (`mw_results/bench_all_seeds101-130.txt`, `runs/oracle/bench_orig8_seeds101-130.txt`) and `runs/<model>/<level>/<env>/aggregate.json` into Original 8 and Cleaned 8 Markdown tables. |
+| `analyze_failures.py` | Read-only trajectory diagnostic over `runs/<model>/{original,facts}/<env>/run_*/steps.jsonl` exporting `original_leakage.csv` and `facts_failure_modes.csv`. |
+| `make_figures.py` | Generates `generalization_split.csv`, `pareto_cost.csv`, and the SVG plots under `results/learned-feedback-eval/figures/`. |
 
 ## Prerequisites
 
