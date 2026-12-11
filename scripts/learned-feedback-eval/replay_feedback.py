@@ -10,7 +10,7 @@ of the signed gaps. It checks, at every recorded step:
   3. where the state line differs, its signed triple is the reference's triple negated, the two names around it
      have swapped places ("A is d from B" -> "B is -d from A") and the rest of the line is unchanged;
   4. the candidate's facts text holds no coordinate pair and no command words (the rules of check_levels.py);
-  5. with --expect, the state line changed on exactly the expected stages (all: every stage with a signed gap;
+  5. the state line changed on exactly the stages named by --expect (all: every stage with a signed gap;
      approach: the approach stage only; none: nowhere).
 
     python replay_feedback.py --reference feedback_mw_gen1.py --candidate feedback_mw_gen2b.py \
@@ -97,7 +97,7 @@ def main():
     ap.add_argument("--level", default="facts")
     ap.add_argument("--max_steps", type=int, default=30)
     ap.add_argument("--show", type=int, default=1, help="example changed lines to print per stage")
-    ap.add_argument("--expect", choices=["all", "approach", "none"], default=None,
+    ap.add_argument("--expect", choices=["all", "approach", "none"], required=True,
                     help="which stages must show a changed state line (check 5)")
     a = ap.parse_args()
     ref, cand = load(a.reference), load(a.candidate)
