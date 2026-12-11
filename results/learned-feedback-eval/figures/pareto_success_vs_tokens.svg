@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" role="img" aria-labelledby="t2 d2" font-family="Helvetica, Arial, sans-serif">
+<title id="t2">Unseen-Task Success Rate vs. Inference Token Cost</title>
+<desc id="d2">Scatter plot of Original 8 Unseen (6 tasks, 180 episodes) success rate versus inference tokens per episode across all 23 LLM conditions and Oracle reference.</desc>
+<rect x="0" y="0" width="960" height="480" fill="#ffffff"/>
+<text x="24" y="28" font-size="16" font-weight="bold" fill="#191919">Unseen-6 Success Rate vs. Inference Tokens per Episode</text>
+<text x="24" y="47" font-size="12" fill="#5c5c5c">Original 8 Unseen tasks (hand-insert, assembly, push, drawer-open, door-open, stick-push; 180 eps). Dashed line = no-LLM Oracle (0 tokens, 100%).</text>
+<line x1="76" y1="396.0" x2="890" y2="396.0" stroke="#b5b5b5" stroke-width="1"/>
+<text x="68" y="400.0" font-size="11" fill="#5c5c5c" text-anchor="end">0%</text>
+<line x1="76" y1="338.4" x2="890" y2="338.4" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="342.4" font-size="11" fill="#5c5c5c" text-anchor="end">20%</text>
+<line x1="76" y1="280.8" x2="890" y2="280.8" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="284.8" font-size="11" fill="#5c5c5c" text-anchor="end">40%</text>
+<line x1="76" y1="223.2" x2="890" y2="223.2" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="227.2" font-size="11" fill="#5c5c5c" text-anchor="end">60%</text>
+<line x1="76" y1="165.6" x2="890" y2="165.6" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="169.6" font-size="11" fill="#5c5c5c" text-anchor="end">80%</text>
+<line x1="76" y1="108.0" x2="890" y2="108.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="68" y="112.0" font-size="11" fill="#5c5c5c" text-anchor="end">100%</text>
+<line x1="76.0" y1="108" x2="76.0" y2="396" stroke="#b5b5b5" stroke-width="1"/>
+<text x="76.0" y="413" font-size="11" fill="#5c5c5c" text-anchor="middle">0k</text>
+<line x1="192.3" y1="108" x2="192.3" y2="396" stroke="#f0f0f0" stroke-width="1"/>
+<text x="192.3" y="413" font-size="11" fill="#5c5c5c" text-anchor="middle">20k</text>
+<line x1="308.6" y1="108" x2="308.6" y2="396" stroke="#f0f0f0" stroke-width="1"/>
+<text x="308.6" y="413" font-size="11" fill="#5c5c5c" text-anchor="middle">40k</text>
+<line x1="424.9" y1="108" x2="424.9" y2="396" stroke="#f0f0f0" stroke-width="1"/>
+<text x="424.9" y="413" font-size="11" fill="#5c5c5c" text-anchor="middle">60k</text>
+<line x1="541.1" y1="108" x2="541.1" y2="396" stroke="#f0f0f0" stroke-width="1"/>
+<text x="541.1" y="413" font-size="11" fill="#5c5c5c" text-anchor="middle">80k</text>
+<line x1="657.4" y1="108" x2="657.4" y2="396" stroke="#f0f0f0" stroke-width="1"/>
+<text x="657.4" y="413" font-size="11" fill="#5c5c5c" text-anchor="middle">100k</text>
+<line x1="773.7" y1="108" x2="773.7" y2="396" stroke="#f0f0f0" stroke-width="1"/>
+<text x="773.7" y="413" font-size="11" fill="#5c5c5c" text-anchor="middle">120k</text>
+<line x1="890.0" y1="108" x2="890.0" y2="396" stroke="#f0f0f0" stroke-width="1"/>
+<text x="890.0" y="413" font-size="11" fill="#5c5c5c" text-anchor="middle">140k</text>
+<text x="483.0" y="433" font-size="12" fill="#191919" text-anchor="middle">Total inference tokens per episode (prompt + completion, thousands)</text>
+<text x="24" y="252.0" font-size="12" fill="#191919" text-anchor="middle" transform="rotate(-90 24 252.0)">Unseen-6 success rate (%)</text>
+<line x1="76.0" y1="108.0" x2="890" y2="108.0" stroke="#111827" stroke-width="1.2" stroke-dasharray="5,4"/>
+<circle cx="76.0" cy="108.0" r="5.5" fill="#111827"/>
+<text x="86.0" y="122.0" font-size="11" font-weight="bold" fill="#111827">Oracle (scripted, 0 tokens, 100%)</text>
+<polyline points="358.3,330.4 523.5,236.0" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="4,3"/>
+<circle cx="29" cy="70" r="5" fill="#6e7781"/>
+<text x="38" y="74" font-size="11.5" fill="#191919">none</text>
+<circle cx="87.0" cy="70" r="5" fill="#d97706"/>
+<text x="96.0" y="74" font-size="11.5" fill="#191919">distill/none</text>
+<circle cx="197.0" cy="70" r="5" fill="#2563eb"/>
+<text x="206.0" y="74" font-size="11.5" fill="#191919">facts</text>
+<circle cx="261.5" cy="70" r="5" fill="#0d9488"/>
+<text x="270.5" y="74" font-size="11.5" fill="#191919">direction</text>
+<circle cx="352.0" cy="70" r="5" fill="#15803d"/>
+<text x="361.0" y="74" font-size="11.5" fill="#191919">action</text>
+<circle cx="423.0" cy="70" r="5" fill="#9333ea"/>
+<text x="432.0" y="74" font-size="11.5" fill="#191919">original (action-leaked)</text>
+<text x="24" y="92" font-size="11" fill="#5c5c5c">Shapes:  ● Qwen3-1.7B    ■ Gemma-4-E4B    ◆ Qwen3.5-9B    ▲ Qwen3-14B    |    Blue dashed = Pareto frontier excluding action-leaked conditions (original / action)</text>
+<circle cx="456.3" cy="396.0" r="5.5" fill="#6e7781" stroke="#ffffff" stroke-width="1"/>
+<circle cx="618.6" cy="386.4" r="5.5" fill="#9333ea" stroke="#ffffff" stroke-width="1"/>
+<circle cx="778.0" cy="396.0" r="5.5" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="874.9" cy="396.0" r="5.5" fill="#0d9488" stroke="#ffffff" stroke-width="1"/>
+<text x="862.9" y="408.0" font-size="10.5" fill="#1f2937" text-anchor="end">1.7B/dir (0.0%, 137.4k)</text>
+<circle cx="616.4" cy="255.2" r="5.5" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
+<text x="624.4" y="265.2" font-size="10.5" fill="#1f2937" text-anchor="start">1.7B/action (48.9%, 92.9k)</text>
+<circle cx="426.8" cy="391.2" r="5.5" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<text x="434.8" y="384.2" font-size="10.5" fill="#1f2937" text-anchor="start">1.7B distill (1.7%, 60.3k)</text>
+<rect x="449.7" y="383.0" width="10" height="10" fill="#6e7781" stroke="#ffffff" stroke-width="1"/>
+<rect x="365.7" y="234.2" width="10" height="10" fill="#9333ea" stroke="#ffffff" stroke-width="1"/>
+<text x="380.7" y="251.2" font-size="10.5" fill="#1f2937" text-anchor="start">E4B/orig* (54.4%)</text>
+<rect x="747.3" y="346.2" width="10" height="10" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<rect x="660.2" y="288.6" width="10" height="10" fill="#0d9488" stroke="#ffffff" stroke-width="1"/>
+<text x="673.2" y="305.6" font-size="10.5" fill="#1f2937" text-anchor="start">E4B/dir (35.6%, 101.3k)</text>
+<rect x="340.8" y="154.2" width="10" height="10" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
+<text x="355.8" y="163.2" font-size="10.5" fill="#1f2937" text-anchor="start">E4B/action (82.2%, 46.4k)</text>
+<rect x="353.3" y="325.4" width="10" height="10" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<text x="366.3" y="324.4" font-size="10.5" fill="#1f2937" text-anchor="start">E4B distill (22.8%, 48.5k)</text>
+<polygon points="453.3,376.7 459.8,383.2 453.3,389.7 446.8,383.2" fill="#6e7781" stroke="#ffffff" stroke-width="1"/>
+<polygon points="473.2,283.9 479.7,290.4 473.2,296.9 466.7,290.4" fill="#9333ea" stroke="#ffffff" stroke-width="1"/>
+<text x="483.2" y="302.4" font-size="10.5" fill="#1f2937" text-anchor="start">9B/orig* (36.7%)</text>
+<polygon points="618.2,288.7 624.7,295.2 618.2,301.7 611.7,295.2" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<text x="626.2" y="291.2" font-size="10.5" fill="#1f2937" text-anchor="start">9B/facts (35.0%, 93.3k)</text>
+<polygon points="523.5,229.5 530.0,236.0 523.5,242.5 517.0,236.0" fill="#0d9488" stroke="#ffffff" stroke-width="1"/>
+<text x="533.5" y="232.0" font-size="10.5" fill="#1f2937" text-anchor="start">9B/dir (55.6%, 77.0k)</text>
+<polygon points="172.5,101.5 179.0,108.0 172.5,114.5 166.0,108.0" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
+<text x="182.5" y="112.0" font-size="10.5" fill="#1f2937" text-anchor="start">9B/action (100.0%, 16.6k)</text>
+<polygon points="394.7,355.9 401.2,362.4 394.7,368.9 388.2,362.4" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<text x="402.7" y="374.4" font-size="10.5" fill="#1f2937" text-anchor="start">9B distill (11.7%, 54.8k)</text>
+<polygon points="454.3,390.0 460.3,401.0 448.3,401.0" fill="#6e7781" stroke="#ffffff" stroke-width="1"/>
+<polygon points="363.2,218.8 369.2,229.8 357.2,229.8" fill="#9333ea" stroke="#ffffff" stroke-width="1"/>
+<text x="373.2" y="219.8" font-size="10.5" fill="#1f2937" text-anchor="start">14B/orig* (59.4%)</text>
+<polygon points="753.1,366.0 759.1,377.0 747.1,377.0" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<text x="745.1" y="364.0" font-size="10.5" fill="#1f2937" text-anchor="end">14B/facts (8.3%, 116.5k)</text>
+<polygon points="617.3,274.8 623.3,285.8 611.3,285.8" fill="#0d9488" stroke="#ffffff" stroke-width="1"/>
+<text x="625.3" y="274.8" font-size="10.5" fill="#1f2937" text-anchor="start">14B/dir (40.0%, 93.1k)</text>
+<polygon points="236.6,122.8 242.6,133.8 230.6,133.8" fill="#15803d" stroke="#ffffff" stroke-width="1"/>
+<text x="246.6" y="132.8" font-size="10.5" fill="#1f2937" text-anchor="start">14B/action (92.8%, 27.6k)</text>
+<text x="24" y="454" font-size="11" fill="#5c5c5c">*Note: LLF-Bench original feedback includes an explicit scripted-expert target action vector on 98.4%-100% of steps across all 12 tasks.</text>
+<text x="24" y="470" font-size="11" fill="#5c5c5c">Excluding action-leaked arms, Gemma-4-E4B distill (22.8% at 48.5k tok/ep), Qwen3.5-9B direction (55.6% at 77.0k tok/ep) form the frontier; Qwen3.5-9B facts reaches 35.0% (93.3k).</text>
+</svg>
