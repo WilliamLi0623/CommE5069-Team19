@@ -1,0 +1,3 @@
+model,new,old,pairs,only_new,only_old,p_mcnemar,layouts,sum_layout_differences,p_sign_flip,p_mcnemar_holm,p_sign_flip_holm
+Qwen3.5-9B,Gen-1,Gen-0,288,33,12,0.002459,32,21,0.012055,0.004918,0.024110
+Gemma-4-E4B-it,Gen-1,Gen-0,288,39,29,0.274990,32,10,0.134533,0.274990,0.134533
