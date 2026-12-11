@@ -57,7 +57,7 @@ fi
 conda activate vllm
 setsid vllm serve "$MODEL_ID" --served-model-name "$MODEL_TAG" --port "$PORT" \
   --max-model-len 32768 --gpu-memory-utilization 0.88 --max-num-seqs 16 --seed 0 \
-  "${EXTRA_ARGS[@]}" > "$VLOG" 2>&1 &
+  ${EXTRA_ARGS[@]+"${EXTRA_ARGS[@]}"} > "$VLOG" 2>&1 &
 VPID=$!
 conda deactivate
 
@@ -86,15 +86,24 @@ LEVELS_SPACED="${LEVELS//+/ }"
 
 conda activate llf
 cd "$ROOT"
+# SEEDS="201+202+204" runs exactly those seeds ('+' because sbatch --export splits on commas)
+SEED_ARGS=(--seed_start "${SEED_START:-101}" --n_runs "${N_RUNS:-30}")
+if [ -n "${SEEDS:-}" ]; then
+  SEED_ARGS=(--seeds "${SEEDS//+/,}")
+fi
+COMMIT_ARGS=()
+if [ -n "${CODE_COMMIT:-}" ]; then
+  COMMIT_ARGS=(--code_commit "$CODE_COMMIT")
+fi
 python run_vllm_meta.py \
   --env_names $TASKS_SPACED \
   --levels $LEVELS_SPACED \
   --eval_style "${EVAL_STYLE:-team}" \
-  --seed_start "${SEED_START:-101}" \
-  --n_runs "${N_RUNS:-30}" \
+  "${SEED_ARGS[@]}" \
+  ${COMMIT_ARGS[@]+"${COMMIT_ARGS[@]}"} \
   --max_steps "${MAX_STEPS:-30}" \
   --max_tokens "${MAX_TOKENS:-256}" \
-  --feedback_program feedback_mw.py \
+  --feedback_program "${FEEDBACK_PROGRAM:-feedback_mw.py}" \
   --instruction program \
   --runs_root "$RUNS_ROOT" \
   --base_url "http://localhost:$PORT/v1" \

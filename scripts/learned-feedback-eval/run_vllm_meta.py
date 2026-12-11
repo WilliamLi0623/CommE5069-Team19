@@ -172,14 +172,19 @@ def call_vllm_messages(base_url, model_tag, messages, max_tokens=256, max_retrie
     raise RuntimeError(f"vLLM request failed after {max_retries} attempts: {last_err}")
 
 
-def run_is_complete(run_dir):
+def run_is_complete(run_dir, seed=None):
     p = run_dir / "summary.json"
     if not p.exists():
         return False
     try:
-        return bool(json.load(open(p)).get("finished_normally", False))
+        summary = json.load(open(p))
     except Exception:
         return False
+    done = bool(summary.get("finished_normally", False))
+    if done and seed is not None and summary.get("seed") != seed:
+        raise SystemExit(f"{run_dir} holds seed {summary.get('seed')}, not {seed}: "
+                         "use a fresh --runs_root for a different seed list")
+    return done
 
 
 def run_episode(env, env_name, run_dir, seed, run_idx, args, prog, prog_path, prog_sha, level):
@@ -226,6 +231,7 @@ def run_episode(env, env_name, run_dir, seed, run_idx, args, prog, prog_path, pr
             system_prompt=sys_prompt, first_instruction=first_instruction,
             instruction_source=("program" if (use_prog and args.instruction == "program") else "env"),
             env_instruction=env_instruction,
+            code_commit=args.code_commit,
             start_time=datetime.datetime.now().isoformat(),
         ), f, indent=2, cls=NpEncoder)
 
@@ -365,6 +371,9 @@ def main():
     ap.add_argument("--eval_style", choices=["team", "multiturn_sft"], default="team")
     ap.add_argument("--seed_start", type=int, default=101)
     ap.add_argument("--n_runs", type=int, default=30)
+    ap.add_argument("--seeds", default=None,
+                    help="comma-separated explicit seeds; overrides --seed_start/--n_runs (run_k uses the k-th seed)")
+    ap.add_argument("--code_commit", default=None, help="git commit of the scripts, recorded in meta.json")
     ap.add_argument("--max_steps", type=int, default=30)
     ap.add_argument("--history_len", default="all")
     ap.add_argument("--max_tokens", type=int, default=256)
@@ -374,6 +383,13 @@ def main():
     ap.add_argument("--base_url", required=True)
     ap.add_argument("--model", required=True)
     args = ap.parse_args()
+
+    if args.seeds:
+        seeds = [int(x) for x in args.seeds.split(",") if x.strip()]
+        if not seeds or len(set(seeds)) != len(seeds):
+            raise SystemExit(f"--seeds must be a non-empty list without repeats: {args.seeds!r}")
+    else:
+        seeds = [args.seed_start + k for k in range(args.n_runs)]
 
     need_prog = any(l in ("action", "direction", "facts") for l in args.levels)
     prog = prog_path = prog_sha = None
@@ -411,17 +427,16 @@ def main():
             task_dir.mkdir(parents=True, exist_ok=True)
             env = mw_env.make(env_name, visual=False, text=True)
             try:
-                for k in range(1, args.n_runs + 1):
-                    seed = args.seed_start + k - 1
+                for k, seed in enumerate(seeds, 1):
                     run_dir = task_dir / f"run_{k:02d}"
-                    if run_is_complete(run_dir):
+                    if run_is_complete(run_dir, seed):
                         continue
                     if run_dir.exists():
                         shutil.rmtree(run_dir)
                     reward, success, steps, ptok, ctok, wall_s = run_episode(
                         env, env_name, run_dir, seed, k, args, prog, prog_path, prog_sha, level
                     )
-                    print(f"[{level}] {env_name} run {k:02d}/{args.n_runs} seed={seed} "
+                    print(f"[{level}] {env_name} run {k:02d}/{len(seeds)} seed={seed} "
                           f"success={success} steps={steps} ptok={ptok} ctok={ctok} wall={wall_s:.1f}s", flush=True)
             finally:
                 env.close()
