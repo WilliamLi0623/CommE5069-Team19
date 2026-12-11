@@ -1,0 +1,18 @@
+{
+  "layout_scores": {
+    "Gen-1": 123.00000000000001,
+    "Gen-2a": 112.0,
+    "Gen-2b": 130.5
+  },
+  "raw_scores": {
+    "Gen-1": 210.0,
+    "Gen-2a": 184.0,
+    "Gen-2b": 219.0
+  },
+  "chosen": "Gen-2b",
+  "chosen_by_raw_rule": "Gen-2b",
+  "qwen_stick_push_layout_score": 0.0,
+  "qwen_stick_push_raw": 0,
+  "gate_passed": false,
+  "gate_passed_by_raw_rule": false
+}
