@@ -147,3 +147,17 @@ Gemma-4-E4B-it drawer-close (6/30 to 14/30, +4.0 of +6.5) and drawer-open (0/30 
 difference on the approach tasks is stick-push (Qwen3.5-9B -5.3, Gemma-4-E4B-it -6.5); the other three approach
 tasks net -3.0 and +3.8. All of these are development-seed differences on 18 layouts per task. They are not tested
 on other layouts, and under the protocol they do not lead to a fresh-layout run of candidate b.
+
+## Analysis of the fresh-layout runs now that F-2 is not run
+
+Fixed here before any fresh-layout result is read.
+
+- Two of the four primary tests of A4 remain: Gen-1 vs Gen-0, one per model. The Holm adjustment is over these two
+  tests, as `summarize_gen2.py` computes it. The raw p-value times 4, an upper bound for the Holm adjustment over
+  the planned four tests, is reported next to it.
+- Everything else in A4 stands: the exact two-sided McNemar test per model on the 288 paired episodes, the
+  layout-level sign-flip test over the 32 layouts, the per-task discordant counts, and "not established" wherever
+  the McNemar test and the sign-flip test disagree at 0.05.
+- One descriptive item is added: the stick-push first-move table (definition as above) for Gen-0 and Gen-1 on the
+  fresh layouts, because the development seeds showed the two models moving in opposite directions there (first
+  move to the stick, Gen-0 to Gen-1: Qwen3.5-9B 18/30 to 4/30, Gemma-4-E4B-it 14/30 to 30/30).
