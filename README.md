@@ -2,7 +2,7 @@
 
 Final project for **CommE5069 Reinforcement Learning** (NTU, Fall 2026).
 
-> **Status:** Assembly environment checks and paired feedback probes are available for development. The G1 batch (LLF-Bench MetaWorld Pick-place and Push) is finished and written up in [results/g1-batch](results/g1-batch/README.md). So are the G2 batch (Push, [results/g2-batch](results/g2-batch/README.md)) and the multi-task distillation baseline ([results/mt-distill](results/mt-distill/README.md)).
+> **Status:** Assembly environment checks and paired feedback probes are available for development. Finished experiments include the G1 batch ([results/g1-batch](results/g1-batch/README.md)), the G2 batch ([results/g2-batch](results/g2-batch/README.md)), the multi-task distillation baseline ([results/mt-distill](results/mt-distill/README.md)), and the cross-model learned-feedback vs. LoRA distillation sweep ([results/learned-feedback-eval](results/learned-feedback-eval/README.md)).
 
 Working direction (11/16 discussion): improve the text feedback that the
 [LLF-Bench](https://github.com/microsoft/LLF-Bench) environments give to an LLM agent, so that a
@@ -66,6 +66,21 @@ one-line replies and a privileged scripted expert are further limits. No
 feedback-program arm was run, so nothing is concluded about a program compared with distillation. See
 [results/mt-distill/README.md](results/mt-distill/README.md) and the summary script in
 [scripts/mt-distill](scripts/mt-distill).
+
+## Learned-feedback evaluation & LoRA distillation
+
+A finished cross-model evaluation (Slurm jobs `8367–8372`, `8377–8384`, 20.77 GPU-hours total) comparing the
+generic MetaWorld feedback program (`feedback_mw.py` from `waitingweng/initial`, feedback modes `none`, `original`,
+`facts`, `direction`, and `action`) against matched-size scripted-expert distillation (`distill/none`, trained on
+`sft_expert_mt.jsonl`) on seeds `101–130` (`max_steps=30`, `enable_thinking=False`, 240 episodes per 8-task suite).
+Across matched model sizes on Original 8 / Cleaned 8:
+
+- `Qwen3-1.7B` (full SFT): `none` `6.7% / 9.2%` vs. `distill/none` `26.2% / 40.0%` vs. `facts` `7.9% / 15.8%`, `direction` `1.7% / 5.4%`, `action` `53.3% / 60.8%`.
+- `Gemma-4-E4B-it` (LoRA SFT): `none` `17.1% / 32.1%` vs. `distill/none` `42.1% / 44.2%` vs. `original` `65.8% / 82.5%`, `facts` `24.2% / 31.7%`, `direction` `43.8% / 55.4%`, `action` `84.6% / 86.2%`.
+- `Qwen3.5-9B` (LoRA SFT): `none` `15.4% / 32.5%` vs. `distill/none` `33.8% / 45.0%` vs. `original` `52.5% / 68.3%`, `facts` `39.2% / 49.2%`, `direction` `64.6% / 67.9%`, `action` `100.0% / 88.3%`.
+- `Qwen3-14B` (ICL only): `none` `11.2% / 18.3%`, `original` `69.6% / 78.3%`, `facts` `18.8% / 38.3%`, `direction` `53.8% / 56.2%`, `action` `91.7% / 84.2%`.
+
+See [results/learned-feedback-eval/README.md](results/learned-feedback-eval/README.md) and the evaluation/SFT scripts in [scripts/learned-feedback-eval](scripts/learned-feedback-eval).
 
 ## Repository layout
 

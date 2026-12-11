@@ -1,0 +1,15 @@
+job_id,job_name,state,exit_code,elapsed,total_cpu,alloc_tres,node_list
+8367,tlf-qwen35-orig,COMPLETED,0:0,01:25:52,01:13:27,"billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",gpu-1-vm
+8368,tlf-gemma4-orig,COMPLETED,0:0,01:24:17,01:22:26,"billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",gpu-1-vm
+8369,tlf-qwen35-clean,COMPLETED,0:0,00:51:11,44:06.017,"billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",gpu-1-vm
+8370,tlf-gemma4-clean,COMPLETED,0:0,00:42:28,41:35.104,"billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",gpu-1-vm
+8371,tlf-qwen35-base,COMPLETED,0:0,01:57:07,01:40:11,"billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",gpu-1-vm
+8372,tlf-gemma4-base,COMPLETED,0:0,01:21:51,01:19:44,"billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",gpu-1-vm
+8377,tlf-qwen3-1.7b-all,COMPLETED,0:0,02:30:06,03:00:43,"billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",gpu-1-vm
+8378,tlf-qwen3-1.7b-distill-eval,COMPLETED,0:0,00:32:15,38:52.017,"billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",gpu-1-vm
+8379,tlf-qwen3-14b-orig,COMPLETED,0:0,04:23:25,02:35:40,"billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",gpu-1-vm
+8380,tlf-qwen3-14b-clean,COMPLETED,0:0,02:09:42,01:15:56,"billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",gpu-1-vm
+8381,tlf-qwen35-sft,COMPLETED,0:0,00:47:37,46:44.853,"billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",gpu-1-vm
+8382,tlf-qwen35-distill-eval,COMPLETED,0:0,01:16:56,01:05:26,"billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",gpu-1-vm
+8383,tlf-gemma4-sft,COMPLETED,0:0,00:26:26,25:27.706,"billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",gpu-1-vm
+8384,tlf-gemma4-distill-eval,COMPLETED,0:0,00:56:49,55:24.477,"billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",gpu-1-vm
