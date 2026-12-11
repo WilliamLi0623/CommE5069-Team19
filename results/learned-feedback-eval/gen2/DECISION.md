@@ -1,7 +1,7 @@
 # Gen-2: choice of candidate and gate result
 
-Written on 2026-12-11 between 11:20 and 11:40 UTC, after the four development-seed jobs finished. The commit that
-adds this file is made before any F-0 or F-1 episode file, log line or summary has been read (`PROTOCOL.md`, A3).
+Written on 2026-12-11 between 11:09 and 11:16 UTC, after the four development-seed jobs finished. The commit that
+adds this file (`681438f`, 11:15:52 UTC) was made before any F-0 or F-1 episode file, log line or summary has been read (`PROTOCOL.md`, A3).
 Job 8393 (F-0, Qwen3.5-9B) started at 11:08:36 UTC and was running while this was written; nothing under
 `runs_fresh32/` has been opened.
 
