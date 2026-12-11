@@ -1,0 +1,4 @@
+checkpoint_alias,base_model,method,lora_r,lora_alpha,lora_modules,trainable_params,total_params,examples_train,examples_val,dropped_too_long,optimizer_steps,epochs,lr,val_loss_before,val_loss_after,final_train_loss,seconds
+qwen3-1.7b-distill,Qwen/Qwen3-1.7B,Full SFT,,,,,,1617,196,0,204,2.0,1e-05,1.812885,0.026718,0.000051,683.37
+gemma-4-e4b-distill,google/gemma-4-E4B-it,LoRA SFT,16,32,258,34881536,7975982368,1617,196,0,204,2.0,0.0001,0.637690,0.012288,0.000565,1455.97
+qwen3.5-9b-distill,Qwen/Qwen3.5-9B,LoRA SFT,16,32,176,36962304,9446776048,1617,196,0,204,2.0,0.0001,0.419275,0.014012,0.000117,2722.07
