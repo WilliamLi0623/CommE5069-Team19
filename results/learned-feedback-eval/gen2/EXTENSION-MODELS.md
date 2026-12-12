@@ -315,3 +315,82 @@ Qwen4-35B-A3B-FP8 is a change under F3 or a corrected thinking-off setting.
 environment `vllm-qwen4` holds the vLLM version named in F2; `run_vllm_eval_ext.sbatch` differs from
 `run_vllm_eval.sbatch` in the environment line and in the appended `${VLLM_SERVE_ARGS:-}` only, and with neither
 variable set the two scripts print the same server command.
+
+## Amendment 3
+
+Written on 2026-12-12 after an independent review of Amendment 2. At that time jobs `8399` (A1) and `8405` (B1)
+were running; jobs `8400` (A2), `8406` (S2) and `8407` (B2) were queued; C1 and C2 had not been submitted; S2 had
+not started; and no success count of any job of this extension had been read (E6, E11). This amendment changes no
+program, prompt, parser, task, seed or sampling setting. Where the parts of this file differ, the later amendment
+applies.
+
+**G1. Commit and job script for Qwen4.** For every job of Qwen4-35B-A3B-FP8 (S2, C1, C2 and every resubmission or
+repeat) `CODE_COMMIT` is `9182b897e626375e5177aba6179bfcd72a4371dc`, the commit that adds Amendment 2, and the job
+script is `run_vllm_eval_ext.sbatch` (`0d4ce0543efb`). The statements that the commit that adds this file, or
+`5d021846e1d13781e8940cecd0233efc91d04058`, is the `CODE_COMMIT` of every job, and that all jobs use
+`run_vllm_eval.sbatch`, apply to the jobs of Qwen3-14B and Qwen3.8-27B-FP8 only. For a resubmission of a Qwen4
+job, E4 also fixes `VLLM_ENV`, `VLLM_USE_RUST_FRONTEND`, `VLLM_SERVE_ARGS` and the job script. F6 is corrected:
+the copy differs from `run_vllm_eval.sbatch` in two added comment lines, the environment line and the appended
+`${VLLM_SERVE_ARGS:-}`; with neither variable set the `vllm serve` command is the same. The `code_commit` field of
+`meta.json` is reported for every arm.
+
+**G2. Additional conditions for S2.** S2 passes only if, besides the five criteria of E1, the model-server log of
+the S2 job names the vLLM version of F2, shows `enable_thinking` false among the default chat-template arguments
+(E11), and shows the arguments of `VLLM_SERVE_ARGS` as received. A job that fails this fails S2 and uses the one
+repeat of F3. If the log of this server prints the `enable_thinking` setting in another form, that form is named
+in the results file before C1 and C2 are submitted, and E11 is applied with it. These checks read no success
+count. S2 is listed in the results file with its five criterion values and these log findings.
+
+**G3. Scope of the S2 repeat.** The one repeat of F3 may change the words of `VLLM_SERVE_ARGS`, including
+`--max-model-len`, `--gpu-memory-utilization` and `--max-num-seqs` (a later argument overrides the default of the
+job script), and the value of `VLLM_USE_RUST_FRONTEND`. It may not change `VLLM_ENV`, `MODEL_ID`,
+`TEMPLATE_KWARGS`, the program, prompt, parser or sampling. The change is decided before any success count of any
+job of this extension is read, applies identically to S2, C1 and C2, is reported, and needs the same separate
+approval as C1 and C2. The run root of the failed S2 is moved to `runs_models_smoke/qwen4-35b-gen1_failed` and
+read only for the five criteria and the checks of G2; the repeat uses the original run root. A job that ends
+before any episode for a reason outside the configuration (as job `8401` in E2, or exit code 2 of the job script)
+is a failed submission and not an S2 outcome; it is resubmitted under E4 and the repeat remains available.
+
+**G4. Nodes and submission of C1 and C2.** C1 and C2 run on `gpu-1-vm`; S2 is not a test of that node. If a C job
+ends before any episode on `gpu-1-vm` and does so a second time with the same configuration, C1 and C2 move
+together to `gpu-8-vm` with a separate approval, and the node of each job is reported. The node of C1 and C2 is
+not changed after an episode of either has been written. C1 and C2 are submitted together, C1 first, once S2 has
+passed and the approval is given; no expected time, queue state or result is used to submit one arm only or to
+leave the model out.
+
+**G5. Family, dropped and unfinished.** Before the first run of `summarize_models.py` that reads a success count,
+the family is written down as a list of model tags in the results file and in the message of the commit that fixes
+it. It is every added model whose two arms are both finished under E5, with no exclusion for R0 or for any other
+reason. A model is dropped when its smoke test has failed after the allowed repeat, or when its two arms were not
+both submitted by 2026-12-14 24:00 Taipei (E5, F4). A model that is not dropped is unfinished if an arm is not
+finished under E5 by 2026-12-16 24:00 Taipei; "the deadline has passed" in F5 means this date. The family is fixed
+at the first moment at which each of Qwen3.8-27B-FP8 and Qwen4-35B-A3B-FP8 is finished, dropped or unfinished, as
+determined from the Slurm state and the run roots only. `summarize_models.py` is run with `--models` equal to
+exactly this list; the option has no default, and a run with any other list is not used or reported. The success
+counts of a model outside the list are not read or reported, even if one of its arms is complete; the model is
+named in the results file with the reason.
+
+**G6. Void twice.** The last sentence of E10 is replaced by: if the repeat is also void, the model is treated as
+unfinished for E6, E8 and F5. It is not in the Holm family, no test is computed for it, its success counts are not
+read, and it is named in E8 as not counted. It is not reported under R0.
+
+**G7. Descriptive column, sentence of E8, reporting.** The descriptive Holm column is computed over Qwen3.5-9B,
+Gemma-4-E4B-it and exactly the models of the family of G5; the number of models is stated beside it. The sentence
+of E8 is written from the reading-rule column: K counts the two earlier models and the models of the family to
+which R0 does not apply, N counts those with X > Y, M counts those under R1 (for the two earlier models, "shown"
+as published). In this file "four models" and "four-model table" mean the models counted in this way. E7 and E11
+apply to Qwen4-35B-A3B-FP8 and S2 as to the 27B and S1: the table has a row for the model, or a statement beside
+the Qwen3-14B result that it was dropped or unfinished, and the vLLM version and the server arguments of F2 are
+stated in a note to the row.
+
+**G8. Configuration of Qwen4.** The Qwen4 server differs from the others in software (vLLM
+`0.35.0rc1.dev290+gf8d351340`, Rust front end) and in configuration (fp8 key-value cache and fp8 indexer cache,
+prefix caching, `--trust-remote-code`, `--language-model-only`). The fp8 caches can change replies at temperature
+0. The comparison of Gen-1 with Gen-0 is made inside one configuration; no statement is made about the effect of
+the configuration, and absolute success rates are not compared between models.
+
+**G9. Analysis script.** `summarize_models.py` was changed with this amendment: `--models` has no default and is
+printed at the top of the output; the code commit of every arm is printed; the closing line that counted models
+is removed; the file with the descriptive Holm values is named `models_fresh32_all_models_holm.csv`; and the
+self-check also compares the number of invalid replies in the four stored runs with `README.md` (one). The
+self-check passes after these changes.

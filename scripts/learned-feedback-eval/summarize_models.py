@@ -4,11 +4,13 @@ Gen-1 against Gen-0 on the 32 fresh-layout seeds for the added models. The loade
 adjustment are imported from summarize_gen2.py, which is not changed.
 
     python summarize_models.py --check runs_fresh32 --old-tests <gen2_fresh32_tests.csv>   # must pass first
-    python summarize_models.py --fresh runs_models32 --old-tests <gen2_fresh32_tests.csv> --out models_out
+    python summarize_models.py --fresh runs_models32 --models qwen3-14b,qwen3.8-27b,qwen4-35b \
+        --old-tests <gen2_fresh32_tests.csv> --out models_out
 
-Run roots: <fresh>/<tag>-gen0 and <fresh>/<tag>-gen1. A model named in --models must have both arms complete
-(every expected seed finished exactly once, no other seed, the expected program hash); anything else is listed under
-PROBLEMS and the script exits with status 1 without printing a test.
+Run roots: <fresh>/<tag>-gen0 and <fresh>/<tag>-gen1. --models is the Holm family written down beforehand
+(Amendment 3, G5) and has no default. A model named in --models must have both arms complete (every expected seed
+finished exactly once, no other seed, the expected program hash); anything else is listed under PROBLEMS and the
+script exits with status 1 without printing a test.
 """
 import argparse
 import csv
@@ -67,7 +69,7 @@ def scan(root):
     """Reply counts over one <root>/facts tree; no success field is read. Keys: steps, invalid, replies, no_label,
     clipped, arith_replies, arith_first ({(task, seed)}: first reply has arithmetic), arith_any (any reply has)."""
     out = dict(steps=0, invalid=0, replies=0, no_label=0, clipped=0, arith_replies=0, arith_first=set(),
-               arith_any=set())
+               arith_any=set(), commits=set())
     for task in TASKS:
         d = pathlib.Path(root) / "facts" / f"llf-metaworld-{task}-v2"
         for run in sorted(d.glob("run_*")):
@@ -77,6 +79,10 @@ def scan(root):
                 continue
             out["steps"] += int(s.get("steps") or 0)
             out["invalid"] += int(s.get("invalid_replies") or 0)
+            try:
+                out["commits"].add(str(json.load(open(run / "meta.json")).get("code_commit")))
+            except (OSError, ValueError):
+                out["commits"].add("unreadable")
             key, first = (task, s.get("seed")), True
             try:
                 with open(run / "steps.jsonl", encoding="utf-8") as f:
@@ -180,14 +186,15 @@ def report(rows):
               f"{r['y_a']}, Gen-1 {r['x_a']} of {r['pairs_a']}")
         for name, c in (("Gen-0", r["c_old"]), ("Gen-1", r["c_new"])):
             print(f"- {name}: {c['replies']} replies, {c['no_label']} without an Action label, {c['clipped']} with "
-                  f"a value beyond 1 or -1 (clipped), {c['invalid']} invalid")
+                  f"a value beyond 1 or -1 (clipped), {c['invalid']} invalid; code commit "
+                  f"{', '.join(sorted(c['commits']))}")
         print(f"- reading rule: **{r['rule']}** (difference shown: {'yes' if r['shown'] else 'no'})\n")
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fresh", default="runs_models32")
-    ap.add_argument("--models", default=",".join(tag for _, tag in MODELS), help="comma-separated tags to test")
+    ap.add_argument("--models", default=None, help="comma-separated tags: the Holm family, written down beforehand")
     ap.add_argument("--old-tests", default=None, help="gen2_fresh32_tests.csv (the two models already tested)")
     ap.add_argument("--check", default=None, help="run root of the stored Qwen3.5-9B and Gemma fresh runs")
     ap.add_argument("--out", default=None)
@@ -212,13 +219,22 @@ def main():
             bad.append(f"clipped-reply counts differ from README.md: {clipped}")
         if sum(r["c_old"]["replies"] + r["c_new"]["replies"] for r in rows) != 25636:
             bad.append("number of replies differs from README.md (25,636)")
+        if sum(r["c_old"]["invalid"] + r["c_new"]["invalid"] for r in rows) != 1:
+            bad.append("number of invalid replies differs from README.md (1)")
         if len(rows) != 2:
             bad.append("stored runs incomplete")
         report(rows)
         print("CHECK " + ("FAILED: " + "; ".join(bad) if bad else "passed: stored tests and arithmetic counts reproduced"))
         sys.exit(1 if bad else 0)
 
-    wanted = [m for m in MODELS if m[1] in a.models.split(",")]
+    if not a.models:
+        sys.exit("--models is required: the Holm family, as a comma-separated list of tags")
+    tags = a.models.split(",")
+    unknown = [t for t in tags if t not in [tag for _, tag in MODELS]]
+    if unknown or len(set(tags)) != len(tags):
+        sys.exit(f"--models: unknown or repeated tag in {tags}")
+    wanted = [m for m in MODELS if m[1] in tags]
+    print(f"Holm family (--models): {', '.join(tag for _, tag in wanted)}\n")
     rows = analyse(pathlib.Path(a.fresh), wanted, problems)
     if problems or len(rows) != len(wanted):
         print("## PROBLEMS\n")
@@ -227,18 +243,15 @@ def main():
         sys.exit(1)
     print(f"## Fresh-layout seeds, added models (facts; {len(FRESH_SEEDS)} seeds, nine tasks)\n")
     report(rows)
-    four = []
+    every = []
     if a.old_tests:
         old = read_old(a.old_tests)
         names = [m for m, _ in OLD_MODELS] + [r["model"] for r in rows]
         ps = [old[m][0] for m, _ in OLD_MODELS] + [r["p"] for r in rows]
         fs = [old[m][1] for m, _ in OLD_MODELS] + [r["p_flip"] for r in rows]
-        four = list(zip(names, ps, holm(ps), fs, holm(fs)))
-        print(f"Descriptive, Holm over all {len(names)} models (McNemar; sign-flip): "
-              + "; ".join(f"{n} {a1:.4f}; {b1:.4f}" for n, _, a1, _, b1 in four) + "\n")
-    more = sum(r["x"] > r["y"] for r in rows)
-    print(f"Added models with more episodes solved under Gen-1: {more} of {len(rows)}; difference shown: "
-          f"{sum(r['shown'] for r in rows)} of {len(rows)}.\n")
+        every = list(zip(names, ps, holm(ps), fs, holm(fs)))
+        print(f"Descriptive, Holm over the two earlier models and this family, {len(names)} models (McNemar; "
+              "sign-flip): " + "; ".join(f"{n} {a1:.4f}; {b1:.4f}" for n, _, a1, _, b1 in every) + "\n")
     if a.out:
         out = pathlib.Path(a.out)
         out.mkdir(parents=True, exist_ok=True)
@@ -268,14 +281,14 @@ def main():
                 r["x_a"], r["rule"]] for r in rows])
         write("models_fresh32_replies.csv",
               ["model", "program", "replies", "no_action_label", "clipped", "invalid", "steps",
-               "arith_replies", "arith_first_reply_episodes", "arith_any_reply_episodes"],
+               "arith_replies", "arith_first_reply_episodes", "arith_any_reply_episodes", "code_commit"],
               [[r["model"], g, c["replies"], c["no_label"], c["clipped"], c["invalid"], c["steps"],
-                c["arith_replies"], len(c["arith_first"]), len(c["arith_any"])]
+                c["arith_replies"], len(c["arith_first"]), len(c["arith_any"]), " ".join(sorted(c["commits"]))]
                for r in rows for g, c in (("Gen-0", r["c_old"]), ("Gen-1", r["c_new"]))])
-        if four:
-            write("models_fresh32_four_model_holm.csv",
-                  ["model", "p_mcnemar", "p_mcnemar_holm4", "p_sign_flip", "p_sign_flip_holm4"],
-                  [list(x) for x in four])
+        if every:
+            write("models_fresh32_all_models_holm.csv",
+                  ["model", "p_mcnemar", "p_mcnemar_holm_all", "p_sign_flip", "p_sign_flip_holm_all"],
+                  [list(x) for x in every])
 
 
 if __name__ == "__main__":
