@@ -65,12 +65,12 @@ def parsed_numbers(reply):
     return [float(x) for x in nums[:4]] if len(nums) >= 4 else None
 
 
-def scan(root):
-    """Reply counts over one <root>/facts tree; no success field is read. Keys: steps, invalid, replies, no_label,
+def scan(root, tasks=TASKS):
+    """Reply counts over one <root>/facts tree (the given tasks, default the nine); no success field is read. Keys: steps, invalid, replies, no_label,
     clipped, arith_replies, arith_first ({(task, seed)}: first reply has arithmetic), arith_any (any reply has)."""
     out = dict(steps=0, invalid=0, replies=0, no_label=0, clipped=0, arith_replies=0, arith_first=set(),
                arith_any=set(), commits=set())
-    for task in TASKS:
+    for task in tasks:
         d = pathlib.Path(root) / "facts" / f"llf-metaworld-{task}-v2"
         for run in sorted(d.glob("run_*")):
             try:
