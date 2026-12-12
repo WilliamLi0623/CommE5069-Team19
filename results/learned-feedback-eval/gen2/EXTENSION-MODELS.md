@@ -157,3 +157,101 @@ cluster equals the list above; `runs_models32` and `runs_models_smoke` do not ex
 hashes are those above; the Qwen3-14B snapshot holds its eight weight files and index; the 27B snapshot is the
 revision above. An earlier check without an LLM (job `8388`, see `PROTOCOL.md`) showed that Gen-0 and Gen-1, each
 following its own suggested action, solve 32 of 32 fresh seeds on each of the nine tasks.
+
+## Amendment 1
+
+Written on 2026-12-12 after an independent review of the text above. At that time jobs `8399` and `8400` (A1, A2)
+and job `8401` (S1) had been submitted (07:44:34 UTC); job `8401` had failed at model load (07:46:53 UTC, no
+episode); job `8403` (S1 again, see E2) had been submitted (07:48:53 UTC) and was running, and its outcome had not
+been read; B1 and B2 had not been submitted. No success count of any job of this extension had been read.
+
+This amendment changes no program, prompt, parser, task, seed or sampling setting. It fixes readings and procedures
+that the text above left open. Where the two differ, this amendment applies.
+
+**E1. S1, criteria 1 and 5.** Criterion 1 reads: the server is ready within the 20 minutes that
+`run_vllm_eval.sbatch` allows (240 polls of 5 seconds), shown by the line `vllm ... up on port` in the job log. A
+job that ends with `timed out during startup` or `died during startup` fails criterion 1. Criterion 5 reads: the
+mean of `wall_s` over the six `summary.json` files is at most 30 seconds (server start-up is not included). S1
+passes only if all five criteria hold; no criterion is waived.
+
+**E2. Job 8401 and the model id.** Job `8401` was submitted with the repository id `Qwen/Qwen3.8-27B-FP8`. The
+offline cache of this model has no `refs/main`, so the id could not be resolved and the job stopped before the
+model was loaded. It wrote no episode; its empty run root was removed before the next submission. Every 27B job
+(S1, B1, B2) uses as `MODEL_ID` the snapshot path
+`/u701/x366li/hf_cache/hub/models--Qwen--Qwen3.8-27B-FP8/snapshots/c3a462cc3d38cf351f3b26cbd763469eeb74ef81`, the
+revision named in the Models table. Job `8401` is treated as a failed submission and not as an S1 outcome: job
+`8403` is the first S1 run, and the one repeat allowed above remains available. This reading was fixed after job
+`8401` had failed and before the outcome of job `8403` was known. The job ids of all attempts are listed in the
+results file.
+
+**E3. Change of configuration (27B only).** If S1 fails, its one repeat may use a changed `vllm serve` argument
+(context length, memory fraction or `--max-num-seqs`). The change is decided before any success count of any job of
+this extension is read, is made in a copy of the job script whose sha256 (first 12) is reported next to
+`ba2e4daae4c8`, applies identically to S1, B1 and B2, and needs the same separate approval as B1 and B2. No change
+of model, chat-template arguments, program, prompt, parser or sampling is allowed. The Qwen3-14B runs (A1, A2)
+never change. If the repeat also fails, the 27B arm is dropped.
+
+**E4. Resubmission.** A resubmission uses the same job name, node, `MODEL_ID`, `MODEL_TAG`, tasks, level, program,
+seeds, `TEMPLATE_KWARGS`, `CODE_COMMIT` (`5d021846e1d13781e8940cecd0233efc91d04058`) and run root as the first
+submission. The submit script refuses a run root that exists, and the job script creates the root before its GPU
+check, so a resubmission is made by running the same `sbatch` line directly. A void run is moved to
+`<run root>_void` and is not read; its replacement uses the original run root. The Slurm state, exit code, node and
+job id of every attempt are reported. If the accounting shows episodes of one arm on two nodes, this is stated
+beside the table.
+
+**E5. Finished arms and deadlines.** An arm is finished when its run root holds the 288 expected (task, seed)
+episodes, each with `finished_normally` true, written by the expected program. The deadline 2026-12-16 24:00 Taipei
+is not moved. An arm not finished by then is reported as unfinished; its partial episodes are not tested or
+counted, and a model with fewer than two finished arms is not tested. If B1 and B2 are not both submitted by
+2026-12-14 24:00 Taipei, the 27B arm is dropped. The decision to submit B1 and B2 depends only on S1 (E1 to E3) and
+on the approval, never on a success count.
+
+**E6. Family and order of reading.** The Holm family is the added models whose two arms are both finished under
+E5, whether or not R0 applies to them. It is fixed when both 27B arms have finished, or the 27B arm has been
+dropped, or the deadline has passed. No success count of Qwen3-14B is read and no test is computed before that
+moment. In a family of one the Holm values equal the raw p-values, and the results file says so; a family of zero
+gives no test. The Holm values over all four models are always given in a separate column and are descriptive;
+readings R1 to R3 use only the values inside this extension.
+
+**E7. Invalid steps.** The share of invalid steps of an arm is the sum of `invalid_replies` over the sum of
+`steps` in the `summary.json` files of its episodes (288; six in S1). R0 uses the share of the whole arm. Under R0
+the tests are listed with the statement that they are not read, and no sentence cites them.
+
+**E8. Sentence across models.** The sentence reads: "Gen-1 solved more episodes than Gen-0 for N of K models, and
+the difference was shown for M of them." K counts the models, named, whose two arms are finished and to which R0
+does not apply; N counts those with X > Y; M counts those under R1. For Qwen3.5-9B and Gemma-4-E4B-it, "shown" is
+taken as published in `README.md`; for the added models, as defined above. A model that is R0, dropped or
+unfinished is named and not counted. The sentence is followed by the statement that the two earlier models had
+been read before this extension was planned. M is not used as evidence of a general effect.
+
+**E9. Descriptive reply counts.** For every added model and arm these are counted from the stored raw replies,
+without reading successes: replies; replies without an `Action:` label; replies in which a parsed value lies beyond
+1 or -1 and is clipped; invalid replies; replies with arithmetic inside the action, at any step and separately on
+the first reply of an episode. A reply has arithmetic when its first bracketed list has four comma-separated
+elements and at least one of them is a number followed by one or more operator-number pairs (`+`, `-`, `*`, `/`).
+Two totals are given with (task, seed) pairs removed from both arms: pairs in which the first reply of either arm
+has arithmetic (as was done for Gemma-4-E4B-it), and pairs in which any reply of either arm has. These are
+descriptions; R0 to R3 and the tests use the full 288 episodes. Token counts per reply are not stored, so
+replies that reach the 256-token limit are not counted.
+
+**E10. `<think>` rule.** If any raw reply of an arm contains `<think>` or `</think>`, that arm and the other arm of
+the same model are both void and both repeated once with the same single change of arguments, which is named in
+the results file: for the 27B a change allowed under E3 or a corrected thinking-off setting, for Qwen3-14B only a
+corrected thinking-off setting. The void runs are listed with their job ids and their success counts are not
+read. If the repeat is also void, the model is reported under R0.
+
+**E11. Checks and reporting.** The job log of the evaluator prints a success flag per episode and a success count
+per task. Checks made before the moment of E6 therefore read only the job state and exit code, the log lines for
+job start, server ready and finish, and the fields `finished_normally`, `invalid_replies`, `steps`, `wall_s`, the
+token totals and the raw replies; success lines, `aggregate.json` and `summary_*.tsv` files are not opened. For
+every job the model-server log is read for the vLLM version and for `enable_thinking` false among the default
+chat-template arguments; both are reported, and a job whose log lacks the second is void under E10. All results of
+this extension are reported whatever the outcome: one table lists Gemma-4-E4B-it, Qwen3.5-9B, Qwen3-14B and
+Qwen3.8-27B-FP8 with the same columns; every job id, resubmission, void run and S1 run is listed (S1 with its five
+criterion values); a dropped or unfinished 27B arm is stated in the same place as the Qwen3-14B result.
+
+**Analysis script.** `scripts/learned-feedback-eval/summarize_models.py` is committed together with this
+amendment. Its self-check (`--check`) on the stored fresh-layout records of the two earlier models reproduces
+`gen2_fresh32_tests.csv` (p-values to six decimals and the discordant counts) and the figures of `README.md`:
+25,636 replies in the four runs, one invalid reply, 12 first replies with arithmetic (all Gemma-4-E4B-it under
+Gen-1), 69 against 76 of 276 without those pairs, and 2, 15, 0 and 8 clipped replies.
