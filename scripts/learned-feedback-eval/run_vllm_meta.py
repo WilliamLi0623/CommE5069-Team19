@@ -23,6 +23,7 @@ import requests
 import llfbench as gym
 
 import mw_env
+from action_parser import parse_reply
 
 REQUIRED_API = ("make_spec", "parse_state", "infer_stage", "Record", "make_feedback")
 
@@ -43,10 +44,6 @@ FORMAT_HINT_MW = (
     "with four numbers: the target gripper position x, y, z in the same "
     "coordinates as the observation, and g = 0 to open or 1 to close the gripper."
 )
-
-_NUM = r"[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?"
-_LABEL = re.compile(r"^\s*[*_`#>\-\s]*action[*_`\s]*:(.*)$", re.I)
-
 
 class NpEncoder(json.JSONEncoder):
     def default(self, o):
@@ -79,28 +76,6 @@ def load_feedback_program(path):
 
 def normalize_env_name(name):
     return name if name.startswith("llf-") else f"llf-metaworld-{name}-v2"
-
-
-def parse_action(text):
-    if not text:
-        return None
-    lines = text.splitlines()
-    for i in range(len(lines) - 1, -1, -1):
-        m = _LABEL.match(lines[i])
-        if m:
-            rest = m.group(1).strip().strip("*_` ")
-            if not rest:
-                rest = next((l.strip() for l in lines[i + 1:] if l.strip()), "")
-            bracket = re.search(r"\[([^\[\]]*)\]", rest)
-            nums = re.findall(_NUM, bracket.group(1) if bracket else rest)
-            if len(nums) == 4:
-                vals = [max(-1.0, min(1.0, float(x))) for x in nums]
-                return str(vals)
-    nums = re.findall(r"-?\d+\.?\d*(?:e-?\d+)?", text)
-    if len(nums) < 4:
-        return None
-    vals = [max(-1.0, min(1.0, float(x))) for x in nums[:4]]
-    return str(vals)
 
 
 def obs_to_text(o):
@@ -233,6 +208,7 @@ def run_episode(env, env_name, run_dir, seed, run_idx, args, prog, prog_path, pr
             env_instruction=env_instruction,
             code_commit=args.code_commit,
             start_time=datetime.datetime.now().isoformat(),
+            **({"parse_arithmetic": True} if args.parse_arithmetic else {}),
         ), f, indent=2, cls=NpEncoder)
 
     obs0_str = obs_to_text(observation["observation"])
@@ -277,7 +253,7 @@ def run_episode(env, env_name, run_dir, seed, run_idx, args, prog, prog_path, pr
             ep_ctok += ctok
             ep_latency += latency
 
-            action = parse_action(raw_reply)
+            action, parse_extra = parse_reply(raw_reply, args.parse_arithmetic)
             invalid = action is None
             if invalid:
                 action = hold_action(records[-1]["obs"], last_gripper)
@@ -316,6 +292,7 @@ def run_episode(env, env_name, run_dir, seed, run_idx, args, prog, prog_path, pr
                 reward=reward, terminated=terminated, truncated=truncated, info=info,
                 feedback=fb, feedback_original=orig_fb, observation=obs_str,
                 prompt_tokens=ptok, completion_tokens=ctok, latency_s=round(latency, 3),
+                **parse_extra,
             ))
 
             success = bool(info.get("success", False))
@@ -374,6 +351,9 @@ def main():
     ap.add_argument("--seeds", default=None,
                     help="comma-separated explicit seeds; overrides --seed_start/--n_runs (run_k uses the k-th seed)")
     ap.add_argument("--code_commit", default=None, help="git commit of the scripts, recorded in meta.json")
+    ap.add_argument("--parse_arithmetic", action="store_true",
+                    help="parser sensitivity analysis only: evaluate arithmetic inside a four-element action "
+                         "list (see action_parser.py); off by default, which is the registered parser")
     ap.add_argument("--max_steps", type=int, default=30)
     ap.add_argument("--history_len", default="all")
     ap.add_argument("--max_tokens", type=int, default=256)

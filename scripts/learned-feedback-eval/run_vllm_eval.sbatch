@@ -95,12 +95,18 @@ COMMIT_ARGS=()
 if [ -n "${CODE_COMMIT:-}" ]; then
   COMMIT_ARGS=(--code_commit "$CODE_COMMIT")
 fi
+# PARSE_ARITHMETIC=1 is for the parser sensitivity analysis only; unset is the registered parser
+PARSE_ARGS=()
+if [ "${PARSE_ARITHMETIC:-}" = 1 ]; then
+  PARSE_ARGS=(--parse_arithmetic)
+fi
 python run_vllm_meta.py \
   --env_names $TASKS_SPACED \
   --levels $LEVELS_SPACED \
   --eval_style "${EVAL_STYLE:-team}" \
   "${SEED_ARGS[@]}" \
   ${COMMIT_ARGS[@]+"${COMMIT_ARGS[@]}"} \
+  ${PARSE_ARGS[@]+"${PARSE_ARGS[@]}"} \
   --max_steps "${MAX_STEPS:-30}" \
   --max_tokens "${MAX_TOKENS:-256}" \
   --feedback_program "${FEEDBACK_PROGRAM:-feedback_mw.py}" \
