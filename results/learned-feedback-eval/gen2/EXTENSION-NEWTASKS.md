@@ -288,3 +288,84 @@ fail run to 30 steps and take longer, so they may be off by 20%.
 | N1-g | `tlf-new-gemma-gen1` | Gemma-4-E4B-it | Gen-1 | same | same | `runs_newtasks/gemma-4-e4b-gen1` | gpu-1-vm | 1.5 |
 
 Total about 6.2 GPU hours (540 episodes per run).
+
+## Amendment 1
+
+Written on 2026-12-12 after an independent review of the text above. At that time job `8415` (N0-q) was running
+and jobs `8416`, `8417` and `8418` were queued. No success count of any job of this extension had been read. This
+amendment changes no program, prompt, parser, task list, seed list, setting or test. It corrects statements of fact
+and completes rules. Where it differs from the text above, this amendment applies.
+
+**H1. Earlier evaluations.** "In no earlier LLM evaluation reported in this repository" (Q1 and "Relation to earlier
+work") is wrong and is replaced by "in no earlier evaluation with the Gen-0 or Gen-1 facts text". Eight tasks of the
+STAY list appear in the multi-task distillation note (`results/mt-distill/README.md`): faucet-close, window-close
+and button-press as held-out tasks, and faucet-open, window-open, door-lock, plate-slide and coffee-push as training
+tasks, all with Qwen3-1.7B, without a feedback program and on other seeds. No such run is used here, and none
+involved Gen-0 or Gen-1. The opening sentence "No success count of any run on these tasks existed" is read as "No
+success count of any Gen-0 or Gen-1 run on these tasks existed". The statement that the tree at `f3e39d1` "saves a
+snapshot when LLM runs of a task start" is corrected: `check_frozen.py --save` writes a snapshot when it is run by
+hand, and a snapshot is not a record that an LLM run exists. The sentence "So the author of the generic program may
+have run Gen-0 with an LLM on those tasks while developing it" is withdrawn. The 13 tasks stay marked so that the
+reader can see whether a result depends on them. The title's "outside the twelve evaluated so far" means outside
+the twelve tasks evaluated with these programs.
+
+**H2. Gate facts.** `mw_results/bench_all_seeds1-100.txt` at `f3e39d1` is an older benchmark (2026-12-08, 95%
+perturbed gate, an earlier program version). The benchmark of the program as run on seeds 1-100 is
+`mw_results/bench_all_startpose_sticky.txt` (90% perturbed gate). In it 3 of the 28 bed tasks fail the gate:
+pick-out-of-hole, plate-slide-back and plate-slide-back-side. The 11 tasks marked with an asterisk are those that
+fail in the older file; the mark is descriptive, enters no test and is kept. The 3 tasks are named in a line under
+the tables. The sentence "the clean gate (99), which is the one the bed uses, is unchanged" is withdrawn. The gate
+word of `bench_all_seeds101-130.txt`, which decides bed membership under (c), is: clean at least 99% of the 30
+seeds and perturbed at least 90% of the undisturbed episodes, with Gen-0 following its own suggested action and no
+LLM. Of the 9 tasks removed under (c), soccer, lever-pull and stick-pull fail the clean mode; the other six are
+removed on the perturbed ratio. The readiness check runs the clean mode only.
+
+**H3. Layouts.** "The seeds the nine tasks were developed and first run on" is replaced by "the seeds on which the
+Gen-1 text was designed and first evaluated". The sentence "This does not matter for the claim, because ..." is
+replaced by: no run of a bed task was used to design the Gen-1 text. Bed membership was decided by a no-LLM
+benchmark on seeds 101-130, so on the 9 development layouts the planner is known to solve each bed task, and on the
+other 11 it is checked by the readiness check only. "Fresh" means not selected by seeds 101-130 and says nothing
+about the planner.
+
+**H4. Task list of the analysis.** `newtasks_bed.py` holds the 28 tasks before the readiness check, the groups, the
+seeds and the marks. `submit_newtasks_jobs.sh` holds the 27-task STAY list and the seeds as literal strings; it does
+not read `newtasks_bed.py`. With this amendment `summarize_newtasks.py` holds the STAY list as a constant, uses it
+as the default and refuses any other `--tasks` value (exit status 1, no table, no test). A result computed with
+another list, or taken from a run that exits with PROBLEMS, is not used or reported. The results file prints the
+sha256 (first 12) of `summarize_newtasks.py`.
+
+**H5. Tags.** The `MODEL_TAG` of each job (the served-model name) is `<tag>-gen0-newtasks` or
+`<tag>-gen1-newtasks`, with the tags `qwen3.5-9b` and `gemma-4-e4b`. The tags without suffix name the run roots and
+are the values of `--models`. A resubmission keeps the same `MODEL_TAG`.
+
+**H6. Sentences.** The sentences written in the results file are those of the "Sentences" item with the values
+copied from the tables, with these fixed additions. (a) The floor rule (fewer than 6 tasks with d_t different from
+0) takes precedence over the invalid-reply case; the invalid-reply shares are stated on the line above. (b) The
+established sentence ends: "Gen-1 solved more episodes on U tasks and fewer on D tasks (V tasks equal)", with U, D
+and V the numbers of tasks with d_t above, below and equal to 0. (c) The line above an established sentence names
+the task removed by the readiness check (dial-turn) and gives T1, T2 and T3 with the Holm values. Sentence (1) is
+written as "not tested (unfinished)" with the reason. `reading()` of `summarize_newtasks.py` was changed with this
+amendment to print (a) and (b); the sentence "The wording of `reading()` ... is the same" is withdrawn. T1 weights
+each task by the size of d_t, so a task with a large d_t counts for more than a task with a small one. The sum of
+the d_t, the sum of the layout differences and the number of pairs solved only under Gen-1 minus those solved only
+under Gen-0 all equal X minus Y (X and Y the episodes solved under Gen-1 and Gen-0), so the three tests have the
+same direction by construction. "Same direction" is therefore not a further condition, and "more" or "fewer"
+follows the sign of X minus Y.
+
+**H7. Family and order of reading.** A run of `summarize_newtasks.py` that exits with PROBLEMS prints no success
+count; it is the check of "finished" and may be made once the jobs have ended or the cut-off has passed. The Holm
+family is every model whose two arms are finished under "Stop rules", with no exclusion for the floor rule, the
+invalid-reply share or any sentence; the raw p-values of every model in the family enter the Holm values of all.
+If the script exits with PROBLEMS for a listed model, that model is unfinished, the list is written again without
+it, and the PROBLEMS output is reported. The list of `--models` is written into the results file and into a commit
+message before the first run that prints a success count.
+
+**H8. Stop rules.** If any raw reply of an arm contains `<think>` or `</think>`, both arms of that model are void.
+They are listed with their job ids, and both are repeated once with the same single change of arguments, named in
+the results file, which may correct only the thinking-off setting. The cut-off 2026-12-16 24:00 Taipei is not moved;
+a repeat not finished by then is unfinished. A job that cannot start on its node for a reason outside the
+configuration is resubmitted on the same node; the node of a model is not changed without an amendment made before
+any success count is read. An arm in which any episode has a `code_commit` other than
+`45adb6f888466c214527c8ff2acac514ccb724df` in `meta.json` is not used and is reported. All results of this extension
+are reported whatever the outcome, including unfinished and void arms, in one table for the two models with the
+same columns and with every job id, resubmission and void run.

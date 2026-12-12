@@ -25,11 +25,16 @@ BED_GROUPS = {
     "linear plan": ["window-open", "window-close", "handle-pull", "handle-pull-side"],
     "rotate plan": ["door-close", "door-lock", "faucet-open", "faucet-close", "dial-turn"],
 }
-# bed tasks that fail the gate of mw_results/bench_all_seeds1-100.txt at f3e39d1 (tuning seeds; marked in the tables)
+# bed tasks that fail the gate of mw_results/bench_all_seeds1-100.txt at f3e39d1: an older benchmark on the tuning
+# seeds (2026-12-08, 95% perturbed gate, earlier program version); marked with * in the tables
 GATE_FAIL = {"bin-picking", "pick-out-of-hole", "plate-slide", "plate-slide-back", "plate-slide-side",
              "plate-slide-back-side", "coffee-push", "handle-press", "handle-press-side", "handle-pull-side",
              "dial-turn"}
-# bed tasks with a snapshot in mw_results/frozen at f3e39d1 (saved when LLM runs of a task start; marked in the tables)
+# bed tasks that fail the gate of mw_results/bench_all_startpose_sticky.txt at f3e39d1: the benchmark of the program
+# as run, seeds 1-100 (2026-12-10, 90% perturbed gate); named under the tables
+GATE_FAIL_STICKY = {"pick-out-of-hole", "plate-slide-back", "plate-slide-back-side"}
+# bed tasks with a snapshot in mw_results/frozen at f3e39d1 (written by hand with check_frozen.py --save; a snapshot is
+# not a record that an LLM run exists); marked with + in the tables
 FROZEN_SNAPSHOT = {"reach-wall", "peg-insert-side", "push-back", "button-press-topdown-wall", "button-press-wall",
                    "button-press", "coffee-button", "handle-press-side", "handle-press", "handle-pull-side",
                    "window-open", "window-close", "door-close"}

@@ -21,6 +21,7 @@ Tests (per model, never pooled):
 Holm over the models of the family, separately for T1 and T2; T3 stays raw.
 """
 import argparse
+import re
 import collections
 import csv
 import itertools
@@ -28,7 +29,8 @@ import math
 import pathlib
 import sys
 
-from newtasks_bed import BED_GROUPS, FROZEN_SNAPSHOT, GATE_FAIL, BED_SEEDS, BED_TASKS, MODELS, plan_of
+from newtasks_bed import (BED_GROUPS, BED_SEEDS, BED_TASKS, FROZEN_SNAPSHOT, GATE_FAIL, GATE_FAIL_STICKY, MODELS,
+                          plan_of)
 from summarize_gen2 import SHA, TASKS as NINE_TASKS, FRESH_SEEDS, holm, load, mcnemar
 from summarize_models import scan
 
@@ -80,14 +82,26 @@ def sign(x):
     return (x > 0) - (x < 0)
 
 
+# The STAY list of the readiness check (job 8414; EXTENSION-NEWTASKS.md): the 28 bed tasks without dial-turn. It is
+# the only task list the command line accepts (Amendment 1, H4).
+STAY_TASKS = ["reach-wall", "bin-picking", "shelf-place", "pick-out-of-hole", "peg-insert-side", "push-back", "sweep",
+              "sweep-into", "plate-slide", "plate-slide-back", "plate-slide-side", "plate-slide-back-side",
+              "coffee-push", "button-press", "button-press-topdown-wall", "button-press-wall", "coffee-button",
+              "handle-press", "handle-press-side", "window-open", "window-close", "handle-pull", "handle-pull-side",
+              "door-close", "door-lock", "faucet-open", "faucet-close"]
+assert STAY_TASKS == [t for t in BED_TASKS if t != "dial-turn"]
+
+
 def reading(r, n_tasks):
     """The sentence of the registration for one model."""
     if n_tasks < MIN_TASKS:
         return f"descriptive only: {n_tasks} bed tasks remain, fewer than {MIN_TASKS}, so no test is read"
-    if r["nonzero"] < MIN_NONZERO:
+    invalid = max(r.get("inv_new", 0), r.get("inv_old", 0)) > MAX_INVALID
+    if r["nonzero"] < MIN_NONZERO:      # the floor rule comes first, whether or not the invalid share is high too
         return (f"floor rule: only {r['nonzero']} tasks have d_t != 0 (fewer than {MIN_NONZERO}); the tests are "
-                "listed without a reading")
-    if max(r.get("inv_new", 0), r.get("inv_old", 0)) > MAX_INVALID:
+                "listed without a reading" + (f" (invalid replies are also above {MAX_INVALID:.0%} of the steps in "
+                                              "an arm)" if invalid else ""))
+    if invalid:
         return (f"invalid replies above {MAX_INVALID:.0%} of the steps in an arm: the tests are listed without a "
                 "reading")
     raw = [r["p1"], r["p2"], r["p3"]]
@@ -96,9 +110,12 @@ def reading(r, n_tasks):
     same = len({sign(r["sum_d"]), sign(r["sum_l"]), sign(r["only_new"] - r["only_old"])}) == 1 and r["sum_d"] != 0
     if max(r["p1"], r["p1_holm"], r["p2"], r["p2_holm"], r["p3"]) < ALPHA and same:
         more = "more" if r["sum_d"] > 0 else "fewer"
+        up, down = r.get("up", "?"), r.get("down", "?")
+        equal = n_tasks - r["nonzero"]
         return (f"established: on these {n_tasks} tasks Gen-1 solved {r.get('x', '?')} of {r.get('pairs', '?')} "
-                f"episodes against {r.get('y', '?')} for Gen-0 (T1, T2 below 0.05 raw and after Holm, T3 below 0.05, "
-                f"same direction); the Gen-1 text solved {more}. This says nothing about other tasks.")
+                f"episodes against {r.get('y', '?')} for Gen-0 (T1, T2 below 0.05 raw and after Holm, T3 below 0.05); "
+                f"the Gen-1 text solved {more}. Gen-1 solved more episodes on {up} tasks and fewer on {down} tasks "
+                f"({equal} tasks equal). This says nothing about other tasks.")
     return "not established"
 
 
@@ -149,7 +166,9 @@ def report(rows, tasks, seeds):
         print(f"- Floor: {r['any_success']} of {len(tasks)} tasks have any success under either program "
               f"(Gen-0 {r['any_old']}, Gen-1 {r['any_new']}); {r['nonzero']} tasks have d_t != 0 "
               f"({r['up']} up, {r['down']} down).")
-        print("\n(* = fails the gate of bench_all_seeds1-100.txt; + = has a snapshot in mw_results/frozen at f3e39d1)")
+        print("\n(* = fails the gate of the older no-LLM benchmark bench_all_seeds1-100.txt; + = has a snapshot in "
+              "mw_results/frozen at f3e39d1. In the benchmark of the program as run on seeds 1-100, "
+              "bench_all_startpose_sticky.txt, these bed tasks fail the gate: " + ", ".join(sorted(GATE_FAIL_STICKY)) + ".)")
         print("\n| Plan | Task | Gen-0 | Gen-1 | d_t | only Gen-1 | only Gen-0 |\n|---|---|---:|---:|---:|---:|---:|")
         for g, ts in BED_GROUPS.items():
             for t in [x for x in ts if x in tasks]:
@@ -309,7 +328,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", default="runs_newtasks")
     ap.add_argument("--models", default=None, help="comma-separated tags: the Holm family (models with two finished arms)")
-    ap.add_argument("--tasks", default=None, help="comma-separated subset of the bed, after the readiness check")
+    ap.add_argument("--tasks", default=None, help="must equal the STAY list (the default); any other list is refused")
     ap.add_argument("--out", default=None)
     ap.add_argument("--selftest", default=None, metavar="STORED_RUNS_FRESH32",
                     help="check the routines on small cases and on the stored nine-task records; no cluster needed")
@@ -322,15 +341,12 @@ def main():
     unknown = [t for t in tags if t not in [tag for _, tag in MODELS]]
     if unknown or len(set(tags)) != len(tags):
         sys.exit(f"--models: unknown or repeated tag in {tags}")
-    tasks = BED_TASKS if a.tasks is None else a.tasks.split(",")
-    if any(t not in BED_TASKS for t in tasks) or len(set(tasks)) != len(tasks):
-        sys.exit(f"--tasks: not a subset of the registered bed: {[t for t in tasks if t not in BED_TASKS]}")
-    tasks = [t for t in BED_TASKS if t in tasks]
+    if a.tasks is not None and re.split(r"[+,]", a.tasks) != STAY_TASKS:
+        sys.exit("--tasks: only the STAY list of EXTENSION-NEWTASKS.md is accepted, in its order: " + "+".join(STAY_TASKS))
+    tasks = list(STAY_TASKS)
     wanted = [m for m in MODELS if m[1] in tags]
     print(f"Holm family (--models): {', '.join(tag for _, tag in wanted)}")
-    print(f"Tasks ({len(tasks)}): {'+'.join(tasks)}")
-    print("--tasks must equal the STAY list of the 'Readiness check' section of EXTENSION-NEWTASKS.md; any other value "
-          "is not used or reported.\n")
+    print(f"Tasks ({len(tasks)}, the STAY list): {'+'.join(tasks)}\n")
     problems = []
     rows = analyse(a.runs, wanted, tasks, BED_SEEDS, problems)
     if problems or len(rows) != len(wanted):
