@@ -255,3 +255,63 @@ amendment. Its self-check (`--check`) on the stored fresh-layout records of the 
 `gen2_fresh32_tests.csv` (p-values to six decimals and the discordant counts) and the figures of `README.md`:
 25,636 replies in the four runs, one invalid reply, 12 first replies with arithmetic (all Gemma-4-E4B-it under
 Gen-1), 69 against 76 of 276 without those pairs, and 2, 15, 0 and 8 clipped replies.
+
+## Amendment 2
+
+Written on 2026-12-12 after the team member responsible for the cluster account asked for a third model and
+approved its smoke test. At that time jobs `8399` (A1) and `8405` (B1) were running, job `8400` (A2) was queued and
+B2 had not been submitted. No success count of any job of this extension had been read (E6, E11). The sentence "No
+other model is added" in the Models section is replaced by this amendment, which is made under the stop rule that
+no model is added after a result has been read.
+
+**F1. Third added model.** Qwen4-35B-A3B-FP8, with the snapshot path
+`/u701/x366li/hf_cache/hub/models--Qwen--Qwen4-35B-A3B-FP8/snapshots/4d35041fcd017a5608bd83bb65388757919d029c` as
+`MODEL_ID`. Role: primary, only if smoke test S2 passes. It is the newest model in the offline cache and was
+chosen before any result of this extension was read. It ran once on this cluster before (job `8307` on
+2026-12-05: five short requests on part of a GPU) and never in this evaluator.
+
+**F2. What differs for this model.** vLLM 0.34.0 cannot serve it. Its server runs in the conda environment
+`vllm-qwen4` (vLLM `0.35.0rc1.dev290+gf8d351340`) and is started by `run_vllm_eval_ext.sbatch` (sha256 first 12:
+`0d4ce0543efb`), a copy of `run_vllm_eval.sbatch` with two optional variables, `VLLM_ENV` and `VLLM_SERVE_ARGS`;
+with neither set, the copy builds the same server command as the original. The jobs of this model set
+`VLLM_ENV=vllm-qwen4`, `VLLM_USE_RUST_FRONTEND=1` and
+`VLLM_SERVE_ARGS="--trust-remote-code --enable-prefix-caching --tensor-parallel-size 1 --disable-flashinfer-autotune --kv-cache-dtype fp8 --attention-config.indexer_kv_dtype fp8 --language-model-only"`.
+These are the arguments of the earlier trial; the context length, the memory fraction, `--max-num-seqs 16` and
+`--seed 0` are those of the job script, as for the other models. Everything else is as above: the two programs, the
+evaluator client `run_vllm_meta.py` (`098bf0e319d6`), prompts, parser, tasks, seeds, facts level, 30 steps,
+temperature 0, `max_tokens` 256 and thinking off through `TEMPLATE_KWARGS`. Both arms of this model use the same
+server, so the comparison of Gen-1 with Gen-0 inside the model is made under one configuration. The server
+software differs from that of the other models, which is one more reason not to compare absolute success rates
+between models.
+
+**F3. Smoke test S2.** As S1 with the criteria of E1: Qwen4-35B-A3B-FP8, Gen-1, facts, tasks reach, push and
+stick-push, development seeds 101 and 102, run root `runs_models_smoke/qwen4-35b-gen1`, node `gpu-8-vm`. One
+repeat is allowed after a change of `VLLM_SERVE_ARGS` only; the change is decided before any success count is
+read, applies identically to S2, C1 and C2, and is reported. If S2 fails after that, Qwen4-35B-A3B-FP8 is dropped.
+The outputs of S2 enter no test and no table other than the five criteria.
+
+**F4. Jobs C1 and C2.**
+
+| Job | Name | Program | Tasks | Seeds | Run root | Node | Expected hours |
+|---|---|---|---|---|---|---|---|
+| S2 | `tlf-q4-35b-smoke` | Gen-1 | reach, push, stick-push | 101, 102 | `runs_models_smoke/qwen4-35b-gen1` | gpu-8-vm | 0.3 |
+| C1 | `tlf-q4-35b-gen0-fresh32` | Gen-0 | nine | 32 fresh | `runs_models32/qwen4-35b-gen0` | gpu-1-vm | not known before S2 |
+| C2 | `tlf-q4-35b-gen1-fresh32` | Gen-1 | nine | 32 fresh | `runs_models32/qwen4-35b-gen1` | gpu-1-vm | not known before S2 |
+
+S2 was approved on 2026-12-12, together with B1 and B2. C1 and C2 are submitted only after S2 passes and after a
+separate approval; the decision depends only on S2 and on that approval, never on a success count. If C1 and C2
+are not both submitted by 2026-12-14 24:00 Taipei, the model is dropped. E4 (resubmission) and E5 (finished arms,
+the deadline of 2026-12-16 24:00 Taipei) apply. The smoke test runs on another node than C1 and C2; it checks only
+that the model can be served and how long an episode takes.
+
+**F5. Family and order of reading.** E6 now covers three added models. The Holm family is those of Qwen3-14B,
+Qwen3.8-27B-FP8 and Qwen4-35B-A3B-FP8 whose two arms are both finished under E5. It is fixed when, for each of the
+27B and the Qwen4 model, both arms have finished, or the model has been dropped, or the deadline has passed. No
+success count of any added model is read and no test is computed before that moment. The descriptive Holm column
+covers all models tested, up to five, and E8 applies with K up to five. In E10, the change allowed for
+Qwen4-35B-A3B-FP8 is a change under F3 or a corrected thinking-off setting.
+
+**F6. Checks without a GPU (2026-12-12).** The snapshot holds its 33 weight files and every link resolves; the
+environment `vllm-qwen4` holds the vLLM version named in F2; `run_vllm_eval_ext.sbatch` differs from
+`run_vllm_eval.sbatch` in the environment line and in the appended `${VLLM_SERVE_ARGS:-}` only, and with neither
+variable set the two scripts print the same server command.

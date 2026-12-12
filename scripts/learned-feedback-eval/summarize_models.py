@@ -19,7 +19,7 @@ import sys
 
 from summarize_gen2 import FRESH_SEEDS, SHA, TASKS, holm, load, mcnemar, sign_flip
 
-MODELS = [("Qwen3-14B", "qwen3-14b"), ("Qwen3.8-27B-FP8", "qwen3.8-27b")]
+MODELS = [("Qwen3-14B", "qwen3-14b"), ("Qwen3.8-27B-FP8", "qwen3.8-27b"), ("Qwen4-35B-A3B-FP8", "qwen4-35b")]
 OLD_MODELS = [("Qwen3.5-9B", "qwen3.5-9b"), ("Gemma-4-E4B-it", "gemma-4-e4b")]
 FLOOR, CEILING, MAX_INVALID = 29, 259, 0.05          # reading rule R0
 _N = r"[-+]?(?:\d+\.?\d*|\.\d+)"

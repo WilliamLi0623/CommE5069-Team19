@@ -18,6 +18,7 @@ Headless Slurm + `vllm` evaluation runner and LoRA supervised fine-tuning (SFT) 
 | `fresh_layout_seeds.py` | Lists one seed per start layout that seeds 101-130 never select (32 seeds from 201); the last output line is the `+`-joined list for `SEEDS`. |
 | `replay_feedback.py` | Replays recorded episodes through a reference and a candidate program, without an LLM or the simulator, and checks that the candidate changes only the signed state lines. |
 | `summarize_gen2.py` | Tables, candidate choice and tests of `results/learned-feedback-eval/gen2/PROTOCOL.md`, from `summary.json` and `meta.json`. |
+| `run_vllm_eval_ext.sbatch` | Copy of `run_vllm_eval.sbatch` with two more optional variables: `VLLM_ENV` (conda environment of the model server, default `vllm`) and `VLLM_SERVE_ARGS` (extra `vllm serve` arguments, default none). With neither set it builds the same commands. Used for a model that needs another vLLM version (`results/learned-feedback-eval/gen2/EXTENSION-MODELS.md`, Amendment 2). |
 | `summarize_models.py` | Tables and tests of `results/learned-feedback-eval/gen2/EXTENSION-MODELS.md` (Gen-0 against Gen-1 on the fresh-layout seeds for added models); imports the tests of `summarize_gen2.py`. `--check <stored runs>` must reproduce the published values first. |
 
 ## Prerequisites
