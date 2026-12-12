@@ -57,6 +57,9 @@ per run.
 | 8395 | F-0 | Gemma-4-E4B-it | `feedback_mw.py` (`88c72993b4fc`) | 288 | 44:03 |
 | 8396 | F-1 | Gemma-4-E4B-it | `feedback_mw_gen1.py` (`5356fb6a3d51`) | 288 | 42:22 |
 
+Gen-0 is `scripts/learned-feedback/feedback_mw.py` on branch `waitingweng/initial`; it is not on `main`. Gen-1 is
+`scripts/learned-feedback-eval/feedback_mw_gen1.py`.
+
 All four jobs completed with exit code 0. F-2 was not submitted. GPU time: 3.0 hours for these four jobs and 2.1
 hours for the four development-seed jobs of `DECISION.md`.
 
