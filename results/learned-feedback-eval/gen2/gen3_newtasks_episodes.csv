@@ -1,0 +1,55 @@
+model,task,group,identical,prompt_first,reply_first,length_only,solved_gen3_only,solved_gen1_only
+Qwen3.5-9B,reach-wall,same text,20,0,0,0,0,0
+Qwen3.5-9B,bin-picking,same text,20,0,0,0,0,0
+Qwen3.5-9B,shelf-place,same text,20,0,0,0,0,0
+Qwen3.5-9B,pick-out-of-hole,same text,20,0,0,0,0,0
+Qwen3.5-9B,peg-insert-side,same text,20,0,0,0,0,0
+Qwen3.5-9B,push-back,same text,20,0,0,0,0,0
+Qwen3.5-9B,sweep,same text,20,0,0,0,0,0
+Qwen3.5-9B,sweep-into,same text,20,0,0,0,0,0
+Qwen3.5-9B,plate-slide,position,0,20,0,0,5,3
+Qwen3.5-9B,plate-slide-back,same text,20,0,0,0,0,0
+Qwen3.5-9B,plate-slide-side,position,0,20,0,0,3,0
+Qwen3.5-9B,plate-slide-back-side,same text,20,0,0,0,0,0
+Qwen3.5-9B,coffee-push,position,0,20,0,0,8,2
+Qwen3.5-9B,button-press,position,0,20,0,0,8,0
+Qwen3.5-9B,button-press-topdown-wall,position,0,20,0,0,4,5
+Qwen3.5-9B,button-press-wall,position,0,20,0,0,2,1
+Qwen3.5-9B,coffee-button,position,0,20,0,0,0,2
+Qwen3.5-9B,handle-press,position,0,20,0,0,8,1
+Qwen3.5-9B,handle-press-side,position,0,20,0,0,3,6
+Qwen3.5-9B,window-open,position,0,20,0,0,11,2
+Qwen3.5-9B,window-close,position,0,20,0,0,19,0
+Qwen3.5-9B,handle-pull,position,0,20,0,0,2,2
+Qwen3.5-9B,handle-pull-side,position,0,20,0,0,3,4
+Qwen3.5-9B,door-close,position,0,20,0,0,0,17
+Qwen3.5-9B,door-lock,position,0,20,0,0,4,4
+Qwen3.5-9B,faucet-open,position,0,20,0,0,3,2
+Qwen3.5-9B,faucet-close,position,0,20,0,0,1,1
+Gemma-4-E4B-it,reach-wall,same text,20,0,0,0,0,0
+Gemma-4-E4B-it,bin-picking,same text,20,0,0,0,0,0
+Gemma-4-E4B-it,shelf-place,same text,20,0,0,0,0,0
+Gemma-4-E4B-it,pick-out-of-hole,same text,20,0,0,0,0,0
+Gemma-4-E4B-it,peg-insert-side,same text,20,0,0,0,0,0
+Gemma-4-E4B-it,push-back,same text,20,0,0,0,0,0
+Gemma-4-E4B-it,sweep,same text,20,0,0,0,0,0
+Gemma-4-E4B-it,sweep-into,same text,20,0,0,0,0,0
+Gemma-4-E4B-it,plate-slide,position,0,20,0,0,0,2
+Gemma-4-E4B-it,plate-slide-back,same text,20,0,0,0,0,0
+Gemma-4-E4B-it,plate-slide-side,position,0,20,0,0,0,0
+Gemma-4-E4B-it,plate-slide-back-side,same text,20,0,0,0,0,0
+Gemma-4-E4B-it,coffee-push,position,0,20,0,0,0,1
+Gemma-4-E4B-it,button-press,position,0,20,0,0,6,0
+Gemma-4-E4B-it,button-press-topdown-wall,position,0,20,0,0,5,1
+Gemma-4-E4B-it,button-press-wall,position,0,20,0,0,1,4
+Gemma-4-E4B-it,coffee-button,position,0,20,0,0,5,2
+Gemma-4-E4B-it,handle-press,position,0,20,0,0,2,0
+Gemma-4-E4B-it,handle-press-side,position,0,20,0,0,5,0
+Gemma-4-E4B-it,window-open,position,0,20,0,0,0,3
+Gemma-4-E4B-it,window-close,position,0,20,0,0,0,9
+Gemma-4-E4B-it,handle-pull,position,0,20,0,0,5,5
+Gemma-4-E4B-it,handle-pull-side,position,0,20,0,0,0,0
+Gemma-4-E4B-it,door-close,position,0,20,0,0,0,0
+Gemma-4-E4B-it,door-lock,position,0,20,0,0,2,2
+Gemma-4-E4B-it,faucet-open,position,0,20,0,0,1,5
+Gemma-4-E4B-it,faucet-close,position,0,20,0,0,0,0

@@ -40,3 +40,146 @@ Read at `2026-12-13T09:19:24Z` on `gpu-2-vm` (`gen3_check/g3n_finalcheck.sh 8523
 - Every arm holds all `27` STAY tasks × `20` registered BED seeds (`401, 403-421`), `max_steps = 30`, `temperature = 0.0`, `max_tokens = 256`, `feedback_level = facts`, `0` stderr traceback/error lines.
 - Non-default `vllm serve` arguments in jobs `8523` and `8524` match Gen-1 jobs `8416` and `8418` apart from `port` (`8523`/`8524`) and `served_model_name` (`qwen3.5-9b-gen3-newtasks`/`gemma-4-e4b-gen3-newtasks`).
 - Both run roots contain the exact `27` knowledge-file copies as in the stored Gen-1 run roots and snapshot `feedback_program_3450d61bfd17.py`.
+
+---
+
+## Results (`summarize_gen3_newtasks.py`, `b254d5f90ebd`)
+
+Run once after commit `9ffcdac` (`Slurm` job `8532` on `gpu-2-vm`, `2026-12-13T09:20:11Z`, exit status `0`), reproducing the stored reference counts (`Qwen3.5-9B`: Gen-0 `187`, Gen-1 `235`; `Gemma-4-E4B-it`: Gen-0 `141`, Gen-1 `165`). Same-text pairs with prompt differing first: **`0`** (`outcome: complete`).
+
+### Primary summary: Gen-3 against stored Gen-1 (`27` STAY tasks × `20` layouts = `540` pairs per model)
+
+| Model | Gen-0 | Gen-1 | Gen-3 | `sum d_t` (3-1) | Only Gen-3 / Only Gen-1 | Tasks `d_t` up / down / eq | T1 `p` (Holm) | T2 `p` (Holm) | T3 `p` (raw) | Invalid replies (Gen-1, Gen-3) | Reading |
+|---|---:|---:|---:|---:|---:|---|---|---|---|---|---|
+| `Qwen3.5-9B` | 187/540 | 235/540 | 267/540 | +32 | 84 / 52 | 9 / 5 / 13 | 0.3376 (0.6753) | 0.0064 (0.0129) | 0.0076 | 0, 0 | **not established** |
+| `Gemma-4-E4B-it` | 141/540 | 165/540 | 163/540 | -2 | 32 / 34 | 5 / 6 / 16 | 0.9473 (0.9473) | 0.9025 (0.9025) | 0.9022 | 0, 0 | **no difference shown** |
+
+- **Fixed sentences (primary test T1 = exact task-level sign-flip, primary; T2 = layout-level sign-flip; T3 = McNemar; Holm over `2` models separately for T1 and T2):**
+  - **`Qwen3.5-9B`:** `26` of `27` tasks have any success under either program (`Gen-1` `25`, `Gen-3` `26`), `14` tasks have $d_t \neq 0$ (`9` up, `5` down), invalid-reply share is `0.00%` for both arms. `T1`: `sum d_t = +32`, `p = 0.3376` (`Holm = 0.6753`); `T2`: `20` layouts, `sum diff = +32`, `p = 0.0064` (`Holm = 0.0129`); `T3`: `84` only Gen-3 and `52` only Gen-1, `p = 0.0076`. `T2` and `T3` are below `0.05`, whereas `T1` (the primary task-level test) is not (driven by opposite large weights such as `window-close+` `+19`, `window-open+` `+9`, `button-press+` `+8` vs. `door-close+` `-17`). Reading: **`not established`**.
+  - **`Gemma-4-E4B-it`:** `21` of `27` tasks have any success under either program (`Gen-1` `20`, `Gen-3` `19`), `11` tasks have $d_t \neq 0$ (`5` up, `6` down), invalid-reply share is `0.00%` for both arms. `T1`: `sum d_t = -2`, `p = 0.9473` (`Holm = 0.9473`); `T2`: `p = 0.9025` (`Holm = 0.9025`); `T3`: `32` only Gen-3 and `34` only Gen-1, `p = 0.9022`. None of the tests is below `0.05`. Reading: **`no difference shown`**.
+  - `0` of `2` models established (`gen3_newtasks_tests.csv` holds six-decimal p-values).
+
+### Secondary & descriptive comparisons (outside the primary Holm family)
+
+- **Gen-3 against stored Gen-0 (`27` STAY tasks, raw unadjusted p-values only):**
+  - `Qwen3.5-9B`: `267/540` vs. `187/540` (`141` only Gen-3, `61` only Gen-0, `sum d_t = +80`; raw `T1 p = 0.026265`, `T2 p = 0.000015`, `T3 p = 0.000000`).
+  - `Gemma-4-E4B-it`: `163/540` vs. `141/540` (`74` only Gen-3, `52` only Gen-0, `sum d_t = +22`; raw `T1 p = 0.411560`, `T2 p = 0.090576`, `T3 p = 0.060938`).
+
+- **Episode trace comparison (Gen-3 against stored Gen-1, [`gen3_newtasks_episodes.csv`](gen3_newtasks_episodes.csv)):**
+  - `Qwen3.5-9B`: on the `10` same-text tasks (`200` pairs), **`200/200` identical throughout** (`0` prompt-first, `0` reply-first); on the `17` position tasks (`340` pairs), `340/340` differed first in the prompt (`0` reply-first; `84` Gen-3 only, `52` Gen-1 only).
+  - `Gemma-4-E4B-it`: on the `10` same-text tasks (`200` pairs), **`200/200` identical throughout** (`0` prompt-first, `0` reply-first); on the `17` position tasks (`340` pairs), `340/340` differed first in the prompt (`0` reply-first; `32` Gen-3 only, `34` Gen-1 only).
+
+### Successes by task and plan group: `Qwen3.5-9B`
+
+Source: [`gen3_newtasks_per_task.csv`](gen3_newtasks_per_task.csv). `*` = fails the older `bench_all_seeds1-100.txt` gate; `+` = snapshot in `mw_results/frozen` at `f3e39d1`. In `bench_all_startpose_sticky.txt`, `pick-out-of-hole`, `plate-slide-back`, and `plate-slide-back-side` fail the gate.
+
+| Plan | Task | Group | Gen-0 | Gen-1 | Gen-3 | `d_t` (3-1) | only Gen-3 | only Gen-1 |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| no position stage | `reach-wall+` | same text | 17/20 | 15/20 | 15/20 | +0 | 0 | 0 |
+| no position stage | `bin-picking*` | same text | 0/20 | 0/20 | 0/20 | +0 | 0 | 0 |
+| no position stage | `shelf-place` | same text | 1/20 | 2/20 | 2/20 | +0 | 0 | 0 |
+| no position stage | `pick-out-of-hole*` | same text | 1/20 | 7/20 | 7/20 | +0 | 0 | 0 |
+| no position stage | `peg-insert-side+` | same text | 7/20 | 7/20 | 7/20 | +0 | 0 | 0 |
+| push plan | `push-back+` | same text | 1/20 | 7/20 | 7/20 | +0 | 0 | 0 |
+| push plan | `sweep` | same text | 11/20 | 12/20 | 12/20 | +0 | 0 | 0 |
+| push plan | `sweep-into` | same text | 15/20 | 8/20 | 8/20 | +0 | 0 | 0 |
+| push plan | `plate-slide*` | position | 19/20 | 3/20 | 5/20 | +2 | 5 | 3 |
+| push plan | `plate-slide-back*` | same text | 7/20 | 11/20 | 11/20 | +0 | 0 | 0 |
+| push plan | `plate-slide-side*` | position | 4/20 | 14/20 | 17/20 | +3 | 3 | 0 |
+| push plan | `plate-slide-back-side*` | same text | 0/20 | 16/20 | 16/20 | +0 | 0 | 0 |
+| push plan | `coffee-push*` | position | 2/20 | 3/20 | 9/20 | +6 | 8 | 2 |
+| press plan | `button-press+` | position | 13/20 | 12/20 | 20/20 | +8 | 8 | 0 |
+| press plan | `button-press-topdown-wall+` | position | 0/20 | 14/20 | 13/20 | -1 | 4 | 5 |
+| press plan | `button-press-wall+` | position | 11/20 | 18/20 | 19/20 | +1 | 2 | 1 |
+| press plan | `coffee-button+` | position | 16/20 | 20/20 | 18/20 | -2 | 0 | 2 |
+| press plan | `handle-press*+` | position | 8/20 | 1/20 | 8/20 | +7 | 8 | 1 |
+| press plan | `handle-press-side*+` | position | 1/20 | 8/20 | 5/20 | -3 | 3 | 6 |
+| linear plan | `window-open+` | position | 7/20 | 7/20 | 16/20 | +9 | 11 | 2 |
+| linear plan | `window-close+` | position | 19/20 | 0/20 | 19/20 | +19 | 19 | 0 |
+| linear plan | `handle-pull` | position | 1/20 | 3/20 | 3/20 | +0 | 2 | 2 |
+| linear plan | `handle-pull-side*+` | position | 0/20 | 6/20 | 5/20 | -1 | 3 | 4 |
+| rotate plan | `door-close+` | position | 10/20 | 19/20 | 2/20 | -17 | 0 | 17 |
+| rotate plan | `door-lock` | position | 7/20 | 10/20 | 10/20 | +0 | 4 | 4 |
+| rotate plan | `faucet-open` | position | 8/20 | 11/20 | 12/20 | +1 | 3 | 2 |
+| rotate plan | `faucet-close` | position | 1/20 | 1/20 | 1/20 | +0 | 1 | 1 |
+
+| Plan / Subset | Tasks | Gen-0 | Gen-1 | Gen-3 | `sum d_t` (3-1) | only Gen-3 | only Gen-1 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| no position stage | 5 | 26/100 | 31/100 | 31/100 | +0 | 0 | 0 |
+| push plan | 8 | 59/160 | 74/160 | 85/160 | +11 | 16 | 5 |
+| press plan | 6 | 49/120 | 73/120 | 83/120 | +10 | 25 | 15 |
+| linear plan | 4 | 27/80 | 16/80 | 43/80 | +27 | 35 | 8 |
+| rotate plan | 4 | 26/80 | 41/80 | 25/80 | -16 | 8 | 24 |
+| subset: `position` | 17 | 127/340 | 150/340 | 182/340 | +32 | 84 | 52 |
+| subset: `same text` | 10 | 60/200 | 85/200 | 85/200 | +0 | 0 | 0 |
+| **all** | **27** | **187/540** | **235/540** | **267/540** | **+32** | **84** | **52** |
+
+### Successes by task and plan group: `Gemma-4-E4B-it`
+
+| Plan | Task | Group | Gen-0 | Gen-1 | Gen-3 | `d_t` (3-1) | only Gen-3 | only Gen-1 |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| no position stage | `reach-wall+` | same text | 17/20 | 17/20 | 17/20 | +0 | 0 | 0 |
+| no position stage | `bin-picking*` | same text | 0/20 | 0/20 | 0/20 | +0 | 0 | 0 |
+| no position stage | `shelf-place` | same text | 4/20 | 2/20 | 2/20 | +0 | 0 | 0 |
+| no position stage | `pick-out-of-hole*` | same text | 10/20 | 10/20 | 10/20 | +0 | 0 | 0 |
+| no position stage | `peg-insert-side+` | same text | 3/20 | 3/20 | 3/20 | +0 | 0 | 0 |
+| push plan | `push-back+` | same text | 10/20 | 11/20 | 11/20 | +0 | 0 | 0 |
+| push plan | `sweep` | same text | 7/20 | 9/20 | 9/20 | +0 | 0 | 0 |
+| push plan | `sweep-into` | same text | 8/20 | 9/20 | 9/20 | +0 | 0 | 0 |
+| push plan | `plate-slide*` | position | 3/20 | 9/20 | 7/20 | -2 | 0 | 2 |
+| push plan | `plate-slide-back*` | same text | 16/20 | 8/20 | 8/20 | +0 | 0 | 0 |
+| push plan | `plate-slide-side*` | position | 0/20 | 0/20 | 0/20 | +0 | 0 | 0 |
+| push plan | `plate-slide-back-side*` | same text | 0/20 | 0/20 | 0/20 | +0 | 0 | 0 |
+| push plan | `coffee-push*` | position | 2/20 | 1/20 | 0/20 | -1 | 0 | 1 |
+| press plan | `button-press+` | position | 10/20 | 11/20 | 17/20 | +6 | 6 | 0 |
+| press plan | `button-press-topdown-wall+` | position | 1/20 | 12/20 | 16/20 | +4 | 5 | 1 |
+| press plan | `button-press-wall+` | position | 3/20 | 6/20 | 3/20 | -3 | 1 | 4 |
+| press plan | `coffee-button+` | position | 8/20 | 3/20 | 6/20 | +3 | 5 | 2 |
+| press plan | `handle-press*+` | position | 15/20 | 5/20 | 7/20 | +2 | 2 | 0 |
+| press plan | `handle-press-side*+` | position | 0/20 | 0/20 | 5/20 | +5 | 5 | 0 |
+| linear plan | `window-open+` | position | 2/20 | 3/20 | 0/20 | -3 | 0 | 3 |
+| linear plan | `window-close+` | position | 0/20 | 20/20 | 11/20 | -9 | 0 | 9 |
+| linear plan | `handle-pull` | position | 14/20 | 13/20 | 13/20 | +0 | 5 | 5 |
+| linear plan | `handle-pull-side*+` | position | 0/20 | 0/20 | 0/20 | +0 | 0 | 0 |
+| rotate plan | `door-close+` | position | 0/20 | 0/20 | 0/20 | +0 | 0 | 0 |
+| rotate plan | `door-lock` | position | 5/20 | 4/20 | 4/20 | +0 | 2 | 2 |
+| rotate plan | `faucet-open` | position | 3/20 | 9/20 | 5/20 | -4 | 1 | 5 |
+| rotate plan | `faucet-close` | position | 0/20 | 0/20 | 0/20 | +0 | 0 | 0 |
+
+| Plan / Subset | Tasks | Gen-0 | Gen-1 | Gen-3 | `sum d_t` (3-1) | only Gen-3 | only Gen-1 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| no position stage | 5 | 34/100 | 32/100 | 32/100 | +0 | 0 | 0 |
+| push plan | 8 | 46/160 | 47/160 | 44/160 | -3 | 0 | 3 |
+| press plan | 6 | 37/120 | 37/120 | 54/120 | +17 | 24 | 7 |
+| linear plan | 4 | 16/80 | 36/80 | 24/80 | -12 | 5 | 17 |
+| rotate plan | 4 | 8/80 | 13/80 | 9/80 | -4 | 3 | 7 |
+| subset: `position` | 17 | 66/340 | 96/340 | 94/340 | -2 | 32 | 34 |
+| subset: `same text` | 10 | 75/200 | 69/200 | 69/200 | +0 | 0 | 0 |
+| **all** | **27** | **141/540** | **165/540** | **163/540** | **-2** | **32** | **34** |
+
+### Reply counts & arithmetic-free description
+
+Source: [`gen3_newtasks_replies.csv`](gen3_newtasks_replies.csv).
+
+| Model | Program | Replies | No Action label | Clipped | Invalid | Steps | Arith replies (first / any ep) | `code_commit` |
+|---|---|---:|---:|---:|---:|---:|---|---|
+| `Qwen3.5-9B` | Gen-0 | 12,059 | 12,059 | 15 | 0 | 12,059 | 0 (0 / 0) | `45adb6f` |
+| `Qwen3.5-9B` | Gen-1 | 10,863 | 10,863 | 39 | 0 | 10,863 | 0 (0 / 0) | `45adb6f` |
+| `Qwen3.5-9B` | Gen-3 | 9,772 | 9,772 | 26 | 0 | 9,772 | 0 (0 / 0) | `0deb6a7` |
+| `Gemma-4-E4B-it` | Gen-0 | 13,230 | 13,230 | 26 | 0 | 13,230 | 30 (30 / 30) | `45adb6f` |
+| `Gemma-4-E4B-it` | Gen-1 | 12,716 | 12,716 | 0 | 0 | 12,716 | 7 (1 / 7) | `45adb6f` |
+| `Gemma-4-E4B-it` | Gen-3 | 12,704 | 12,704 | 3 | 0 | 12,704 | 13 (8 / 13) | `0deb6a7` |
+
+- `Qwen3.5-9B` had `0` arithmetic replies across all three arms.
+- For `Gemma-4-E4B-it`, omitting the `8` pairs whose first reply in Gen-1 or Gen-3 had arithmetic gives `Gen-1 161` vs. `Gen-3 160` of `532`; omitting all `19` pairs with arithmetic at any step gives `Gen-1 160` vs. `Gen-3 157` of `521` (descriptive only).
+
+## Blind independent recomputation & artifacts
+
+- **Order of reading Step 4:** Before Step 3 (`summarize_gen3_newtasks.py`) ran, a standalone verification script (`independent_recompute_g3n.py`, importing none of `summarize_gen3_newtasks.py`, `summarize_newtasks.py`, or `summarize_gen2.py`) was written blindly on the cluster and executed in Slurm job `8532` (`gpu-2-vm`, `2026-12-13T09:20:11Z`) immediately after `summarize_gen3_newtasks.py`. It found **`0` mismatches** across all `54` rows of `gen3_newtasks_per_task.csv`, `54` rows of `gen3_newtasks_episodes.csv`, `6` rows of `gen3_newtasks_replies.csv`, `2` rows of `gen3_newtasks_tests.csv`, and `gen3_newtasks_summary.json`.
+- **Files added alongside this report:**
+  - [`gen3_newtasks_summary.json`](gen3_newtasks_summary.json)
+  - [`gen3_newtasks_per_task.csv`](gen3_newtasks_per_task.csv)
+  - [`gen3_newtasks_tests.csv`](gen3_newtasks_tests.csv)
+  - [`gen3_newtasks_episodes.csv`](gen3_newtasks_episodes.csv)
+  - [`gen3_newtasks_replies.csv`](gen3_newtasks_replies.csv)
+- **Qualifiers:** All caveats under "What will not be claimed" in [`GEN3-NEWTASKS.md`](GEN3-NEWTASKS.md) apply unchanged: this comparison was registered after Gen-0 and Gen-1 results on the 27 tasks were known, tasks within plan groups are variants of one another (`window-close+` and `door-close+` carry opposing weights under `T1` on `Qwen3.5-9B`), and neither model establishes an overall difference between Gen-3 and Gen-1 across the 27 STAY tasks (`not established` for `Qwen3.5-9B`, `no difference shown` for `Gemma-4-E4B-it`).
