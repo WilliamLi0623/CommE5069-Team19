@@ -2,7 +2,7 @@
 
 Final project for **CommE5069 Reinforcement Learning** (NTU, Fall 2026).
 
-> **Status:** Assembly environment checks and paired feedback probes are available for development. Finished experiments include the G1 batch ([results/g1-batch](results/g1-batch/README.md)), the G2 batch ([results/g2-batch](results/g2-batch/README.md)), the multi-task distillation baseline ([results/mt-distill](results/mt-distill/README.md)), and the cross-model learned-feedback vs. LoRA distillation sweep ([results/learned-feedback-eval](results/learned-feedback-eval/README.md)).
+> **Status:** Assembly environment checks and paired feedback probes are available for development. Finished experiments include the G1 batch ([results/g1-batch](results/g1-batch/README.md)), the G2 batch ([results/g2-batch](results/g2-batch/README.md)), the multi-task distillation baseline ([results/mt-distill](results/mt-distill/README.md)), the cross-model learned-feedback vs. LoRA distillation sweep ([results/learned-feedback-eval](results/learned-feedback-eval/README.md)), and the Gen-1/Gen-2 fresh-layout retest ([results/learned-feedback-eval/gen2](results/learned-feedback-eval/gen2/README.md)).
 
 Working direction (11/16 discussion): improve the text feedback that the
 [LLF-Bench](https://github.com/microsoft/LLF-Bench) environments give to an LLM agent, so that a
@@ -81,6 +81,14 @@ Across matched model sizes on Original 8 / Cleaned 8:
 - `Qwen3-14B` (ICL only): `none` `11.2% / 18.3%`, `original` `69.6% / 78.3%`, `facts` `18.8% / 38.3%`, `direction` `53.8% / 56.2%`, `action` `91.7% / 84.2%`.
 
 See [results/learned-feedback-eval/README.md](results/learned-feedback-eval/README.md) and the evaluation/SFT scripts in [scripts/learned-feedback-eval](scripts/learned-feedback-eval).
+
+## Gen-1 and Gen-2 feedback evaluation on fresh layouts
+
+A finished pre-registered evaluation ([results/learned-feedback-eval/gen2/README.md](results/learned-feedback-eval/gen2/README.md), [protocol](results/learned-feedback-eval/gen2/PROTOCOL.md), [decision](results/learned-feedback-eval/gen2/DECISION.md)) comparing Gen-0 (`feedback_mw.py`) against Gen-1 (`feedback_mw_gen1.py`, designed from seeds `101–130` trajectories) at `facts` level on 32 fresh start layouts (`288` paired episodes across 9 tasks per model, temperature `0`, `enable_thinking=False`, one run per program):
+
+- `Qwen3.5-9B`: Gen-1 solved `133/288` episodes vs. `112/288` for Gen-0 (`33` Gen-1 only, `12` Gen-0 only; exact McNemar `p = 0.0025`, layout sign-flip `p = 0.012`).
+- `Gemma-4-E4B-it`: `82/288` under Gen-1 vs. `72/288` under Gen-0 (`39` Gen-1 only, `29` Gen-0 only; exact McNemar `p = 0.27`, layout sign-flip `p = 0.13`; no difference shown, combining `+23` on `button-press-topdown` and `-10` on `push`).
+- **Gen-2 sign-direction candidates:** Neither `gen2a` nor `gen2b` passed the development-seed gate on seeds `101–130` (`stick-push` dropped to `0/30` in all four candidate cells), so Gen-2 was not run on the fresh layouts.
 
 ## Repository layout
 
