@@ -36,6 +36,7 @@ Headless Slurm + `vllm` evaluation runner and LoRA supervised fine-tuning (SFT) 
 | `tests/test_summarize_gen3_newtasks.py` | Tests of `summarize_gen3_newtasks.py` on synthetic run trees, runnable with pytest or as `python tests/test_summarize_gen3_newtasks.py`. |
 | `summarize_newtasks_larger.py` | Analysis of `results/learned-feedback-eval/gen2/NEWTASKS-LARGER-MODELS.md`: Gen-0, Gen-1, and Gen-3 across the 27 STAY tasks on `Qwen3.8-27B-FP8` and `Qwen4-35B-A3B-FP8`, testing Q1 (`Gen-1 vs. Gen-0`) and Q2 (`Gen-3 vs. Gen-1`) with Holm control, checking `code_commit` across all 3 arms and recording same-text `reply_first` variation. |
 | `tests/test_summarize_newtasks_larger.py` | Tests of `summarize_newtasks_larger.py` on synthetic run trees, runnable with pytest or as `python tests/test_summarize_newtasks_larger.py`. |
+| `synthesize_27tasks_4models.py` | Generates the unified 4-model 27-task synthesis CSV tables (`tables/four_models_27tasks_*.csv`) and SVG figures (`figures/four_models_*.svg`) from committed `gen2/` artifacts with built-in assertion checks. |
 
 ## Prerequisites
 

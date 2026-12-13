@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" role="img" aria-labelledby="t1 d1" font-family="Helvetica, Arial, sans-serif">
+<title id="t1">Four-Model Progression on 27 External Tasks (Gen-0, Gen-1, Gen-3)</title>
+<desc id="d1">Solved episodes out of 540 across four open-weight models and three feedback program generations at facts level.</desc>
+<rect x="0" y="0" width="960" height="470" fill="#ffffff"/>
+<text x="24" y="28" font-size="16" font-weight="bold" fill="#111827">27 External Meta-World Tasks: Gen-0 -&gt; Gen-1 -&gt; Gen-3 Across Four Models</text>
+<text x="24" y="48" font-size="12" fill="#4b5563">540 paired episodes per arm (27 STAY tasks x 20 layouts, facts level, enable_thinking=False). Evaluated separately per model.</text>
+<rect x="24" y="64" width="12" height="12" rx="2" fill="#64748b"/>
+<text x="42" y="74" font-size="11.5" fill="#1f2937">Gen-0 (initial)</text>
+<rect x="160.0" y="64" width="12" height="12" rx="2" fill="#2563eb"/>
+<text x="178.0" y="74" font-size="11.5" fill="#1f2937">Gen-1 (axis + algebraic targets)</text>
+<rect x="404.8" y="64" width="12" height="12" rx="2" fill="#0d9488"/>
+<text x="422.8" y="74" font-size="11.5" fill="#1f2937">Gen-3 (position sentence reversed)</text>
+<line x1="76" y1="344.0" x2="924" y2="344.0" stroke="#94a3b8" stroke-width="1"/>
+<text x="68" y="348.0" font-size="10.5" fill="#4b5563" text-anchor="end">0 (0%)</text>
+<line x1="76" y1="299.6" x2="924" y2="299.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="68" y="303.6" font-size="10.5" fill="#4b5563" text-anchor="end">100 (19%)</text>
+<line x1="76" y1="255.1" x2="924" y2="255.1" stroke="#e5e7eb" stroke-width="1"/>
+<text x="68" y="259.1" font-size="10.5" fill="#4b5563" text-anchor="end">200 (37%)</text>
+<line x1="76" y1="210.7" x2="924" y2="210.7" stroke="#e5e7eb" stroke-width="1"/>
+<text x="68" y="214.7" font-size="10.5" fill="#4b5563" text-anchor="end">300 (56%)</text>
+<line x1="76" y1="166.2" x2="924" y2="166.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="68" y="170.2" font-size="10.5" fill="#4b5563" text-anchor="end">400 (74%)</text>
+<line x1="76" y1="121.8" x2="924" y2="121.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="68" y="125.8" font-size="10.5" fill="#4b5563" text-anchor="end">500 (93%)</text>
+<line x1="76" y1="104.0" x2="924" y2="104.0" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="68" y="108.0" font-size="10.5" fill="#4b5563" text-anchor="end">540 (100%)</text>
+<rect x="114.0" y="281.3" width="40" height="62.7" rx="3" fill="#64748b"/>
+<text x="134.0" y="267.3" font-size="10.5" font-weight="bold" fill="#111827" text-anchor="middle">141</text>
+<text x="134.0" y="278.3" font-size="9.5" fill="#4b5563" text-anchor="middle">(26.1%)</text>
+<rect x="162.0" y="270.7" width="40" height="73.3" rx="3" fill="#2563eb"/>
+<text x="182.0" y="256.7" font-size="10.5" font-weight="bold" fill="#111827" text-anchor="middle">165</text>
+<text x="182.0" y="267.7" font-size="9.5" fill="#4b5563" text-anchor="middle">(30.6%)</text>
+<rect x="210.0" y="271.6" width="40" height="72.4" rx="3" fill="#0d9488"/>
+<text x="230.0" y="257.6" font-size="10.5" font-weight="bold" fill="#111827" text-anchor="middle">163</text>
+<text x="230.0" y="268.6" font-size="9.5" fill="#4b5563" text-anchor="middle">(30.2%)</text>
+<text x="182.0" y="362" font-size="12.5" font-weight="bold" fill="#111827" text-anchor="middle">Gemma-4-E4B-it</text>
+<text x="182.0" y="377" font-size="10.5" fill="#4b5563" text-anchor="middle">gpu-1-vm, vLLM 0.34.0</text>
+<text x="182.0" y="396" font-size="10.5" font-weight="bold" fill="#475569" text-anchor="middle">Q1 (1-0): +24 (not established)</text>
+<text x="182.0" y="411" font-size="10.5" fill="#475569" text-anchor="middle">Q2 (3-1): -2 (no difference shown)</text>
+<rect x="326.0" y="260.9" width="40" height="83.1" rx="3" fill="#64748b"/>
+<text x="346.0" y="246.9" font-size="10.5" font-weight="bold" fill="#111827" text-anchor="middle">187</text>
+<text x="346.0" y="257.9" font-size="9.5" fill="#4b5563" text-anchor="middle">(34.6%)</text>
+<rect x="374.0" y="239.6" width="40" height="104.4" rx="3" fill="#2563eb"/>
+<text x="394.0" y="225.6" font-size="10.5" font-weight="bold" fill="#111827" text-anchor="middle">235</text>
+<text x="394.0" y="236.6" font-size="9.5" fill="#4b5563" text-anchor="middle">(43.5%)</text>
+<rect x="422.0" y="225.3" width="40" height="118.7" rx="3" fill="#0d9488"/>
+<text x="442.0" y="211.3" font-size="10.5" font-weight="bold" fill="#111827" text-anchor="middle">267</text>
+<text x="442.0" y="222.3" font-size="9.5" fill="#4b5563" text-anchor="middle">(49.4%)</text>
+<text x="394.0" y="362" font-size="12.5" font-weight="bold" fill="#111827" text-anchor="middle">Qwen3.5-9B</text>
+<text x="394.0" y="377" font-size="10.5" fill="#4b5563" text-anchor="middle">gpu-8-vm, vLLM 0.34.0</text>
+<text x="394.0" y="396" font-size="10.5" font-weight="bold" fill="#475569" text-anchor="middle">Q1 (1-0): +48 (not established)</text>
+<text x="394.0" y="411" font-size="10.5" fill="#475569" text-anchor="middle">Q2 (3-1): +32 (not established)</text>
+<rect x="538.0" y="239.1" width="40" height="104.9" rx="3" fill="#64748b"/>
+<text x="558.0" y="225.1" font-size="10.5" font-weight="bold" fill="#111827" text-anchor="middle">236</text>
+<text x="558.0" y="236.1" font-size="9.5" fill="#4b5563" text-anchor="middle">(43.7%)</text>
+<rect x="586.0" y="188.4" width="40" height="155.6" rx="3" fill="#2563eb"/>
+<text x="606.0" y="174.4" font-size="10.5" font-weight="bold" fill="#111827" text-anchor="middle">350</text>
+<text x="606.0" y="185.4" font-size="9.5" fill="#4b5563" text-anchor="middle">(64.8%)</text>
+<rect x="634.0" y="192.9" width="40" height="151.1" rx="3" fill="#0d9488"/>
+<text x="654.0" y="178.9" font-size="10.5" font-weight="bold" fill="#111827" text-anchor="middle">340</text>
+<text x="654.0" y="189.9" font-size="9.5" fill="#4b5563" text-anchor="middle">(63.0%)</text>
+<text x="606.0" y="362" font-size="12.5" font-weight="bold" fill="#111827" text-anchor="middle">Qwen3.8-27B-FP8</text>
+<text x="606.0" y="377" font-size="10.5" fill="#4b5563" text-anchor="middle">gpu-8-vm, vLLM 0.34.0</text>
+<text x="606.0" y="396" font-size="10.5" font-weight="bold" fill="#15803d" text-anchor="middle">Q1 (1-0): +114 (established)</text>
+<text x="606.0" y="411" font-size="10.5" fill="#475569" text-anchor="middle">Q2 (3-1): -10 (no difference shown)</text>
+<rect x="750.0" y="183.1" width="40" height="160.9" rx="3" fill="#64748b"/>
+<text x="770.0" y="169.1" font-size="10.5" font-weight="bold" fill="#111827" text-anchor="middle">362</text>
+<text x="770.0" y="180.1" font-size="9.5" fill="#4b5563" text-anchor="middle">(67.0%)</text>
+<rect x="798.0" y="190.2" width="40" height="153.8" rx="3" fill="#2563eb"/>
+<text x="818.0" y="176.2" font-size="10.5" font-weight="bold" fill="#111827" text-anchor="middle">346</text>
+<text x="818.0" y="187.2" font-size="9.5" fill="#4b5563" text-anchor="middle">(64.1%)</text>
+<rect x="846.0" y="184.9" width="40" height="159.1" rx="3" fill="#0d9488"/>
+<text x="866.0" y="170.9" font-size="10.5" font-weight="bold" fill="#111827" text-anchor="middle">358</text>
+<text x="866.0" y="181.9" font-size="9.5" fill="#4b5563" text-anchor="middle">(66.3%)</text>
+<text x="818.0" y="362" font-size="12.5" font-weight="bold" fill="#111827" text-anchor="middle">Qwen4-35B-A3B-FP8</text>
+<text x="818.0" y="377" font-size="10.5" fill="#4b5563" text-anchor="middle">gpu-1-vm, vLLM 0.35.0rc1.dev290</text>
+<text x="818.0" y="396" font-size="10.5" font-weight="bold" fill="#475569" text-anchor="middle">Q1 (1-0): -16 (no difference shown)</text>
+<text x="818.0" y="411" font-size="10.5" fill="#475569" text-anchor="middle">Q2 (3-1): +12 (no difference shown)</text>
+<text x="24" y="438" font-size="10.5" fill="#4b5563">Note: Only Qwen3.8-27B-FP8 Q1 (Gen-1 vs Gen-0: +114, Holm T1 p=0.0022, T2 p=0.000004, T3 p&lt;1e-16) meets all pre-registered establishment criteria.</text>
+<text x="24" y="454" font-size="10.5" fill="#4b5563">Do not infer cross-node causality between gpu-8-vm (9B, 27B, vLLM 0.34.0) and gpu-1-vm (E4B vLLM 0.34.0; 35B vLLM 0.35.0rc1.dev290 + Q4 flags).</text>
+</svg>
