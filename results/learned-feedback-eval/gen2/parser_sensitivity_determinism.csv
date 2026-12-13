@@ -1,0 +1,5 @@
+arm,episodes,same,different,first_differing_steps
+gemma-4-e4b-gen0,288,288,0,
+gemma-4-e4b-gen1,276,276,0,
+qwen4-35b-gen0,95,71,24,assembly:307:7;button-press-topdown:201:7;button-press-topdown:237:9;button-press-topdown:238:6;button-press-topdown:256:15;button-press-topdown:270:12;door-open:209:6;door-open:248:6;door-open:258:6;drawer-open:201:7;drawer-open:247:6;drawer-open:282:6;drawer-open:300:6;hand-insert:205:7;hand-insert:253:6;hand-insert:300:6;hand-insert:311:8;stick-push:204:8;stick-push:206:7;stick-push:219:7;stick-push:222:8;stick-push:247:7;stick-push:326:8;stick-push:360:11
+qwen4-35b-gen1,139,113,26,assembly:222:6;door-open:201:6;door-open:202:6;door-open:219:11;door-open:237:7;door-open:238:5;door-open:251:10;door-open:256:8;door-open:257:6;drawer-open:247:5;hand-insert:237:6;hand-insert:256:7;hand-insert:267:6;hand-insert:270:5;hand-insert:300:6;hand-insert:307:6;hand-insert:326:6;hand-insert:360:6;push:283:17;stick-push:218:7;stick-push:219:7;stick-push:237:6;stick-push:256:8;stick-push:258:7;stick-push:267:8;stick-push:360:7
