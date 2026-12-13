@@ -1,0 +1,52 @@
+{
+  "outcome": "passed",
+  "eligible_for_further_evaluation": true,
+  "g1_and_g2_hold": true,
+  "g1_and_g2_hold_by_raw_version": true,
+  "selection_scores": {
+    "Gen-0": 104.53333333333333,
+    "Gen-1": 123.00000000000001,
+    "Gen-3": 135.83333333333334
+  },
+  "raw_scores": {
+    "Gen-0": 176,
+    "Gen-1": 210,
+    "Gen-3": 240
+  },
+  "qwen_stick_push_layout_score": {
+    "gen3": 5.333333333333333,
+    "gen1": 5.333333333333333
+  },
+  "qwen_stick_push_raw": {
+    "gen3": 8,
+    "gen1": 8
+  },
+  "same_text_pairs_with_prompt_first": 0,
+  "invalid_replies": {
+    "Qwen3.5-9B": {
+      "invalid": 0,
+      "steps": 4782
+    },
+    "Gemma-4-E4B-it": {
+      "invalid": 0,
+      "steps": 5766
+    }
+  },
+  "interpretable": true,
+  "two_cell_reading": "the position line alone reproduces at least half of candidate b's gain on both cells (design seeds)",
+  "two_cell_counts": "Qwen3.5-9B button-press-topdown 25/30 (halfway count 14); Gemma-4-E4B-it drawer-close 12/30 (halfway count 10)",
+  "cells_above_equal_below": {
+    "position": [
+      6,
+      2,
+      2
+    ],
+    "same text": [
+      0,
+      8,
+      0
+    ]
+  },
+  "expect_commit": "f6f9310bac8ca87f10f66781933ee9b3d8cf0ad9",
+  "gen3_sha": "3450d61bfd17"
+}
