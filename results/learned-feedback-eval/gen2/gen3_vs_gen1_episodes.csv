@@ -1,0 +1,19 @@
+model,task,group,identical,prompt_first,reply_first,length_only,solved_gen3_only,solved_gen1_only
+Qwen3.5-9B,reach,same text,30,0,0,0,0,0
+Qwen3.5-9B,hand-insert,same text,30,0,0,0,0,0
+Qwen3.5-9B,assembly,same text,30,0,0,0,0,0
+Qwen3.5-9B,push,same text,30,0,0,0,0,0
+Qwen3.5-9B,button-press-topdown,position,0,30,0,0,22,1
+Qwen3.5-9B,drawer-open,position,0,30,0,0,2,4
+Qwen3.5-9B,door-open,position,0,30,0,0,1,0
+Qwen3.5-9B,stick-push,position,20,10,0,0,0,0
+Qwen3.5-9B,drawer-close,position,0,30,0,0,1,0
+Gemma-4-E4B-it,reach,same text,30,0,0,0,0,0
+Gemma-4-E4B-it,hand-insert,same text,30,0,0,0,0,0
+Gemma-4-E4B-it,assembly,same text,30,0,0,0,0,0
+Gemma-4-E4B-it,push,same text,30,0,0,0,0,0
+Gemma-4-E4B-it,button-press-topdown,position,0,30,0,0,6,5
+Gemma-4-E4B-it,drawer-open,position,0,30,0,0,3,0
+Gemma-4-E4B-it,door-open,position,0,30,0,0,0,0
+Gemma-4-E4B-it,stick-push,position,10,20,0,0,2,3
+Gemma-4-E4B-it,drawer-close,position,0,30,0,0,9,3
