@@ -1,0 +1,7 @@
+model,program,replies,no_action_label,clipped,invalid,steps,arith_replies,arith_first_reply_episodes,arith_any_reply_episodes,code_commit
+Qwen3.8-27B-FP8,Gen-0,11191,11191,472,0,11191,0,0,0,38015030d08ef0f5e74e76c69eea65cbc621d193
+Qwen3.8-27B-FP8,Gen-1,8454,8454,128,3,8454,0,0,0,38015030d08ef0f5e74e76c69eea65cbc621d193
+Qwen3.8-27B-FP8,Gen-3,8720,8719,127,1,8720,0,0,0,38015030d08ef0f5e74e76c69eea65cbc621d193
+Qwen4-35B-A3B-FP8,Gen-0,8572,7517,682,52,8572,0,0,0,38015030d08ef0f5e74e76c69eea65cbc621d193
+Qwen4-35B-A3B-FP8,Gen-1,9031,7715,834,69,9031,0,0,0,38015030d08ef0f5e74e76c69eea65cbc621d193
+Qwen4-35B-A3B-FP8,Gen-3,8909,7643,973,86,8909,0,0,0,38015030d08ef0f5e74e76c69eea65cbc621d193
