@@ -1,0 +1,5 @@
+model,program,replies,no_action_label,clipped,invalid,steps,arith_replies,arith_first_reply_episodes,arith_any_reply_episodes,code_commit
+Qwen3.5-9B,Gen-0,12059,12059,15,0,12059,0,0,0,45adb6f888466c214527c8ff2acac514ccb724df
+Qwen3.5-9B,Gen-1,10863,10863,39,0,10863,0,0,0,45adb6f888466c214527c8ff2acac514ccb724df
+Gemma-4-E4B-it,Gen-0,13230,13230,26,0,13230,30,30,30,45adb6f888466c214527c8ff2acac514ccb724df
+Gemma-4-E4B-it,Gen-1,12716,12716,0,0,12716,7,1,7,45adb6f888466c214527c8ff2acac514ccb724df

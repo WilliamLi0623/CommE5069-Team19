@@ -1,0 +1,3 @@
+model,tasks,pairs,gen1,gen0,tasks_any_success,tasks_nonzero,sum_d,p_t1,p_t1_holm,layouts,sum_layout_differences,p_t2,p_t2_holm,only_gen1,only_gen0,p_t3_mcnemar,family_size,reading
+Qwen3.5-9B,27,540,235,187,26,23,48,0.251266,0.502532,20,48,0.000519,0.001038,119,71,0.000613,2,not established
+Gemma-4-E4B-it,27,540,165,141,20,17,24,0.456848,0.502532,20,24,0.008224,0.008224,72,48,0.035324,2,not established
