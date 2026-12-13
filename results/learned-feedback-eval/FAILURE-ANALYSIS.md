@@ -25,7 +25,7 @@ Example verbatim `original` feedback (`qwen3.5-9b`, `button-press-topdown`, `t=1
 
 > `Your instantaneous reward is 0.01491223677327007. You're heading in the right direction.But, closing the gripper at this point is essential. Closing the gripper at this point is essential. I would try the target [0.07 0.87 0.41 1.  ] if I were you.`
 
-**Implication:** When `Gemma-4-E4B-it` (`65.8% / 82.5%`) and `Qwen3-14B` (`69.6% / 78.3%`) score much higher on `original` than `facts` (`24.2% / 31.7%` and `18.8% / 38.3%`), it is because `original` supplies a privileged oracle target vector nearly every step, whereas `facts` is the only level among `{original, facts, direction, action}` that tests autonomous decision-making from factual feedback.
+**Implication:** When `Gemma-4-E4B-it` (`65.8% / 82.5%`) and `Qwen3-14B` (`69.6% / 78.3%`) score much higher on `original` than `facts` (`24.2% / 31.7%` and `18.8% / 38.3%`), it is because `original` supplies a privileged oracle target vector nearly every step, whereas among the feedback-program levels `{original, facts, direction, action}`, `facts` is the only level that tests autonomous decision-making from factual feedback without action or direction vectors (`none` and `distill/none` also omit action vectors).
 
 ---
 
