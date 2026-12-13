@@ -62,12 +62,14 @@ Run once after commit `9ffcdac` (`Slurm` job `8532` on `gpu-2-vm`, `2026-12-13T0
 ### Secondary & descriptive comparisons (outside the primary Holm family)
 
 - **Gen-3 against stored Gen-0 (`27` STAY tasks, raw unadjusted p-values only):**
-  - `Qwen3.5-9B`: `267/540` vs. `187/540` (`141` only Gen-3, `61` only Gen-0, `sum d_t = +80`; raw `T1 p = 0.026265`, `T2 p = 0.000015`, `T3 p = 0.000000`).
+  - `Qwen3.5-9B`: `267/540` vs. `187/540` (`141` only Gen-3, `61` only Gen-0, `sum d_t = +80`; raw `T1 p = 0.026265`, `T2 p = 0.000015`, `T3 p < 0.000001` (about `1.8e-08`; the `0.000000` in `gen3_newtasks_tests.csv` is this value at six decimals)).
   - `Gemma-4-E4B-it`: `163/540` vs. `141/540` (`74` only Gen-3, `52` only Gen-0, `sum d_t = +22`; raw `T1 p = 0.411560`, `T2 p = 0.090576`, `T3 p = 0.060938`).
 
 - **Episode trace comparison (Gen-3 against stored Gen-1, [`gen3_newtasks_episodes.csv`](gen3_newtasks_episodes.csv)):**
   - `Qwen3.5-9B`: on the `10` same-text tasks (`200` pairs), **`200/200` identical throughout** (`0` prompt-first, `0` reply-first); on the `17` position tasks (`340` pairs), `340/340` differed first in the prompt (`0` reply-first; `84` Gen-3 only, `52` Gen-1 only).
   - `Gemma-4-E4B-it`: on the `10` same-text tasks (`200` pairs), **`200/200` identical throughout** (`0` prompt-first, `0` reply-first); on the `17` position tasks (`340` pairs), `340/340` differed first in the prompt (`0` reply-first; `32` Gen-3 only, `34` Gen-1 only).
+
+**About the "Plan" column of the tables below.** It is the plan group of `EXTENSION-NEWTASKS.md` (`newtasks_bed.py`), kept so that the tables can be set next to those of that extension. Five tasks listed there under "push plan" (`push-back`, `sweep`, `sweep-into`, `plate-slide-back`, `plate-slide-back-side`) are run by the program with the grasp plan (stages approach, grasp, carry, place; `plan.choice = "hold"` in `GEN3-NEWTASKS.md`), which has no position stage: they are the same-text tasks of that group. The "push plan" rows of the group tables therefore hold three position tasks and five same-text tasks, and their differences come from the three position tasks alone.
 
 ### Successes by task and plan group: `Qwen3.5-9B`
 
@@ -173,9 +175,9 @@ Source: [`gen3_newtasks_replies.csv`](gen3_newtasks_replies.csv).
 - `Qwen3.5-9B` had `0` arithmetic replies across all three arms.
 - For `Gemma-4-E4B-it`, omitting the `8` pairs whose first reply in Gen-1 or Gen-3 had arithmetic gives `Gen-1 161` vs. `Gen-3 160` of `532`; omitting all `19` pairs with arithmetic at any step gives `Gen-1 160` vs. `Gen-3 157` of `521` (descriptive only).
 
-## Blind independent recomputation & artifacts
+## Independent recomputations & artifacts
 
-- **Order of reading Step 4:** Before Step 3 (`summarize_gen3_newtasks.py`) ran, a standalone verification script (`independent_recompute_g3n.py`, importing none of `summarize_gen3_newtasks.py`, `summarize_newtasks.py`, or `summarize_gen2.py`) was written blindly on the cluster and executed in Slurm job `8532` (`gpu-2-vm`, `2026-12-13T09:20:11Z`) immediately after `summarize_gen3_newtasks.py`. It found **`0` mismatches** across all `54` rows of `gen3_newtasks_per_task.csv`, `54` rows of `gen3_newtasks_episodes.csv`, `6` rows of `gen3_newtasks_replies.csv`, `2` rows of `gen3_newtasks_tests.csv`, and `gen3_newtasks_summary.json`.
+- **Order of reading Step 4:** Before Step 3 (`summarize_gen3_newtasks.py`) ran, a standalone verification script (`independent_recompute_g3n.py`, importing none of `summarize_gen3_newtasks.py`, `summarize_newtasks.py`, or `summarize_gen2.py`) was put on the cluster (file time `09:20:10`, before the outputs of Step 3 at `09:20:43`) by the working session that also wrote the registered script, and executed in Slurm job `8532` (`gpu-2-vm`, `2026-12-13T09:20:11Z`) immediately after `summarize_gen3_newtasks.py`. It found **`0` mismatches** across all `54` rows of `gen3_newtasks_per_task.csv`, `54` rows of `gen3_newtasks_episodes.csv`, `6` rows of `gen3_newtasks_replies.csv`, `2` rows of `gen3_newtasks_tests.csv`, and `gen3_newtasks_summary.json`.
 - **Files added alongside this report:**
   - [`gen3_newtasks_summary.json`](gen3_newtasks_summary.json)
   - [`gen3_newtasks_per_task.csv`](gen3_newtasks_per_task.csv)
@@ -183,3 +185,15 @@ Source: [`gen3_newtasks_replies.csv`](gen3_newtasks_replies.csv).
   - [`gen3_newtasks_episodes.csv`](gen3_newtasks_episodes.csv)
   - [`gen3_newtasks_replies.csv`](gen3_newtasks_replies.csv)
 - **Qualifiers:** All caveats under "What will not be claimed" in [`GEN3-NEWTASKS.md`](GEN3-NEWTASKS.md) apply unchanged: this comparison was registered after Gen-0 and Gen-1 results on the 27 tasks were known, tasks within plan groups are variants of one another (`window-close+` and `door-close+` carry opposing weights under `T1` on `Qwen3.5-9B`), and neither model establishes an overall difference between Gen-3 and Gen-1 across the 27 STAY tasks (`not established` for `Qwen3.5-9B`, `no difference shown` for `Gemma-4-E4B-it`).
+
+---
+
+## Record added after commit `59b5824`
+
+Times are UTC on `2026-12-13`.
+
+**A second recomputation, without sight of the result.** Two agents were each given the raw episode records of the six run roots and the definitions of the tests, and no access to the registered script, to its output, to this file or to the repository; each wrote its own code. Each returned 746 values that the registered script also reports: for every model and task the successes under Gen-0, Gen-1 and Gen-3, `d_t`, the discordant pairs and the group; the 54 rows of the episode comparison; per model the totals, `T1`, `T2` and `T3` with the Holm values, the three raw tests against Gen-0, the invalid replies and steps of both arms, the totals on the position and same-text tasks and the reading. No value differs from the files of Step 3, and the two agree with each other. One of them computed `T1` and `T2` a second time by enumerating every sign assignment and `T3` with exact integers, with no difference. Both found 540 finished episodes in each of the six run roots, the registered program hash and commit in all 1,080 Gen-3 episodes, no reply that contains `<think>` or `</think>`, 200 of 200 identical pairs per model on the same-text tasks and 340 of 340 pairs that differ first in the prompt on the position tasks. The five tables in this folder are byte-identical to the output of Step 3 on the cluster.
+
+**A check of the registered script on stored runs.** At `08:45`, while the two jobs were running and before any success count of Gen-3 on these tasks had been read, a copy of the registered script (`b254d5f90ebd`) was run on stored runs with the roles shifted by one program: the stored Gen-1 runs in the place of "Gen-3" and the stored Gen-0 runs in the place of "Gen-1" (Slurm job `8530`; the hash constants, the reference counts, the commit check and the same-text rule were replaced for this run). It reproduced the published numbers of `EXTENSION-NEWTASKS-RESULTS.md`: Qwen3.5-9B 235 against 187, `T1` 0.2513 (Holm 0.5025), `T2` 0.0005 (0.0010), `T3` 0.0006; Gemma-4-E4B-it 165 against 141, `T1` 0.4568 (0.5025), `T2` 0.0082 (0.0082), `T3` 0.0353; "not established" twice.
+
+**An overwrite and its repair.** Two working sessions prepared this comparison in parallel. Between `08:37` and `08:40` the second session copied its own draft over three files in `gen3_check/` on the cluster: `summarize_gen3_newtasks.py`, `tests/test_summarize_gen3_newtasks.py` and `g3n_standin_test.sh`. At `08:43` the first two were restored from commit `0deb6a7`; their sha256 values (`b254d5f90ebd`, `d5b90088a4a7`) were checked then and again after the runs, so Step 3 ran the registered script. The cluster copy of the stand-in script of job `8522` was not restored. The jobs `8523` and `8524` do not use any of these files. Slurm jobs `8527` to `8529` belong to that draft; they read stored Gen-0 and Gen-1 runs only.
