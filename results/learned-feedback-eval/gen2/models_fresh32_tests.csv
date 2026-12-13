@@ -1,0 +1,4 @@
+model,pairs,gen1,gen0,only_new,only_old,p_mcnemar,layouts,sum_layout_differences,p_sign_flip,p_mcnemar_holm,p_sign_flip_holm,family_size,invalid_share_gen0,invalid_share_gen1,arith_first_replies_gen0,arith_first_replies_gen1,pairs_without_arith,gen0_without_arith,gen1_without_arith,pairs_without_arith_any,gen0_without_arith_any,gen1_without_arith_any,reading_rule
+Qwen3-14B,288,116,63,63,10,0.000000,32,53,0.000000,0.000000,0.000000,3,0.000000,0.000000,0,0,288,63,116,287,62,115,R1
+Qwen3.8-27B-FP8,288,195,149,49,3,0.000000,32,46,0.000000,0.000000,0.000000,3,0.000000,0.000000,0,0,288,149,195,288,149,195,R1
+Qwen4-35B-A3B-FP8,288,185,164,58,37,0.039608,32,21,0.067710,0.039608,0.067710,3,0.002960,0.005263,0,0,288,164,185,288,164,185,R3

@@ -13,6 +13,7 @@ import datetime
 import hashlib
 import importlib.util
 import json
+import os
 import pathlib
 import re
 import shutil
@@ -23,6 +24,8 @@ import requests
 import llfbench as gym
 
 import mw_env
+import action_parser
+from action_parser import parse_action, parse_changes
 
 REQUIRED_API = ("make_spec", "parse_state", "infer_stage", "Record", "make_feedback")
 
@@ -43,9 +46,6 @@ FORMAT_HINT_MW = (
     "with four numbers: the target gripper position x, y, z in the same "
     "coordinates as the observation, and g = 0 to open or 1 to close the gripper."
 )
-
-_NUM = r"[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?"
-_LABEL = re.compile(r"^\s*[*_`#>\-\s]*action[*_`\s]*:(.*)$", re.I)
 
 
 class NpEncoder(json.JSONEncoder):
@@ -79,28 +79,6 @@ def load_feedback_program(path):
 
 def normalize_env_name(name):
     return name if name.startswith("llf-") else f"llf-metaworld-{name}-v2"
-
-
-def parse_action(text):
-    if not text:
-        return None
-    lines = text.splitlines()
-    for i in range(len(lines) - 1, -1, -1):
-        m = _LABEL.match(lines[i])
-        if m:
-            rest = m.group(1).strip().strip("*_` ")
-            if not rest:
-                rest = next((l.strip() for l in lines[i + 1:] if l.strip()), "")
-            bracket = re.search(r"\[([^\[\]]*)\]", rest)
-            nums = re.findall(_NUM, bracket.group(1) if bracket else rest)
-            if len(nums) == 4:
-                vals = [max(-1.0, min(1.0, float(x))) for x in nums]
-                return str(vals)
-    nums = re.findall(r"-?\d+\.?\d*(?:e-?\d+)?", text)
-    if len(nums) < 4:
-        return None
-    vals = [max(-1.0, min(1.0, float(x))) for x in nums[:4]]
-    return str(vals)
 
 
 def obs_to_text(o):
@@ -218,8 +196,7 @@ def run_episode(env, env_name, run_dir, seed, run_idx, args, prog, prog_path, pr
     else:
         sys_prompt = SYSTEM
 
-    with open(run_dir / "meta.json", "w", encoding="utf-8") as f:
-        json.dump(dict(
+    meta = dict(
             env=env_name, run=run_idx, seed=seed, model=args.model, max_steps=args.max_steps,
             history_len=args.history_len, image_len=0, backend="vllm", base_url=args.base_url,
             eval_style=args.eval_style, temperature=0.0, max_tokens=args.max_tokens,
@@ -233,7 +210,13 @@ def run_episode(env, env_name, run_dir, seed, run_idx, args, prog, prog_path, pr
             env_instruction=env_instruction,
             code_commit=args.code_commit,
             start_time=datetime.datetime.now().isoformat(),
-        ), f, indent=2, cls=NpEncoder)
+        )
+    if args.parse_corrected:
+        meta["parse_corrected"] = True
+        meta["evaluator_sha"] = args.evaluator_sha
+        meta["parser_sha"] = args.parser_sha
+    with open(run_dir / "meta.json", "w", encoding="utf-8") as f:
+        json.dump(meta, f, indent=2, cls=NpEncoder)
 
     obs0_str = obs_to_text(observation["observation"])
     records = [dict(
@@ -277,7 +260,8 @@ def run_episode(env, env_name, run_dir, seed, run_idx, args, prog, prog_path, pr
             ep_ctok += ctok
             ep_latency += latency
 
-            action = parse_action(raw_reply)
+            cut = ctok >= args.max_tokens
+            action = parse_action(raw_reply, corrected=args.parse_corrected, cut=cut)
             invalid = action is None
             if invalid:
                 action = hold_action(records[-1]["obs"], last_gripper)
@@ -310,13 +294,17 @@ def run_episode(env, env_name, run_dir, seed, run_idx, args, prog, prog_path, pr
                 next_user = ("Feedback: " + fb + "\nObservation: " + obs_str) if fb else ("Observation: " + obs_str)
                 mt_turns.append({"role": "user", "content": next_user})
 
-            log_step(dict(
+            step_rec = dict(
                 t=t, prompt=prompt_text,
                 raw_reply=raw_reply, action=action, invalid=invalid,
                 reward=reward, terminated=terminated, truncated=truncated, info=info,
                 feedback=fb, feedback_original=orig_fb, observation=obs_str,
                 prompt_tokens=ptok, completion_tokens=ctok, latency_s=round(latency, 3),
-            ))
+            )
+            if args.parse_corrected:
+                registered, corrected, _ = parse_changes(raw_reply, cut=cut)
+                step_rec["parse_changed"] = registered != corrected
+            log_step(step_rec)
 
             success = bool(info.get("success", False))
             done = terminated or truncated or success
@@ -382,7 +370,13 @@ def main():
     ap.add_argument("--runs_root", required=True)
     ap.add_argument("--base_url", required=True)
     ap.add_argument("--model", required=True)
+    ap.add_argument("--parse_corrected", action="store_true", default=os.environ.get("PARSE_CORRECTED") == "1",
+                    help="corrected action parser of action_parser.py (default on if PARSE_CORRECTED=1)")
     args = ap.parse_args()
+    if args.parse_corrected:
+        args.evaluator_sha = hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest()[:12]
+        args.parser_sha = hashlib.sha256(pathlib.Path(action_parser.__file__).read_bytes()).hexdigest()[:12]
+        print(f"parse_corrected=1 evaluator_sha={args.evaluator_sha} parser_sha={args.parser_sha}", flush=True)
 
     if args.seeds:
         seeds = [int(x) for x in args.seeds.split(",") if x.strip()]
