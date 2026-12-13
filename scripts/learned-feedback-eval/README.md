@@ -34,6 +34,8 @@ Headless Slurm + `vllm` evaluation runner and LoRA supervised fine-tuning (SFT) 
 | `summarize_newtasks.py` | Tables and tests T1 (task level), T2 (layout level) and T3 (McNemar) of `EXTENSION-NEWTASKS.md`, Holm over the models, the floor rule, tables by plan group and reply counts. `--models` has no default; `--tasks` names the bed after the readiness check; `--selftest <stored runs_fresh32>` checks the routines without a cluster. Imports from `summarize_gen2.py` and `summarize_models.py`. |
 | `summarize_gen3_newtasks.py` | Analysis of `results/learned-feedback-eval/gen2/GEN3-NEWTASKS.md`: Gen-3 against stored Gen-1 (and descriptively against Gen-0) across the 27 STAY tasks, with same-text defect check on the 10 hold/reach/grasp/insert tasks (`exit 1` if prompt differs first), T1/T2/T3 + Holm, and `17` position vs. `10` same-text subtotals. Needs `--expect-commit` unless `--references-only`. |
 | `tests/test_summarize_gen3_newtasks.py` | Tests of `summarize_gen3_newtasks.py` on synthetic run trees, runnable with pytest or as `python tests/test_summarize_gen3_newtasks.py`. |
+| `summarize_newtasks_larger.py` | Analysis of `results/learned-feedback-eval/gen2/NEWTASKS-LARGER-MODELS.md`: Gen-0, Gen-1, and Gen-3 across the 27 STAY tasks on `Qwen3.8-27B-FP8` and `Qwen4-35B-A3B-FP8`, testing Q1 (`Gen-1 vs. Gen-0`) and Q2 (`Gen-3 vs. Gen-1`) with Holm control, checking `code_commit` across all 3 arms and recording same-text `reply_first` variation. |
+| `tests/test_summarize_newtasks_larger.py` | Tests of `summarize_newtasks_larger.py` on synthetic run trees, runnable with pytest or as `python tests/test_summarize_newtasks_larger.py`. |
 
 ## Prerequisites
 
