@@ -1,0 +1,72 @@
+{
+  "outcome": "complete",
+  "same_text_pairs_with_prompt_first": 0,
+  "expect_commit": "0deb6a75e55521909539825ade0bd7539e1b9f56",
+  "gen3_sha": "3450d61bfd17",
+  "family": [
+    "qwen3.5-9b",
+    "gemma-4-e4b"
+  ],
+  "models": {
+    "qwen3.5-9b": {
+      "gen0": 187,
+      "gen1": 235,
+      "gen3": 267,
+      "pairs": 540,
+      "sum_d": 32,
+      "p_t1": 0.337646484375,
+      "p_t1_holm": 0.67529296875,
+      "sum_l": 32,
+      "p_t2": 0.006439208984375,
+      "p_t2_holm": 0.01287841796875,
+      "only_gen3": 84,
+      "only_gen1": 52,
+      "p_t3": 0.007623827173866254,
+      "invalid_gen3": 0,
+      "steps_gen3": 9772,
+      "invalid_gen1": 0,
+      "steps_gen1": 10863,
+      "position_subset": {
+        "gen0": 127,
+        "gen1": 150,
+        "gen3": 182
+      },
+      "same_text_subset": {
+        "gen0": 60,
+        "gen1": 85,
+        "gen3": 85
+      },
+      "reading": "not established"
+    },
+    "gemma-4-e4b": {
+      "gen0": 141,
+      "gen1": 165,
+      "gen3": 163,
+      "pairs": 540,
+      "sum_d": -2,
+      "p_t1": 0.947265625,
+      "p_t1_holm": 0.947265625,
+      "sum_l": -2,
+      "p_t2": 0.9025306701660156,
+      "p_t2_holm": 0.9025306701660156,
+      "only_gen3": 32,
+      "only_gen1": 34,
+      "p_t3": 0.9021585000966993,
+      "invalid_gen3": 0,
+      "steps_gen3": 12704,
+      "invalid_gen1": 0,
+      "steps_gen1": 12716,
+      "position_subset": {
+        "gen0": 66,
+        "gen1": 96,
+        "gen3": 94
+      },
+      "same_text_subset": {
+        "gen0": 75,
+        "gen1": 69,
+        "gen3": 69
+      },
+      "reading": "no difference shown"
+    }
+  }
+}

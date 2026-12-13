@@ -245,6 +245,7 @@ Source: [tables/slurm_jobs.csv](tables/slurm_jobs.csv). All 14 jobs ran on `gpu-
 - [gen2/EXTENSION-NEWTASKS-RESULTS.md](gen2/EXTENSION-NEWTASKS-RESULTS.md) — Gen-0 against Gen-1 on 27 tasks outside the twelve evaluated with these programs, for Qwen3.5-9B and Gemma-4-E4B-it ([registration](gen2/EXTENSION-NEWTASKS.md))
 - [gen2/EXTENSION-PARSER-RESULTS.md](gen2/EXTENSION-PARSER-RESULTS.md) — post-hoc sensitivity analysis: the same comparison re-run for Gemma-4-E4B-it and Qwen4-35B-A3B-FP8 with a corrected action parser ([registration](gen2/EXTENSION-PARSER.md))
 - [gen2/GEN3-GATE-RESULTS.md](gen2/GEN3-GATE-RESULTS.md) — Gen-3 (Gen-1 with the position-stage state line reversed) on the development seeds 101-130: a screen on its design seeds, without a test, which it passed ([registration](gen2/GEN3-GATE.md))
+- [gen2/GEN3-NEWTASKS-RESULTS.md](gen2/GEN3-NEWTASKS-RESULTS.md) — Gen-3 against stored Gen-1 (and descriptively against Gen-0) on the 27 external STAY tasks for Qwen3.5-9B and Gemma-4-E4B-it ([registration](gen2/GEN3-NEWTASKS.md))
 - [figures/seen_vs_unseen_generalization.svg](figures/seen_vs_unseen_generalization.svg) — Seen (2 tasks) vs. Unseen (6 tasks) grouped comparison chart
 - [figures/pareto_success_vs_tokens.svg](figures/pareto_success_vs_tokens.svg) — Unseen-6 success rate vs. inference tokens/episode scatter and frontier
 - [tables/per_task_summary.csv](tables/per_task_summary.csv) — all 23 `(model, level)` pairs across all 12 tasks (`276` rows)
