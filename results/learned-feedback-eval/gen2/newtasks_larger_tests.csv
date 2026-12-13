@@ -1,0 +1,5 @@
+model,comparison,tasks,pairs,new_successes,old_successes,tasks_any_success,tasks_nonzero,sum_d,p_t1,p_t1_holm,p_t1_holm_joint,layouts,sum_layout_differences,p_t2,p_t2_holm,p_t2_holm_joint,only_new,only_old,p_t3_mcnemar,family_size,reading
+Qwen3.8-27B-FP8,Q1_gen1_vs_gen0,27,540,350,236,26,19,114,0.001076,0.002151,0.004303,20,114,0.000002,0.000004,0.000008,154,40,0.000000,2,"established: on these 27 tasks (dial-turn removed in the earlier readiness check) Gen-1 solved 350 of 540 episodes against 236 for Gen-0 (T1, T2 below 0.05 raw and after Holm, T3 below 0.05); the Gen-1 text solved more. Gen-1 solved more episodes on 16 tasks and fewer on 3 tasks (8 tasks equal). This says nothing about other tasks."
+Qwen3.8-27B-FP8,Q2_gen3_vs_gen1,27,540,340,350,25,10,-10,0.425781,0.712559,1.000000,20,-10,0.180298,0.360596,0.540894,20,30,0.202639,2,no difference shown
+Qwen4-35B-A3B-FP8,Q1_gen1_vs_gen0,27,540,346,362,27,24,-16,0.537172,0.537172,1.000000,20,-16,0.225235,0.225235,0.540894,81,97,0.260829,2,no difference shown
+Qwen4-35B-A3B-FP8,Q2_gen3_vs_gen1,27,540,358,346,27,20,12,0.356279,0.712559,1.000000,20,12,0.304688,0.360596,0.540894,62,50,0.298593,2,no difference shown
