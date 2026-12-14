@@ -1,0 +1,4 @@
+comparison,tasks,replicates,pooled_new,pooled_old,maj_new,maj_old,tasks_nonzero,mean_sum_d,p_t1,p_t1_holm2,mean_sum_l,p_t2,p_t2_holm2,maj_only_new,maj_only_old,p_t3_maj_mcnemar,pooled_only_new,pooled_only_old,reading
+Q1_gen1_vs_gen0,27,3,1054,1095,346,363,26,-13.666667,0.556311,1.000000,-13.666667,0.201279,0.402557,76,93,0.218294,237,278,no difference shown
+Q2_gen3_vs_gen1,27,3,1050,1054,353,346,20,-1.333333,0.896000,1.000000,-1.333333,0.904579,0.904579,58,51,0.565700,178,182,no difference shown
+Desc_gen3_vs_gen0,27,3,1050,1095,353,363,26,-15.000000,0.518204,,-15.000000,0.182510,,70,80,0.462550,226,271,descriptive only

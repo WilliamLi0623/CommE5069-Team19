@@ -69,3 +69,75 @@ All `8` evaluation runs served on **`vLLM 0.34.0`** with `default_chat_template_
 Pre-score gate: **PASS** (`invalid = 0`, `<think> = 0`, `finished = 100%`, `code_commit` and `vLLM 0.34.0` clean).
 
 ---
+
+## Part 2: Verified Results & Blind Recomputation
+
+### Step 3 & Step 4 Verification Record
+
+- **Cluster execution:** Slurm job `8574` (`gpu-8-vm`, no GPU, `PYTHON=/usr/bin/python3`)
+- **Analyzed outputs:** [`distill_matched_summary.json`](distill_matched_summary.json), [`distill_matched_tests.csv`](distill_matched_tests.csv), [`distill_matched_per_task_stay27.csv`](distill_matched_per_task_stay27.csv), [`distill_matched_per_task_orig8.csv`](distill_matched_per_task_orig8.csv), [`distill_matched_resources.csv`](distill_matched_resources.csv)
+- **Blind standalone recomputation (`independent_recompute_dm.py`, `sha256` `e2aaba6699ce`):** **`CHECKS: 94`, `MISMATCHES: 0`**
+
+### Overview on the `27` External `STAY` Tasks (`540` paired episodes per arm)
+
+| Model | Base `none` | `Gen-0 facts` | `Gen-1 facts` | `Gen-3 facts` | Unmatched-8 SFT (`none`) | Matched-32 SFT (`none`) |
+|---|---:|---:|---:|---:|---:|---:|
+| **`Gemma-4-E4B-it`** | `145/540` (`26.9%`) | `141/540` (`26.1%`) | `165/540` (`30.6%`) | `163/540` (`30.2%`) | `205/540` (`38.0%`) | **`399/540` (`73.9%`)** |
+| **`Qwen3.5-9B`** | `146/540` (`27.0%`) | `187/540` (`34.6%`) | `235/540` (`43.5%`) | `267/540` (`49.4%`) | `227/540` (`42.0%`) | **`433/540` (`80.2%`)** |
+
+### Pre-Registered Primary & Co-Primary Confirmatory Tests (`alpha = 0.05`, Holm `m = 2`)
+
+| Model | Comparison | Pairs | New / Old | `sum d` | `T1` raw (`Holm`) | `T2` raw (`Holm`) | `T3` only-new / only-old (`p`) | Up / Down / Eq | Reading |
+|---|---|---:|---:|---:|---:|---:|---|---:|---|
+| `Gemma-4-E4B-it` | **D-Q1 (`m32` vs `u8`, `27 STAY`)** | `540` | `399` / `205` | `+194` | `0.0001` (`0.0002`) | `0.0000` (`0.0000`) | `218 / 24` (`0.0000`) | `20 / 3 / 4` | **established** |
+| `Qwen3.5-9B` | **D-Q1 (`m32` vs `u8`, `27 STAY`)** | `540` | `433` / `227` | `+206` | `0.0001` (`0.0002`) | `0.0000` (`0.0000`) | `225 / 19` (`0.0000`) | `18 / 2 / 7` | **established** |
+| `Gemma-4-E4B-it` | **D-Q2 (`m32` vs `Gen-1`, `27 STAY`)** | `540` | `399` / `165` | `+234` | `0.0000` (`0.0000`) | `0.0000` (`0.0000`) | `259 / 25` (`0.0000`) | `22 / 3 / 2` | **established** |
+| `Qwen3.5-9B` | **D-Q2 (`m32` vs `Gen-1`, `27 STAY`)** | `540` | `433` / `235` | `+198` | `0.0008` (`0.0008`) | `0.0000` (`0.0000`) | `253 / 55` (`0.0000`) | `22 / 5 / 0` | **established** |
+
+*(Exact unrounded `p_t1_holm = 0.000164` for both `D-Q1` rows and `p_t1_holm = 0.000012` / `0.000810` for `D-Q2`; all `T2 p_holm = 0.000004`; see [`distill_matched_tests.csv`](distill_matched_tests.csv).)*
+
+### Subgroup Decompositions (Descriptive)
+
+#### 1. Covered `24` Tasks (`480` eps) vs. `3` Excluded Constant-Start Tasks (`60` eps)
+
+| Model | Subset | Eps | `none` | `u8_sft` | `m32_sft` | `Gen-0` | `Gen-1` | `Gen-3` |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `Gemma-4-E4B-it` | `Covered-24` | `480` | `145` | `205` | **`399` (`83.1%`)** | `125` | `157` | `155` |
+| `Gemma-4-E4B-it` | `Const-Start Excluded-3` | `60` | `0` | `0` | `0` | `16` | `8` | `8` |
+| `Qwen3.5-9B` | `Covered-24` | `480` | `146` | `227` | **`433` (`90.2%`)** | `176` | `194` | `223` |
+| `Qwen3.5-9B` | `Const-Start Excluded-3` | `60` | `0` | `0` | `0` | `11` | `41` | `44` |
+
+*(Even with `0/60` on the `3` constant-start tasks excluded from `m32_sft` training under `eval_overlap == 0`, `m32_sft` on full `27 STAY` beats `Gen-1 facts` by `+234` eps for E4B and `+198` eps for 9B, and descriptively beats `Gen-3 facts` by `+236` / `+166` eps.)*
+
+#### 2. By `u8` Coverage, Feedback Branch, and `Original 8` (`240` eps, Seeds `101–130`)
+
+- **On `27 STAY` by `u8` family overlap:**
+  - `u8_seen_5` (`100` eps): E4B `u8=94`, `m32=79`, `none=24`, `Gen-1=26`; 9B `u8=97`, `m32=86`, `none=26`, `Gen-1=34`.
+  - `u8_unseen_cov19` (`380` eps): E4B `u8=111`, **`m32=320` (`84.2%`)**, `none=121`, `Gen-1=131`; 9B `u8=130`, **`m32=347` (`91.3%`)**, `none=120`, `Gen-1=160`.
+- **On `27 STAY` by `Gen-3` feedback branch:**
+  - `Position-17` (`340` eps): E4B `m32=263` vs `Gen-1=96`, `Gen-3=94`; 9B `m32=289` vs `Gen-1=150`, `Gen-3=182`.
+  - `Same-text-10` (`200` eps): E4B `m32=136` vs `Gen-1=69`, `Gen-3=69`; 9B `m32=144` vs `Gen-1=85`, `Gen-3=85`.
+- **On `Original 8` (`240` eps; full per-task breakdown in [`distill_matched_per_task_orig8.csv`](distill_matched_per_task_orig8.csv)):**
+  - `Gemma-4-E4B-it` (`m32_sft`): **`224/240` (`93.3%`)** (`Seen-2: 60/60`, `Newly-Covered Unseen-6: 164/180`), vs. stored `u8` baseline (`101/240`: `Seen-2 60/60`, `Unseen-6 41/180`).
+  - `Qwen3.5-9B` (`m32_sft`): **`224/240` (`93.3%`)** (`Seen-2: 60/60`, `Newly-Covered Unseen-6: 164/180`), vs. stored `u8` baseline (`81/240`: `Seen-2 57/60`, `Unseen-6 24/180`).
+
+### Token, Step & Compute Cost Comparison (`27 STAY`, `540` episodes)
+
+| Model | Arm | Solved | Steps | Prompt Tokens | Compl. Tokens | Total Tokens | Eval Wall (s) | SFT Train Time |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `Gemma-4-E4B-it` | `m32_sft` (`none`) | `399` | `6,921` | `9,592,101` | `214,497` | **`9,806,598`** (`0.17x` Gen-1) | `2,478.9` (`0.69h`) | `3,517.9s` (`1.03h` job) |
+| `Gemma-4-E4B-it` | `u8_sft` (`none`) | `205` | `11,404` | `21,055,812` | `353,524` | `21,409,336` | `4,078.7` (`1.13h`) | *(stored `8`-task)* |
+| `Gemma-4-E4B-it` | `none` (`team`) | `145` | `12,691` | `27,340,969` | `316,715` | `27,657,684` | `3,816.6` (`1.06h`) | `0` |
+| `Gemma-4-E4B-it` | `Gen-1 facts` | `165` | `12,716` | `58,599,578` | `317,800` | `58,917,378` (`1.00x`) | `4,266.7` (`1.19h`) | `0` |
+| `Qwen3.5-9B` | `m32_sft` (`none`) | `433` | `6,079` | `7,632,073` | `188,449` | **`7,820,522`** (`0.16x` Gen-1) | `2,917.4` (`0.81h`) | `6,876.7s` (`1.96h` job) |
+| `Qwen3.5-9B` | `u8_sft` (`none`) | `227` | `10,996` | `20,692,588` | `340,888` | `21,033,476` | `5,310.7` (`1.48h`) | *(stored `8`-task)* |
+| `Qwen3.5-9B` | `none` (`team`) | `146` | `12,895` | `27,919,676` | `311,785` | `28,231,461` | `5,131.1` (`1.43h`) | `0` |
+| `Qwen3.5-9B` | `Gen-1 facts` | `235` | `10,863` | `49,226,369` | `267,813` | `49,494,182` (`1.00x`) | `4,520.4` (`1.26h`) | `0` |
+
+### Caveats & Scope Boundaries
+
+1. **Confounding of task coverage (`8 -> 32`) and total demo count (`315 -> 640`, i.e., `40` vs. `20` per covered task) in `D-Q1`:** Both task count and total episode count differ between `u8` and `m32`.
+2. **Oracle source:** `m32_sft` trained on `feedback_mw.py` `action`-level Oracle self-play trajectories (`0` Meta-World built-in scripted-expert calls), so both `Gen-1 facts` and `m32_sft` ultimately derive from `feedback_mw.py` task knowledge; what changes is in-context prompt hints (`Gen-1`) vs. amortized weights (`m32_sft`).
+3. **Simulator constant-start exclusion (`3` tasks):** `plate-slide-back`, `plate-slide-side`, and `plate-slide-back-side` yield `1` unique start state across all 50 seeds in `mw_env`; excluding them preserved zero start-state overlap (`eval_overlap = 0`) and yielded `0/60` on those `3` tasks for `m32_sft`.
+4. **Hardware note on stored reference `facts` arms:** `runs_newtasks/gemma-4-e4b-gen{0,1,3}` originally ran on `gpu-1-vm` while `runs_distill_matched/*` ran on `gpu-8-vm` (all under `vLLM 0.34.0`, `enable_thinking = False`, `temperature = 0.0`).
+5. **No extrapolation** beyond `Gemma-4-E4B-it` and `Qwen3.5-9B`, these `32` covered training tasks / `27` `STAY` + `8` `Original 8` evaluation tasks, or the `2`-epoch `r=16, alpha=32` LoRA setup.

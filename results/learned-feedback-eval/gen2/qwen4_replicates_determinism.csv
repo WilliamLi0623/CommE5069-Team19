@@ -1,0 +1,37 @@
+pair_type,arm_a,arm_b,group,pairs,identical,prompt_first,reply_first,length_only
+within_arm,Gen-0-r1,Gen-0-r2,same text,200,98,0,102,0
+within_arm,Gen-0-r1,Gen-0-r2,position,340,92,0,248,0
+within_arm,Gen-0-r1,Gen-0-r3,same text,200,100,0,100,0
+within_arm,Gen-0-r1,Gen-0-r3,position,340,92,0,248,0
+within_arm,Gen-0-r2,Gen-0-r3,same text,200,101,0,99,0
+within_arm,Gen-0-r2,Gen-0-r3,position,340,95,0,245,0
+within_arm,Gen-1-r1,Gen-1-r2,same text,200,65,0,135,0
+within_arm,Gen-1-r1,Gen-1-r2,position,340,97,0,243,0
+within_arm,Gen-1-r1,Gen-1-r3,same text,200,66,0,134,0
+within_arm,Gen-1-r1,Gen-1-r3,position,340,99,0,241,0
+within_arm,Gen-1-r2,Gen-1-r3,same text,200,66,0,134,0
+within_arm,Gen-1-r2,Gen-1-r3,position,340,97,0,243,0
+within_arm,Gen-3-r1,Gen-3-r2,same text,200,66,0,134,0
+within_arm,Gen-3-r1,Gen-3-r2,position,340,88,0,252,0
+within_arm,Gen-3-r1,Gen-3-r3,same text,200,67,0,133,0
+within_arm,Gen-3-r1,Gen-3-r3,position,340,90,0,250,0
+within_arm,Gen-3-r2,Gen-3-r3,same text,200,66,0,134,0
+within_arm,Gen-3-r2,Gen-3-r3,position,340,89,0,251,0
+cross_gen3_vs_gen1,Gen-3-r1,Gen-1-r1,same text,200,67,0,133,0
+cross_gen3_vs_gen1,Gen-3-r1,Gen-1-r1,position,340,0,340,0,0
+cross_gen3_vs_gen1,Gen-3-r1,Gen-1-r2,same text,200,68,0,132,0
+cross_gen3_vs_gen1,Gen-3-r1,Gen-1-r2,position,340,0,340,0,0
+cross_gen3_vs_gen1,Gen-3-r1,Gen-1-r3,same text,200,67,0,133,0
+cross_gen3_vs_gen1,Gen-3-r1,Gen-1-r3,position,340,0,340,0,0
+cross_gen3_vs_gen1,Gen-3-r2,Gen-1-r1,same text,200,65,0,135,0
+cross_gen3_vs_gen1,Gen-3-r2,Gen-1-r1,position,340,0,340,0,0
+cross_gen3_vs_gen1,Gen-3-r2,Gen-1-r2,same text,200,66,0,134,0
+cross_gen3_vs_gen1,Gen-3-r2,Gen-1-r2,position,340,0,340,0,0
+cross_gen3_vs_gen1,Gen-3-r2,Gen-1-r3,same text,200,67,0,133,0
+cross_gen3_vs_gen1,Gen-3-r2,Gen-1-r3,position,340,0,340,0,0
+cross_gen3_vs_gen1,Gen-3-r3,Gen-1-r1,same text,200,67,0,133,0
+cross_gen3_vs_gen1,Gen-3-r3,Gen-1-r1,position,340,0,340,0,0
+cross_gen3_vs_gen1,Gen-3-r3,Gen-1-r2,same text,200,67,0,133,0
+cross_gen3_vs_gen1,Gen-3-r3,Gen-1-r2,position,340,0,340,0,0
+cross_gen3_vs_gen1,Gen-3-r3,Gen-1-r3,same text,200,68,0,132,0
+cross_gen3_vs_gen1,Gen-3-r3,Gen-1-r3,position,340,0,340,0,0

@@ -59,3 +59,60 @@ All `9` runs served on **`vLLM 0.35.0rc1.dev290+gf8d351340`** on `gpu-1-vm` with
 Pre-score gate: **PASS** (`<think> = 0`, `invalid <= 0.97%` well under `5%`, `finished = 100%`, `ALL_9_KNOWLEDGE_IDENTICAL = True`).
 
 ---
+
+## Part 2: Verified Results & Blind Recomputation
+
+### Step 3 & Step 4 Verification Record
+
+- **Cluster execution:** Slurm job `8576` (`gpu-1-vm`, no GPU, `PYTHON=/usr/bin/python3`)
+- **Analyzed outputs:** [`qwen4_replicates_summary.json`](qwen4_replicates_summary.json), [`qwen4_replicates_per_task.csv`](qwen4_replicates_per_task.csv), [`qwen4_replicates_tests.csv`](qwen4_replicates_tests.csv), [`qwen4_replicates_determinism.csv`](qwen4_replicates_determinism.csv), [`qwen4_replicates_replies.csv`](qwen4_replicates_replies.csv)
+- **Blind standalone recomputation (`independent_recompute_q4rep.py`, `sha256` `c0a14254a055`):** **`CHECKS: 256`, `MISMATCHES: 0`**, `same_text_pairs_with_prompt_first = 0`
+
+### Replicate Summary on the `27` External `STAY` Tasks (`540` Pairs per Replicate, `1,620` per Arm)
+
+| Arm | `r1` (`8539–8541`) | `r2` (`8548–8550`) | `r3` (`8551–8553`) | Mean (`/540`) | SD | Pooled (`/1,620`) | Majority (`>= 2/3`) | All `3` Solved | Any of `3` Solved | Invalid Share |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **`Gen-0`** | `362` | `371` | `362` | **`365.00`** (`67.6%`) | `5.20` | `1,095` (`67.6%`) | `363` (`67.2%`) | `303` | `429` | `0.54%` |
+| **`Gen-1`** | `346` | `347` | `361` | **`351.33`** (`65.1%`) | `8.39` | `1,054` (`65.1%`) | `346` (`64.1%`) | `291` | `417` | `0.69%` |
+| **`Gen-3`** | `358` | `347` | `345` | **`350.00`** (`64.8%`) | `7.00` | `1,050` (`64.8%`) | `353` (`65.4%`) | `283` | `414` | `0.92%` |
+
+*(Notice why single-run `r1` appeared to give `+12` for `Gen-3` over `Gen-1` [`358` vs `346`]: `r2` tied [`347` vs `347`] and `r3` reversed [`345` vs `361`, `-16`], yielding a `3`-replicate mean difference of only `-1.33` episodes.)*
+
+### Replicate-Averaged & Majority-Vote Hypothesis Tests (`alpha = 0.05`, Holm `m = 2`)
+
+| Comparison | Replicates | Pooled (New / Old) | Majority (New / Old) | `mean sum d` | `T1` raw (`Holm2`) | `T2` raw (`Holm2`) | `T3` Maj McNemar (`p`) | Pooled Discordant (New / Old) | Reading |
+|---|---:|---|---|---:|---:|---:|---|---:|---|
+| **Q1 (`Gen-1` vs `Gen-0`)** | `3` | `1,054` / `1,095` | `346` / `363` | `-13.67` | `0.5563` (`1.0000`) | `0.2013` (`0.4026`) | `76 / 93` (`0.2183`) | `237 / 278` | **no difference shown** |
+| **Q2 (`Gen-3` vs `Gen-1`)** | `3` | `1,050` / `1,054` | `353` / `346` | `-1.33` | `0.8960` (`1.0000`) | `0.9046` (`0.9046`) | `58 / 51` (`0.5657`) | `178 / 182` | **no difference shown** |
+| **Desc (`Gen-3` vs `Gen-0`)** | `3` | `1,050` / `1,095` | `353` / `363` | `-15.00` | `0.5182` (—) | `0.1825` (—) | `70 / 80` (`0.4626`) | `226 / 271` | descriptive only |
+
+### Subgroup Breakdown (`Position-17` vs `Same-Text-10`, Replicate Means)
+
+| Arm | `Position-17` (`r1, r2, r3` -> Mean / `340`) | `Same-Text-10` (`r1, r2, r3` -> Mean / `200`) |
+|---|---|---|
+| **`Gen-0`** | `[235, 240, 236]` -> **`237.00`** | `[127, 131, 126]` -> **`128.00`** |
+| **`Gen-1`** | `[246, 242, 262]` -> **`250.00`** | `[100, 105, 99]` -> **`101.33`** |
+| **`Gen-3`** | `[258, 248, 247]` -> **`251.00`** | `[100, 99, 98]` -> **`99.00`** |
+
+Per-task replicate breakdowns are stored in [`qwen4_replicates_per_task.csv`](qwen4_replicates_per_task.csv).
+
+### Server-Side Non-Determinism (`Within-Arm` vs `Cross-Arm`, `qwen4_replicates_determinism.csv`)
+
+Under identical greedy decoding (`temperature = 0.0`, `enable_thinking = False`, `vLLM 0.35.0rc1.dev290` on `gpu-1-vm`), paired episode transcripts diverge substantially **within the same feedback program across independent server runs** at the exact same rate seen **across `Gen-3` vs `Gen-1` on `same-text` tasks**:
+
+- **`Same-text` tasks (`200` pairs per comparison, `prompt_first = 0` across all `18` pairs):**
+  - Within-arm `Gen-0`: `99–102 / 200` (`49.5%–51.0%`) `reply_first` (`98–101 / 200` identical)
+  - Within-arm `Gen-1`: `134–135 / 200` (`67.0%–67.5%`) `reply_first` (`65–66 / 200` identical)
+  - Within-arm `Gen-3`: `133–134 / 200` (`66.5%–67.0%`) `reply_first` (`66–67 / 200` identical)
+  - Cross-arm `Gen-3 vs Gen-1` (`9` pairs): `132–135 / 200` (`66.0%–67.5%`) `reply_first` (`65–68 / 200` identical)
+- **`Position` tasks (`340` pairs per comparison):**
+  - Within-arm (`9` pairs): `241–252 / 340` (`70.9%–74.1%`) `reply_first`, `prompt_first = 0`
+  - Cross-arm `Gen-3 vs Gen-1` (`9` pairs): `340 / 340` `prompt_first` (`100%` first-divergence at the reversed `position`-stage state line, as expected)
+
+### Reply Quality Summary (`qwen4_replicates_replies.csv`)
+
+- Across all `9` runs (`78,826` total replies/steps), `arith_replies = 0` (`arith_first_reply_episodes = 0`, `arith_any_reply_episodes = 0`), `invalid` stayed between `42` and `86` (`0.50%–0.97%` of steps), and `no_action_label` was `7,222–7,803` per run.
+
+### Scope Boundaries
+
+- Results apply only to `Qwen4-35B-A3B-FP8`, these `27` `STAY` tasks, these `20` BED layouts, `facts` level, and `vLLM 0.35.0rc1.dev290` on `gpu-1-vm`. With `n = 3` replicates per arm, neither `Q1` (`Gen-1` vs `Gen-0`) nor `Q2` (`Gen-3` vs `Gen-1`) shows an established difference, and `same-text` divergence across `Gen-3` and `Gen-1` (`66.0%–67.5%`) matches within-arm server run-to-run divergence (`66.5%–67.5%`).
