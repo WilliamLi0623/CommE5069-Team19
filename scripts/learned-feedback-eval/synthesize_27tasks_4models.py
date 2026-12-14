@@ -630,7 +630,7 @@ def make_determinism_parser_svg(overview_rows: list[dict], rep_map: dict, out_pa
                 lines.append(f'<rect x="{rbx0}" y="{by}" width="{w_bar:.1f}" height="9" rx="1.5" fill="{arm_colors[prog]}"/>')
             lines.append(f'<text x="{rbx0 + w_bar + 5:.1f}" y="{by + 8}" font-size="9" fill="#374151">{prog}: {inv}/{stp} ({pct:.2f}%)</text>')
 
-    lines.append('<text x="24" y="388" font-size="10.5" fill="#4b5563">1. Qwen4-35B-A3B-FP8 shows 133/200 (66.5%) reply-first divergence under identical prompts (plus 33 truncated prose replies + 17/34/49 3-elem brackets per arm).</text>')
+    lines.append('<text x="24" y="388" font-size="10.5" fill="#4b5563">1. Qwen4-35B-A3B-FP8 shows 133/200 (66.5%) reply-first divergence under identical prompts (52/69/86 invalid replies per arm, of which 17/33/49 are 3-number brackets).</text>')
     lines.append('<text x="24" y="404" font-size="10.5" fill="#4b5563">2. Only Gemma-4-E4B-it emitted arithmetic expressions inside action brackets (30/7/13 replies); 9B, 27B, and 35B emitted 0 arithmetic replies across all 27-task arms.</text>')
     lines.append('</svg>')
     out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")

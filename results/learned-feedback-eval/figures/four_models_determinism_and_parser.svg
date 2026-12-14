@@ -59,6 +59,6 @@
 <text x="767.4" y="304" font-size="9" fill="#374151">Gen-1: 69/9031 (0.76%)</text>
 <rect x="616" y="308" width="185.0" height="9" rx="1.5" fill="#0d9488"/>
 <text x="806.0" y="316" font-size="9" fill="#374151">Gen-3: 86/8909 (0.97%)</text>
-<text x="24" y="388" font-size="10.5" fill="#4b5563">1. Qwen4-35B-A3B-FP8 shows 133/200 (66.5%) reply-first divergence under identical prompts (plus 33 truncated prose replies + 17/34/49 3-elem brackets per arm).</text>
+<text x="24" y="388" font-size="10.5" fill="#4b5563">1. Qwen4-35B-A3B-FP8 shows 133/200 (66.5%) reply-first divergence under identical prompts (52/69/86 invalid replies per arm, of which 17/33/49 are 3-number brackets).</text>
 <text x="24" y="404" font-size="10.5" fill="#4b5563">2. Only Gemma-4-E4B-it emitted arithmetic expressions inside action brackets (30/7/13 replies); 9B, 27B, and 35B emitted 0 arithmetic replies across all 27-task arms.</text>
 </svg>
