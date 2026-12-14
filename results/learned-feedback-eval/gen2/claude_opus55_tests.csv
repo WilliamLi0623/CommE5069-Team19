@@ -1,0 +1,2 @@
+model,tasks,seeds,pairs,gen1,gen0,tasks_any_success,tasks_nonzero,sum_d,p_t1,sum_layout_differences,p_t2,only_gen1,only_gen0,p_t3_mcnemar,family_size,reading
+Claude Opus 5.5,27,20,540,515,502,27,5,13,0.250000,13,0.071777,22,9,0.029449,1,floor rule: only 5 tasks have d_t != 0 (fewer than 6); the tests are listed without a reading

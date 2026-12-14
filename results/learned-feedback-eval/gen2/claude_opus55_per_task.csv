@@ -1,0 +1,28 @@
+model,plan,task,seeds,gen0_successes,gen1_successes,d_t,only_gen1,only_gen0
+Claude Opus 5.5,no position stage,reach-wall,20,20,20,0,0,0
+Claude Opus 5.5,no position stage,bin-picking,20,19,18,-1,1,2
+Claude Opus 5.5,no position stage,shelf-place,20,20,20,0,0,0
+Claude Opus 5.5,no position stage,pick-out-of-hole,20,20,20,0,0,0
+Claude Opus 5.5,no position stage,peg-insert-side,20,20,20,0,0,0
+Claude Opus 5.5,push plan,push-back,20,20,20,0,0,0
+Claude Opus 5.5,push plan,sweep,20,20,20,0,0,0
+Claude Opus 5.5,push plan,sweep-into,20,20,20,0,0,0
+Claude Opus 5.5,push plan,plate-slide,20,20,20,0,0,0
+Claude Opus 5.5,push plan,plate-slide-back,20,8,15,7,7,0
+Claude Opus 5.5,push plan,plate-slide-side,20,20,20,0,0,0
+Claude Opus 5.5,push plan,plate-slide-back-side,20,19,20,1,1,0
+Claude Opus 5.5,push plan,coffee-push,20,18,19,1,1,0
+Claude Opus 5.5,press plan,button-press,20,20,20,0,0,0
+Claude Opus 5.5,press plan,button-press-topdown-wall,20,20,20,0,0,0
+Claude Opus 5.5,press plan,button-press-wall,20,20,20,0,0,0
+Claude Opus 5.5,press plan,coffee-button,20,20,20,0,0,0
+Claude Opus 5.5,press plan,handle-press,20,20,20,0,0,0
+Claude Opus 5.5,press plan,handle-press-side,20,20,20,0,0,0
+Claude Opus 5.5,linear plan,window-open,20,20,20,0,0,0
+Claude Opus 5.5,linear plan,window-close,20,19,19,0,0,0
+Claude Opus 5.5,linear plan,handle-pull,20,12,12,0,3,3
+Claude Opus 5.5,linear plan,handle-pull-side,20,7,12,5,9,4
+Claude Opus 5.5,rotate plan,door-close,20,20,20,0,0,0
+Claude Opus 5.5,rotate plan,door-lock,20,20,20,0,0,0
+Claude Opus 5.5,rotate plan,faucet-open,20,20,20,0,0,0
+Claude Opus 5.5,rotate plan,faucet-close,20,20,20,0,0,0
