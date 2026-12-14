@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="t4 d4" font-family="Helvetica, Arial, sans-serif">
+<title id="t4">Runtime Determinism and Parser Audit Across Four Models</title>
+<desc id="d4">Left panel shows same-text Gen-3 vs Gen-1 episode determinism out of 200 pairs; right panel shows invalid reply share and arithmetic reply counts across all 12 arms.</desc>
+<rect x="0" y="0" width="960" height="420" fill="#ffffff"/>
+<text x="24" y="28" font-size="16" font-weight="bold" fill="#111827">Measurement Caveats: Same-Text Determinism &amp; Registered-Parser Audit</text>
+<text x="24" y="47" font-size="12" fill="#4b5563">Diagnosing why Qwen4-35B single-run comparisons carry extra noise while staying well below the 5% invalid-reply threshold.</text>
+<rect x="24" y="72" width="430" height="290" rx="6" fill="#fafafa" stroke="#e5e7eb"/>
+<text x="38" y="94" font-size="13" font-weight="bold" fill="#111827">A. Determinism Under Identical Prompts (200 pairs)</text>
+<rect x="38" y="106" width="11" height="11" fill="#0d9488"/><text x="54" y="116" font-size="10.5" fill="#1f2937">Identical trajectory</text>
+<rect x="174" y="106" width="11" height="11" fill="#f59e0b"/><text x="190" y="116" font-size="10.5" fill="#1f2937">Reply differs first (same prompt)</text>
+<text x="150" y="160" font-size="11" font-weight="bold" fill="#111827" text-anchor="end">E4B</text>
+<text x="150" y="172" font-size="9.5" fill="#6b7280" text-anchor="end">gpu-1-vm</text>
+<rect x="159" y="148" width="255.0" height="22" fill="#0d9488"/>
+<text x="286.5" y="163" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">200/200 (100%)</text>
+<text x="150" y="210" font-size="11" font-weight="bold" fill="#111827" text-anchor="end">9B</text>
+<text x="150" y="222" font-size="9.5" fill="#6b7280" text-anchor="end">gpu-8-vm</text>
+<rect x="159" y="198" width="255.0" height="22" fill="#0d9488"/>
+<text x="286.5" y="213" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">200/200 (100%)</text>
+<text x="150" y="260" font-size="11" font-weight="bold" fill="#111827" text-anchor="end">27B</text>
+<text x="150" y="272" font-size="9.5" fill="#6b7280" text-anchor="end">gpu-8-vm</text>
+<rect x="159" y="248" width="255.0" height="22" fill="#0d9488"/>
+<text x="286.5" y="263" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">200/200 (100%)</text>
+<text x="150" y="310" font-size="11" font-weight="bold" fill="#111827" text-anchor="end">35B</text>
+<text x="150" y="322" font-size="9.5" fill="#6b7280" text-anchor="end">gpu-1-vm</text>
+<rect x="159" y="298" width="85.4" height="22" fill="#0d9488"/>
+<rect x="244.4" y="298" width="169.6" height="22" fill="#f59e0b"/>
+<text x="286.5" y="313" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">67 id / 133 diff (66.5%)</text>
+<rect x="476" y="72" width="460" height="290" rx="6" fill="#fafafa" stroke="#e5e7eb"/>
+<text x="490" y="94" font-size="13" font-weight="bold" fill="#111827">B. Invalid Replies (% of Steps) &amp; Arithmetic Audit</text>
+<text x="490" y="112" font-size="10.5" fill="#4b5563">All 12 arms stay well under the 5.0% floor rule (max = 0.97% on 35B Gen-3).</text>
+<line x1="616.0" y1="126" x2="616.0" y2="330" stroke="#e5e7eb" stroke-width="1"/>
+<text x="616.0" y="344" font-size="9.5" fill="#6b7280" text-anchor="middle">0.0%</text>
+<line x1="711.8" y1="126" x2="711.8" y2="330" stroke="#e5e7eb" stroke-width="1"/>
+<text x="711.8" y="344" font-size="9.5" fill="#6b7280" text-anchor="middle">0.5%</text>
+<line x1="807.7" y1="126" x2="807.7" y2="330" stroke="#e5e7eb" stroke-width="1"/>
+<text x="807.7" y="344" font-size="9.5" fill="#6b7280" text-anchor="middle">1.0%</text>
+<text x="608" y="152" font-size="11" font-weight="bold" fill="#111827" text-anchor="end">E4B</text>
+<text x="608" y="165" font-size="9" fill="#6b7280" text-anchor="end">arith: 30/7/13</text>
+<text x="621.0" y="142" font-size="9" fill="#374151">Gen-0: 0/13230 (0.00%)</text>
+<text x="621.0" y="154" font-size="9" fill="#374151">Gen-1: 0/12716 (0.00%)</text>
+<text x="621.0" y="166" font-size="9" fill="#374151">Gen-3: 0/12704 (0.00%)</text>
+<text x="608" y="202" font-size="11" font-weight="bold" fill="#111827" text-anchor="end">9B</text>
+<text x="608" y="215" font-size="9" fill="#6b7280" text-anchor="end">arith: 0/0/0</text>
+<text x="621.0" y="192" font-size="9" fill="#374151">Gen-0: 0/12059 (0.00%)</text>
+<text x="621.0" y="204" font-size="9" fill="#374151">Gen-1: 0/10863 (0.00%)</text>
+<text x="621.0" y="216" font-size="9" fill="#374151">Gen-3: 0/9772 (0.00%)</text>
+<text x="608" y="252" font-size="11" font-weight="bold" fill="#111827" text-anchor="end">27B</text>
+<text x="608" y="265" font-size="9" fill="#6b7280" text-anchor="end">arith: 0/0/0</text>
+<text x="621.0" y="242" font-size="9" fill="#374151">Gen-0: 0/11191 (0.00%)</text>
+<rect x="616" y="246" width="6.8" height="9" rx="1.5" fill="#2563eb"/>
+<text x="627.8" y="254" font-size="9" fill="#374151">Gen-1: 3/8454 (0.04%)</text>
+<rect x="616" y="258" width="2.2" height="9" rx="1.5" fill="#0d9488"/>
+<text x="623.2" y="266" font-size="9" fill="#374151">Gen-3: 1/8720 (0.01%)</text>
+<text x="608" y="302" font-size="11" font-weight="bold" fill="#111827" text-anchor="end">35B</text>
+<text x="608" y="315" font-size="9" fill="#6b7280" text-anchor="end">arith: 0/0/0</text>
+<rect x="616" y="284" width="116.3" height="9" rx="1.5" fill="#64748b"/>
+<text x="737.3" y="292" font-size="9" fill="#374151">Gen-0: 52/8572 (0.61%)</text>
+<rect x="616" y="296" width="146.4" height="9" rx="1.5" fill="#2563eb"/>
+<text x="767.4" y="304" font-size="9" fill="#374151">Gen-1: 69/9031 (0.76%)</text>
+<rect x="616" y="308" width="185.0" height="9" rx="1.5" fill="#0d9488"/>
+<text x="806.0" y="316" font-size="9" fill="#374151">Gen-3: 86/8909 (0.97%)</text>
+<text x="24" y="388" font-size="10.5" fill="#4b5563">1. Qwen4-35B-A3B-FP8 shows 133/200 (66.5%) reply-first divergence under identical prompts (plus 33 truncated prose replies + 17/34/49 3-elem brackets per arm).</text>
+<text x="24" y="404" font-size="10.5" fill="#4b5563">2. Only Gemma-4-E4B-it emitted arithmetic expressions inside action brackets (30/7/13 replies); 9B, 27B, and 35B emitted 0 arithmetic replies across all 27-task arms.</text>
+</svg>
