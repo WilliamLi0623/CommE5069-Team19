@@ -12,7 +12,7 @@ Written on 2026-12-13 UTC, before any GPU training or evaluation job below is su
 ## Dataset & Tokenizer Validation (CPU-verified pre-registration)
 
 - Script: `scripts/learned-feedback-eval/collect_matched_sft.py` (`90114b7bc633`), run on `gpu-2-vm` (`2026-12-13`, `rc=0`).
-- Dataset: `sft_matched/sft_matched_32tasks.jsonl` (`sha256`: `bb458a8de2686eecfa31c07d481895f51e365029b4c59225a63c3a2c3181803cbe`), `640` conversations (`20` per covered task across `32` tasks), `4,479` assistant turns, `eval_overlap_total = 0`, `failed_oracle = 0`.
+- Dataset: `sft_matched/sft_matched_32tasks.jsonl` (`sha256`: `bb458a8de2686eecfa31c07d4815f51e365029b4c59225a63c3a2c3181803cbe`; corrected on 2026-12-14: the 66-character string first printed here had two extra characters, its first 12 characters `bb458a8de268` and the file are unchanged), `640` conversations (`20` per covered task across `32` tasks), `4,479` assistant turns, `eval_overlap_total = 0`, `failed_oracle = 0`.
 - Tokenizer `--render-only` checks (`distill_lora.py`, `max_len = 4096`, `enable_thinking = False`, `2026-12-13`):
   - `google/gemma-4-E4B-it`: `train_examples = 3987`, `val_examples = 492`, `dropped = 0`, `RENDER_OK`
   - `Qwen/Qwen3.5-9B`: `train_examples = 3987`, `val_examples = 492`, `dropped = 0`, `RENDER_OK`

@@ -112,7 +112,7 @@ All excerpts below are verbatim from `runs_newtasks/<arm>/facts/llf-metaworld-<t
     > `The contact point (x = wndw_pos x -0.02, y = wndw_pos y, z = wndw_pos z +0.10) is +0.18 in x, +0.30 in y, and +0.11 in z from hand_pos...`
     - Reply: `"[0.18, 0.698, 0.295, 1.0]"` -> contacts frame by Step 3 (`Stage 2/2 - slide`) and **solves in `9` steps**.
 - **Opposing flip (`door-close`, seed `401`):** `Gen-1` **succeeds (`5` steps)** vs. `Gen-3` **fails (`30` steps)**:
-  - Under `Gen-1`, `Qwen3.5-9B` outputs `[0.0, 0.0, 0.0, 0.0]` for Steps 1–4 before `[0.2, 0.7, 0.35, 0.0]` at Step 5, sweeping the arm straight into the open door and closing it in `5` steps (`19/20`). Under `Gen-3`, `9B` actively follows the `+0.10/+0.23/+0.10` vector at Steps 3–5 (`[0.15, 0.2, 0.2, 0.0] -> [0.25, 0.75, 0.35, 0.0] -> [0.27, 0.72, 0.15, 0.0]`), overshooting the hinge geometry for 30 steps (`2/20`).
+  - Under `Gen-1`, `Qwen3.5-9B` outputs `[0.0, 0.0, 0.0, 0.0]` for Steps 1–4 before `[0.2, 0.7, 0.35, 0.0]` at Step 5, sweeping the arm straight into the open door and closing it in `5` steps (`19/20`). Under `Gen-3`, `9B` starts moving at Step 3 (`[0.15, 0.2, 0.2, 0.0] -> [0.25, 0.75, 0.35, 0.0] -> [0.27, 0.72, 0.15, 0.0]` at Steps 3–5, after the position line read `+0.10/+0.16/+0.24`, `+0.11/+0.23/+0.10`, and `-0.03/+0.11/-0.07` in x/y/z), overshooting the hinge geometry for 30 steps (`2/20`).
 
 ### Case Study 3: Shared Large-Model Regression on `plate-slide-back-side` (`27B: 8 -> 0/20`, `35B: 16 -> 2/20`)
 
@@ -127,13 +127,14 @@ All excerpts below are verbatim from `runs_newtasks/<arm>/facts/llf-metaworld-<t
 ### Case Study 4: `Qwen4-35B-A3B-FP8` Server Non-Determinism & Invalid-Reply Taxonomy (`133/200` `reply_first`)
 
 - **Determinism under byte-identical prompts (`peg-insert-side`, seed `401`, `same-text` task):** `Gen-1` and `Gen-3` receive identical prompts through Exchange 3 (`peg_pos = [0.143, 0.622, 0.025]`, `goal_pos = [-0.289, 0.519, 0.129]`), then emit completely different raw replies:
-  - `Gen-1` reply (`fails in 30 steps`): `"Looking at the situation:\n- The peg is held...\n\nI'll move the hand toward the target"` — spends its `256`-token budget on bulleted prose before printing `[x, y, z, g]`, triggering an `invalid` fallback (`hold_position`).
+  - `Gen-1` reply (`fails in 30 steps`): `"Looking at the situation:\n- The peg is held...\n\nI'll move the hand toward the target"` — spends its `256`-token budget on bulleted prose and never prints `[x, y, z, g]`; the registered parser reads the first four numbers of the prose as the action (`[0.29, 0.143, 0.622, 0.025]`), so the step is not counted as `invalid`.
   - `Gen-3` reply (`succeeds in 15 steps`): `"**[0.139, 0.519, 0.13, 1.0]**\n\nRationale:\n- **Stage 3 (carry)**..."` — places the vector first and completes insertion cleanly.
   - Across all 10 `same-text` tasks (`200` pairs), `133/200` (`66.5%`) diverge in reply text first under identical prompts (`0` `prompt_first`), yielding `11` solved Gen-3 only vs. `11` solved Gen-1 only (`0` net bias).
-- **Exact `Qwen4-35B` invalid-reply breakdown (`Gen-0: 52`, `Gen-1: 69`, `Gen-3: 86` — all `< 1.0%` of steps):**
-  - `33 / 33 / 33` steps per arm: prose or markdown header (`**Step 5**`, `"I'll move the hand..."`) truncated at `256` tokens before emitting `[x, y, z, g]`.
-  - `17 / 34 / 49` steps per arm: `3`-element bracket (`[-0.104, 0.623, 0.422]` or space-separated `[0.006 0.725 0.194]`) missing the 4th gripper value.
-  - `2 / 2 / 4` steps per arm: other malformed replies with `< 4` parseable numbers.
+- **`Qwen4-35B` invalid-reply breakdown (`Gen-0: 52`, `Gen-1: 69`, `Gen-3: 86` — all `< 1.0%` of steps), each reply counted once, rules applied in this order:**
+  - `1 / 3 / 0` steps per arm: the reply reached the `256`-token limit.
+  - `17 / 33 / 49` steps per arm: a bracket with exactly `3` numbers (`[-0.104, 0.623, 0.422]` or space-separated `[0.006 0.725 0.194]`) and no bracket with `4` or more, so the 4th gripper value is missing.
+  - `34 / 33 / 37` steps per arm: other replies without an action, such as a bare `**Step 6**` header or a sentence of prose.
+  - Recounted from `steps.jsonl` on 2026-12-14 by two independent programs that agree. The list first printed here (`33 / 33 / 33`, `17 / 34 / 49`, `2 / 2 / 4`) is not supported by the records.
 
 ![Runtime Determinism and Registered-Parser Audit](../figures/four_models_determinism_and_parser.svg)
 
