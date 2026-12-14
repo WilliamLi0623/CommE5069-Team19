@@ -34,7 +34,8 @@ declare -A WANT=(
   [mw_tasks.py]=11a2c8f34839
   [claude_eval/run_claude_meta.py]=2589ba16aaf7
   [claude_eval/run_claude_eval.sbatch]=a5715d12ca8d
-  [claude_eval/summarize_claude.py]=a177aebbe03f
+  [claude_eval/summarize_claude.py]=e11e38b00eea
+  [claude_eval/run_kiro_meta.py]=f748980f360d
 )
 for f in "${!WANT[@]}"; do
   [ -f "$f" ] || fail "$f is missing"

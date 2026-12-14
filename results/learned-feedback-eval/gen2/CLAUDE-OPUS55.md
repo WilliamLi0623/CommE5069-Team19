@@ -151,7 +151,34 @@ when the run is over or aborted.
 
 ## Files
 
-`scripts/learned-feedback-eval/`: `run_claude_meta.py` (`2589ba16aaf7`), `run_claude_eval.sbatch`
-(`a5715d12ca8d`), `submit_claude_eval.sh`, `summarize_claude.py` (`a177aebbe03f`),
-`tests/test_run_claude_meta.py`, `tests/test_summarize_claude.py`. The three file hashes are checked by
-`submit_claude_eval.sh` before every submission.
+`scripts/learned-feedback-eval/`: `run_claude_meta.py` (`2589ba16aaf7`), `run_claude_eval.sbatch` (`a5715d12ca8d`),
+`submit_claude_eval.sh`, `summarize_claude.py` (`e11e38b00eea`), `run_kiro_meta.py`
+(`f748980f360d`), `tests/test_run_claude_meta.py`, `tests/test_summarize_claude.py`,
+`tests/test_run_kiro_meta.py`. The file hashes are checked by `submit_claude_eval.sh` before every submission.
+
+## Amendment 1 (2026-12-14 UTC, before any Kiro-CLI episode)
+
+Direct-API `full20` jobs `8596` (`gen0`) and `8597` (`gen1`) halted on 2026-12-14T14:11Z with HTTP 400
+(`Your credit balance is too low to access the Anthropic API`) at **1,007 of 1,080 finished episodes** (`gen0`
+487/540, `gen1` 520/540; 6,781 real calls, $40.21 spent, 100% `end_turn`, no success counts read). The unfinished
+episodes are 53 in `gen0` (`button-press-wall`: 9, `door-lock`: 2, `faucet-close`: 13, `handle-pull`: 19,
+`handle-pull-side`: 10) and 20 in `gen1` (`handle-pull`: 12, `handle-pull-side`: 8). `$HOME/.anthropic_api_key`
+was deleted on the cluster immediately (`KEY_DELETED`).
+
+On 2026-12-14 (22:55 Taipei), the user instructed continuing the remaining **73 unfinished episodes** using local
+`kiro-cli` (`claude-opus-5.5`, `--effort medium`, minimal no-tools agent `llf-eval-opus55` whose system prompt is
+verbatim `run_vllm_meta.py`'s `SYSTEM`) bridged to `watgpu` CPU `srun` workers via `run_kiro_meta.py`
+(`f748980f360d`):
+
+- **Unchanged vs changed:** `run_vllm_meta.py` (`098bf0e319d6`), the 1,007 finished direct-API episodes, tasks,
+  seeds, `feedback_mw.py`, `feedback_mw_gen1.py`, `mw_env.py`, `max_steps=30`, and reading rules stay untouched.
+  `run_kiro_meta.py` sets `backend: "kiro-cli"`, `code_commit: <AMEND_COMMIT>`, `cost_usd: 0.0`, and records
+  `kiro_credits` and `kiro-cli` settings in `meta.json`, `cost.json`, and `runs_api/ledger/kiro-*.jsonl`.
+- **Dual reporting rule (pre-registered before running Kiro):** `summarize_claude.py` (`e11e38b00eea`,
+  passed `--expect-commit 87ce3ab35091d561d2eb992dc1d3be9b0639e8ab --amendment-commit <AMEND_COMMIT>`) reports:
+  1. The **27-task (540-pair) amended mixed-backend result** with T1/T2/T3/reading and explicit per-task
+     `anthropic` / `kiro-cli` counts on the 5 mixed tasks (`button-press-wall`, `door-lock`, `faucet-close`,
+     `handle-pull`, `handle-pull-side`).
+  2. **Pure direct-API sensitivity checks** (uncontaminated by Kiro): the **22 pure-API tasks** (440 pairs with
+     all 40 episodes on direct `anthropic` API: T1, T2, T3), the **487 matched pure-API `(task, seed)` pairs**
+     (McNemar T3), and the **5 mixed tasks** separately.
