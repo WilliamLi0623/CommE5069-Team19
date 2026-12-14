@@ -1,0 +1,17 @@
+model,u8_coverage,task,m32_sft_solved,pairs
+Gemma-4-E4B-it,seen_in_u8,reach,30,30
+Gemma-4-E4B-it,newly_covered_unseen6,hand-insert,30,30
+Gemma-4-E4B-it,newly_covered_unseen6,assembly,17,30
+Gemma-4-E4B-it,newly_covered_unseen6,push,30,30
+Gemma-4-E4B-it,seen_in_u8,button-press-topdown,30,30
+Gemma-4-E4B-it,newly_covered_unseen6,drawer-open,30,30
+Gemma-4-E4B-it,newly_covered_unseen6,door-open,27,30
+Gemma-4-E4B-it,newly_covered_unseen6,stick-push,30,30
+Qwen3.5-9B,seen_in_u8,reach,30,30
+Qwen3.5-9B,newly_covered_unseen6,hand-insert,30,30
+Qwen3.5-9B,newly_covered_unseen6,assembly,19,30
+Qwen3.5-9B,newly_covered_unseen6,push,28,30
+Qwen3.5-9B,seen_in_u8,button-press-topdown,30,30
+Qwen3.5-9B,newly_covered_unseen6,drawer-open,30,30
+Qwen3.5-9B,newly_covered_unseen6,door-open,27,30
+Qwen3.5-9B,newly_covered_unseen6,stick-push,30,30

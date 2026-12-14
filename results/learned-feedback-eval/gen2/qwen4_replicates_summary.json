@@ -1,0 +1,197 @@
+{
+  "outcome": "complete",
+  "same_text_pairs_with_prompt_first": 0,
+  "expect_r1_commit": "38015030d08ef0f5e74e76c69eea65cbc621d193",
+  "expect_commit": "8d547c17384a69016b17d42fe777ff1a353d2510",
+  "arms": {
+    "Gen-0": {
+      "replicates": [
+        362,
+        371,
+        362
+      ],
+      "mean": 365.0,
+      "sd": 5.196152422706632,
+      "pooled": 1095,
+      "majority_2of3": 363,
+      "all_3_solved": 303,
+      "any_of_3_solved": 429,
+      "position_17_replicates": [
+        235,
+        240,
+        236
+      ],
+      "position_17_mean": 237.0,
+      "same_text_10_replicates": [
+        127,
+        131,
+        126
+      ],
+      "same_text_10_mean": 128.0,
+      "invalid_share": 0.005431335236282905
+    },
+    "Gen-1": {
+      "replicates": [
+        346,
+        347,
+        361
+      ],
+      "mean": 351.3333333333333,
+      "sd": 8.386497083606084,
+      "pooled": 1054,
+      "majority_2of3": 346,
+      "all_3_solved": 291,
+      "any_of_3_solved": 417,
+      "position_17_replicates": [
+        246,
+        242,
+        262
+      ],
+      "position_17_mean": 250.0,
+      "same_text_10_replicates": [
+        100,
+        105,
+        99
+      ],
+      "same_text_10_mean": 101.33333333333333,
+      "invalid_share": 0.0068750469607032835
+    },
+    "Gen-3": {
+      "replicates": [
+        358,
+        347,
+        345
+      ],
+      "mean": 350.0,
+      "sd": 7.0,
+      "pooled": 1050,
+      "majority_2of3": 353,
+      "all_3_solved": 283,
+      "any_of_3_solved": 414,
+      "position_17_replicates": [
+        258,
+        248,
+        247
+      ],
+      "position_17_mean": 251.0,
+      "same_text_10_replicates": [
+        100,
+        99,
+        98
+      ],
+      "same_text_10_mean": 99.0,
+      "invalid_share": 0.009227690483249333
+    }
+  },
+  "q1_gen1_vs_gen0": {
+    "pooled_new": 1054,
+    "pooled_old": 1095,
+    "mean_new": 351.3333333333333,
+    "mean_old": 365.0,
+    "maj_new": 346,
+    "maj_old": 363,
+    "mean_sum_d": -13.666666666666666,
+    "p_t1": 0.5563106834888458,
+    "mean_sum_l": -13.666666666666666,
+    "p_t2": 0.2012786865234375,
+    "maj_only_new": 76,
+    "maj_only_old": 93,
+    "p_t3": 0.21829362198505015,
+    "pooled_only_new": 237,
+    "pooled_only_old": 278,
+    "nonzero_tasks": 26,
+    "up": 13,
+    "down": 13,
+    "p_t1_holm2": 1.0,
+    "p_t2_holm2": 0.402557373046875,
+    "reading": "no difference shown"
+  },
+  "q2_gen3_vs_gen1": {
+    "pooled_new": 1050,
+    "pooled_old": 1054,
+    "mean_new": 350.0,
+    "mean_old": 351.3333333333333,
+    "maj_new": 353,
+    "maj_old": 346,
+    "mean_sum_d": -1.3333333333333333,
+    "p_t1": 0.8959999084472656,
+    "mean_sum_l": -1.3333333333333333,
+    "p_t2": 0.9045791625976562,
+    "maj_only_new": 58,
+    "maj_only_old": 51,
+    "p_t3": 0.5657001139736338,
+    "pooled_only_new": 178,
+    "pooled_only_old": 182,
+    "nonzero_tasks": 20,
+    "up": 8,
+    "down": 12,
+    "p_t1_holm2": 1.0,
+    "p_t2_holm2": 0.9045791625976562,
+    "reading": "no difference shown"
+  },
+  "gen3_vs_gen0_raw": {
+    "pooled_new": 1050,
+    "pooled_old": 1095,
+    "mean_new": 350.0,
+    "mean_old": 365.0,
+    "maj_new": 353,
+    "maj_old": 363,
+    "mean_sum_d": -15.0,
+    "p_t1": 0.5182038843631744,
+    "mean_sum_l": -15.0,
+    "p_t2": 0.1825103759765625,
+    "maj_only_new": 70,
+    "maj_only_old": 80,
+    "p_t3": 0.4625495178668303,
+    "pooled_only_new": 226,
+    "pooled_only_old": 271,
+    "nonzero_tasks": 26,
+    "up": 11,
+    "down": 15
+  },
+  "within_arm_same_text_reply_first": {
+    "Gen-0": {
+      "pairs_each": 200,
+      "reply_first_counts": [
+        102,
+        100,
+        99
+      ],
+      "mean_pct": 50.166666666666664
+    },
+    "Gen-1": {
+      "pairs_each": 200,
+      "reply_first_counts": [
+        135,
+        134,
+        134
+      ],
+      "mean_pct": 67.16666666666667
+    },
+    "Gen-3": {
+      "pairs_each": 200,
+      "reply_first_counts": [
+        134,
+        133,
+        134
+      ],
+      "mean_pct": 66.83333333333333
+    }
+  },
+  "cross_gen3_vs_gen1_same_text_reply_first": {
+    "pairs_each": 200,
+    "n_pairs_of_runs": 9,
+    "reply_first_counts": [
+      133,
+      132,
+      133,
+      135,
+      134,
+      133,
+      133,
+      133,
+      132
+    ],
+    "mean_pct": 66.55555555555556
+  }
+}

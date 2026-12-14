@@ -1,0 +1,55 @@
+model,plan,group,u8_coverage,task,none,u8_sft,m32_sft,gen0_facts,gen1_facts,gen3_facts,d_t_m32_vs_u8,d_t_m32_vs_gen1,pairs
+Gemma-4-E4B-it,no position stage,same text,u8_unseen_cov_19,reach-wall,16,15,18,17,17,17,3,1,20
+Gemma-4-E4B-it,no position stage,same text,u8_unseen_cov_19,bin-picking,0,0,14,0,0,0,14,14,20
+Gemma-4-E4B-it,no position stage,same text,u8_unseen_cov_19,shelf-place,0,0,9,4,2,2,9,7,20
+Gemma-4-E4B-it,no position stage,same text,u8_unseen_cov_19,pick-out-of-hole,0,0,18,10,10,10,18,8,20
+Gemma-4-E4B-it,no position stage,same text,u8_unseen_cov_19,peg-insert-side,0,3,17,3,3,3,14,14,20
+Gemma-4-E4B-it,push plan,same text,u8_unseen_cov_19,push-back,0,1,20,10,11,11,19,9,20
+Gemma-4-E4B-it,push plan,same text,u8_unseen_cov_19,sweep,0,13,20,7,9,9,7,11,20
+Gemma-4-E4B-it,push plan,same text,u8_unseen_cov_19,sweep-into,4,2,20,8,9,9,18,11,20
+Gemma-4-E4B-it,push plan,position,u8_seen_5,plate-slide,0,20,16,3,9,7,-4,7,20
+Gemma-4-E4B-it,push plan,same text,const_start_excl_3,plate-slide-back,0,0,0,16,8,8,0,-8,20
+Gemma-4-E4B-it,push plan,position,const_start_excl_3,plate-slide-side,0,0,0,0,0,0,0,0,20
+Gemma-4-E4B-it,push plan,same text,const_start_excl_3,plate-slide-back-side,0,0,0,0,0,0,0,0,20
+Gemma-4-E4B-it,push plan,position,u8_seen_5,coffee-push,1,20,10,2,1,0,-10,9,20
+Gemma-4-E4B-it,press plan,position,u8_unseen_cov_19,button-press,8,0,20,10,11,17,20,9,20
+Gemma-4-E4B-it,press plan,position,u8_unseen_cov_19,button-press-topdown-wall,1,20,20,1,12,16,0,8,20
+Gemma-4-E4B-it,press plan,position,u8_unseen_cov_19,button-press-wall,8,1,13,3,6,3,12,7,20
+Gemma-4-E4B-it,press plan,position,u8_unseen_cov_19,coffee-button,16,11,17,8,3,6,6,14,20
+Gemma-4-E4B-it,press plan,position,u8_unseen_cov_19,handle-press,17,16,20,15,5,7,4,15,20
+Gemma-4-E4B-it,press plan,position,u8_unseen_cov_19,handle-press-side,6,4,20,0,0,5,16,20,20
+Gemma-4-E4B-it,linear plan,position,u8_seen_5,window-open,5,19,20,2,3,0,1,17,20
+Gemma-4-E4B-it,linear plan,position,u8_unseen_cov_19,window-close,15,17,19,0,20,11,2,-1,20
+Gemma-4-E4B-it,linear plan,position,u8_unseen_cov_19,handle-pull,3,0,8,14,13,13,8,-5,20
+Gemma-4-E4B-it,linear plan,position,u8_unseen_cov_19,handle-pull-side,7,0,14,0,0,0,14,14,20
+Gemma-4-E4B-it,rotate plan,position,u8_unseen_cov_19,door-close,20,7,19,0,0,0,12,19,20
+Gemma-4-E4B-it,rotate plan,position,u8_seen_5,door-lock,11,16,17,5,4,4,1,13,20
+Gemma-4-E4B-it,rotate plan,position,u8_seen_5,faucet-open,7,19,16,3,9,5,-3,7,20
+Gemma-4-E4B-it,rotate plan,position,u8_unseen_cov_19,faucet-close,0,1,14,0,0,0,13,14,20
+Qwen3.5-9B,no position stage,same text,u8_unseen_cov_19,reach-wall,8,15,16,17,15,15,1,1,20
+Qwen3.5-9B,no position stage,same text,u8_unseen_cov_19,bin-picking,0,0,16,0,0,0,16,16,20
+Qwen3.5-9B,no position stage,same text,u8_unseen_cov_19,shelf-place,0,0,16,1,2,2,16,14,20
+Qwen3.5-9B,no position stage,same text,u8_unseen_cov_19,pick-out-of-hole,0,0,18,1,7,7,18,11,20
+Qwen3.5-9B,no position stage,same text,u8_unseen_cov_19,peg-insert-side,0,1,19,7,7,7,18,12,20
+Qwen3.5-9B,push plan,same text,u8_unseen_cov_19,push-back,0,5,20,1,7,7,15,13,20
+Qwen3.5-9B,push plan,same text,u8_unseen_cov_19,sweep,0,4,20,11,12,12,16,8,20
+Qwen3.5-9B,push plan,same text,u8_unseen_cov_19,sweep-into,3,2,19,15,8,8,17,11,20
+Qwen3.5-9B,push plan,position,u8_seen_5,plate-slide,0,20,13,19,3,5,-7,10,20
+Qwen3.5-9B,push plan,same text,const_start_excl_3,plate-slide-back,0,0,0,7,11,11,0,-11,20
+Qwen3.5-9B,push plan,position,const_start_excl_3,plate-slide-side,0,0,0,4,14,17,0,-14,20
+Qwen3.5-9B,push plan,same text,const_start_excl_3,plate-slide-back-side,0,0,0,0,16,16,0,-16,20
+Qwen3.5-9B,push plan,position,u8_seen_5,coffee-push,2,20,14,2,3,9,-6,11,20
+Qwen3.5-9B,press plan,position,u8_unseen_cov_19,button-press,16,0,20,13,12,20,20,8,20
+Qwen3.5-9B,press plan,position,u8_unseen_cov_19,button-press-topdown-wall,0,20,20,0,14,13,0,6,20
+Qwen3.5-9B,press plan,position,u8_unseen_cov_19,button-press-wall,8,1,17,11,18,19,16,-1,20
+Qwen3.5-9B,press plan,position,u8_unseen_cov_19,coffee-button,19,11,17,16,20,18,6,-3,20
+Qwen3.5-9B,press plan,position,u8_unseen_cov_19,handle-press,14,12,20,8,1,8,8,19,20
+Qwen3.5-9B,press plan,position,u8_unseen_cov_19,handle-press-side,6,10,20,1,8,5,10,12,20
+Qwen3.5-9B,linear plan,position,u8_seen_5,window-open,8,20,20,7,7,16,0,13,20
+Qwen3.5-9B,linear plan,position,u8_unseen_cov_19,window-close,9,9,20,19,0,19,11,20,20
+Qwen3.5-9B,linear plan,position,u8_unseen_cov_19,handle-pull,2,9,16,1,3,3,7,13,20
+Qwen3.5-9B,linear plan,position,u8_unseen_cov_19,handle-pull-side,6,2,14,0,6,5,12,8,20
+Qwen3.5-9B,rotate plan,position,u8_unseen_cov_19,door-close,20,20,20,10,19,2,0,1,20
+Qwen3.5-9B,rotate plan,position,u8_seen_5,door-lock,10,17,19,7,10,10,2,9,20
+Qwen3.5-9B,rotate plan,position,u8_seen_5,faucet-open,6,20,20,8,11,12,0,9,20
+Qwen3.5-9B,rotate plan,position,u8_unseen_cov_19,faucet-close,9,9,19,1,1,1,10,18,20
