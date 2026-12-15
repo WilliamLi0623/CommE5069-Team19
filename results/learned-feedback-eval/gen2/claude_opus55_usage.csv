@@ -1,0 +1,3 @@
+model,program,episodes,steps,invalid_replies,calls,input_tokens,cache_creation_input_tokens,cache_read_input_tokens,output_tokens,cost_usd,kiro_credits,stop_reasons
+Claude Opus 5.5,Gen-0,540,4216,0,4216,26880,888147,7717774,710111,20.29,146.4794,end_turn=4216
+Claude Opus 5.5,Gen-1,540,3758,0,3758,27088,950176,7621165,661640,19.62,62.0551,end_turn=3758
