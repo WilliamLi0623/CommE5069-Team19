@@ -88,3 +88,111 @@ On `2026-12-14` `21:53` Taipei time, while job `8605` (`tlf-fu-a-e4b`) was runni
 - **Explicit F-C same-text repeatability thresholds (`> 2%` or `prompt_first > 0`):** more than `8` differing binary outcomes out of `420` same-text pairs (`21` tasks) for `Gemma-4-E4B-it`, or more than `5` differing binary outcomes out of `280` same-text pairs (`14` tasks) for `Qwen3.5-9B`.
 
 ---
+
+## Part 2: Verified Results, Descriptive Breakdowns, and Blind Recomputation
+
+### Step 4 & Step 5 Verification Record
+
+- **Summary script execution:** Ran [`summarize_followups.py`](../../../scripts/learned-feedback-eval/summarize_followups.py) once on `watgpu` CPU allocation (`--models gemma-4-e4b,qwen3.5-9b --comparisons fa,fb1,fb2,fc`) after Part 1 commit `39f1cec496550fae0c6809bbf506c014d3c2f9cc`.
+- **Generated machine-readable outputs:** [`followups_summary.json`](followups_summary.json), [`followups_tests.csv`](followups_tests.csv), [`followups_per_task.csv`](followups_per_task.csv), [`followups_resources.csv`](followups_resources.csv), [`followups_fc_plan_groups.csv`](followups_fc_plan_groups.csv).
+- **Raw record archive (`followups_records.tgz`):** packed all `runs_followups/`, `sft_teacher27b/`, and `ckpt/*-teacher27b-lora/sft_info.json` (`sha256`: `25db12c93a309c5a3bdd772f299171c734b8e8d4997a7433529a8a543580747e`).
+- **Independent blind recomputation:** Two standalone stdlib-only scripts written prior to Step 4 (`recompute_followups_A.py`, `recompute_followups_B.py`) were executed against the raw records on `watgpu` (`--base .`) after a 1-line runtime fix in each script (`recompute_followups_A.py`: variadic `join(base, *ps)`, original `sha256` `e07979bab911` -> patched `47778a5c39cf`; `recompute_followups_B.py`: `c.get("reading") != "not_read"`, original `sha256` `2cec1069f3d3` -> patched `8d4acece7a59`). A three-way referee cross-check across `summarize_followups.py`, `out_A.json`, and `out_B.json` checked **`1,087` assertions with `0` mismatches**.
+
+### Executive Summary of Confirmatory Readings (`alpha = 0.05`, Holm `m = 2` per comparison)
+
+| Experiment | Comparison (`New` vs `Old`) | Model | Pairs | New / Old | Diff | `T1` raw (`Holm`) | `T2` raw (`Holm`) | `T3` only-new/old (`p`) | Reading |
+|---|---|---|---:|---:|---:|---:|---:|---|---|
+| **F-A** | `m32_sft + Gen-1` vs `m32_sft (none)` | `Gemma-4-E4B-it` | `540` | `243` / `399` | `-156` | `0.0011` (`0.0021`) | `0.0000` (`0.0000`) | `50 / 206` (`0.0000`) | **established: fewer** |
+| **F-A** | `m32_sft + Gen-1` vs `m32_sft (none)` | `Qwen3.5-9B` | `540` | `336` / `433` | `-97` | `0.0098` (`0.0098`) | `0.0000` (`0.0000`) | `36 / 133` (`0.0000`) | **established: fewer** |
+| **F-B1** | `27B-taught SFT` vs `Program-taught SFT` | `Gemma-4-E4B-it` | `540` | `238` / `399` | `-161` | `0.0000` (`0.0000`) | `0.0000` (`0.0000`) | `22 / 183` (`0.0000`) | **established: fewer** |
+| **F-B1** | `27B-taught SFT` vs `Program-taught SFT` | `Qwen3.5-9B` | `540` | `259` / `433` | `-174` | `0.0005` (`0.0005`) | `0.0000` (`0.0000`) | `26 / 200` (`0.0000`) | **established: fewer** |
+| **F-B2** | `27B-taught SFT` vs `Untrained (none)` | `Gemma-4-E4B-it` | `540` | `238` / `145` | `+93` | `0.0199` (`0.0199`) | `0.0000` (`0.0000`) | `147 / 54` (`0.0000`) | **established: more** |
+| **F-B2** | `27B-taught SFT` vs `Untrained (none)` | `Qwen3.5-9B` | `540` | `259` / `146` | `+113` | `0.0082` (`0.0164`) | `0.0000` (`0.0000`) | `168 / 55` (`0.0000`) | **established: more** |
+| **F-C** | `Gen-4` vs `Gen-1` (20 fresh layouts) | `Gemma-4-E4B-it` | `540` | `154` / `146` | `+8` | *(desc `0.1875`)* | `0.3181` (`0.3181`) | `18 / 10` (`0.1849`) | **no difference shown** |
+| **F-C** | `Gen-4` vs `Gen-1` (20 fresh layouts) | `Qwen3.5-9B` | `540` | `252` / `218` | `+34` | *(desc `0.1650`)* | `0.0002` (`0.0005`) | `69 / 35` (`0.0011`) | **established: more** |
+
+*(Exact unrounded p-values in [`followups_tests.csv`](followups_tests.csv) and [`followups_summary.json`](followups_summary.json). Holm adjustment uses `m = 2` models within each comparison separately; no cross-comparison adjustment is applied across the 8 readings.)*
+
+---
+
+### F-A: Adding `Gen-1` Facts Text at Test Time to the Program-Taught Student
+
+Adding `Gen-1` `Feedback:` text at test time to the student checkpoints trained without feedback text **reduces** overall success on both models (`Gemma-4-E4B-it`: `399 -> 243/540`, `4 up / 22 down / 1 eq`, `T1 Holm = 0.0021`, `T2 Holm = 0.0000`, `T3 = 1.14e-23`; `Qwen3.5-9B`: `433 -> 336/540`, `4 up / 17 down / 6 eq`, `T1 Holm = 0.0098`, `T2 Holm = 0.0000`, `T3 = 2.81e-14`).
+
+- **Covered `24` tasks (`480` eps, descriptive) vs. `3` excluded constant-start tasks (`60` eps, descriptive):**
+  - On the `24` tasks included in student training, unseen test-time `Feedback:` lines hurt strongly (`Gemma`: `399 -> 212/480`, `-187`; `Qwen`: `433 -> 321/480`, `-112`).
+  - On the `3` constant-start tasks excluded from student training (`plate-slide-back`, `plate-slide-side`, `plate-slide-back-side`), test-time `Gen-1` text rescued episodes where the no-text student had `0/60`: `Gemma` `0 -> 31/60` (`+15` `plate-slide-side`, `+16` `plate-slide-back-side`), `Qwen` `0 -> 15/60` (`+15` `plate-slide-side`).
+
+---
+
+### F-B: Distilling `Qwen3.8-27B-FP8` (`Gen-1 facts`) vs. Program-Taught SFT (`B1`) and Untrained Base (`B2`)
+
+- **Confirmatory comparisons (`27 STAY` × `20 BED`, `540` pairs):**
+  - **`F-B1` (`27B-taught` vs `Program-taught`):** Established **fewer** for both models (`Gemma`: `238` vs `399`, `3 up / 19 down / 5 eq`, `T1 Holm = 0.000045`, `T2 Holm = 0.000004`, `T3 = 8.81e-33`; `Qwen`: `259` vs `433`, `1 up / 19 down / 7 eq`, `T1 Holm = 0.000546`, `T2 Holm = 0.000004`, `T3 = 1.90e-34`).
+  - **`F-B2` (`27B-taught` vs `Untrained none, team`):** Established **more** for both models (`Gemma`: `238` vs `145`, `13 up / 8 down / 6 eq`, `T1 Holm = 0.019949`, `T2 Holm = 0.000004`, `T3 = 3.86e-11`; `Qwen`: `259` vs `146`, `17 up / 5 down / 5 eq`, `T1 Holm = 0.016397`, `T2 Holm = 0.000004`, `T3 = 1.70e-14`).
+
+- **Teacher training coverage & `Covered-24` / `Const-Start-3` breakdown (descriptive):**
+
+| Model | Subset | Eps | `27B-taught SFT` | `Program-taught SFT` | `Untrained (none)` |
+|---|---|---:|---:|---:|---:|
+| `Gemma-4-E4B-it` | `Covered-24` (`22/24` teacher demos) | `480` | `236` (`49.2%`) | `399` (`83.1%`) | `145` (`30.2%`) |
+| `Gemma-4-E4B-it` | `Const-Start Excluded-3` (`0` demos) | `60` | `2` (`3.3%`) | `0` (`0.0%`) | `0` (`0.0%`) |
+| `Qwen3.5-9B` | `Covered-24` (`22/24` teacher demos) | `480` | `239` (`49.8%`) | `433` (`90.2%`) | `146` (`30.4%`) |
+| `Qwen3.5-9B` | `Const-Start Excluded-3` (`0` demos) | `60` | `20` (`33.3%`) | `0` (`0.0%`) | `0` (`0.0%`) |
+
+*(Note: The `27B` teacher solved `395/640` training pairs across `28/32` tasks—`294/480` on `22/24` covered `STAY` tasks with `0/20` on `pick-out-of-hole` and `peg-insert-side`, plus `101/160` on `6/8` `Original 8` tasks with `0/20` on `drawer-open` and `door-open`—yielding `2,797` assistant turns vs `4,479` from `640/640` for the program teacher. Notably, `qwen3.5-9b` `t27b` solved `20/20` on unseen `plate-slide-back-side`, whereas `m32_sft` solved `0/20`. In the `27B` dataset, `2` of `2,797` kept assistant steps had actions extracted from prose rather than a clean vector (`kept_steps_not_clean_vector = 2`); `dropped_too_long = 0`.)*
+
+- **Descriptive comparison vs. the `27B` `Gen-1` teacher (`350/540`) and vs. untrained small model with `Gen-1` text (`165` / `235`):**
+  - Both distilled students remain below the `27B` `Gen-1` teacher (`350/540` on `gpu-8-vm`): `Gemma` `238` vs `350` (`-112`, `T1 = 0.0117`, `T2 = 1.91e-6`, `T3 = 1.92e-14`), `Qwen` `259` vs `350` (`-91`, `T1 = 0.0276`, `T2 = 1.91e-6`, `T3 = 1.85e-11`).
+  - Against the untrained small model with `Gen-1` text: `Gemma` `238` vs `165` (`+73`, `15 up / 7 down`, `T1 = 0.0886`, `T2 = 3.05e-5`, `T3 = 1.79e-6`); `Qwen` `259` vs `235` (`+24`, `13 up / 12 down`, `T1 = 0.5630`, `T2 = 0.2146`, `T3 = 0.1309`).
+
+---
+
+### F-C: Per-Model Program Selection (`Gen-4` vs `Gen-1` on `20` Fresh Layout Seeds)
+
+- **Same-text repeatability gate:**
+  - `Gemma-4-E4B-it` (`21` same-text tasks = `420` pairs, threshold `> 8` differing or `prompt_first > 0`): **`0/420` differing**, `prompt_first = 0`, `reply_first = 0`, `identical = 420` (**PASS**).
+  - `Qwen3.5-9B` (`14` same-text tasks = `280` pairs, threshold `> 5` differing or `prompt_first > 0`): **`0/280` differing**, `prompt_first = 0`, `reply_first = 0`, `identical = 280` (**PASS**).
+- **Confirmatory reading (`27` tasks × `20` fresh layouts = `540` pairs):**
+  - `Gemma-4-E4B-it` (`Gen-4` switches `{press}` to `Gen-3`): `154` vs `146` (`+8`, `4 up / 2 down / 21 eq`, `T2 raw/Holm = 0.3181`, `T3 = 18/10 p = 0.1849`) -> **`no difference shown`**.
+  - `Qwen3.5-9B` (`Gen-4` switches `{push, press, linear}` to `Gen-3`): `252` vs `218` (`+34`, `7 up / 4 down / 16 eq`, `15` of `20` layouts nonzero, `T2 raw = 0.000244`, `T2 Holm = 0.000488`, `T3 = 69/35 p = 0.001109`) -> **`established: more`** on these `27` tasks and `20` fresh layouts.
+- **Start-observation collision sensitivity (side-by-side descriptive per `FOLLOWUPS.md`):**
+
+| Model | Scope | Tasks | Pairs | `Gen-4` | `Gen-1` | Diff | `T2` raw | `T3` raw (`only_g4 / only_g1`) |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| `Gemma-4-E4B-it` | Full `27` tasks | `27` | `540` | `154` | `146` | `+8` | `0.3181` | `0.1849` (`18 / 10`) |
+| `Gemma-4-E4B-it` | Excl. `plate-slide-side` | `26` | `520` | `153` | `145` | `+8` | `0.3181` | `0.1849` (`18 / 10`) |
+| `Gemma-4-E4B-it` | Excl. all `3` const-start | `24` | `480` | `147` | `139` | `+8` | `0.3181` | `0.1849` (`18 / 10`) |
+| `Qwen3.5-9B` | Full `27` tasks | `27` | `540` | `252` | `218` | `+34` | `0.0002` | `0.0011` (`69 / 35`) |
+| `Qwen3.5-9B` | Excl. `plate-slide-side` | `26` | `520` | `232` | `202` | `+30` | `0.0007` | `0.0035` (`65 / 35`) |
+| `Qwen3.5-9B` | Excl. all `3` const-start | `24` | `480` | `209` | `179` | `+30` | `0.0007` | `0.0035` (`65 / 35`) |
+
+- **Per-plan-group breakdown (`followups_fc_plan_groups.csv`, `Gen-4` vs `Gen-1`):**
+  - `Gemma-4-E4B-it`: `press` (changed, `6` tasks / `120` pairs) **`47` vs `39` (`+8`, `18/10`)**; all unchanged groups `0` diff (`no position stage` `29/29`, `push plan` `40/40`, `linear plan` `31/31`, `rotate plan` `7/7`).
+  - `Qwen3.5-9B`: `push plan` (`160` pairs, `3` pos-stage tasks changed: `34` vs `27`) **`82` vs `75` (`+7`, `14/7`)**; `press plan` (`120` pairs, changed) **`71` vs `67` (`+4`, `25/21`)**; `linear plan` (`80` pairs, changed) **`35` vs `12` (`+23`, `30/7`, driven by `window-close` `+20`)**; unchanged groups `0` diff (`no position stage` `32/32`, `rotate plan` `32/32`).
+
+---
+
+### Resource Usage of New Arms (`followups_resources.csv`)
+
+| Model | Arm | Solved / `540` | Steps | Invalid | Prompt Tokens | Completion Tokens | Total Tokens | Eval Wall (s) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `Gemma-4-E4B-it` | `fa_new` (`m32+gen1`) | `243` | `10,586` | `0` | `41,416,065` | `328,153` | `41,744,218` | `3,902.3` |
+| `Gemma-4-E4B-it` | `fb_new` (`t27b_sft`) | `238` | `10,558` | `0` | `19,108,848` | `327,298` | `19,436,146` | `3,747.9` |
+| `Gemma-4-E4B-it` | `fc_g1` (`Gen-1 fresh`) | `146` | `13,060` | `0` | `60,690,252` | `325,586` | `61,015,838` | `4,430.7` |
+| `Gemma-4-E4B-it` | `fc_g4` (`Gen-4 fresh`) | `154` | `12,857` | `0` | `59,565,688` | `319,945` | `59,885,633` | `4,352.8` |
+| `Qwen3.5-9B` | `fa_new` (`m32+gen1`) | `336` | `8,206` | `0` | `28,764,119` | `254,386` | `29,018,505` | `4,058.9` |
+| `Qwen3.5-9B` | `fb_new` (`t27b_sft`) | `259` | `10,383` | `0` | `19,376,411` | `321,873` | `19,698,284` | `4,940.8` |
+| `Qwen3.5-9B` | `fc_g1` (`Gen-1 fresh`) | `218` | `11,246` | `0` | `51,801,128` | `277,830` | `52,078,958` | `4,665.1` |
+| `Qwen3.5-9B` | `fc_g4` (`Gen-4 fresh`) | `252` | `10,295` | `0` | `46,210,198` | `256,653` | `46,466,851` | `4,361.3` |
+
+---
+
+### Caveats & Corrections Recorded From Pre-Completion Audit (`REVIEW-FINDINGS.md`)
+
+1. **Teacher selection phrasing in [`FOLLOWUPS.md`](FOLLOWUPS.md):** The registration text called `Qwen3.8-27B-FP8` with `Gen-1` facts (`350/540`) *"the strongest in-context configuration we have"*. That wording was inaccurate: on the `27` tasks and `20` bed layouts, `Qwen4-35B` scored `362/540` under `Gen-0` and `358/540` under `Gen-3` (exceeding `350/540`); `27B` was higher only under `Gen-1` text (`350` vs `346`) and was selected because it runs reproducibly at `temperature = 0` on `vLLM 0.34.0` (whereas `Qwen4-35B` ran on an earlier server build and was non-repeatable across repeated identical runs).
+2. **Prose-parsed teacher actions:** Across the `2,797` assistant turns in `sft_teacher27b_32tasks.jsonl`, **`2`** steps had their `[x, y, z, g]` action parsed from prose rather than a clean 4-element vector (`kept_steps_not_clean_vector = 2`).
+3. **Node difference for teacher runs:** Teacher demonstration runs (`8598`, `8599`) executed on `gpu-1-vm`, whereas the stored `350/540` `27B` `Gen-1` run used only for descriptive context executed on `gpu-8-vm`; teacher demonstrations enter only as SFT training data.
+4. **Cross-comparison multiplicity:** Holm correction (`m = 2`) is applied per comparison (`F-A`, `F-B1`, `F-B2`, `F-C`) across the two small models, not jointly across all `8` confirmatory readings.
+5. **Scope limits:** All `F-A` conclusions apply only to adding `Gen-1` `facts` text at test time to checkpoints trained without feedback text; `F-B` compares the two teachers as they exist (`395/640` vs `640/640` demos, where the `27B` teacher read `Gen-1` program text); `F-C` tests per-model selection only on fresh layouts of the same `27` tasks (`T1` is descriptive only, not consistent across tasks even for `Qwen3.5-9B`).
+

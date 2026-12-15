@@ -1,0 +1,11 @@
+model,plan_group,pairs,gen4_successes,gen1_successes,diff,only_gen4,only_gen1
+Gemma-4-E4B-it,no position stage,100,29,29,0,0,0
+Gemma-4-E4B-it,push plan,160,40,40,0,0,0
+Gemma-4-E4B-it,press plan,120,47,39,8,18,10
+Gemma-4-E4B-it,linear plan,80,31,31,0,0,0
+Gemma-4-E4B-it,rotate plan,80,7,7,0,0,0
+Qwen3.5-9B,no position stage,100,32,32,0,0,0
+Qwen3.5-9B,push plan,160,82,75,7,14,7
+Qwen3.5-9B,press plan,120,71,67,4,25,21
+Qwen3.5-9B,linear plan,80,35,12,23,30,7
+Qwen3.5-9B,rotate plan,80,32,32,0,0,0
