@@ -1,13 +1,14 @@
 """summarize_opus_teacher.py - pre-read check, tables, and tests for FOLLOWUP-OPUS-TEACHER.md.
 
-Compares students trained on Claude Opus 5.5 (level=none) teacher demonstrations across 27 STAY tasks:
-  - ob1: Opus-5.5-taught student vs stored Program-taught student (runs_distill_matched/*-m32-stay27)
-  - ob2: Opus-5.5-taught student vs stored 27B-taught student (runs_followups/*-t27b-stay27)
-  - ob3: Opus-5.5-taught student vs stored Untrained base (runs_distill_matched/*-none-stay27)
+Supports two independent model families (--family):
+  - small (default): Gemma-4-E4B-it, Qwen3.5-9B (ob1 vs m32, ob2 vs t27b, ob3 vs none)
+  - large (Amendment 1): Qwen3.8-27B-FP8, Qwen4-35B-A3B-FP8 (oq1 vs m32, oq2 vs none; all under --runs)
 
-    python summarize_opus_teacher.py --runs runs_opus_teacher --distill-runs runs_distill_matched \
+    python summarize_opus_teacher.py --family small --runs runs_opus_teacher --distill-runs runs_distill_matched \
         --followup-runs runs_followups --facts-runs runs_newtasks --api-runs runs_api \
         --sft-info-dir ckpt --expect-commit <40-hex> --precheck
+    python summarize_opus_teacher.py --family large --runs runs_opus_teacher --facts-runs runs_newtasks \
+        --api-runs runs_api --sft-info-dir ckpt --expect-commit <40-hex> --precheck
 """
 from __future__ import annotations
 
@@ -31,17 +32,25 @@ from summarize_distill_matched import (
 from summarize_followups import precheck_arm
 from summarize_gen2 import SHA, holm
 
-VALID_COMPS = ("ob1", "ob2", "ob3")
+LARGE_MODELS = [("Qwen3.8-27B-FP8", "qwen3.8-27b"), ("Qwen4-35B-A3B-FP8", "qwen4-35b")]
+VALID_COMPS_SMALL = ("ob1", "ob2", "ob3")
+VALID_COMPS_LARGE = ("oq1", "oq2")
 OUT_FILES = [
     "opus_teacher_summary.json",
     "opus_teacher_tests.csv",
     "opus_teacher_per_task.csv",
     "opus_teacher_resources.csv",
 ]
+LARGE_OUT_FILES = [
+    "opus_teacher_large_summary.json",
+    "opus_teacher_large_tests.csv",
+    "opus_teacher_large_per_task.csv",
+    "opus_teacher_large_resources.csv",
+]
 
 
-def check_opus_training_info(sft_dir: pathlib.Path, tag: str, problems: list[str]) -> dict | None:
-    p = sft_dir / f"{tag}-opus55-lora" / "sft_info.json"
+def _check_sft_info(sft_dir: pathlib.Path, ckpt_name: str, problems: list[str]) -> dict | None:
+    p = sft_dir / ckpt_name / "sft_info.json"
     if not p.is_file():
         return None
     try:
@@ -57,42 +66,87 @@ def check_opus_training_info(sft_dir: pathlib.Path, tag: str, problems: list[str
     return info
 
 
+def _check_vllm_sub(root: pathlib.Path, want_sub: str, problems: list[str]) -> None:
+    base = root / "none"
+    if not base.is_dir():
+        return
+    for tdir in sorted(base.iterdir()):
+        if not tdir.is_dir():
+            continue
+        for run in sorted(tdir.glob("run_*")):
+            try:
+                m = json.loads((run / "meta.json").read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            vver = m.get("vllm_version") or m.get("server_version")
+            if vver is not None and want_sub not in str(vver):
+                problems.append(f"{run}: vllm version {vver!r} missing {want_sub!r}")
+            tk = m.get("template_kwargs")
+            if isinstance(tk, dict) and tk.get("enable_thinking") is not False:
+                problems.append(f"{run}: enable_thinking {tk.get('enable_thinking')!r}")
+
+
 def run_precheck(runs: pathlib.Path, distill_runs: pathlib.Path, followup_runs: pathlib.Path,
                  wanted: list[tuple[str, str]], comps: list[str], expect_commit: str,
-                 sft_info_dir: pathlib.Path | None) -> tuple[list[str], dict]:
+                 sft_info_dir: pathlib.Path | None, family: str = "small") -> tuple[list[str], dict]:
     problems, report = [], {}
     for label, tag in wanted:
         mres = {}
-        mres["ob_new"] = precheck_arm(
+        is_q4 = (tag == "qwen4-35b")
+        mres["ob_new" if family == "small" else "oq_new"] = precheck_arm(
             runs / f"{tag}-opus55-stay27", "none", STAY_TASKS, BED_SEEDS,
-            None, expect_commit, "multiturn_sft", True, problems,
+            None, expect_commit, "multiturn_sft", not is_q4, problems,
         )
+        if is_q4:
+            _check_vllm_sub(runs / f"{tag}-opus55-stay27", "0.35.0", problems)
         if sft_info_dir is not None:
-            info = check_opus_training_info(sft_info_dir, tag, problems)
+            info = _check_sft_info(sft_info_dir, f"{tag}-opus55-lora", problems)
             if info is not None:
-                mres["sft_info"] = info
-        if "ob1" in comps:
-            mres["ob1_old"] = precheck_arm(
-                distill_runs / f"{tag}-m32-stay27", "none", STAY_TASKS, BED_SEEDS,
-                None, None, "multiturn_sft", False, problems,
-            )
-        if "ob2" in comps:
-            mres["ob2_old"] = precheck_arm(
-                followup_runs / f"{tag}-t27b-stay27", "none", STAY_TASKS, BED_SEEDS,
-                None, None, "multiturn_sft", True, problems,
-            )
-        if "ob3" in comps:
-            mres["ob3_old"] = precheck_arm(
-                distill_runs / f"{tag}-none-stay27", "none", STAY_TASKS, BED_SEEDS,
-                None, None, "team", False, problems,
-            )
+                mres["sft_info_opus55"] = info
+            if family == "large" and "oq1" in comps:
+                minfo = _check_sft_info(sft_info_dir, f"{tag}-m32-lora", problems)
+                if minfo is not None:
+                    mres["sft_info_m32"] = minfo
+
+        if family == "small":
+            if "ob1" in comps:
+                mres["ob1_old"] = precheck_arm(
+                    distill_runs / f"{tag}-m32-stay27", "none", STAY_TASKS, BED_SEEDS,
+                    None, None, "multiturn_sft", False, problems,
+                )
+            if "ob2" in comps:
+                mres["ob2_old"] = precheck_arm(
+                    followup_runs / f"{tag}-t27b-stay27", "none", STAY_TASKS, BED_SEEDS,
+                    None, None, "multiturn_sft", True, problems,
+                )
+            if "ob3" in comps:
+                mres["ob3_old"] = precheck_arm(
+                    distill_runs / f"{tag}-none-stay27", "none", STAY_TASKS, BED_SEEDS,
+                    None, None, "team", False, problems,
+                )
+        else:
+            if "oq1" in comps:
+                mres["oq1_old"] = precheck_arm(
+                    runs / f"{tag}-m32-stay27", "none", STAY_TASKS, BED_SEEDS,
+                    None, expect_commit, "multiturn_sft", not is_q4, problems,
+                )
+                if is_q4:
+                    _check_vllm_sub(runs / f"{tag}-m32-stay27", "0.35.0", problems)
+            if "oq2" in comps:
+                mres["oq2_old"] = precheck_arm(
+                    runs / f"{tag}-none-stay27", "none", STAY_TASKS, BED_SEEDS,
+                    None, expect_commit, "team", not is_q4, problems,
+                )
+                if is_q4:
+                    _check_vllm_sub(runs / f"{tag}-none-stay27", "0.35.0", problems)
         report[tag] = {"label": label, "arms": mres}
     return problems, report
 
 
 def analyse(runs: pathlib.Path, distill_runs: pathlib.Path, followup_runs: pathlib.Path,
             facts_runs: pathlib.Path, api_runs: pathlib.Path,
-            wanted: list[tuple[str, str]], comps: list[str], expect_commit: str) -> dict:
+            wanted: list[tuple[str, str]], comps: list[str], expect_commit: str,
+            family: str = "small") -> dict:
     problems = []
     per_model = {}
 
@@ -107,65 +161,70 @@ def analyse(runs: pathlib.Path, distill_runs: pathlib.Path, followup_runs: pathl
             d, r = load_level(path, "facts", STAY_TASKS, BED_SEEDS, sha, None, "team", problems)
             desc_refs[key] = (d, r)
 
+    new_arm_key = "ob_new" if family == "small" else "oq_new"
     for label, tag in wanted:
         entry = {"model": label, "tag": tag, "comps": {}, "arms": {}}
-        ob_new, r_new = load_level(
+        arm_new, r_new = load_level(
             runs / f"{tag}-opus55-stay27", "none", STAY_TASKS, BED_SEEDS,
             None, expect_commit, "multiturn_sft", problems,
         )
         if not problems:
-            entry["arms"]["ob_new"] = (ob_new, r_new)
+            entry["arms"][new_arm_key] = (arm_new, r_new)
             for rk, (rd, rr) in desc_refs.items():
-                entry["comps"][f"ob_{rk}_desc"] = compare_pair(ob_new, rd, r_new, rr, STAY_TASKS, BED_SEEDS)
+                entry["comps"][f"ob_{rk}_desc" if family == "small" else f"oq_{rk}_desc"] = compare_pair(
+                    arm_new, rd, r_new, rr, STAY_TASKS, BED_SEEDS
+                )
             if (facts_runs / f"{tag}-gen1" / "facts").is_dir():
                 gd, gr = load_level(
                     facts_runs / f"{tag}-gen1", "facts", STAY_TASKS, BED_SEEDS,
                     SHA["Gen-1"], None, "team", problems,
                 )
                 if not problems:
-                    entry["comps"]["ob_vs_gen1_desc"] = compare_pair(ob_new, gd, r_new, gr, STAY_TASKS, BED_SEEDS)
+                    k = "ob_vs_gen1_desc" if family == "small" else "oq_vs_gen1_desc"
+                    entry["comps"][k] = compare_pair(arm_new, gd, r_new, gr, STAY_TASKS, BED_SEEDS)
 
-        if "ob1" in comps:
-            o1, r1 = load_level(
-                distill_runs / f"{tag}-m32-stay27", "none", STAY_TASKS, BED_SEEDS,
-                None, None, "multiturn_sft", problems,
+        if family == "small":
+            specs = (
+                ("ob1", distill_runs / f"{tag}-m32-stay27", None, "multiturn_sft", "ob1_old"),
+                ("ob2", followup_runs / f"{tag}-t27b-stay27", None, "multiturn_sft", "ob2_old"),
+                ("ob3", distill_runs / f"{tag}-none-stay27", None, "team", "ob3_old"),
             )
-            if not problems:
-                entry["arms"]["ob1_old"] = (o1, r1)
-                entry["comps"]["ob1"] = compare_pair(ob_new, o1, r_new, r1, STAY_TASKS, BED_SEEDS)
-                entry["comps"]["ob1_cov24"] = compare_pair(ob_new, o1, r_new, r1, COVERED_24, BED_SEEDS)
-                entry["comps"]["ob1_const3"] = compare_pair(ob_new, o1, r_new, r1, sorted(CONSTANT_START_EXCLUDED), BED_SEEDS)
-        if "ob2" in comps:
-            o2, r2 = load_level(
-                followup_runs / f"{tag}-t27b-stay27", "none", STAY_TASKS, BED_SEEDS,
-                None, None, "multiturn_sft", problems,
+        else:
+            specs = (
+                ("oq1", runs / f"{tag}-m32-stay27", expect_commit, "multiturn_sft", "oq1_old"),
+                ("oq2", runs / f"{tag}-none-stay27", expect_commit, "team", "oq2_old"),
             )
+
+        for ckey, path, c_commit, style, arm_k in specs:
+            if ckey not in comps:
+                continue
+            old_d, old_r = load_level(path, "none", STAY_TASKS, BED_SEEDS, None, c_commit, style, problems)
             if not problems:
-                entry["arms"]["ob2_old"] = (o2, r2)
-                entry["comps"]["ob2"] = compare_pair(ob_new, o2, r_new, r2, STAY_TASKS, BED_SEEDS)
-                entry["comps"]["ob2_cov24"] = compare_pair(ob_new, o2, r_new, r2, COVERED_24, BED_SEEDS)
-                entry["comps"]["ob2_const3"] = compare_pair(ob_new, o2, r_new, r2, sorted(CONSTANT_START_EXCLUDED), BED_SEEDS)
-        if "ob3" in comps:
-            o3, r3 = load_level(
-                distill_runs / f"{tag}-none-stay27", "none", STAY_TASKS, BED_SEEDS,
-                None, None, "team", problems,
-            )
-            if not problems:
-                entry["arms"]["ob3_old"] = (o3, r3)
-                entry["comps"]["ob3"] = compare_pair(ob_new, o3, r_new, r3, STAY_TASKS, BED_SEEDS)
-                entry["comps"]["ob3_cov24"] = compare_pair(ob_new, o3, r_new, r3, COVERED_24, BED_SEEDS)
-                entry["comps"]["ob3_const3"] = compare_pair(ob_new, o3, r_new, r3, sorted(CONSTANT_START_EXCLUDED), BED_SEEDS)
+                entry["arms"][arm_k] = (old_d, old_r)
+                entry["comps"][ckey] = compare_pair(arm_new, old_d, r_new, old_r, STAY_TASKS, BED_SEEDS)
+                entry["comps"][f"{ckey}_cov24"] = compare_pair(arm_new, old_d, r_new, old_r, COVERED_24, BED_SEEDS)
+                entry["comps"][f"{ckey}_const3"] = compare_pair(
+                    arm_new, old_d, r_new, old_r, sorted(CONSTANT_START_EXCLUDED), BED_SEEDS
+                )
+
+        if family == "large" and not problems and "oq1_old" in entry["arms"] and "oq2_old" in entry["arms"]:
+            m32_d, m32_r = entry["arms"]["oq1_old"]
+            none_d, none_r = entry["arms"]["oq2_old"]
+            entry["comps"]["oq_m32_vs_none_desc"] = compare_pair(m32_d, none_d, m32_r, none_r, STAY_TASKS, BED_SEEDS)
         per_model[tag] = entry
 
     if problems:
         raise RuntimeError("\n".join(problems))
 
     m_list = [per_model[tag] for _, tag in wanted]
-    for ckey, new_n, old_n in (
+    comp_defs = (
         ("ob1", "Opus-5.5-taught student", "Program-taught student"),
         ("ob2", "Opus-5.5-taught student", "27B-taught student"),
         ("ob3", "Opus-5.5-taught student", "Untrained (no text, team)"),
-    ):
+        ("oq1", "Opus-5.5-taught student", "Program-taught student"),
+        ("oq2", "Opus-5.5-taught student", "Untrained (no text, team)"),
+    )
+    for ckey, new_n, old_n in comp_defs:
         if ckey in comps:
             h1 = holm([m["comps"][ckey]["p1"] for m in m_list])
             h2 = holm([m["comps"][ckey]["p2"] for m in m_list])
@@ -174,11 +233,14 @@ def analyse(runs: pathlib.Path, distill_runs: pathlib.Path, followup_runs: pathl
                 c["p1_holm"], c["p2_holm"] = p1h, p2h
                 c["reading"] = reading(c, new_n, old_n, len(STAY_TASKS))
 
-    return {"models": m_list, "comps": comps, "expect_commit": expect_commit}
+    return {"models": m_list, "comps": comps, "expect_commit": expect_commit, "family": family}
 
 
 def write_outputs(out: pathlib.Path, res: dict) -> None:
     out.mkdir(parents=True, exist_ok=True)
+    family = res["family"]
+    prefix = "opus_teacher" if family == "small" else "opus_teacher_large"
+    all_comps = VALID_COMPS_SMALL if family == "small" else VALID_COMPS_LARGE
 
     def write_csv(name, header, body):
         with (out / name).open("w", newline="", encoding="utf-8") as f:
@@ -187,7 +249,7 @@ def write_outputs(out: pathlib.Path, res: dict) -> None:
             w.writerows([[f"{v:.6f}" if isinstance(v, float) else v for v in row] for row in body])
 
     test_rows, per_task_rows, res_rows = [], [], []
-    summary = {"outcome": "complete", "expect_commit": res["expect_commit"], "models": {}}
+    summary = {"outcome": "complete", "family": family, "expect_commit": res["expect_commit"], "models": {}}
 
     for m in res["models"]:
         tag, label = m["tag"], m["model"]
@@ -208,7 +270,7 @@ def write_outputs(out: pathlib.Path, res: dict) -> None:
 
         for t in STAY_TASKS:
             row = [label, plan_of(t), t]
-            for ckey in VALID_COMPS:
+            for ckey in all_comps:
                 row.append(m["comps"][ckey]["dt"][t] if ckey in m["comps"] else "")
             per_task_rows.append(row)
 
@@ -223,31 +285,32 @@ def write_outputs(out: pathlib.Path, res: dict) -> None:
         summary["models"][tag] = msum
 
     write_csv(
-        "opus_teacher_tests.csv",
+        f"{prefix}_tests.csv",
         ["model", "comparison", "tasks", "pairs", "new_successes", "old_successes", "tasks_any_success",
          "tasks_nonzero", "sum_d", "p_t1", "p_t1_holm", "layouts", "sum_layout_differences",
          "p_t2", "p_t2_holm", "only_new", "only_old", "p_t3_mcnemar", "family_size", "reading"],
         test_rows,
     )
-    write_csv("opus_teacher_per_task.csv", ["model", "plan", "task", "ob1_dt", "ob2_dt", "ob3_dt"], per_task_rows)
+    write_csv(f"{prefix}_per_task.csv", ["model", "plan", "task", *(f"{c}_dt" for c in all_comps)], per_task_rows)
     write_csv(
-        "opus_teacher_resources.csv",
+        f"{prefix}_resources.csv",
         ["model", "arm", "solved", "episodes", "steps", "invalid", "replies", "no_action_label",
          "clipped", "arith_replies", "prompt_tokens", "completion_tokens", "total_tokens", "eval_wall_s", "code_commit"],
         res_rows,
     )
-    (out / "opus_teacher_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    (out / f"{prefix}_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--family", choices=["small", "large"], default="small")
     ap.add_argument("--runs", default="runs_opus_teacher")
     ap.add_argument("--distill-runs", default="runs_distill_matched")
     ap.add_argument("--followup-runs", default="runs_followups")
     ap.add_argument("--facts-runs", default="runs_newtasks")
     ap.add_argument("--api-runs", default="runs_api")
-    ap.add_argument("--models", default="gemma-4-e4b,qwen3.5-9b")
-    ap.add_argument("--comparisons", default="ob1,ob2,ob3")
+    ap.add_argument("--models", default=None)
+    ap.add_argument("--comparisons", default=None)
     ap.add_argument("--expect-commit", required=True)
     ap.add_argument("--sft-info-dir", default=None)
     ap.add_argument("--precheck", action="store_true")
@@ -256,14 +319,20 @@ def main(argv=None):
 
     if not re.fullmatch(r"[0-9a-f]{40}", a.expect_commit):
         ap.error("--expect-commit must be 40 lowercase hex digits")
-    tags = a.models.split(",")
-    known = {tag for _, tag in MODELS}
+
+    pool = MODELS if a.family == "small" else LARGE_MODELS
+    valid_comps = VALID_COMPS_SMALL if a.family == "small" else VALID_COMPS_LARGE
+    models_str = a.models if a.models is not None else ",".join(t for _, t in pool)
+    comps_str = a.comparisons if a.comparisons is not None else ",".join(valid_comps)
+
+    tags = models_str.split(",")
+    known = {tag for _, tag in pool}
     if any(t not in known for t in tags) or len(set(tags)) != len(tags):
-        raise SystemExit(f"--models: unknown or duplicate tag in {tags}")
-    wanted = [m for m in MODELS if m[1] in tags]
-    comps = a.comparisons.split(",")
-    if any(c not in VALID_COMPS for c in comps) or len(set(comps)) != len(comps):
-        raise SystemExit(f"--comparisons: invalid in {comps}")
+        raise SystemExit(f"--models: unknown or duplicate tag in {tags} for family {a.family}")
+    wanted = [m for m in pool if m[1] in tags]
+    comps = comps_str.split(",")
+    if any(c not in valid_comps for c in comps) or len(set(comps)) != len(comps):
+        raise SystemExit(f"--comparisons: invalid in {comps} for family {a.family}")
 
     runs = pathlib.Path(a.runs)
     d_runs = pathlib.Path(a.distill_runs)
@@ -272,14 +341,14 @@ def main(argv=None):
     api_runs = pathlib.Path(a.api_runs)
     sft_dir = pathlib.Path(a.sft_info_dir) if a.sft_info_dir else None
 
-    problems, pre = run_precheck(runs, d_runs, fu_runs, wanted, comps, a.expect_commit, sft_dir)
+    problems, pre = run_precheck(runs, d_runs, fu_runs, wanted, comps, a.expect_commit, sft_dir, family=a.family)
     if problems:
         print("## PROBLEMS\n")
         for p in problems:
             print("- " + p)
         return 1
 
-    print(f"## Opus-teacher pre-read check passed ({', '.join(t for _, t in wanted)}; {', '.join(comps)})\n")
+    print(f"## Opus-teacher pre-read check passed ({a.family}; {', '.join(t for _, t in wanted)}; {', '.join(comps)})\n")
     for tag, info in pre.items():
         for aname, r in sorted(info["arms"].items()):
             if isinstance(r, dict) and "episodes" in r:
@@ -288,8 +357,8 @@ def main(argv=None):
     if a.precheck:
         return 0
 
-    res = analyse(runs, d_runs, fu_runs, f_runs, api_runs, wanted, comps, a.expect_commit)
-    print(f"\n## Opus-teacher results (Holm family: {', '.join(t for _, t in wanted)})\n")
+    res = analyse(runs, d_runs, fu_runs, f_runs, api_runs, wanted, comps, a.expect_commit, family=a.family)
+    print(f"\n## Opus-teacher results ({a.family}; Holm family: {', '.join(t for _, t in wanted)})\n")
     for m in res["models"]:
         print(f"### {m['model']}")
         for ckey in comps:
