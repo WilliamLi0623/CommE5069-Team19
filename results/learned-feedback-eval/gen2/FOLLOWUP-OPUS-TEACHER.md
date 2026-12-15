@@ -58,3 +58,61 @@ Identical to [`FOLLOWUPS.md`](FOLLOWUPS.md) (`F-B1`/`F-B2`), read separately per
 - Teacher trajectories use non-deterministic `kiro-cli` (`claude-opus-5.5`, adaptive thinking) under `level = none`; they are compared as-delivered against the deterministic `27B Gen-1` teacher (`395/640`) and programmatic `feedback_mw.py` teacher (`640/640`), which differ in dataset size, task coverage, and step counts as reported alongside the results.
 - Does not isolate what `Claude Opus 5.5` + `Gen-1 facts` as a teacher would add beyond `level = none`.
 - Evaluates only these `27` external `STAY` tasks (`24` in training tasks, unseen start states; `3` excluded constant-start tasks) and two LoRA students (`1` training run each).
+
+---
+
+## Amendment 1 (2026-12-15): Larger-model extension (`Qwen3.8-27B-FP8` and `Qwen4-35B-A3B-FP8`)
+
+Written on 2026-12-15 UTC, after the `640 / 640` Opus 5.5 (`level = none`) teacher dataset build passed all pre-registered gates and single-GPU LoRA/vLLM smoke tests passed for both `Qwen3.8-27B-FP8` and `Qwen4-35B-A3B-FP8`, and **before** any Amendment 1 job starts or any evaluated `Gemma-4-E4B-it` / `Qwen3.5-9B` score is read. The original two-model family (`Gemma-4-E4B-it`, `Qwen3.5-9B`, `CODE_COMMIT = 08965bba54063b6d93d03878176a0650e78b7278`) remains completely unchanged; the commit adding this Amendment (`AMEND1_CODE_COMMIT`) is recorded in all new Amendment 1 evaluation episodes.
+
+### Teacher Dataset Built (Before Amendment 1)
+
+`build_teacher_sft.py` (`7d0a0aad715d`) on `runs_opus_teacher/teacher_opus55` (`640 / 640` finished, `0` partial):
+- **Solved / kept:** `604 / 640` pairs (`94.4%`, `0` invalid dropped), covering **all `32 / 32` tasks** (`10`–`20` per task; minimum `handle-pull-side` `10/20`, `door-open` `11/20`, `door-close` `16/20`), `4,548` assistant turns, `kept_steps_not_clean_vector = 0`.
+- **Training size:** `8,248,996` characters (`1.1024x` of `sft_matched_32tasks.jsonl`'s `7,482,640` chars `<= 1.5` gate); sha256 `470bb58f20b6c6da2922f94dfa3dac7eec399355ffb07a29a412af6d1df6bf8c`.
+- **Render checks (`--render-only`):** `4,071` train / `477` val examples, `dropped = 0`, clean target decoding on all four models (`Gemma-4-E4B-it`, `Qwen3.5-9B`, `Qwen3.8-27B-FP8`, `Qwen4-35B-A3B-FP8`).
+
+### Amendment 1 Questions (Full 3-Arm Comparison on `27` `STAY` Tasks × `20` `BED` Layouts)
+
+Stored larger-model runs cover only `facts` (`Gen-0/1/3`); neither `none` (untrained baseline) nor `m32` (program-taught student) exists for `Qwen3.8-27B-FP8` or `Qwen4-35B-A3B-FP8`. Each larger model runs all three arms (`none`, `m32`, `opus55`) with **no** feedback text at evaluation time:
+- **`O-Q1L` (`Opus-5.5-taught` vs `Program-taught m32`):** Does distilling `Claude Opus 5.5` (`level = none`) solve a different number of episodes than distilling `feedback_mw.py` (`sft_matched_32tasks.jsonl`) on `Qwen3.8-27B-FP8` and `Qwen4-35B-A3B-FP8`?
+- **`O-Q2L` (`Opus-5.5-taught` vs `Untrained none, team`):** Does `Opus-5.5`-taught SFT solve more/fewer episodes than the same untrained model without feedback (`eval_style = team`, `level = none`)?
+- **Descriptive only:** `m32` vs `none`, `Covered-24` (`480`) vs `Const-Start-3` (`60`), and comparisons against stored `Gen-1 facts` (`350/540` for `27B`, `346..361/540` for `Qwen4`) and `Claude Opus 5.5` (`502` / `515`).
+
+### Verified Single-GPU LoRA & Serving Pipeline (`/u701/x366li/venvs/sft-qwen4`)
+
+Frozen conda environments (`vllm`, `vllm-qwen4`, `llf`) and frozen scripts (`distill_lora.py`, `run_lora_train.sbatch`, `run_vllm_eval.sbatch`, `run_vllm_eval_ext.sbatch`) are untouched. Larger-model FP8 LoRA training uses isolated `/u701/x366li/venvs/sft-qwen4` (`torch 2.14.0+cu132`, `transformers 5.27.1`, `accelerate 1.16.0`, `peft 0.22.0`) and `distill_lora_fp8.py` (`4608c6c6dfb7`) under `run_lora_train_fp8.sbatch` (`6b018046ff39`, `r = 16`, `alpha = 32`, `2` epochs, `lr = 1e-4`, `batch 1`, `grad_accum 16`, `max_len 4096`, `enable_thinking = False`):
+- **`Qwen3.8-27B-FP8` (`c3a462cc3d38cf351f3b26cbd763469eeb74ef81`):** Trained with `--dequantize-fp8 --device-map single` (single-GPU smoke test: `352` LoRA modules, `100,139,008` trainable params, `58.65 GB` peak VRAM), merged to BF16 with `quantization_config` stripped, evaluated on `vLLM 0.34.0` via `run_vllm_eval.sbatch` (`ba2e4daae4c8`). Note: `m32` training uses `eval_style = multiturn_sft`, `level = none` matching `Gemma`/`9B`.
+- **`Qwen4-35B-A3B-FP8` (`4d35041fcd017a5608bd83bb65388757919d029c`):** Trained in native FP8 + BF16 LoRA (`--device-map single --save-adapter-only --trust-remote-code`; single-GPU smoke test: `220` LoRA modules, `16,220,160` trainable params, `62.19 GB` peak VRAM, saving `adapter_model.safetensors`), evaluated in `vllm-qwen4` (`0.35.0rc1.dev290`, `VLLM_USE_RUST_FRONTEND = 1`, standard `Q4_SERVE_ARGS`) via `run_vllm_lora_eval.sbatch` (`1c4b3903fff1`, `--enable-lora --max-lora-rank 16 --lora-modules`, verifying `/v1/models` `parent` linkage). Untrained `none` uses `run_vllm_eval_ext.sbatch` (`0d4ce0543efb`).
+
+### Amendment 1 Jobs (Sequential on `gpu-8-vm` after Job `8805`, Cap `<= 30.00` GPUh)
+
+| Job | Slurm name | Node | What | Output | Limit |
+|---|---|---|---|---|---:|
+| `L0` | `tlf-ot2-27b-none` | `gpu-8-vm` | `27B` untrained (`team`, `none`) | `runs_opus_teacher/qwen3.8-27b-none-stay27` | `2:00` |
+| `LD1` | `tlf-ot2-sft-27b-m32` | `gpu-8-vm` | Train `27B` on `m32` | `ckpt/qwen3.8-27b-m32-lora` | `5:00` |
+| `LE1` | `tlf-ot2-ev-27b-m32` | `gpu-8-vm` | Eval `27B-m32` (`multiturn_sft`, `none`) | `runs_opus_teacher/qwen3.8-27b-m32-stay27` | `2:00` |
+| `LD2` | `tlf-ot2-sft-27b-op` | `gpu-8-vm` | Train `27B` on `opus55` | `ckpt/qwen3.8-27b-opus55-lora` | `5:00` |
+| `LE2` | `tlf-ot2-ev-27b-op` | `gpu-8-vm` | Eval `27B-opus55` (`multiturn_sft`, `none`) | `runs_opus_teacher/qwen3.8-27b-opus55-stay27` | `2:00` |
+| `Q0` | `tlf-ot2-q4-none` | `gpu-8-vm` | `Qwen4` untrained (`team`, `none`) | `runs_opus_teacher/qwen4-35b-none-stay27` | `2:00` |
+| `QD1` | `tlf-ot2-sft-q4-m32` | `gpu-8-vm` | Train `Qwen4` LoRA on `m32` | `ckpt/qwen4-35b-m32-lora` | `4:00` |
+| `QE1` | `tlf-ot2-ev-q4-m32` | `gpu-8-vm` | Eval `Qwen4-m32` (`--enable-lora`) | `runs_opus_teacher/qwen4-35b-m32-stay27` | `2:00` |
+| `QD2` | `tlf-ot2-sft-q4-op` | `gpu-8-vm` | Train `Qwen4` LoRA on `opus55` | `ckpt/qwen4-35b-opus55-lora` | `4:00` |
+| `QE2` | `tlf-ot2-ev-q4-op` | `gpu-8-vm` | Eval `Qwen4-opus55` (`--enable-lora`) | `runs_opus_teacher/qwen4-35b-opus55-stay27` | `2:00` |
+
+Sum of Amendment 1 GPU time limits: **`1,800` minutes (`30.00` GPU-hours `<= 30.00` approved cap)**.
+
+### Amendment 1 Multiplicity, Caveats, and Pre-Read Rules
+
+- Separate `m = 2` Holm family over `{Qwen3.8-27B-FP8, Qwen4-35B-A3B-FP8}` per comparison (`O-Q1L`, `O-Q2L`), using the exact same `T1` / `T2` / `T3`, floor (`< 6` nonzero tasks), `<= 5%` invalid, and `val_loss_after < val_loss_before` anomaly rules.
+- **Explicit caveat for `Qwen4-35B-A3B-FP8` (`n = 1` run per arm):** `vLLM 0.35.0rc1.dev290` with FP8 KV-cache serving is non-deterministic across identical-prompt runs (`QWEN4-REPLICATES-RESULTS.md` SD `~5`–`8` episodes on `540`); `n = 1` runs cannot separate small SFT differences (`< ~15` episodes) from server variance, and small per-task/total differences will be explicitly qualified.
+- Identical blinding and two-stage commit / two-recomputation order applies to Amendment 1 runs.
+
+### Amendment 1 New Files
+
+| File | sha256 (first 12) |
+|---|---|
+| `gen3_check/opus_teacher/distill_lora_fp8.py` | `4608c6c6dfb7` |
+| `gen3_check/opus_teacher/run_lora_train_fp8.sbatch` | `6b018046ff39` |
+| `gen3_check/opus_teacher/run_vllm_lora_eval.sbatch` | `1c4b3903fff1` |
+| `sft_opus55/sft_opus55_32tasks.jsonl` | `470bb58f20b6` |
