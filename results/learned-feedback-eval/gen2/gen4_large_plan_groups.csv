@@ -1,0 +1,11 @@
+model,plan_group,pairs,gen4_successes,gen1_successes,diff,only_gen4,only_gen1
+Qwen3.8-27B-FP8,no position stage,100,39,39,0,0,0
+Qwen3.8-27B-FP8,push plan,160,95,95,0,0,0
+Qwen3.8-27B-FP8,press plan,120,113,111,2,6,4
+Qwen3.8-27B-FP8,linear plan,80,36,36,0,0,0
+Qwen3.8-27B-FP8,rotate plan,80,44,44,0,0,0
+Qwen4-35B-A3B-FP8,no position stage,100,42.333333,42.000000,0.333333,2,1
+Qwen4-35B-A3B-FP8,push plan,160,88.000000,88.666667,-0.666667,6,8
+Qwen4-35B-A3B-FP8,press plan,120,116.333333,112.000000,4.333333,8,2
+Qwen4-35B-A3B-FP8,linear plan,80,41.666667,44.000000,-2.333333,4,11
+Qwen4-35B-A3B-FP8,rotate plan,80,48.333333,48.666667,-0.333333,18,18
