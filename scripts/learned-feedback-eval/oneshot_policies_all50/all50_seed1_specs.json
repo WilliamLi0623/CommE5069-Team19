@@ -1,0 +1,507 @@
+{
+  "assembly": {
+    "env_name": "llf-metaworld-assembly-v2",
+    "family": "insert",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a assembly task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.6   0.194]",
+      "gripper": "1.000",
+      "wrench_pos": "[0.13 0.6  0.02]",
+      "peg_pos": "[-0.012  0.849  0.1  ]"
+    }
+  },
+  "basketball": {
+    "env_name": "llf-metaworld-basketball-v2",
+    "family": "grasp",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a basketball task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[-0.428  0.843  0.306]",
+      "gripper": "1.000",
+      "ball_pos": "[0.   0.6  0.03]",
+      "hoop_x": "-0.012",
+      "hoop_yz": "[0.816 0.25 ]"
+    }
+  },
+  "bin-picking": {
+    "env_name": "llf-metaworld-bin-picking-v2",
+    "family": "grasp",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a bin-picking task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.6   0.194]",
+      "gripper": "1.000",
+      "cube_pos": "[-0.153  0.686  0.03 ]"
+    }
+  },
+  "box-close": {
+    "env_name": "llf-metaworld-box-close-v2",
+    "family": "grasp",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a box-close task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.6   0.194]",
+      "gripper": "1.000",
+      "lid_pos": "[-0.033  0.531  0.095]",
+      "box_pos": "[-0.052  0.793]"
+    }
+  },
+  "button-press": {
+    "env_name": "llf-metaworld-button-press-v2",
+    "family": "press",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a button-press task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.4   0.195]",
+      "hand_closed": "1.000",
+      "button_pos": "[-0.076  0.689  0.115]"
+    }
+  },
+  "button-press-topdown": {
+    "env_name": "llf-metaworld-button-press-topdown-v2",
+    "family": "press",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a button-press-topdown task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.4   0.195]",
+      "hand_closed": "1.000",
+      "button_pos": "[-0.076  0.864  0.308]"
+    }
+  },
+  "button-press-topdown-wall": {
+    "env_name": "llf-metaworld-button-press-topdown-wall-v2",
+    "family": "press",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a button-press-topdown-wall task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.4   0.195]",
+      "hand_closed": "1.000",
+      "button_pos": "[-0.076  0.864  0.308]"
+    }
+  },
+  "button-press-wall": {
+    "env_name": "llf-metaworld-button-press-wall-v2",
+    "family": "press",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a button-press-wall task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.4   0.195]",
+      "hand_closed": "1.000",
+      "button_pos": "[-0.038  0.689  0.115]"
+    }
+  },
+  "coffee-button": {
+    "env_name": "llf-metaworld-coffee-button-v2",
+    "family": "press",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a coffee-button task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.4   0.195]",
+      "gripper": "1.000",
+      "button_pos": "[-0.076  0.644  0.299]"
+    }
+  },
+  "coffee-pull": {
+    "env_name": "llf-metaworld-coffee-pull-v2",
+    "family": "grasp",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a coffee-pull task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.4   0.195]",
+      "gripper": "1.000",
+      "mug_pos": "[ 3.073e-02  7.285e-01 -1.856e-04]",
+      "target_pos": "[-8.617e-02  6.197e-01 -9.291e-05]"
+    }
+  },
+  "coffee-push": {
+    "env_name": "llf-metaworld-coffee-push-v2",
+    "family": "push",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a coffee-push task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.4   0.195]",
+      "gripper": "1.000",
+      "mug_pos": "[0.017 0.552 0.001]",
+      "goal_xy": "[-0.05   0.734]"
+    }
+  },
+  "dial-turn": {
+    "env_name": "llf-metaworld-dial-turn-v2",
+    "family": "rotate",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a dial-turn task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.6   0.194]",
+      "dial_pos": "[-0.076  0.714  0.   ]"
+    }
+  },
+  "disassemble": {
+    "env_name": "llf-metaworld-disassemble-v2",
+    "family": "insert",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a disassemble task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.4   0.195]",
+      "gripper": "1.000",
+      "wrench_pos": "[0.211 0.685 0.025]",
+      "peg_pos": "[0.081 0.685 0.175]"
+    }
+  },
+  "door-close": {
+    "env_name": "llf-metaworld-door-close-v2",
+    "family": "rotate",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a door-close task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[-0.499  0.606  0.195]",
+      "door_pos": "[-0.28   0.438  0.15 ]",
+      "goal_pos": "[0.212 0.714 0.15 ]"
+    }
+  },
+  "door-lock": {
+    "env_name": "llf-metaworld-door-lock-v2",
+    "family": "rotate",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a door-lock task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.6   0.194]",
+      "gripper": "1.000",
+      "lock_pos": "[0.014 0.674 0.221]"
+    }
+  },
+  "door-open": {
+    "env_name": "llf-metaworld-door-open-v2",
+    "family": "rotate",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a door-open task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.6   0.194]",
+      "gripper": "1.000",
+      "door_pos": "[0.203 0.707 0.15 ]"
+    }
+  },
+  "door-unlock": {
+    "env_name": "llf-metaworld-door-unlock-v2",
+    "family": "rotate",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a door-unlock task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.6   0.194]",
+      "gripper": "1.000",
+      "lock_pos": "[-0.086  0.674  0.121]"
+    }
+  },
+  "drawer-close": {
+    "env_name": "llf-metaworld-drawer-close-v2",
+    "family": "linear",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a drawer-close task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.6   0.194]",
+      "drwr_pos": "[-0.076  0.58   0.14 ]"
+    }
+  },
+  "drawer-open": {
+    "env_name": "llf-metaworld-drawer-open-v2",
+    "family": "linear",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a drawer-open task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.6   0.194]",
+      "gripper": "1.000",
+      "drwr_pos": "[-0.076  0.73   0.09 ]"
+    }
+  },
+  "faucet-close": {
+    "env_name": "llf-metaworld-faucet-close-v2",
+    "family": "rotate",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a faucet-close task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.4   0.195]",
+      "faucet_pos": "[-0.061  0.657  0.114]"
+    }
+  },
+  "faucet-open": {
+    "env_name": "llf-metaworld-faucet-open-v2",
+    "family": "rotate",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a faucet-open task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.4   0.195]",
+      "faucet_pos": "[-0.053  0.657  0.114]"
+    }
+  },
+  "hammer": {
+    "env_name": "llf-metaworld-hammer-v2",
+    "family": "insert",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a hammer task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.4   0.195]",
+      "gripper": "1.000",
+      "hammer_pos": "[-0.076  0.464  0.   ]"
+    }
+  },
+  "hand-insert": {
+    "env_name": "llf-metaworld-hand-insert-v2",
+    "family": "grasp",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a hand-insert task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.6   0.194]",
+      "gripper": "1.000",
+      "obj_pos": "[-0.068  0.611  0.05 ]",
+      "goal_pos": "[-0.029  0.816 -0.02 ]"
+    }
+  },
+  "handle-press": {
+    "env_name": "llf-metaworld-handle-press-v2",
+    "family": "press",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a handle-press task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.6   0.194]",
+      "gripper": "1.000",
+      "handle_pos": "[-0.076  0.648  0.17 ]"
+    }
+  },
+  "handle-press-side": {
+    "env_name": "llf-metaworld-handle-press-side-v2",
+    "family": "press",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a handle-press-side task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.6   0.194]",
+      "gripper": "1.000",
+      "handle_pos": "[-0.122  0.714  0.17 ]"
+    }
+  },
+  "handle-pull": {
+    "env_name": "llf-metaworld-handle-pull-v2",
+    "family": "linear",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a handle-pull task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.6   0.194]",
+      "handle_pos": "[-0.026  0.648  0.063]"
+    }
+  },
+  "handle-pull-side": {
+    "env_name": "llf-metaworld-handle-pull-side-v2",
+    "family": "linear",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a handle-pull-side task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.6   0.194]",
+      "handle_pos": "[-0.168  0.714  0.05 ]"
+    }
+  },
+  "lever-pull": {
+    "env_name": "llf-metaworld-lever-pull-v2",
+    "family": "rotate",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a lever-pull task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.4   0.195]",
+      "gripper": "1.000",
+      "lever_pos": "[0.044 0.564 0.25 ]"
+    }
+  },
+  "peg-insert-side": {
+    "env_name": "llf-metaworld-peg-insert-side-v2",
+    "family": "insert",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a peg-insert-side task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.6   0.194]",
+      "gripper_distance_apart": "1.000",
+      "peg_pos": "[0.093 0.573 0.03 ]",
+      "peg_rot": "[ 3.987e-26  6.485e-08 -2.668e-34  1.000e+00]",
+      "goal_pos": "[-0.276  0.697  0.129]",
+      "_prev_obs": "[ 6.152e-03  6.002e-01  1.943e-01  1.000e+00  9.309e-02  5.727e-01\n  3.000e-02  3.987e-26  6.485e-08 -2.668e-34  1.000e+00  0.000e+00\n  0.000e+00  0.000e+00  0.000e+00  0.000e+00  0.000e+00  0.000e+00]"
+    }
+  },
+  "peg-unplug-side": {
+    "env_name": "llf-metaworld-peg-unplug-side-v2",
+    "family": "insert",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a peg-unplug-side task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.6   0.194]",
+      "peg_pos": "[-0.154  0.728  0.13 ]"
+    }
+  },
+  "pick-out-of-hole": {
+    "env_name": "llf-metaworld-pick-out-of-hole-v2",
+    "family": "grasp",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a pick-out-of-hole task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.6   0.194]",
+      "gripper": "1.000",
+      "puck_pos": "[0.   0.75 0.02]",
+      "goal_pos": "[-0.012  0.599  0.165]"
+    }
+  },
+  "pick-place": {
+    "env_name": "llf-metaworld-pick-place-v2",
+    "family": "grasp",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a pick-place task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.6   0.194]",
+      "gripper_distance_apart": "1.000",
+      "puck_pos": "[-0.068  0.611  0.02 ]",
+      "puck_rot": "[0. 0. 0. 1.]",
+      "goal_pos": "[-0.072  0.82   0.142]",
+      "_prev_obs": "[ 0.006  0.6    0.194  1.    -0.068  0.611  0.02   0.     0.     0.\n  1.     0.     0.     0.     0.     0.     0.     0.   ]"
+    }
+  },
+  "pick-place-wall": {
+    "env_name": "llf-metaworld-pick-place-wall-v2",
+    "family": "grasp",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a pick-place-wall task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.6   0.194]",
+      "puck_pos": "[-0.018  0.618  0.015]",
+      "goal_pos": "[-0.006  0.899  0.076]"
+    }
+  },
+  "plate-slide": {
+    "env_name": "llf-metaworld-plate-slide-v2",
+    "family": "push",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a plate-slide task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.6   0.194]",
+      "puck_pos": "[0.    0.6   0.015]",
+      "shelf_x": "-0.012"
+    }
+  },
+  "plate-slide-back": {
+    "env_name": "llf-metaworld-plate-slide-back-v2",
+    "family": "grasp",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a plate-slide-back task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.6   0.194]",
+      "puck_pos": "[0.    0.75  0.015]"
+    }
+  },
+  "plate-slide-back-side": {
+    "env_name": "llf-metaworld-plate-slide-back-side-v2",
+    "family": "grasp",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a plate-slide-back-side task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.6   0.194]",
+      "puck_pos": "[-0.15   0.6    0.015]"
+    }
+  },
+  "plate-slide-side": {
+    "env_name": "llf-metaworld-plate-slide-side-v2",
+    "family": "push",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a plate-slide-side task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.6   0.194]",
+      "puck_pos": "[0.    0.6   0.015]"
+    }
+  },
+  "push": {
+    "env_name": "llf-metaworld-push-v2",
+    "family": "grasp",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a push task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.6   0.194]",
+      "puck_pos": "[-0.068  0.611  0.02 ]",
+      "goal_pos": "[-0.072  0.82   0.02 ]"
+    }
+  },
+  "push-back": {
+    "env_name": "llf-metaworld-push-back-v2",
+    "family": "grasp",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a push-back task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.6   0.194]",
+      "puck_pos": "[-0.058  0.808  0.02 ]",
+      "goal_pos": "[-0.049  0.647  0.02 ]"
+    }
+  },
+  "push-wall": {
+    "env_name": "llf-metaworld-push-wall-v2",
+    "family": "grasp",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a push-wall task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.6   0.194]",
+      "obj_pos": "[-0.018  0.618  0.02 ]",
+      "goal_pos": "[-0.006  0.899  0.02 ]"
+    }
+  },
+  "reach": {
+    "env_name": "llf-metaworld-reach-v2",
+    "family": "reach",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a reach task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.6   0.194]",
+      "puck_pos": "[-0.068  0.611  0.02 ]",
+      "goal_pos": "[-0.072  0.82   0.142]"
+    }
+  },
+  "reach-wall": {
+    "env_name": "llf-metaworld-reach-wall-v2",
+    "family": "reach",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a reach-wall task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.6   0.194]",
+      "puck_pos": "[-0.018  0.618  0.015]",
+      "goal_pos": "[-0.006  0.899  0.076]"
+    }
+  },
+  "shelf-place": {
+    "env_name": "llf-metaworld-shelf-place-v2",
+    "family": "grasp",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a shelf-place task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.6   0.194]",
+      "block_pos": "[-0.037  0.536  0.02 ]",
+      "shelf_x": "-0.012"
+    }
+  },
+  "soccer": {
+    "env_name": "llf-metaworld-soccer-v2",
+    "family": "push",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a soccer task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.6   0.194]",
+      "ball_pos": "[-0.068  0.611  0.03 ]",
+      "goal_pos": "[-0.072  0.82   0.   ]"
+    }
+  },
+  "stick-pull": {
+    "env_name": "llf-metaworld-stick-pull-v2",
+    "family": "tool",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a stick-pull task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.6   0.194]",
+      "stick_pos": "[-0.068  0.586  0.02 ]",
+      "obj_pos": "[0.2   0.6   0.132]",
+      "goal_pos": "[0.394 0.549 0.02 ]"
+    }
+  },
+  "stick-push": {
+    "env_name": "llf-metaworld-stick-push-v2",
+    "family": "tool",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a stick-push task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.6   0.194]",
+      "stick_pos": "[-0.064  0.595  0.02 ]",
+      "obj_pos": "[0.2   0.6   0.132]",
+      "goal_pos": "[0.4   0.599 0.132]"
+    }
+  },
+  "sweep": {
+    "env_name": "llf-metaworld-sweep-v2",
+    "family": "grasp",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a sweep task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.6   0.194]",
+      "cube_pos": "[-0.076  0.664  0.02 ]",
+      "goal_pos": "[0.5   0.664 0.01 ]"
+    }
+  },
+  "sweep-into": {
+    "env_name": "llf-metaworld-sweep-into-v2",
+    "family": "grasp",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a sweep-into task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.6   0.194]",
+      "cube_pos": "[-0.058  0.616  0.07 ]",
+      "goal_pos": "[0.   0.84 0.02]"
+    }
+  },
+  "window-close": {
+    "env_name": "llf-metaworld-window-close-v2",
+    "family": "linear",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a window-close task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.4   0.195]",
+      "wndw_pos": "[0.21  0.751 0.2  ]"
+    }
+  },
+  "window-open": {
+    "env_name": "llf-metaworld-window-open-v2",
+    "family": "linear",
+    "instruction": "Your job is to control a Sawyer robot arm to solve a window-open task. You will get observations of the robot state and the world state in the form of json strings. Your objective is to provide control inputs to the robot to achieve the task's goal state over multiple time steps. Your actions are 4-dim vectors, where the first 3 dimensions control the movement of the robot's end effector in the x, y, and z directions, and the last dimension controls the gripper state (0 means opening it, and 1 means closing it). You action at each step sets the robot's target pose for that step in absolute coordinate. The robot will move towards that pose using a P controller.",
+    "obs0": {
+      "hand_pos": "[0.006 0.4   0.195]",
+      "wndw_pos": "[-0.116  0.733  0.16 ]"
+    }
+  }
+}
