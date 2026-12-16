@@ -42,6 +42,9 @@ Headless Slurm + `vllm` evaluation runner and LoRA supervised fine-tuning (SFT) 
 | `tests/test_summarize_qwen4_replicates.py` | Synthetic run-tree unit tests for `summarize_qwen4_replicates.py`. |
 | `summarize_distill_matched.py` | Matched-coverage 32-task LoRA SFT evaluation against unmatched 8-task SFT, base `none`, and stored `facts` arms (`results/learned-feedback-eval/gen2/DISTILL-MATCHED.md`). |
 | `tests/test_summarize_distill_matched.py` | Synthetic run-tree unit tests for `summarize_distill_matched.py`. |
+| `run_open_vs_closed_ablation.py` | 50-task CPU ablation (`20` `BED_SEEDS` / task, clean & noisy) comparing $t=0$ open-loop geometric step-slicing (`OL_Direct`) and $t=0$ 30-step surrogate rollout (`OL_InternalSim`) against closed-loop history-stripped (`CL_NoRecovery`) and full closed-loop `feedback_mw.py` (`CL_Full`). |
+| `generate_oneshot_scripts.py`, `eval_oneshot_scripts.py`, `oneshot_policies_all50/` | Blind one-shot `Claude Opus 5.5` Python controller synthesis (`OneShot_Universal` + 50 `OneShot_PerTask` modules from non-eval `seed=1` `t=0` specs) and 50-task clean/noisy CPU evaluator (`results/learned-feedback-eval/gen2/PROF-ABLATIONS-RESULTS.md`). |
+| `tests/test_prof_ablations.py` | Offline unit tests executing all 51 one-shot Python policy modules on all 50 `seed=1` observations and verifying the committed 50-task ablation tables. |
 
 ## Prerequisites
 

@@ -1,0 +1,365 @@
+{
+  "total_calls": 51,
+  "total_credits": 37.2125,
+  "compile_ok_count": 51,
+  "total_modules": 51,
+  "modules": [
+    {
+      "task": "__universal__",
+      "chars": 13903,
+      "credits": 2.795324696517413,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "assembly",
+      "chars": 3012,
+      "credits": 0.7827633940298507,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "basketball",
+      "chars": 3202,
+      "credits": 0.9132410169154228,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "bin-picking",
+      "chars": 3442,
+      "credits": 1.0360172424543947,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "box-close",
+      "chars": 2843,
+      "credits": 0.6693992600331674,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "button-press",
+      "chars": 3052,
+      "credits": 0.6064581144278606,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "button-press-topdown",
+      "chars": 2773,
+      "credits": 0.4875372587064677,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "button-press-topdown-wall",
+      "chars": 2846,
+      "credits": 0.44739992835820896,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "button-press-wall",
+      "chars": 3306,
+      "credits": 0.9722258882255388,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "coffee-button",
+      "chars": 2902,
+      "credits": 0.46849024543946927,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "coffee-pull",
+      "chars": 2899,
+      "credits": 0.7021243582089551,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "coffee-push",
+      "chars": 2694,
+      "credits": 0.8457040723051409,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "dial-turn",
+      "chars": 3522,
+      "credits": 0.7432548441127694,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "disassemble",
+      "chars": 2939,
+      "credits": 0.5797003615257048,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "door-close",
+      "chars": 3134,
+      "credits": 1.1591368218905471,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "door-lock",
+      "chars": 3208,
+      "credits": 0.6699070494195688,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "door-open",
+      "chars": 3219,
+      "credits": 0.6408948414593698,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "door-unlock",
+      "chars": 3045,
+      "credits": 0.5657461923714759,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "drawer-close",
+      "chars": 2854,
+      "credits": 0.8129238507462686,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "drawer-open",
+      "chars": 2963,
+      "credits": 0.5658456948590381,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "faucet-close",
+      "chars": 2718,
+      "credits": 0.5437271854063017,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "faucet-open",
+      "chars": 2802,
+      "credits": 0.5156651558872305,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "hammer",
+      "chars": 3300,
+      "credits": 0.7523254510779436,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "hand-insert",
+      "chars": 3239,
+      "credits": 0.7406374159203979,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "handle-press",
+      "chars": 2811,
+      "credits": 0.4693740888888889,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "handle-press-side",
+      "chars": 2537,
+      "credits": 0.46493291575456047,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "handle-pull",
+      "chars": 2972,
+      "credits": 0.545019783084577,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "handle-pull-side",
+      "chars": 3009,
+      "credits": 0.6391934895522388,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "lever-pull",
+      "chars": 3117,
+      "credits": 0.7164746679933665,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "peg-insert-side",
+      "chars": 3446,
+      "credits": 0.6619262759535655,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "peg-unplug-side",
+      "chars": 2902,
+      "credits": 0.8180503296849088,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "pick-out-of-hole",
+      "chars": 2797,
+      "credits": 0.622589192039801,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "pick-place",
+      "chars": 3177,
+      "credits": 0.7051981157545605,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "pick-place-wall",
+      "chars": 2908,
+      "credits": 0.8169459927031509,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "plate-slide",
+      "chars": 2365,
+      "credits": 0.41221156053067987,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "plate-slide-back",
+      "chars": 3206,
+      "credits": 0.6576215320066334,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "plate-slide-back-side",
+      "chars": 3038,
+      "credits": 0.8521114699834162,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "plate-slide-side",
+      "chars": 2907,
+      "credits": 0.6229306766169154,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "push",
+      "chars": 3151,
+      "credits": 0.65054004013267,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "push-back",
+      "chars": 3703,
+      "credits": 0.6213512504145936,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "push-wall",
+      "chars": 2939,
+      "credits": 0.7250813973466003,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "reach",
+      "chars": 2228,
+      "credits": 0.31228212736318406,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "reach-wall",
+      "chars": 3497,
+      "credits": 0.5372314968490879,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "shelf-place",
+      "chars": 3760,
+      "credits": 0.8679323611940298,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "soccer",
+      "chars": 3204,
+      "credits": 0.6633006467661691,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "stick-pull",
+      "chars": 3197,
+      "credits": 1.469698014925373,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "stick-push",
+      "chars": 3121,
+      "credits": 0.763783183084577,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "sweep",
+      "chars": 3282,
+      "credits": 0.7198666275290215,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "sweep-into",
+      "chars": 2989,
+      "credits": 0.6839495094527362,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "window-close",
+      "chars": 3134,
+      "credits": 0.5941613854063018,
+      "compile_ok": true,
+      "error": ""
+    },
+    {
+      "task": "window-open",
+      "chars": 3411,
+      "credits": 0.5822626663349917,
+      "compile_ok": true,
+      "error": ""
+    }
+  ]
+}
