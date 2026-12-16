@@ -1,0 +1,55 @@
+model,plan,task,subset,gen4_minus_gen1
+Qwen3.8-27B-FP8,no position stage,reach-wall,same_text,0
+Qwen3.8-27B-FP8,no position stage,bin-picking,same_text,0
+Qwen3.8-27B-FP8,no position stage,shelf-place,same_text,0
+Qwen3.8-27B-FP8,no position stage,pick-out-of-hole,same_text,0
+Qwen3.8-27B-FP8,no position stage,peg-insert-side,same_text,0
+Qwen3.8-27B-FP8,push plan,push-back,same_text,0
+Qwen3.8-27B-FP8,push plan,sweep,same_text,0
+Qwen3.8-27B-FP8,push plan,sweep-into,same_text,0
+Qwen3.8-27B-FP8,push plan,plate-slide,same_text,0
+Qwen3.8-27B-FP8,push plan,plate-slide-back,same_text,0
+Qwen3.8-27B-FP8,push plan,plate-slide-side,same_text,0
+Qwen3.8-27B-FP8,push plan,plate-slide-back-side,same_text,0
+Qwen3.8-27B-FP8,push plan,coffee-push,same_text,0
+Qwen3.8-27B-FP8,press plan,button-press,changed,1
+Qwen3.8-27B-FP8,press plan,button-press-topdown-wall,changed,-1
+Qwen3.8-27B-FP8,press plan,button-press-wall,changed,0
+Qwen3.8-27B-FP8,press plan,coffee-button,changed,1
+Qwen3.8-27B-FP8,press plan,handle-press,changed,2
+Qwen3.8-27B-FP8,press plan,handle-press-side,changed,-1
+Qwen3.8-27B-FP8,linear plan,window-open,same_text,0
+Qwen3.8-27B-FP8,linear plan,window-close,same_text,0
+Qwen3.8-27B-FP8,linear plan,handle-pull,same_text,0
+Qwen3.8-27B-FP8,linear plan,handle-pull-side,same_text,0
+Qwen3.8-27B-FP8,rotate plan,door-close,same_text,0
+Qwen3.8-27B-FP8,rotate plan,door-lock,same_text,0
+Qwen3.8-27B-FP8,rotate plan,faucet-open,same_text,0
+Qwen3.8-27B-FP8,rotate plan,faucet-close,same_text,0
+Qwen4-35B-A3B-FP8,no position stage,reach-wall,same_text,-0.333333
+Qwen4-35B-A3B-FP8,no position stage,bin-picking,same_text,0.333333
+Qwen4-35B-A3B-FP8,no position stage,shelf-place,same_text,0.666667
+Qwen4-35B-A3B-FP8,no position stage,pick-out-of-hole,same_text,0.666667
+Qwen4-35B-A3B-FP8,no position stage,peg-insert-side,same_text,-1.000000
+Qwen4-35B-A3B-FP8,push plan,push-back,same_text,-1.000000
+Qwen4-35B-A3B-FP8,push plan,sweep,same_text,0.000000
+Qwen4-35B-A3B-FP8,push plan,sweep-into,same_text,0.666667
+Qwen4-35B-A3B-FP8,push plan,plate-slide,same_text,0.000000
+Qwen4-35B-A3B-FP8,push plan,plate-slide-back,same_text,-1.000000
+Qwen4-35B-A3B-FP8,push plan,plate-slide-side,same_text,1.000000
+Qwen4-35B-A3B-FP8,push plan,plate-slide-back-side,same_text,0.666667
+Qwen4-35B-A3B-FP8,push plan,coffee-push,same_text,-1.000000
+Qwen4-35B-A3B-FP8,press plan,button-press,changed,0.333333
+Qwen4-35B-A3B-FP8,press plan,button-press-topdown-wall,changed,0.000000
+Qwen4-35B-A3B-FP8,press plan,button-press-wall,changed,0.333333
+Qwen4-35B-A3B-FP8,press plan,coffee-button,changed,0.666667
+Qwen4-35B-A3B-FP8,press plan,handle-press,changed,0.333333
+Qwen4-35B-A3B-FP8,press plan,handle-press-side,changed,2.666667
+Qwen4-35B-A3B-FP8,linear plan,window-open,same_text,-1.333333
+Qwen4-35B-A3B-FP8,linear plan,window-close,same_text,0.333333
+Qwen4-35B-A3B-FP8,linear plan,handle-pull,same_text,-0.666667
+Qwen4-35B-A3B-FP8,linear plan,handle-pull-side,same_text,-0.666667
+Qwen4-35B-A3B-FP8,rotate plan,door-close,changed,3.666667
+Qwen4-35B-A3B-FP8,rotate plan,door-lock,changed,1.333333
+Qwen4-35B-A3B-FP8,rotate plan,faucet-open,changed,-3.000000
+Qwen4-35B-A3B-FP8,rotate plan,faucet-close,changed,-2.333333

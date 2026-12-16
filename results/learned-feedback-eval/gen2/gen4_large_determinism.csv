@@ -1,0 +1,32 @@
+model_tag,pair_type,arm_a,arm_b,subset,pairs,same,prompt_first,reply_first,length_diff
+qwen3.8-27b,cross_gen4_vs_gen1,gen4-r1,gen1-r1,same text,420,420,0,0,0
+qwen4-35b,within_arm,gen1-r1,gen1-r2,same text,340,81,0,259,0
+qwen4-35b,within_arm,gen1-r1,gen1-r2,position,200,73,0,127,0
+qwen4-35b,within_arm,gen1-r1,gen1-r3,same text,340,83,0,257,0
+qwen4-35b,within_arm,gen1-r1,gen1-r3,position,200,73,0,127,0
+qwen4-35b,within_arm,gen1-r2,gen1-r3,same text,340,82,0,258,0
+qwen4-35b,within_arm,gen1-r2,gen1-r3,position,200,72,0,128,0
+qwen4-35b,within_arm,gen4-r1,gen4-r2,same text,340,77,0,263,0
+qwen4-35b,within_arm,gen4-r1,gen4-r2,position,200,76,0,124,0
+qwen4-35b,within_arm,gen4-r1,gen4-r3,same text,340,80,0,260,0
+qwen4-35b,within_arm,gen4-r1,gen4-r3,position,200,74,0,126,0
+qwen4-35b,within_arm,gen4-r2,gen4-r3,same text,340,79,0,261,0
+qwen4-35b,within_arm,gen4-r2,gen4-r3,position,200,76,0,124,0
+qwen4-35b,cross_gen4_vs_gen1,gen4-r1,gen1-r1,same text,340,80,0,260,0
+qwen4-35b,cross_gen4_vs_gen1,gen4-r1,gen1-r1,position,200,1,199,0,0
+qwen4-35b,cross_gen4_vs_gen1,gen4-r1,gen1-r2,same text,340,78,0,262,0
+qwen4-35b,cross_gen4_vs_gen1,gen4-r1,gen1-r2,position,200,1,199,0,0
+qwen4-35b,cross_gen4_vs_gen1,gen4-r1,gen1-r3,same text,340,82,0,258,0
+qwen4-35b,cross_gen4_vs_gen1,gen4-r1,gen1-r3,position,200,1,199,0,0
+qwen4-35b,cross_gen4_vs_gen1,gen4-r2,gen1-r1,same text,340,81,0,259,0
+qwen4-35b,cross_gen4_vs_gen1,gen4-r2,gen1-r1,position,200,1,199,0,0
+qwen4-35b,cross_gen4_vs_gen1,gen4-r2,gen1-r2,same text,340,78,0,262,0
+qwen4-35b,cross_gen4_vs_gen1,gen4-r2,gen1-r2,position,200,1,199,0,0
+qwen4-35b,cross_gen4_vs_gen1,gen4-r2,gen1-r3,same text,340,78,0,262,0
+qwen4-35b,cross_gen4_vs_gen1,gen4-r2,gen1-r3,position,200,1,199,0,0
+qwen4-35b,cross_gen4_vs_gen1,gen4-r3,gen1-r1,same text,340,81,0,259,0
+qwen4-35b,cross_gen4_vs_gen1,gen4-r3,gen1-r1,position,200,1,199,0,0
+qwen4-35b,cross_gen4_vs_gen1,gen4-r3,gen1-r2,same text,340,78,0,262,0
+qwen4-35b,cross_gen4_vs_gen1,gen4-r3,gen1-r2,position,200,1,199,0,0
+qwen4-35b,cross_gen4_vs_gen1,gen4-r3,gen1-r3,same text,340,81,0,259,0
+qwen4-35b,cross_gen4_vs_gen1,gen4-r3,gen1-r3,position,200,1,199,0,0
