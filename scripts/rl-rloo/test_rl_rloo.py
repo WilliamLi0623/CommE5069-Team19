@@ -86,7 +86,20 @@ class TestRLPipeline(unittest.TestCase):
         self.assertGreater(r_near, r_far)
         self.assertGreater(r_far, r_inv)
 
-        # No-leak check passes on genuine facts & hn text, raises on coordinate/imperative leaks
+        # Binary reward mode returns exact 1.0 / 0.0 regardless of steps, dense reward, or invalid count
+        self.assertEqual(
+            rl_rollout.compute_episode_return(True, steps=29, max_steps=30, total_reward=1.0, invalid_replies=3, reward_mode="binary"),
+            1.0,
+        )
+        self.assertEqual(
+            rl_rollout.compute_episode_return(False, steps=30, max_steps=30, total_reward=250.0, invalid_replies=0, reward_mode="binary"),
+            0.0,
+        )
+
+        # No-leak check passes on genuine facts, hint (None), & hn text, raises on coordinate/imperative leaks
+        rl_rollout.assert_no_action_leak(None, "hint")
+        with self.assertRaises(RuntimeError):
+            rl_rollout.assert_no_action_leak("Stage 1/2: any step text", "hint")
         rl_rollout.assert_no_action_leak("Stage: grasp. Hand-to-puck distance: 0.041 m.", "facts")
         rl_rollout.assert_no_action_leak("The arm's move direction is off.", "hn")
         with self.assertRaises(RuntimeError):
