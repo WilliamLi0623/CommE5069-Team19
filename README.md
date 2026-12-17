@@ -107,6 +107,7 @@ agents/      agent policies and prompting
 scripts/     experiment entry points, including the Assembly pilot
 configs/     experiment configs (one file per run family)
 results/     small summary tables and plots only; raw logs stay out of git
+report/      NeurIPS 2026 final report LaTeX source and Overleaf CLI sync (`report/README.md`)
 ```
 
 ## How we work

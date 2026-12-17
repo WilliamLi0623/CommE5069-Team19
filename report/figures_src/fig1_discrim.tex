@@ -1,0 +1,79 @@
+\documentclass{article}
+\usepackage[preprint]{neurips_2026}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amsfonts}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{cnone}{HTML}{7F8C8D}
+\definecolor{cgen0}{HTML}{56B4E9}
+\definecolor{cgen1}{HTML}{0072B2}
+\definecolor{cdir}{HTML}{009E73}
+\definecolor{cact}{HTML}{14213D}
+\definecolor{chn0}{HTML}{F4A582}
+\definecolor{chn}{HTML}{D55E00}
+\pagestyle{empty}
+\begin{document}
+\noindent\begin{minipage}{\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    name=ax1,
+    ybar=0.9pt,
+    bar width=3.4pt,
+    width=0.455\linewidth,
+    height=3.85cm,
+    ymin=0, ymax=134,
+    ylabel={Solved episodes (\%)},
+    ylabel style={font=\scriptsize},
+    title={\textbf{(a) Original-8 Across Levels ($240$ ep/cell)}},
+    title style={font=\scriptsize, yshift=-2pt},
+    symbolic x coords={1.7B,E4B-it,9B,14B},
+    xtick=data,
+    enlarge x limits=0.19,
+    tick label style={font=\scriptsize},
+    ymajorgrids=true,
+    grid style={dashed, gray!35},
+    legend style={at={(0.02,0.97)}, anchor=north west, legend columns=2, font=\tiny, draw=gray!40, fill=white, fill opacity=0.94, inner sep=1.1pt, column sep=2pt},
+    nodes near coords={\pgfmathprintnumber[precision=0]{\pgfplotspointmeta}},
+    every node near coord/.append style={font=\fontsize{4.3}{5}\selectfont, inner sep=0.4pt, yshift=0.5pt}
+]
+\addplot[fill=cnone, draw=white, line width=0.2pt] coordinates {(1.7B,6.7) (E4B-it,17.1) (9B,15.4) (14B,11.2)};
+\addplot[fill=cgen0, draw=white, line width=0.2pt] coordinates {(1.7B,7.9) (E4B-it,24.2) (9B,39.2) (14B,18.8)};
+\addplot[fill=cdir,  draw=white, line width=0.2pt] coordinates {(1.7B,1.7) (E4B-it,43.8) (9B,64.6) (14B,53.8)};
+\addplot[fill=cact,  draw=white, line width=0.2pt] coordinates {(1.7B,53.3) (E4B-it,84.6) (9B,100.0) (14B,91.7)};
+\legend{No fb, \texttt{Gen-0} facts, \texttt{Gen-0} dir., \texttt{Gen-0} act.}
+\end{axis}
+\begin{axis}[
+    at={(ax1.east)}, anchor=west, xshift=1.05cm,
+    ybar=0.8pt,
+    bar width=3.0pt,
+    width=0.535\linewidth,
+    height=3.85cm,
+    ymin=0, ymax=134,
+    title={\textbf{(b) 27 Held-Out Tasks: \texttt{Gen-0} vs.\ \texttt{Gen-1} ($540$ ep)}},
+    title style={font=\scriptsize, yshift=-2pt},
+    xtick={1,2,3,4,5.25,6.25},
+    xticklabels={E4B,9B,27B,35B,nano,Opus},
+    xmin=0.4, xmax=6.85,
+    tick label style={font=\scriptsize},
+    ymajorgrids=true,
+    grid style={dashed, gray!35},
+    legend style={at={(0.02,0.86)}, anchor=north west, legend columns=3, font=\tiny, draw=gray!40, fill=white, fill opacity=0.94, inner sep=1.1pt, column sep=2pt},
+    nodes near coords={\pgfmathprintnumber[precision=0]{\pgfplotspointmeta}},
+    every node near coord/.append style={font=\fontsize{4.3}{5}\selectfont, inner sep=0.4pt, yshift=0.5pt}
+]
+\addplot[fill=cnone, draw=white, line width=0.2pt] coordinates {(1,26.9) (2,27.0)};
+\addplot[fill=cgen0, draw=white, line width=0.2pt] coordinates {(1,26.1) (2,34.6) (3,43.7) (4,67.6) (5.25,60.4) (6.25,93.0)};
+\addplot[fill=cgen1, draw=white, line width=0.2pt] coordinates {(1,30.6) (2,43.5) (3,64.8) (4,65.1) (5.25,67.8) (6.25,95.4)};
+\draw[densely dotted, thick, gray!80] (axis cs:4.62,0) -- (axis cs:4.62,134);
+\node[font=\tiny, text=black!75] at (axis cs:2.5,125) {Open-weight vLLM};
+\node[font=\tiny, text=black!75] at (axis cs:5.75,125) {API checks};
+\node[font=\tiny\bfseries, text=cgen1] at (axis cs:3.18,77) {$^*$};
+\legend{No fb, \texttt{Gen-0}, \texttt{Gen-1}}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\end{document}
