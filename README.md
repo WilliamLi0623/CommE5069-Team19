@@ -90,6 +90,14 @@ A finished pre-registered evaluation ([results/learned-feedback-eval/gen2/README
 - `Gemma-4-E4B-it`: `82/288` under Gen-1 vs. `72/288` under Gen-0 (`39` Gen-1 only, `29` Gen-0 only; exact McNemar `p = 0.27`, layout sign-flip `p = 0.13`; no difference shown, combining `+23` on `button-press-topdown` and `-10` on `push`).
 - **Gen-2 sign-direction candidates:** Neither `gen2a` nor `gen2b` passed the development-seed gate on seeds `101–130` (`stick-push` dropped to `0/30` in all four candidate cells), so Gen-2 was not run on the fresh layouts.
 
+## Online episodic GRPO on MT3 (`Old Env` vs. `New Env`)
+
+A finished 8-iteration online LoRA GRPO experiment ([results/learned-feedback-eval/gen2/RL-MT3-RESULTS.md](results/learned-feedback-eval/gen2/RL-MT3-RESULTS.md), pipeline in [scripts/rl-rloo](scripts/rl-rloo/README.md)) on `Gemma-4-E4B-it` across Meta-World `MT3` (`reach`, `push`, `pick-place`; `108` disjoint training rollouts/iteration on `TRAIN_LAYOUTS=1000`, `60` paired greedy evaluation layouts/iteration on `EVAL_LAYOUTS=0`, Slurm jobs `9321`, `9366`, `9367`, `9371`, `9.66` GPU-hours total):
+
+- `Old Env (none)`: `21/60 (35.0%)` at `Iter 0` -> peak `29/60 (48.3%)` at `Iter 4` -> `26/60 (43.3%)` at `Iter 8` (`43.5%` post-RL mean; `0–1/20` on `pick-place`).
+- `Old Env (hn, non-oracle ['r','hp','hn'])`: `24/60 (40.0%)` at `Iter 0` -> peak `32/60 (53.3%)` at `Iter 5` -> `31/60 (51.7%)` at `Iter 8` (`48.8%` post-RL mean; `0/20` on `pick-place`).
+- `New Env (Gen-1 facts)`: `35/60 (58.3%)` at `Iter 0` -> `48/60 (80.0%)` at `Iter 1` -> **`60/60 (100.0%)` at `Iter 3`** (`20/20` on all three tasks, `5.28` mean steps) -> `53/60 (88.3%)` at `Iter 8` (`90.8%` post-RL mean; final `Iter 8` paired McNemar `p = 4.77e-7` vs. `Old-hn` and `p = 1.49e-8` vs. `Old-none`).
+
 ## Repository layout
 
 ```

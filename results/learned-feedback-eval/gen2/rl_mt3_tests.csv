@@ -1,0 +1,15 @@
+comparison,arm_x,iter_x,solved_x,arm_y,iter_y,solved_y,n_pairs,both_solved,only_x,only_y,neither,exact_mcnemar_p
+it0_new_facts_vs_old_hn,mt3-e4b-grpo-new-facts,0,35,mt3-e4b-grpo-old-hn,0,24,60,20,15,4,21,1.921082e-02
+it0_new_facts_vs_old_none,mt3-e4b-grpo-new-facts,0,35,mt3-e4b-grpo-old-none,0,21,60,20,15,1,24,5.187988e-04
+it0_old_hn_vs_old_none,mt3-e4b-grpo-old-hn,0,24,mt3-e4b-grpo-old-none,0,21,60,20,4,1,35,3.750000e-01
+new_facts_it3_peak_vs_it0,mt3-e4b-grpo-new-facts,3,60,mt3-e4b-grpo-new-facts,0,35,60,35,25,0,0,5.960464e-08
+it3_new_facts_vs_old_hn,mt3-e4b-grpo-new-facts,3,60,mt3-e4b-grpo-old-hn,3,29,60,29,31,0,0,9.313226e-10
+it3_new_facts_vs_old_none,mt3-e4b-grpo-new-facts,3,60,mt3-e4b-grpo-old-none,3,26,60,26,34,0,0,1.164153e-10
+peak_new_facts_it3_vs_peak_old_hn_it5,mt3-e4b-grpo-new-facts,3,60,mt3-e4b-grpo-old-hn,5,32,60,32,28,0,0,7.450581e-09
+peak_new_facts_it3_vs_peak_old_none_it4,mt3-e4b-grpo-new-facts,3,60,mt3-e4b-grpo-old-none,4,29,60,29,31,0,0,9.313226e-10
+it8_new_facts_vs_old_hn,mt3-e4b-grpo-new-facts,8,53,mt3-e4b-grpo-old-hn,8,31,60,31,22,0,7,4.768372e-07
+it8_new_facts_vs_old_none,mt3-e4b-grpo-new-facts,8,53,mt3-e4b-grpo-old-none,8,26,60,26,27,0,7,1.490116e-08
+it8_old_hn_vs_old_none,mt3-e4b-grpo-old-hn,8,31,mt3-e4b-grpo-old-none,8,26,60,26,5,0,29,6.250000e-02
+new_facts_it8_vs_it0,mt3-e4b-grpo-new-facts,8,53,mt3-e4b-grpo-new-facts,0,35,60,33,20,2,5,1.211166e-04
+old_hn_it8_vs_it0,mt3-e4b-grpo-old-hn,8,31,mt3-e4b-grpo-old-hn,0,24,60,24,7,0,29,1.562500e-02
+old_none_it8_vs_it0,mt3-e4b-grpo-old-none,8,26,mt3-e4b-grpo-old-none,0,21,60,20,6,1,33,1.250000e-01
