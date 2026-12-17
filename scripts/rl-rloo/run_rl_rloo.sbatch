@@ -27,6 +27,7 @@ BASE_MODEL="${BASE_MODEL:?BASE_MODEL required}"
 MODEL_TAG="${MODEL_TAG:-rl-policy}"
 SUITE="${SUITE:-mt3}"
 ENV_MODE="${ENV_MODE:?ENV_MODE required}"
+REWARD_MODE="${REWARD_MODE:-shaped}"
 ALGO="${ALGO:-grpo}"
 N_ITERS="${N_ITERS:-8}"
 TRAIN_SEEDS_PER_TASK="${TRAIN_SEEDS_PER_TASK:-6}"
@@ -164,6 +165,7 @@ for iter in $(seq 0 "$N_ITERS"); do
         --root-dir "$ROOT" \
         --suite "$SUITE" \
         --env-mode "$ENV_MODE" \
+        --reward-mode "$REWARD_MODE" \
         --mode eval \
         --iter "$iter" \
         --workers "$WORKERS" \
@@ -179,6 +181,7 @@ for iter in $(seq 0 "$N_ITERS"); do
         --root-dir "$ROOT" \
         --suite "$SUITE" \
         --env-mode "$ENV_MODE" \
+        --reward-mode "$REWARD_MODE" \
         --mode rollout \
         --iter "$iter" \
         --train-seeds-per-task "$TRAIN_SEEDS_PER_TASK" \

@@ -5,9 +5,13 @@ Supports:
   --env-mode:
       none      Old Env primary: native Meta-World instruction + numeric obs + scalar reward (fb=None)
       hn        Old Env optional: native instruction + LLF-Bench non-oracle ['r','hp','hn'] feedback (zero fp coords)
+      hint      Instruction-only ablation: feedback_mw_gen1.py target instruction at t=0 + numeric obs (fb=None every step)
       facts     New Env primary: feedback_mw_gen1.py program instruction + structured stage/state facts (zero coords)
       direction Program instruction + facts + directional Next line (upper-bound ablation)
       action    Program instruction + facts + direction + suggested action (oracle upper-bound ablation)
+  --reward-mode:
+      shaped    Default terminal-dominant shaped return Eq. (1)
+      binary    Pure binary terminal outcome R(tau) = 1[success]
   --mode:
       eval      Greedy held-out evaluation (temperature=0.0, group_size=1) on EVAL_LAYOUTS=0, BED_SEEDS (20 distinct layouts)
       rollout   Grouped exploration rollouts (temperature=0.7, group_size=6) on disjoint TRAIN_LAYOUTS=1000
@@ -153,13 +157,20 @@ def compute_episode_return(
     max_steps: int,
     total_reward: float,
     invalid_replies: int,
+    reward_mode: str = "shaped",
 ) -> float:
     """Identical scalar episode return across Old Env and New Env.
 
-    Ordering:
+    reward_mode == "shaped" (default):
       fast solve (1.07..1.35) > slow solve (1.00..1.07) > high-reward near-miss (0.04..0.14)
       > far failure (0.00..0.01) > invalid-heavy failure (-0.05..0.00).
+    reward_mode == "binary":
+      pure binary terminal outcome R(tau) = 1.0 if success else 0.0.
     """
+    if reward_mode == "binary":
+        return 1.0 if success else 0.0
+    if reward_mode != "shaped":
+        raise ValueError(f"Unknown reward_mode={reward_mode!r}")
     eff_steps = max(int(steps), 1)
     eff_max = max(int(max_steps), 1)
     mean_step_rew = float(total_reward) / eff_steps
@@ -246,6 +257,8 @@ def build_prompt(first_instruction: str, records: List[Dict[str, Any]], history_
 
 
 def assert_no_action_leak(feedback_text: Optional[str], env_mode: str) -> None:
+    if env_mode == "hint" and feedback_text is not None:
+        raise RuntimeError(f"Per-step feedback must be None in env_mode='hint', got {feedback_text!r}")
     if not feedback_text or env_mode in ("action",):
         return
     if env_mode == "hn":
@@ -360,18 +373,21 @@ def run_single_episode(
     prog: Any,
     prog_sha: Optional[str],
     record_turns: bool,
+    reward_mode: str = "shaped",
 ) -> Dict[str, Any]:
     t_ep0 = time.time()
     observation, info = reset_rl_env(root_dir, env, seed)
     env_instruction = str(observation["instruction"])
-    use_prog = env_mode in ("facts", "direction", "action")
+    use_prog_step = env_mode in ("facts", "direction", "action")
+    use_prog_inst = use_prog_step or (env_mode == "hint")
     first_instruction = env_instruction
     spec = None
     traj = None
 
-    if use_prog:
+    if use_prog_inst:
         spec = prog.make_spec(env_name, max_steps)
         first_instruction = prog.make_instruction(spec)
+    if use_prog_step:
         state = prog.parse_state(observation["observation"], spec)
         traj = [prog.Record(state=state, info=info, stage=prog.infer_stage(spec, state, info))]
         fb = prog.make_feedback(spec, state, info, traj, level=env_mode)
@@ -449,7 +465,7 @@ def run_single_episode(
                 }
             )
 
-        if use_prog:
+        if use_prog_step:
             state = prog.parse_state(observation["observation"], spec)
             assert traj is not None
             traj.append(
@@ -484,6 +500,7 @@ def run_single_episode(
         max_steps=max_steps,
         total_reward=cumulative_reward,
         invalid_replies=n_invalid,
+        reward_mode=reward_mode,
     )
     return {
         "iter": iter_idx,
@@ -493,7 +510,8 @@ def run_single_episode(
         "layout_idx": layout_index(int(seed)),
         "group_member": int(group_member),
         "env_mode": env_mode,
-        "feedback_program_sha": prog_sha if use_prog else None,
+        "reward_mode": reward_mode,
+        "feedback_program_sha": prog_sha if use_prog_inst else None,
         "temperature": float(temperature),
         "success": bool(success),
         "steps": int(t),
@@ -598,7 +616,8 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
     ap.add_argument("--root-dir", default="/u701/x366li/llf/team-learned-feedback")
     ap.add_argument("--suite", choices=["mt3", "mt10", "llf8", "custom"], default="mt3")
     ap.add_argument("--tasks", default=None, help="'+' or ',' separated task names when --suite custom (or override)")
-    ap.add_argument("--env-mode", choices=["none", "hn", "facts", "direction", "action"], required=True)
+    ap.add_argument("--env-mode", choices=["none", "hn", "hint", "facts", "direction", "action"], required=True)
+    ap.add_argument("--reward-mode", choices=["shaped", "binary"], default="shaped")
     ap.add_argument("--mode", choices=["eval", "rollout"], required=True)
     ap.add_argument("--iter", type=int, default=0)
     ap.add_argument("--eval-seeds", default=None, help="Explicit '+' or ',' separated eval seeds (default: 20 BED seeds)")
@@ -667,7 +686,7 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
         except Exception:
             pass
 
-    use_prog = args.env_mode in ("facts", "direction", "action")
+    use_prog = args.env_mode in ("hint", "facts", "direction", "action")
     prog = prog_sha = None
     if use_prog:
         fb_path = pathlib.Path(args.feedback_program)
@@ -722,6 +741,7 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
                 prog=prog,
                 prog_sha=prog_sha,
                 record_turns=record_turns,
+                reward_mode=args.reward_mode,
             )
             return idx, ep
         finally:
