@@ -28,4 +28,11 @@ ALGO=rloo MODEL_KEY=e4b bash submit_rl_mt3.sh
 
 # 4. Aggregate learning curves & exact paired McNemar tests anytime:
 python summarize_rl_curves.py --runs-root /u701/x366li/llf/team-learned-feedback/runs_rl
+
+# 5. Full blind raw-JSONL dual-source audit + LaTeX/TikZ export (strict 0-mismatch gate):
+python audit_rl_wave.py --wave llf8 --runs-root /u701/x366li/llf/team-learned-feedback/runs_rl --out-dir ./audit_llf8
+python audit_rl_wave.py --wave mt3-ablations --runs-root /u701/x366li/llf/team-learned-feedback/runs_rl --out-dir ./audit_mt3_abl
 ```
+
+## Pre-Built Wave Audit (`audit_rl_wave.py`)
+`audit_rl_wave.py` independently recomputes every checkpoint solve count, step mean, token total, rollout group composition (`0/6` active, mixed, `6/6`), and `(task, seed)` outcome directly from raw `eval_episodes.jsonl`, `rollouts.jsonl`, and `train_update.json`, rejecting any discrepancy with `*_summary.json`, overlap between train/eval seeds or `layouts_pool`, or incomplete runs (unless `--allow-partial` is passed). It outputs `RL-<WAVE>-RESULTS.md`, `rl_<wave>_{curves,per_task,tests}.csv`, compact `rl_<wave>_summary.json`, and NeurIPS-ready `rl_<wave>_latex_snippets.tex`.
