@@ -7,13 +7,13 @@ Target talk: NTU CommE5069 Fall 2026 Final Presentation (12/24, 5-minute live sl
 - **Every day:** Researchers compared prompting, SFT, and RL under built-in Meta-World feedback or stripped it completely into flat numeric-only states.
 - **One day:** Auditing 26,405 built-in LLF-Bench steps revealed the critique explicitly states the scripted expert's target action on `99.19%–99.80%` of steps, while stripping it leaves `E4B`/`9B` models stuck near `27%`.
 - **Because of that:** We built one deterministic self-play program (`feedback_mw.py`, 8 family plans + 50 JSONs from 96,101 CPU play episodes) with nested `facts`, `direction`, and `action` outputs (`925/1,000` standalone clean; `914/1,000` without `obj_to_target`).
-- **Because of that:** Freezing `Gen-1 facts` improves in-context reasoning (`27B`: `236->350/540`, `p=0.0011`), `action` rollouts distill no-text LoRA students at `1/6` test tokens matching frontier `Opus` distillation in primary tests (`399, 433` vs `363, 366`), and `facts` unlocks `100%` peak GRPO on `MT3` in 324 episodes (`43.0M` tokens).
+- **Because of that:** Freezing `Gen-1 facts` improves in-context reasoning (`27B`: `236->350/540`, `p=0.0011`), `action` rollouts distill no-text LoRA students at `1/6` test tokens matching frontier `Opus` distillation in primary tests (`399, 433` vs `363, 366`), and `facts` accelerates online GRPO (`MT3`: `60/60` peak shaped & `60/60` final binary; `Clean LLF-8`: `45->112/160` from a tied start, vs `51` `hn` / `44` `none`, plus `SFT->RL` reaching `123/160`, `129` peak at `0.37x` tokens).
 - **Until finally:** Rather than tuning fragile prompt strings in isolation, calibrating one oracle-free world program unlocks in-context control, cheap offline students, and sample-efficient online RL.
 
 - **Why this story:** Benchmark flaws distort all downstream claims unless fixed with one shared, auditable experimental backbone.
 - **The position:** One self-play physical scaffold should sit underneath all three regimes (prompting, distillation, RL), rather than treating prompt engineering and policy learning as separate benchmarks.
 - **The stakes:** Without removing the `>99%` coordinate leak and separating prompt lift from training signal, researchers mistake memorization or wording luck for policy improvement.
-- **The ending (written first):** *"Build one calibrated program — then prompt, distill, or RL from it."*
+- **The ending (written first):** *"Build one calibrated program: prompt, distill, or RL."*
 
 ## Colour & Contrast Spec (Bright-Room Light Palette)
 Measured programmatically using WCAG 2.1 relative luminance (`L` from linearized sRGB):
@@ -44,4 +44,4 @@ Measured programmatically using WCAG 2.1 relative luminance (`L` from linearized
 - Single consistent bright-room palette with section colour discipline (no arbitrary mid-section accent flips).
 - Slide 8 recaps with one concise bullet per core Use (1/2/3).
 - Presenter notes are placed in Marp `<!-- ... -->` comments at the bottom of every slide without leading `key: value` directives (`4:45` total talk timing).
-- **Render verification status:** Rendered cleanly via `@marp-team/marp-cli --no-stdin --html` to local `c:\Users\William Li\Desktop\LLF-Feedback-Project\report\slides\final_5min_deck.html` (`166,866` bytes; all 4 PNG assets staged and contrast ratios verified programmatically).
+- **Render verification status:** Rendered cleanly via `@marp-team/marp-cli --no-stdin --html` to local `c:\Users\William Li\Desktop\LLF-Feedback-Project\report\slides\final_5min_deck.html` (`167,373` bytes; updated dual-panel `fig3_rl_dual_panel.png` & existing assets staged, contrast ratios verified programmatically).

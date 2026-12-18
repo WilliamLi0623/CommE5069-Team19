@@ -215,7 +215,7 @@ Slide 3 (1:05 to 1:50). Emphasize how a single module serves all three uses with
     <ul>
       <li><strong>Failure-driven <code>Gen-1</code>:</strong> Signed axis offsets and anti-repeat prompts cut repetition on <code>Qwen3.8-27B</code> (45.6% &rarr; 17.2%) and lift solves <strong>236 &rarr; 350/540</strong> (<code>p=0.0011</code>).</li>
       <li><strong>32 fresh layouts:</strong> Established gains on 3/5 open-weight models (<code>9B</code>, <code>14B</code>, <code>27B</code>).</li>
-      <li><strong>Sentence flip caveat:</strong> Reversing one line (<code>Gen-3</code>) inverts tasks across models (<code>&rho;=-0.497</code>); per-model family selection (<code>Gen-4</code>) gains on <code>9B</code> (<strong>218 &rarr; 252</strong>, <code>p_Holm=0.00049</code>).</li>
+      <li><strong>Sentence flip caveat:</strong> Reversing one position sentence (<code>Gen-3</code>) causes deterministic per-model task flips on step-reproducible models; per-model selection (<code>Gen-4</code>) gains on <code>9B</code> (<strong>218 &rarr; 252</strong>, <code>p_Holm=0.00049</code>).</li>
     </ul>
   </div>
 </div>
@@ -253,27 +253,27 @@ Slide 5 (2:35 to 3:20). Point directly at the bottom two rows of the table. At z
 
 <div class="kicker">05 &bull; Use 3: Online Episodic GRPO</div>
 
-## In-context facts reaches 100% on MT3 in 324 episodes
+## In-context facts &amp; SFT&rarr;RL accelerate episodic GRPO
 
-<img src="assets/fig3_rl_efficiency_lines.png" alt="MT3 GRPO efficiency curves across Old Env and New Env">
+<img src="assets/fig3_rl_dual_panel.png" alt="MT3 and Clean LLF-8 GRPO dual-panel trajectories">
 
 <div class="strip">
   <div class="card">
-    <strong>MT3 Peak &amp; Final (<code>E4B</code>)</strong><br>
-    <code>facts</code>: 35 &rarr; <strong>60/60</strong> (it3) &rarr; <strong>53/60</strong> (it8)
+    <strong>MT3 Peak &amp; Binary <em>R</em> (<code>E4B</code>)</strong><br>
+    <code>facts</code>: 35&rarr;<strong>60/60</strong> (it3, 53 final); binary <strong>60/60</strong> (4.72 st., AUC 93.1%)
   </div>
   <div class="card">
-    <strong>Vs. Old Env After 864 Eps</strong><br>
-    <code>hn</code>: 31/60 (<code>p=4.77e-7</code>); <code>none</code>: 26/60 (<code>1.49e-8</code>)
+    <strong>Clean LLF-8 (Tied it0 45)</strong><br>
+    <code>facts</code>: <strong>112/160</strong> (116 peak) vs. <code>hn</code> 51 (<code>p=1.39e-17</code>), <code>none</code> 44
   </div>
   <div class="card">
-    <strong>Clean LLF-8 Extension (Live)</strong><br>
-    <code>facts</code>: 45 &rarr; <strong>116/160</strong> peak; <code>none</code>: 39 &rarr; 45 at it4
+    <strong>SFT&rarr;RL Zero-Text (<code>none</code>)</strong><br>
+    105&rarr;<strong>123/160</strong> (129 peak), <strong>83.8M</strong> tok (<code>0.37x</code>), <code>bin-picking</code> 1&rarr;11/20
   </div>
 </div>
 
 <!--
-Slide 6 (3:20 to 4:05). Show panel (b) and panel (c): with the exact same terminal-dominant return, `New Env (facts)` hits 100 percent on MT3 in just 3 iterations (324 rollouts) and uses 43.0M total tokens vs over 100M for both Old Env arms, which each solve pick-place at most 1 of 180 times. Mention that full 8-task Clean LLF-8 confirms the trend so far, with `new-facts` peaking at 116 of 160 while `old-none` sits at 45 of 160 at iter 4.
+Slide 6 (3:20 to 4:05). Show both panels: on MT3, shaped `facts` peaks at 60/60 by iter 3 and pure binary terminal reward finishes cleanly at 60/60 (4.72 steps, AUC 93.1%, replicated independently at 58/60 peak 60 on A100). On Clean LLF-8, where `facts` and `hn` start tied at 45/160, `facts` jumps to 112/160 vs 51 (`hn`) and 44 (`none`), while warm-starting zero-text GRPO from our Use 2 SFT student reaches 123/160 (129 peak) at 0.37x RL tokens.
 -->
 
 ---
@@ -288,8 +288,8 @@ Slide 6 (3:20 to 4:05). Show panel (b) and panel (c): with the exact same termin
   <div class="card">
     <strong class="hl">Why GRPO Accelerates</strong>
     <ul>
-      <li><strong>Active mixed groups:</strong> Eq. (1) terminal-dominant return yields <strong>50/144</strong> mixed-solve groups on <code>New-facts</code> vs. <strong>18–22</strong> in <code>Old Env</code>.</li>
-      <li><strong>Zero-solve fallback:</strong> Dense progress breaks ties on 56–63/144 <code>0/6</code> Old groups where binary reward stalls.</li>
+      <li><strong>Active mixed groups:</strong> Eq. (1) yields <strong>50/144</strong> mixed-solve groups on <code>MT3</code> shaped (<strong>63/144</strong> on binary <em>R</em>) and <strong>108/256</strong> on <code>LLF-8</code> vs. <strong>18–39</strong> in Old Env.</li>
+      <li><strong>Zero-solve fallback &amp; binary <em>R</em>:</strong> Eq. (1) breaks 0/6 ties when solves are absent; with <code>facts</code>, binary <em>R</em> avoids late KL drift (60/60 vs. 53/60).</li>
     </ul>
   </div>
   <div class="card">
@@ -297,13 +297,13 @@ Slide 6 (3:20 to 4:05). Show panel (b) and panel (c): with the exact same termin
     <ul>
       <li><strong>No cross-task SFT jump:</strong> Uncovered <code>Excl-3</code> stays at <strong>0/60</strong> without test text.</li>
       <li><strong>Distribution mismatch:</strong> Appending unseen <code>Gen-1</code> text at test time drops SFT accuracy (<code>399&rarr;243</code>, <code>433&rarr;336</code>).</li>
-      <li><strong>Scope limits:</strong> Use 3 uses single-seed GRPO with runtime <code>facts</code>; <code>GPT-6.3</code> &amp; <code>Carbon</code> APIs hit quotas.</li>
+      <li><strong>Scope limits:</strong> Use 3 uses single-seed seed-disjoint GRPO without 50-layout ID audit; <code>SFT&rarr;RL</code> is unmatched (init, budget 2,304 vs. 1,536, test text); <code>MT3 hint</code> reached it6 (28&rarr;31/60) before timeout.</li>
     </ul>
   </div>
 </div>
 
 <!--
-Slide 7 (4:05 to 4:30). Honesty builds trust in a course talk. Briefly note why Eq. (1) works mechanistically, then state the boundaries plainly: no-text LoRA students do not extrapolate zero-shot to uncovered constant-start tasks, and seeing unexpected `Gen-1` strings at test time shifts step-1 actions off-manifold.
+Slide 7 (4:05 to 4:30). Honesty builds trust in a course talk. Briefly note why Eq. (1) works and why pure binary reward works once `facts` provides initial solves, then state the limits plainly: zero-text LoRA does not transfer zero-shot to uncovered tasks, `SFT->RL` uses a different budget and initialization from scratch RL, and Use 3 is seed-held-out without a 50-layout ID audit.
 -->
 
 ---
@@ -312,11 +312,11 @@ Slide 7 (4:05 to 4:30). Honesty builds trust in a course talk. Briefly note why 
 
 <div class="kicker">Takeaway &bull; Team 19</div>
 
-# Build one calibrated program &mdash; then prompt, distill, or RL
+# Build one calibrated program: prompt, distill, or RL
 
 - **Audit &amp; scaffold:** Replace &gt;99% oracle leaks with one self-played `facts/direction/action` channel (`925/1,000` clean).
 - **Zero-API distillation:** Train compact no-text LoRA students scoring `399–433/540` at `0.16x–0.17x` tokens.
-- **Online RL acceleration:** Turn `35->53/60` (`100%` peak) on `MT3` in half the tokens and extend cleanly to `LLF-8`.
+- **Online RL acceleration:** Reach `60/60` on `MT3` (shaped peak &amp; binary), diverge `45&rarr;112/160` on `Clean LLF-8`, and lift zero-text `SFT&rarr;RL` to `123/160` (`129` peak).
 
 <div class="sub">Code, raw-JSONL audits, &amp; NeurIPS report: <code>WilliamLi0623/CommE5069-Team19</code></div>
 
