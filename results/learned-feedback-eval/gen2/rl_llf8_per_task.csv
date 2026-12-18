@@ -23,3 +23,11 @@ llf8-e4b-grpo-new-facts,facts,shaped,bin-picking,0,7,0,8,0,20,0
 llf8-e4b-grpo-new-facts,facts,shaped,hand-insert,3,7,19,8,20,20,17
 llf8-e4b-grpo-new-facts,facts,shaped,faucet-open,7,7,20,8,16,20,9
 llf8-e4b-grpo-new-facts,facts,shaped,assembly,0,7,0,8,0,20,0
+llf8-e4b-grpo-sft2rl-none,none,shaped,reach,20,7,20,8,20,20,0
+llf8-e4b-grpo-sft2rl-none,none,shaped,push,20,7,20,8,19,20,-1
+llf8-e4b-grpo-sft2rl-none,none,shaped,pick-place,19,7,19,8,19,20,0
+llf8-e4b-grpo-sft2rl-none,none,shaped,button-press-wall,9,7,20,8,18,20,9
+llf8-e4b-grpo-sft2rl-none,none,shaped,bin-picking,1,7,11,8,9,20,8
+llf8-e4b-grpo-sft2rl-none,none,shaped,hand-insert,19,7,20,8,20,20,1
+llf8-e4b-grpo-sft2rl-none,none,shaped,faucet-open,17,7,19,8,18,20,1
+llf8-e4b-grpo-sft2rl-none,none,shaped,assembly,0,7,0,8,0,20,0

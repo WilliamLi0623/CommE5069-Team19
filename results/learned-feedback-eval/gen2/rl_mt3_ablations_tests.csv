@@ -1,0 +1,21 @@
+comparison,stage,arm_x,iter_x,solved_x,arm_y,iter_y,solved_y,n_pairs,both_solved,only_x,only_y,neither,exact_mcnemar_p,holm_mcnemar_p,task_pos_neg_ties,exact_task_sign_flip_p
+it0_mt3-e4b-grpo-new-facts_vs_mt3-e4b-grpo-old-none,Iter 0,mt3-e4b-grpo-new-facts,0,35,mt3-e4b-grpo-old-none,0,21,60,20,15,1,24,5.187988e-04,,2/0/1,5.000000e-01
+refpeak_it3_mt3-e4b-grpo-new-facts_vs_mt3-e4b-grpo-old-none,Matched Peak (it3),mt3-e4b-grpo-new-facts,3,60,mt3-e4b-grpo-old-none,3,26,60,26,34,0,0,1.164153e-10,,2/0/1,5.000000e-01
+peak_mt3-e4b-grpo-new-facts_it3_vs_mt3-e4b-grpo-old-none_it4,Peak vs Peak,mt3-e4b-grpo-new-facts,3,60,mt3-e4b-grpo-old-none,4,29,60,29,31,0,0,9.313226e-10,,2/0/1,5.000000e-01
+final_mt3-e4b-grpo-new-facts_vs_mt3-e4b-grpo-old-none,Final,mt3-e4b-grpo-new-facts,8,53,mt3-e4b-grpo-old-none,8,26,60,26,27,0,7,1.490116e-08,4.470348e-08,2/0/1,5.000000e-01
+it0_mt3-e4b-grpo-new-facts_vs_mt3-e4b-grpo-old-hn,Iter 0,mt3-e4b-grpo-new-facts,0,35,mt3-e4b-grpo-old-hn,0,24,60,20,15,4,21,1.921082e-02,,1/1/1,1.000000e+00
+refpeak_it3_mt3-e4b-grpo-new-facts_vs_mt3-e4b-grpo-old-hn,Matched Peak (it3),mt3-e4b-grpo-new-facts,3,60,mt3-e4b-grpo-old-hn,3,29,60,29,31,0,0,9.313226e-10,,2/0/1,5.000000e-01
+peak_mt3-e4b-grpo-new-facts_it3_vs_mt3-e4b-grpo-old-hn_it5,Peak vs Peak,mt3-e4b-grpo-new-facts,3,60,mt3-e4b-grpo-old-hn,5,32,60,32,28,0,0,7.450581e-09,,2/0/1,5.000000e-01
+final_mt3-e4b-grpo-new-facts_vs_mt3-e4b-grpo-old-hn,Final,mt3-e4b-grpo-new-facts,8,53,mt3-e4b-grpo-old-hn,8,31,60,31,22,0,7,4.768372e-07,9.536743e-07,2/0/1,5.000000e-01
+it0_mt3-e4b-grpo-new-facts_vs_mt3-e4b-grpo-new-facts-binrew,Iter 0,mt3-e4b-grpo-new-facts,0,35,mt3-e4b-grpo-new-facts-binrew,0,35,60,29,6,6,19,1.000000e+00,,1/1/1,1.000000e+00
+refpeak_it3_mt3-e4b-grpo-new-facts_vs_mt3-e4b-grpo-new-facts-binrew,Matched Peak (it3),mt3-e4b-grpo-new-facts,3,60,mt3-e4b-grpo-new-facts-binrew,3,57,60,57,3,0,0,2.500000e-01,,2/0/1,5.000000e-01
+peak_mt3-e4b-grpo-new-facts_it3_vs_mt3-e4b-grpo-new-facts-binrew_it8,Peak vs Peak,mt3-e4b-grpo-new-facts,3,60,mt3-e4b-grpo-new-facts-binrew,8,60,60,60,0,0,0,1.000000e+00,,0/0/3,1.000000e+00
+final_mt3-e4b-grpo-new-facts_vs_mt3-e4b-grpo-new-facts-binrew,Final,mt3-e4b-grpo-new-facts,8,53,mt3-e4b-grpo-new-facts-binrew,8,60,60,53,0,7,0,1.562500e-02,1.562500e-02,0/2/1,5.000000e-01
+within_mt3-e4b-grpo-old-none_peak_vs_it0,Within-Arm Peak,mt3-e4b-grpo-old-none,4,29,mt3-e4b-grpo-old-none,0,21,60,21,8,0,31,7.812500e-03,,1/0/2,1.000000e+00
+within_mt3-e4b-grpo-old-none_final_vs_it0,Within-Arm Final,mt3-e4b-grpo-old-none,8,26,mt3-e4b-grpo-old-none,0,21,60,20,6,1,33,1.250000e-01,,1/0/2,1.000000e+00
+within_mt3-e4b-grpo-old-hn_peak_vs_it0,Within-Arm Peak,mt3-e4b-grpo-old-hn,5,32,mt3-e4b-grpo-old-hn,0,24,60,24,8,0,28,7.812500e-03,,1/0/2,1.000000e+00
+within_mt3-e4b-grpo-old-hn_final_vs_it0,Within-Arm Final,mt3-e4b-grpo-old-hn,8,31,mt3-e4b-grpo-old-hn,0,24,60,24,7,0,29,1.562500e-02,,1/0/2,1.000000e+00
+within_mt3-e4b-grpo-new-facts_peak_vs_it0,Within-Arm Peak,mt3-e4b-grpo-new-facts,3,60,mt3-e4b-grpo-new-facts,0,35,60,35,25,0,0,5.960464e-08,,2/0/1,5.000000e-01
+within_mt3-e4b-grpo-new-facts_final_vs_it0,Within-Arm Final,mt3-e4b-grpo-new-facts,8,53,mt3-e4b-grpo-new-facts,0,35,60,33,20,2,5,1.211166e-04,,2/0/1,5.000000e-01
+within_mt3-e4b-grpo-new-facts-binrew_peak_vs_it0,Within-Arm Peak,mt3-e4b-grpo-new-facts-binrew,8,60,mt3-e4b-grpo-new-facts-binrew,0,35,60,35,25,0,0,5.960464e-08,,2/0/1,5.000000e-01
+within_mt3-e4b-grpo-new-facts-binrew_final_vs_it0,Within-Arm Final,mt3-e4b-grpo-new-facts-binrew,8,60,mt3-e4b-grpo-new-facts-binrew,0,35,60,35,25,0,0,5.960464e-08,,2/0/1,5.000000e-01
