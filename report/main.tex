@@ -1,190 +1,3 @@
-\begin{filecontents*}[overwrite]{main_refs.bib}
-@article{cheng2023llfbench,
-  title={{LLF-Bench}: Benchmark for Interactive Learning from Language Feedback},
-  author={Cheng, Ching-An and Kolobov, Andrey and Misra, Dipendra and Nie, Allen and Swaminathan, Adith},
-  journal={arXiv preprint arXiv:2312.06853},
-  year={2023}
-}
-
-@inproceedings{cheng2024trace,
-  title={Trace is the Next {AutoDiff}: Generative Optimization with Rich Feedback, Execution Traces, and {LLMs}},
-  author={Cheng, Ching-An and Nie, Allen and Swaminathan, Adith},
-  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
-  volume={37},
-  pages={71596--71642},
-  year={2024}
-}
-
-@inproceedings{yu2020metaworld,
-  title={{Meta-World}: A Benchmark and Evaluation for Multi-Task and Meta Reinforcement Learning},
-  author={Yu, Tianhe and Quillen, Deirdre and He, Zhanpeng and Julian, Ryan and Hausman, Karol and Finn, Chelsea and Levine, Sergey},
-  booktitle={Proceedings of the Conference on Robot Learning (CoRL)},
-  volume={100},
-  pages={1094--1100},
-  year={2020},
-  publisher={PMLR}
-}
-
-@inproceedings{huang2023inner,
-  title={Inner Monologue: Embodied Reasoning through Planning with Language Models},
-  author={Huang, Wenlong and Xia, Fei and Xiao, Ted and Chan, Harris and Liang, Jacky and Florence, Pete and Zeng, Andy and Tompson, Jonathan and Mordatch, Igor and Chebotar, Yevgen and Sermanet, Pierre and Brown, Noah and Jackson, Tomas and Luu, Linda and Levine, Sergey and Hausman, Karol and Ichter, Brian},
-  booktitle={Proceedings of the Conference on Robot Learning (CoRL)},
-  pages={1769--1782},
-  year={2023},
-  publisher={PMLR}
-}
-
-@inproceedings{liang2023code,
-  title={Code as Policies: Language Model Programs for Embodied Control},
-  author={Liang, Jacky and Huang, Wenlong and Xia, Fei and Xu, Peng and Hausman, Karol and Ichter, Brian and Florence, Pete and Zeng, Andy},
-  booktitle={Proceedings of the IEEE International Conference on Robotics and Automation (ICRA)},
-  pages={9493--9500},
-  year={2023},
-  doi={10.1109/icra48891.2023.10160591}
-}
-
-@article{wang2024voyager,
-  title={Voyager: An Open-Ended Embodied Agent with Large Language Models},
-  author={Wang, Guanzhi and Xie, Yuqi and Jiang, Yunfan and Mandlekar, Ajay and Xiao, Chaowei and Zhu, Yuke and Fan, Linxi and Anandkumar, Anima},
-  journal={Transactions on Machine Learning Research (TMLR)},
-  year={2024}
-}
-
-@inproceedings{ma2024eureka,
-  title={Eureka: Human-Level Reward Design via Coding Large Language Models},
-  author={Ma, Yecheng Jason and Liang, William and Wang, Guanzhi and Huang, De-An and Bastani, Osbert and Jayaraman, Dinesh and Zhu, Yuke and Fan, Linxi and Anandkumar, Anima},
-  booktitle={Proceedings of the International Conference on Learning Representations (ICLR)},
-  year={2024}
-}
-
-@inproceedings{xie2024text2reward,
-  title={{Text2Reward}: Reward Shaping with Language Models for Reinforcement Learning},
-  author={Xie, Tianbao and Zhao, Siheng and Wu, Chen Henry and Liu, Yitao and Luo, Qian and Zhong, Victor and Yang, Yanchao and Yu, Tao},
-  booktitle={Proceedings of the International Conference on Learning Representations (ICLR)},
-  year={2024}
-}
-
-@inproceedings{wang2024rlvlmf,
-  title={{RL-VLM-F}: Reinforcement Learning from Vision Language Foundation Model Feedback},
-  author={Wang, Yufei and Sun, Zhanyi and Zhang, Jesse and Xian, Zhou and Biyik, Erdem and Held, David and Erickson, Zackory},
-  booktitle={Proceedings of the International Conference on Machine Learning (ICML)},
-  pages={51484--51501},
-  year={2024}
-}
-
-@inproceedings{shinn2023reflexion,
-  title={Reflexion: Language Agents with Verbal Reinforcement Learning},
-  author={Shinn, Noah and Cassano, Federico and Gopinath, Ashwin and Narasimhan, Karthik R. and Yao, Shunyu},
-  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},
-  volume={36},
-  pages={8634--8652},
-  year={2023}
-}
-
-@inproceedings{khattab2024dspy,
-  title={{DSPy}: Compiling Declarative Language Model Calls into Self-Improving Pipelines},
-  author={Khattab, Omar and Singhvi, Arnav and Maheshwari, Paridhi and Zhang, Zhiyuan and Santhanam, Keshav and Vardhamanan, Sri and Haq, Saiful and Sharma, Ashutosh and Joshi, Thomas T. and Moazam, Hanna and Miller, Heather and Zaharia, Matei and Potts, Christopher},
-  booktitle={Proceedings of the International Conference on Learning Representations (ICLR)},
-  year={2024}
-}
-
-@inproceedings{hu2022lora,
-  title={{LoRA}: Low-Rank Adaptation of Large Language Models},
-  author={Hu, Edward J. and Shen, Yelong and Wallis, Phillip and Allen-Zhu, Zeyuan and Li, Yuanzhi and Wang, Shean and Wang, Lu and Chen, Weizhu},
-  booktitle={Proceedings of the International Conference on Learning Representations (ICLR)},
-  year={2022}
-}
-
-@article{shao2024deepseekmath,
-  title={{DeepSeekMath}: Pushing the Limits of Mathematical Reasoning in Open Language Models},
-  author={Shao, Zhihong and Wang, Peiyi and Zhu, Qihao and Xu, Runxin and Song, Junxiao and Bi, Xiao and Zhang, Haowei and Zhang, Mingchuan and Li, Y. K. and Wu, Y. and Guo, Daya},
-  journal={arXiv preprint arXiv:2402.03300},
-  year={2024}
-}
-
-@inproceedings{ahmadian2024back,
-  title={Back to Basics: Revisiting {REINFORCE}-Style Optimization for Learning from Human Feedback in {LLMs}},
-  author={Ahmadian, Arash and Cremer, Chris and Gall{\'e}, Matthias and Fadaee, Marzieh and Kreutzer, Julia and Pietquin, Olivier and {\"U}st{\"u}n, Ahmet and Hooker, Sara},
-  booktitle={Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (ACL)},
-  pages={12248--12267},
-  year={2024},
-  publisher={Association for Computational Linguistics},
-  doi={10.18653/v1/2024.acl-long.662}
-}
-
-@inproceedings{zhou2024archer,
-  title={{ArCHer}: Training Language Model Agents via Hierarchical Multi-Turn {RL}},
-  author={Zhou, Yifei and Zanette, Andrea and Pan, Jiayi and Levine, Sergey and Kumar, Aviral},
-  booktitle={Proceedings of the International Conference on Machine Learning (ICML)},
-  pages={62178--62209},
-  year={2024}
-}
-
-@inproceedings{ng1999policy,
-  title={Policy Invariance Under Reward Transformations: Theory and Application to Reward Shaping},
-  author={Ng, Andrew Y. and Harada, Daishi and Russell, Stuart},
-  booktitle={Proceedings of the Sixteenth International Conference on Machine Learning (ICML)},
-  pages={278--287},
-  year={1999}
-}
-
-@inproceedings{kwon2023efficient,
-  title={Efficient Memory Management for Large Language Model Serving with {PagedAttention}},
-  author={Kwon, Woosuk and Li, Zhuohan and Zhuang, Siyuan and Sheng, Ying and Zheng, Lianmin and Yu, Cody Hao and Gonzalez, Joseph E. and Zhang, Hao and Stoica, Ion},
-  booktitle={Proceedings of the 29th Symposium on Operating Systems Principles (SOSP)},
-  pages={611--626},
-  year={2023},
-  doi={10.1145/3600006.3613165}
-}
-
-@article{yuksekgonul2025textgrad,
-  title={Optimizing Generative {AI} by Backpropagating Language Model Feedback},
-  author={Y{\"u}ksekg{\"o}n{\"u}l, Mert and Bianchi, Federico and Boen, Joseph and Liu, Sheng and Lu, Pan and Huang, Zhi and Guestrin, Carlos and Zou, James},
-  journal={Nature},
-  volume={639},
-  number={8055},
-  pages={609--616},
-  year={2025},
-  doi={10.1038/s41586-025-08661-4}
-}
-
-@inproceedings{yang2024large,
-  title={Large Language Models as Optimizers},
-  author={Yang, Chengrun and Wang, Xuezhi and Lu, Yifeng and Liu, Hanxiao and Le, Quoc V. and Zhou, Denny and Chen, Xinyun},
-  booktitle={Proceedings of the International Conference on Learning Representations (ICLR)},
-  year={2024}
-}
-
-@inproceedings{pryzant2023automatic,
-  title={Automatic Prompt Optimization with ``Gradient Descent'' and Beam Search},
-  author={Pryzant, Reid and Iter, Dan and Li, Jerry and Lee, Yin and Zhu, Chenguang and Zeng, Michael},
-  booktitle={Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
-  pages={7957--7968},
-  year={2023},
-  publisher={Association for Computational Linguistics},
-  doi={10.18653/v1/2023.emnlp-main.494}
-}
-
-@article{holm1979simple,
-  title={A Simple Sequentially Rejective Multiple Test Procedure},
-  author={Holm, Sture},
-  journal={Scandinavian Journal of Statistics},
-  volume={6},
-  number={2},
-  pages={65--70},
-  year={1979}
-}
-
-@article{mcnemar1947note,
-  title={Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages},
-  author={McNemar, Quinn},
-  journal={Psychometrika},
-  volume={12},
-  number={2},
-  pages={153--157},
-  year={1947}
-}
-\end{filecontents*}
 \documentclass{article}
 
 % NeurIPS 2026 style (compile with [preprint] for course final report)
@@ -235,7 +48,7 @@
 
 \newcommand{\sftrl}{\texttt{SFT$\to$RL}}
 
-\title{One Feedback Program, Three Uses:\\Oracle-Free Guidance, Distillation, and RL in Meta-World}
+\title{One Feedback Program, Three Uses:\\Expert-Free Guidance, Distillation, and RL in Meta-World}
 
 \author{%
   CommE5069 Team 19 \\
@@ -248,23 +61,23 @@
 \maketitle
 
 \begin{abstract}
-Language-feedback benchmarks should test whether agents turn verbal state into control, yet LLF-Bench Meta-World's default feedback states the scripted expert's target action on over $99\%$ of audited steps. We ask whether feedback omitting that action can still teach control. We replace these critiques with one closed-loop Python program, \texttt{feedback\_mw.py}, pairing eight family plans with $50$ task parameter files calibrated only from self-play. Standalone, it solves $925/1{,}000$ episodes across all $50$ tasks ($914$ without simulator goal distance), vs.\ at most $790$ for $t=0$ open-loop planning and $744$ for one-shot \texttt{Claude Opus 5.5} code synthesis. As in-context \emph{facts} for frozen models, a failure-driven revision (\texttt{Gen-0} $\rightarrow$ \texttt{Gen-1}) establishes gains on $32$ fresh layouts for $3$ of $5$ open-weight models and on $27$ tasks unused in the revision for $1$ of $4$. As a zero-API-cost \emph{action} teacher, it trains LoRA students that solve $399$ and $433$ of $540$ episodes on these $27$ tasks ($24$ seen in training, from other starts) with no test-time text, at $0.16\times$--$0.17\times$ in-context \texttt{Gen-1} eval tokens. As a reinforcement learning (RL) scaffold active at train and test time, \emph{facts} start episodic Group Relative Policy Optimization (GRPO) of \texttt{Gemma-4-E4B-it} on \texttt{Clean LLF-8} in a $45/160$ tie with LLF-Bench's action-free hindsight critiques. After eight iterations they reach $112/160$, against $51/160$ (hindsight) and $44/160$ (no feedback), and $60/60$ on \texttt{MT3} under a binary terminal reward. One self-calibrated program thus serves as guidance, teacher, and RL scaffold without scripted-expert actions.
+Language-feedback benchmarks should test whether agents turn verbal state into control, yet LLF-Bench Meta-World's default feedback states the scripted expert's target action on over $99\%$ of audited steps. We ask how action-free, play-calibrated feedback improves control across in-context guidance, distillation, and online RL. We replace these critiques with one closed-loop Python program, \texttt{feedback\_mw.py}, pairing eight family plans with $50$ task parameter files whose parameters are calibrated from self-play. Standalone, it solves $925/1{,}000$ episodes across all $50$ tasks ($914$ without simulator goal distance), vs.\ at most $790$ for $t=0$ open-loop planning and $744$ for one-shot \texttt{Claude Opus 5.5} code synthesis. As in-context \emph{facts} for frozen models, a failure-driven revision (\texttt{Gen-0} $\rightarrow$ \texttt{Gen-1}) establishes gains on $32$ fresh layouts for $3$ of $5$ open-weight models and on $27$ tasks unused in the revision for $1$ of $4$. As a zero-API-cost \emph{action} teacher, it trains LoRA students that solve $399$ and $433$ of $540$ episodes on these $27$ tasks ($24$ seen in training, from other starts) with no test-time text, at $0.16\times$--$0.17\times$ in-context \texttt{Gen-1} eval tokens. As test-time RL conditioning for episodic Group Relative Policy Optimization (GRPO) of \texttt{Gemma-4-E4B-it} on \texttt{Clean LLF-8}, \emph{facts} start in a $45/160$ tie with LLF-Bench's action-free hindsight critiques. After eight iterations they reach $112/160$, against $51/160$ (hindsight) and $44/160$ (no feedback), and $60/60$ on \texttt{MT3} under a binary terminal reward. One play-calibrated program thus serves as guidance, teacher, and test-time RL conditioning without scripted-expert actions.
 \end{abstract}
 
 \section{Introduction}
 \label{sec:intro}
 
 Interactive language-feedback benchmarks test whether agents translate verbal observations and critiques into sequential control.
-In LLF-Bench Meta-World~\citep{cheng2023llfbench,yu2020metaworld}, auditing $26{,}405$ steps across $12$ tasks and $4$ models reveals that default feedback states the scripted expert's target action on $99.19\%$ to $99.80\%$ of steps per model. Restricting LLF-Bench to reward and hindsight (\texttt{r}, \texttt{hp}, \texttt{hn}) omits target actions yet gains little under reinforcement learning (RL; Section~\ref{sec:res_rl}).
+In LLF-Bench Meta-World~\citep{cheng2023llfbench,yu2020metaworld}, auditing $26{,}405$ steps across $12$ tasks and $4$ models reveals that default feedback states the scripted expert's target action on $99.19\%$ to $99.80\%$ of steps per model. Restricting LLF-Bench to reward and hindsight (\texttt{r}, \texttt{hp}, \texttt{hn}) omits target actions yet yields small RL gains on \texttt{Gemma-4-E4B-it} (Section~\ref{sec:res_rl}).
 Without feedback (\emph{none}: native instruction and numeric state only), open-weight policies stay low: across $27$ tasks unused in any text revision, \texttt{Gemma-4-E4B-it} solves $145/540$ ($26.9\%$) and \texttt{Qwen3.5-9B} $146/540$ ($27.0\%$; Figure~\ref{fig:discrim}b).
-Testing how language teaches control therefore needs an oracle-free channel that conveys physical structure without scripted-expert actions.
+Evaluating action-free language feedback on small policies therefore motivates an expert-free channel that conveys physical structure without scripted-expert actions.
 
 We build one closed-loop Python program, \texttt{feedback\_mw.py}, pairing eight family state machines with $50$ self-play-calibrated task parameter files (no experts or source constants).
 One program serves three uses via nested \emph{facts}, \emph{direction}, and \emph{action} levels (Figure~\ref{fig:discrim}a). Staged spatial \emph{facts} guide frozen policies in context (Use~1); \emph{action} rollouts distill no-text LoRA~\citep{hu2022lora} policies at zero API cost (Use~2); and the same \emph{facts} ground online episodic Group Relative Policy Optimization (GRPO)~\citep{shao2024deepseekmath} under one scalar return (Use~3).
 
 Our contributions are as follows.
 \begin{itemize}[leftmargin=*,itemsep=2pt,topsep=2pt]
-  \item \textbf{Oracle-free closed-loop feedback and $50$-task ablations:} We document $>99\%$ target-action disclosure in LLF-Bench Meta-World and calibrate a three-level self-play program. Across $12{,}000$ episodes on all $50$ tasks, closed-loop play-calibrated control ($925/1{,}000$ clean, $775$ noisy; $914$ clean without \texttt{obj\_to\_target}) outperforms $t=0$ open-loop planning ($687$--$790$ clean) and one-shot \texttt{Claude Opus 5.5} code synthesis ($631$--$744$ clean).
+  \item \textbf{Expert-free closed-loop feedback and $50$-task ablations:} We document $>99\%$ target-action disclosure in LLF-Bench Meta-World and calibrate a three-level self-play program. Across $12{,}000$ episodes on all $50$ tasks, closed-loop play-calibrated control ($925/1{,}000$ clean, $775$ noisy; $914$ clean without \texttt{obj\_to\_target}) outperforms $t=0$ open-loop planning ($687$--$790$ clean) and one-shot \texttt{Claude Opus 5.5} code synthesis ($631$--$744$ clean).
   \item \textbf{Pre-registered phrasing refinement and single-sentence sensitivity:} Revising four recurring \emph{facts} failure modes (\texttt{Gen-0} $\rightarrow$ \texttt{Gen-1}) establishes gains on $32$ fresh layouts for $3/5$ open-weight models and on $27$ tasks outside revision for \texttt{Qwen3.8-27B-FP8} ($236 \rightarrow 350/540$). Reversing one position sentence (\texttt{Gen-3}) flips per-task outcomes on step-reproducible models (Appendix~\ref{app:gen3}), and per-model family selection (\texttt{Gen-4}) establishes gains on $1$ of $4$ models (\texttt{Qwen3.5-9B}, $218 \rightarrow 252$).
   \item \textbf{Zero-API-cost program distillation vs.\ LLM teachers:} On the $27$ tasks ($24$ in $32$-task training on non-identical starts), program-taught no-text LoRA students solve $399$ (\texttt{Gemma-4-E4B-it}) and $433/540$ (\texttt{Qwen3.5-9B}) at $0.16\times$--$0.17\times$ in-context \texttt{Gen-1} tokens ($76.5\%$--$83.8\%$ at $\ge 50\text{ mm}$ from training starts). They establish gains over untrained models with \texttt{Gen-1} \emph{facts} and over $8$-task-expert and \texttt{27B}-taught students; the $+36$ and $+67$ margins over program-free \texttt{Claude Opus 5.5} students are not established.
   \item \textbf{Online RL:} With each arm's feedback text active at train and test time, disjoint-seed episodic GRPO moves \texttt{Gemma-4-E4B-it} under \emph{facts} from $35/60$ to $53/60$ (shaped, peak $60/60$) and $60/60$ (binary reward) on Trace's \texttt{MT3}. On \texttt{Clean LLF-8} (eight LLF-Bench tasks with action-free critiques), \emph{facts} tie hindsight critiques (\emph{hn}) at $45/160$ before RL and reach $112/160$ vs.\ $51/160$ (\emph{hn}) and $44/160$ (\emph{none}); zero-text RL warm-started from our supervised fine-tuning (SFT) student climbs $105 \rightarrow 123/160$.
@@ -377,7 +190,7 @@ On the $27$ tasks outside revision (Figure~\ref{fig:discrim}b, each model analyz
 \end{axis}
 \end{tikzpicture}%
 }
-\caption{\textbf{Oracle-free feedback performance across levels and tasks outside revision.} \textbf{(a)} Original-8 suite ($240$ episodes/cell, seeds $101$--$130$): solve rates rise monotonically across \emph{no feedback} $\rightarrow$ \emph{facts} $\rightarrow$ \emph{direction} $\rightarrow$ \emph{action} for models $\ge 4$B. \textbf{(b)} $27$ tasks outside revision ($540$ paired episodes/model across $20$ distinct start layouts): per-model solve rates under \emph{no feedback} (where run), \texttt{Gen-0}, and \texttt{Gen-1} \emph{facts} ($^*$\emph{established} under the registered T1--T3 rule, T1 $p=0.0011$; models analyzed separately without cross-model or cross-backend pooling).}
+\caption{\textbf{Expert-free feedback performance across levels and tasks outside revision.} \textbf{(a)} Original-8 suite ($240$ episodes/cell, seeds $101$--$130$): solve rates rise monotonically across \emph{no feedback} $\rightarrow$ \emph{facts} $\rightarrow$ \emph{direction} $\rightarrow$ \emph{action} for models $\ge 4$B. \textbf{(b)} $27$ tasks outside revision ($540$ paired episodes/model across $20$ distinct start layouts): per-model solve rates under \emph{no feedback} (where run), \texttt{Gen-0}, and \texttt{Gen-1} \emph{facts} ($^*$\emph{established} under the registered T1--T3 rule, T1 $p=0.0011$; models analyzed separately without cross-model or cross-backend pooling).}
 \label{fig:discrim}
 \end{figure}
 
@@ -386,14 +199,14 @@ We test two alternatives across all $50$ tasks on $20$ start layouts/task ($1{,}
 First, \emph{$t=0$ open-loop planning} uses the same \texttt{knowledge\_mw} constants via waypoint slicing (\texttt{OL\_Direct}) or $30$-step kinematic-surrogate rollouts (\texttt{OL\_InternalSim}).
 Second, \emph{blind one-shot code synthesis} tests zero-interaction priors. Given the native instruction and one \texttt{seed=1} $t=0$ snapshot, \texttt{Claude Opus 5.5} writes one $50$-task controller (\texttt{OneShot\_Universal}) or $50$ per-task modules (\texttt{OneShot\_PerTask}; $51/51$ run exception-free).
 
-Full closed-loop \texttt{feedback\_mw.py} (\texttt{CL\_Full}) solves \textbf{$925/1{,}000$} clean and \textbf{$775/1{,}000$} noisy episodes ($537/540 = 99.4\%$ clean on the $27$-task suite), topping per-task oracle $\max(\text{\texttt{OneShot\_Uni}}, \text{\texttt{OneShot\_PT}})$ ($862/1{,}000$; $481/540$). Deleting \texttt{info['obj\_to\_target']} at runtime still solves \textbf{$914/1{,}000$} ($527/540 = 97.6\%$, losing $10$ on \texttt{plate-slide-*} and $1$ on \texttt{box-close}). Three mechanisms drive these gaps.
+Full closed-loop \texttt{feedback\_mw.py} (\texttt{CL\_Full}) solves \textbf{$925/1{,}000$} clean and \textbf{$775/1{,}000$} noisy episodes ($537/540 = 99.4\%$ clean on the $27$-task suite), topping per-task oracle $\max(\text{\texttt{OneShot\_Uni}}, \text{\texttt{OneShot\_PT}})$ ($862/1{,}000$; $481/540$). Deleting \texttt{info['obj\_to\_target']} at runtime still solves \textbf{$914/1{,}000$} ($527/540 = 97.6\%$, losing $10$ on \texttt{plate-slide-*} and $1$ on \texttt{box-close}). Three failure modes account for the largest drops.
 (1) \textbf{Curved-hinge slip and goal triangulation:} under \texttt{OL\_InternalSim}, \texttt{door-open}, \texttt{door-close}, and \texttt{plate-slide-back} score $0/20$ clean vs.\ $20/20$ closed-loop as curved doors deflect contact and hidden goals yield one $t=0$ distance sphere. Under noise, open-loop \emph{grasp} falls to $105/320$ ($32.8\%$) vs.\ $240/320$ ($75.0\%$) closed-loop.
 (2) \textbf{Multi-step stall diagnostics:} stripping history (\texttt{CL\_NoRecovery}, $864/1{,}000$ clean) loses $61$ episodes (\texttt{coffee-button} $20 \rightarrow 0$, \texttt{dial-turn} $20 \rightarrow 9$).
 (3) \textbf{Tool-center-point (TCP) floor clamps and 3D hinges:} \texttt{OneShot\_PerTask} ($122/320$ clean on \emph{grasp}) waits for $\Delta z < 0.015$, but the table clamps the Sawyer TCP at $z \approx 0.045$ above $z \approx 0.02$ objects, so it stalls at $0/20$ on \texttt{pick-place} and \texttt{bin-picking}. Without hinge probing, \texttt{OneShot\_Universal} scores $25/160$ ($15.6\%$) on \emph{rotate}.
 
 \begin{table}[t]
 \centering
-\caption{\textbf{All-$50$-task mechanistic ablations} ($20$ distinct start layouts/task $= 1{,}000$ episodes/arm; $12{,}000$ episodes total). \emph{Noisy} adds $0.02$ Gaussian position jitter and $10\%$ gripper flips.}
+\caption{\textbf{All-$50$-task controller ablations} ($20$ distinct start layouts/task $= 1{,}000$ episodes/arm; $12{,}000$ episodes total). \emph{Noisy} adds $0.02$ Gaussian position jitter and $10\%$ gripper flips.}
 \label{tab:ablations}
 \footnotesize
 \setlength{\tabcolsep}{3.8pt}
@@ -443,13 +256,13 @@ Version & State line (opening clause) & Step-1 reply & Episode \\
 \end{tabular}%
 }
 
-\paragraph{Orthogonal held-out splits, statistical rules, and verification.}
+\paragraph{Held-out splits, statistical rules, and verification.}
 Each Meta-World seed selects one of $50$ discrete start layouts; design seeds $101$--$130$ cover $18$. We test two orthogonal splits:
 (1) \textbf{Layout-held-out ($32$ fresh layouts, $288$ pairs/model):} The nine pre-registered revision tasks run on the $32$ layouts unused in \texttt{Gen-1} design ($28/32$ overlap standalone seeds $1$--$100$, which affects absolute rates under the shared planner; text-delta interaction is untested). Exact two-sided layout sign-flip ($32$ layouts, primary) and McNemar~\citep{mcnemar1947note} ($288$ pairs) mark a difference \emph{established} iff both are $<0.05$ raw and Holm-adjusted~\citep{holm1979simple}, else \emph{no difference shown}.
 (2) \textbf{Task-held-out ($27$ tasks outside revision, $540$ pairs/model):} Outside the $12$ revision tasks and \texttt{pick-place}, all $27$ tasks that pass the standalone gate and format check run on $20$ layouts each ($9$ gate-failing tasks and \texttt{dial-turn} drop out). Two-sided tests are \textbf{T1} (primary exact sign-flip over $27$ task deltas $d_t$), \textbf{T2} (sign-flip over $20$ layouts), and \textbf{T3} (McNemar over $540$ pairs). A difference is \emph{established} iff T1 and T2 are $<0.05$ raw and Holm-adjusted, T3 $<0.05$, and signs concur; \emph{no difference shown} if none is $<0.05$; \emph{not established} otherwise. A \textbf{floor rule} withholds readings when $<6$ tasks have $d_t \neq 0$; on $20$ fresh layouts (\texttt{Gen-4}), T2 and T3 are confirmatory and T1 descriptive.
 
 Open-weight runs use vLLM~\citep{kwon2023efficient} at temp $0.0$, thinking off, horizon $30$, one GPU/job, and one run/arm ($3$ replicates for \texttt{Qwen4-35B-A3B-FP8} on $27$-task suites for serving non-determinism); each model is analyzed separately.
-Every confirmatory wave fixed its tasks, seeds, tests, and Holm family before outcome inspection. Independent raw-log recomputation of all counts and $p$-values, blinded from \texttt{Gen-3} onward, found $0$ mismatches across $>4{,}400$ values (Appendix~\ref{app:compute}).
+Every confirmatory wave fixed its tasks, seeds, tests, and Holm family before outcome inspection. Automated raw-log recomputation of all counts and $p$-values, blinded from \texttt{Gen-3} onward, found $0$ mismatches across $>4{,}400$ values (Appendix~\ref{app:compute}).
 
 \section{Experimental Results}
 \label{sec:results}
@@ -582,7 +395,7 @@ Untrained + \texttt{Gen-1} \emph{facts} & \texttt{Gen-1} & $165$ & $157$ & $8$ &
 LoRA student: $8$-task expert ($315$ demos) & None & $205$ & $205$ & $0$ & $21.4$M & $227$ & $227$ & $0$ & $21.0$M \\
 LoRA student: \texttt{27B + Gen-1} teacher ($395$ demos) & None & $238$ & $236$ & $2$ & $19.4$M & $259$ & $239$ & $20$ & $19.7$M \\
 LoRA student: \texttt{Claude Opus 5.5} teacher ($604$ demos) & None & $363$ & $363$ & $0$ & $11.0$M & $366$ & $362$ & $4$ & $11.0$M \\
-\textbf{LoRA student: Program teacher ($640$ demos)} & None & $\mathbf{399}$ & $\mathbf{399}$ & $0$ & $\mathbf{9.8}$\textbf{M} & $\mathbf{433}$ & $\mathbf{433}$ & $0$ & $\mathbf{7.8}$\textbf{M} \\
+\textbf{LoRA student: Program teacher ($640$ demos)} & None & $399$ & $399$ & $0$ & $\mathbf{9.8}$\textbf{M} & $433$ & $433$ & $0$ & $\mathbf{7.8}$\textbf{M} \\
 Program student + unseen test text & \texttt{Gen-1} & $243$ & $212$ & $31$ & $41.7$M & $336$ & $321$ & $15$ & $29.0$M \\
 \bottomrule
 \end{tabular}%
@@ -612,7 +425,7 @@ All arms optimize one scalar return of episode length $T \le T_{\max}=30$, mean 
 \label{eq:rl_return}
 R(\tau) \;=\; \mathbb{I}[\text{success}]\!\left(1.0 + 0.2\,\frac{T_{\max} - T}{T_{\max}}\right) \;+\; 0.15\,\tanh(\bar r/5) \;-\; 0.05\,\frac{N_{\text{inv}}}{T}.
 \end{equation}
-For $r_t \ge 0$, Eq.~\eqref{eq:rl_return} enforces \textbf{strict terminal dominance} of every solve ($R(\tau) > 0.95$; $\ge 1.00$ if $N_{\text{inv}}=0$) over every failure ($R(\tau) < 0.150$). Across $144$ \texttt{MT3} groups/arm, a binary $\mathbb{I}[\text{success}]$ return would stall every $0/6$-solved group, whereas Eq.~\eqref{eq:rl_return} keeps $61$ (\emph{none}) and $56$ (\emph{hn}) of them active. \emph{Facts} instead yield $50$ mixed-solve groups ($2.8\times$ and $2.3\times$ the $18$ and $22$ of \emph{none} and \emph{hn}) and $92$ $6/6$ speed groups (vs.\ $54, 64$).
+For $r_t \ge 0$, Eq.~\eqref{eq:rl_return} enforces \textbf{strict terminal dominance} of every solve ($R(\tau) > 0.95$; $\ge 1.00$ if $N_{\text{inv}}=0$) over every failure ($R(\tau) < 0.150$). Across $144$ \texttt{MT3} groups/arm, a binary $\mathbb{I}[\text{success}]$ return would stall every $0/6$-solved group, whereas Eq.~\eqref{eq:rl_return} keeps $61/72$ (\emph{none}) and $56/58$ (\emph{hn}) of them active. \emph{Facts} instead yield $50$ mixed-solve groups ($2.8\times$ and $2.3\times$ the $18$ and $22$ of \emph{none} and \emph{hn}) and $92$ $6/6$ speed groups (vs.\ $54, 64$).
 
 \begin{figure}[t]
 \centering
@@ -688,8 +501,8 @@ For $r_t \ge 0$, Eq.~\eqref{eq:rl_return} enforces \textbf{strict terminal domin
 \end{figure}
 
 \paragraph{\texttt{MT3} and \texttt{Clean LLF-8} trajectories and ablations.}
-Figure~\ref{fig:rl} and Tables~\ref{tab:rl_app}--\ref{tab:rl_llf8} (Appendix~\ref{app:rl}) list all checkpoints ($0$ invalid of $7{,}920$ complete eval ep).
-On \texttt{MT3}, \emph{facts} (shaped) start at $35/60$ vs.\ $24/60$ (\emph{hn}) and $21/60$ (\emph{none}), with \texttt{it0} McNemar $p=0.019$ and $5.2\times 10^{-4}$, so part of the \texttt{MT3} gap predates RL (the \texttt{Clean LLF-8} \texttt{it0} tie isolates the RL phase). They peak at \textbf{$60/60$ ($5.28$ steps) at \texttt{it3}} and finish at \textbf{$53/60$ ($88.3\%$)} ($p=4.77\times 10^{-7}$ vs.\ \emph{hn} $31/60$, $1.49\times 10^{-8}$ vs.\ \emph{none} $26/60$). With binary terminal reward $\mathbb{I}[\text{success}]$ under \emph{facts}, GRPO starts at $35/60$ (the shaped arm's pre-update policy; their $6$ vs.\ $6$ discordant episodes are greedy-eval rerun noise) and finishes at \textbf{$60/60$} ($4.72$ steps, AUC $93.1\%$, $42.6\text{M}$ tokens; $p=0.0156$ vs.\ shaped \texttt{it8}). An A100 replicate gives $33 \rightarrow 58/60$ (peak $60/60$, AUC $88.5\%$). A \emph{hint}-only arm (no per-step \emph{facts}) stays at $28 \rightarrow 31/60$ through \texttt{it6}.
+Figure~\ref{fig:rl} and Tables~\ref{tab:rl_app}--\ref{tab:rl_llf8} (Appendix~\ref{app:rl}) list all checkpoints ($0$ invalid of $8{,}460$ complete eval ep).
+On \texttt{MT3}, \emph{facts} (shaped) start at $35/60$ vs.\ $24/60$ (\emph{hn}) and $21/60$ (\emph{none}), with \texttt{it0} McNemar $p=0.019$ and $5.2\times 10^{-4}$, so part of the \texttt{MT3} gap predates RL (the \texttt{Clean LLF-8} \texttt{it0} tie isolates the RL phase). They peak at \textbf{$60/60$ ($5.28$ steps) at \texttt{it3}} and finish at \textbf{$53/60$ ($88.3\%$)} ($p=4.77\times 10^{-7}$, Holm $9.54\times 10^{-7}$ vs.\ \emph{hn} $31/60$; $p=1.49\times 10^{-8}$, Holm $5.96\times 10^{-8}$ vs.\ \emph{none} $26/60$). With binary terminal reward $\mathbb{I}[\text{success}]$ under \emph{facts}, GRPO starts at $35/60$ (the shaped arm's pre-update policy; their $6$ vs.\ $6$ discordant episodes are greedy-eval rerun noise) and finishes at \textbf{$60/60$} ($4.72$ steps, AUC $93.1\%$, $42.6\text{M}$ tokens; $p=0.0156$ vs.\ shaped \texttt{it8}). An A100 replicate gives $33 \rightarrow 58/60$ (peak $60/60$, AUC $88.5\%$). A \emph{hint}-only arm (no per-step \emph{facts}, resumed at \texttt{it6}) finishes at $27/60$ from $28/60$ (peak $33/60$ at \texttt{it1}, AUC $48.8\%$; $p=2.98\times 10^{-8}$, Holm $8.94\times 10^{-8}$ vs.\ \emph{facts} \texttt{it8}).
 On \texttt{Clean LLF-8}, \textbf{\emph{facts} and \emph{hn} tie at \texttt{it0} ($45/160$, $p=1.000$; \emph{none} $39/160$, $p=0.377$)}. Under RL, \emph{facts} rise $+67$ to $112/160$ ($70.0\%$; peak $116/160$ at \texttt{it7}; within-arm $p=2.37\times 10^{-19}$), vs.\ $51/160$ for \emph{hn} and $44/160$ for \emph{none} (McNemar $p=1.39\times 10^{-17}$ and $7.16\times 10^{-18}$; Holm $2.78\times 10^{-17}$ and $2.15\times 10^{-17}$). Task sign-flip gives $p=0.0625$, the minimum with $5$ nonzero tasks ($p=0.5$ on \texttt{MT3}). On both suites, these single-seed comparisons lie outside registered T1--T3 families; McNemar assumes independent episodes within tasks, and eval-selected peaks are descriptive. Warm-starting zero-text (\emph{none}) GRPO from Use~2's LoRA (\sftrl) moves $105$ to \textbf{$123/160$ ($76.9\%$; peak $129/160$ at \texttt{it7}}; within-arm final $p=9.12\times 10^{-4}$) in $83.8\text{M}$ RL tokens (excluding SFT); \texttt{bin-picking} rises $1 \rightarrow 11/20$ ($9/20$ final). Because initialization, budget ($2{,}304$ vs.\ $1{,}536$ ep), and test text differ from \emph{facts} (SFT task/start overlap unaudited), these arms are unmatched.
 
 \section{Limitations and Conclusion}
@@ -698,16 +511,16 @@ On \texttt{Clean LLF-8}, \textbf{\emph{facts} and \emph{hn} tie at \texttt{it0} 
 \paragraph{Limitations.}
 First, models differ in architecture, precision, serving build, or API backend, so each is tested separately without cross-model pooling (Holm-adjusted per wave).
 Second, although the $27$ tasks were outside \texttt{Gen-1} design, all $50$ share \texttt{feedback\_mw.py}'s eight family plans and self-played JSON parameters (reading \texttt{info['obj\_to\_target']} on hidden goals). Calibration on seeds $\ge 1000$ draws from each task's $50$ layouts, so ``fresh'' means unused in text design, not unseen by the program; \texttt{Gen-4} uses fresh layouts of those $27$ tasks. In distillation, $24/27$ appear in $32$-task training on non-identical starts (Appendix~\ref{app:compute}); with eight push-type and six press-type task variants, T1 units are not independent.
-Third, self-play CPU time was unlogged, \texttt{Gen-1} bundled four edits without leave-one-out ablation, \texttt{MT3} \emph{hint}-only timed out at \texttt{it6}, and Use~3 runs single-seed RL (multi-seed variance remains open). Use~3 train and eval seeds are disjoint, but their mapping onto the $50$ start layouts was unaudited, so RL gains are seed-held-out rather than layout-held-out (Section~\ref{sec:protocol}).
+Third, self-play CPU time was unlogged, \texttt{Gen-1} bundled four edits without leave-one-out ablation, the eight plans are hand-structured with calibration reading \texttt{info['success']}/\texttt{info['obj\_to\_target']}, registration is internal, and Use~3 runs single-seed RL (with \emph{facts} active at test time; multi-seed variance and text-removed RL retention remain open). Use~3 train and eval seeds are disjoint, but their mapping onto the $50$ start layouts was unaudited, so RL gains are seed-held-out rather than layout-held-out (Section~\ref{sec:protocol}).
 
 \paragraph{Conclusion.}
 Default LLF-Bench Meta-World critiques ($>99\%$ target-action disclosure) and unguided numeric states both obscure how language teaches control.
-Self-play calibration of eight closed-loop primitives across $50$ tasks yields one oracle-free scaffold with three uses. In-context \texttt{Gen-1} \emph{facts} establish gains over \texttt{Gen-0} for $3$ of $5$ frozen models on fresh layouts and expose sentence sensitivity on step-reproducible models. \emph{Action} rollouts distill no-text LoRA students at $0.16\times$--$0.17\times$ in-context eval tokens. \emph{Facts}-conditioned GRPO reaches $60/60$ on \texttt{MT3} under binary reward and rises from a $45/160$ tie to $112/160$ on \texttt{Clean LLF-8}, and \sftrl{} lifts zero-text RL $105 \rightarrow 123/160$.\label{end:maintext}
+Self-play calibration of eight closed-loop primitives across $50$ tasks yields one expert-free program with three uses. In-context \texttt{Gen-1} \emph{facts} establish gains over \texttt{Gen-0} for $3$ of $5$ frozen models on fresh layouts and expose sentence sensitivity on step-reproducible models. \emph{Action} rollouts distill no-text LoRA students at $0.16\times$--$0.17\times$ in-context eval tokens. \emph{Facts}-conditioned GRPO reaches $60/60$ on \texttt{MT3} under binary reward and rises from a $45/160$ tie to $112/160$ on \texttt{Clean LLF-8}, and \sftrl{} lifts zero-text RL $105 \rightarrow 123/160$.\label{end:maintext}
 
 \newpage
 \bibliographystyle{plainnat}
 {\small
-\bibliography{main_refs}
+\bibliography{references}
 }
 
 \newpage
@@ -795,8 +608,8 @@ $27$ Tasks ($540$) & \texttt{Claude Opus 5.5} (Anthropic + Kiro) & G0: $502$ & G
 \label{app:compute}
 
 Table~\ref{tab:dnn} stratifies solved rates across the $480$ \emph{Cov-24} evaluation episodes by nearest-neighbor 3D Euclidean start distance $d_{\text{NN}}$ to the $32$-task training set ($0$ identical within-task starts). Under a looser per-coordinate criterion ($L_\infty < 5\text{ mm}$, vs.\ Euclidean $d_{\text{NN}} < 5\text{ mm}$ with $n=63$), $68/480$ \emph{Cov-24} evaluation starts lie within $5\text{ mm}$ per coordinate of a training demo, and $11$ \texttt{button-press-topdown}/\texttt{-wall} training demos match a sibling-task evaluation start ($5$ on the $27$-task suite).
-Independent raw-log recomputations verified $0$ mismatches across all waves (blind from \texttt{Gen-3} onward: $2{,}573$ main-table, $1{,}087$ follow-up, $246+374$ \texttt{Opus}-teacher, and $80+90$ large-model \texttt{Gen-4} checks; minor pre-completion peeks occurred on $3$ running episodes of job \texttt{8605} and on \texttt{Gemma} \texttt{8795} before \texttt{8797} finished).
-Registered GPU usage totaled $5.12\text{ h}$ (\texttt{Gen-2} gate/$32$-layout) $+ 6.78\text{ h}$ ($32$-layout extension) $+ 3.02\text{ h}$ (parser) $+ 1.32\text{ h}$ (\texttt{Gen-3} gate) $+ 18.70\text{ h}$ ($27$-task $4\times 3$) $+ 10.74\text{ h}$ (\texttt{Qwen4} reps) $+ 10.44\text{ h}$ (program LoRA) $+ 14.75\text{ h}$ (\texttt{27B}/test-text/small \texttt{Gen-4}) $+ 5.16\text{ h}$ (\texttt{Opus} LoRA) $+ 13.46\text{ h}$ (large \texttt{Gen-4}) $= 89.49$ GPU-hours ($84.37\text{ h}$ extensions, plus $20.77\text{ h}$ earlier $12$-task sweep), plus $11.95$ GPU-hours on complete \texttt{MT3} GRPO (jobs \texttt{9321}, \texttt{9366}, \texttt{9367}, \texttt{9371}, \texttt{9417}; plus $3.00\text{ h}$ pre-timeout \texttt{9416} and Colab A100 replicate) and $19.11$ GPU-hours on \texttt{Clean LLF-8} GRPO (jobs \texttt{9378}, \texttt{9379}, \texttt{9380}, \texttt{9418}; all complete arms verified with $0$ JSONL mismatches). Program-student SFT takes $1.03$ (\texttt{Gemma-4-E4B-it}) and $1.96$ (\texttt{Qwen3.5-9B}) training GPU-hours and amortizes against \texttt{Gen-1} evaluation in $\sim 1{,}121$ and $\sim 2{,}373$ episodes.
+Automated raw-log recomputations verified $0$ mismatches across all waves (blind from \texttt{Gen-3} onward: $2{,}573$ main-table, $1{,}087$ follow-up, $246+374$ \texttt{Opus}-teacher, and $80+90$ large-model \texttt{Gen-4} checks; minor pre-completion peeks occurred on $3$ running episodes of job \texttt{8605} and on \texttt{Gemma} \texttt{8795} before \texttt{8797} finished).
+Registered GPU usage totaled $5.12\text{ h}$ (\texttt{Gen-2} gate/$32$-layout) $+ 6.78\text{ h}$ ($32$-layout extension) $+ 3.02\text{ h}$ (parser) $+ 1.32\text{ h}$ (\texttt{Gen-3} gate) $+ 18.70\text{ h}$ ($27$-task $4\times 3$) $+ 10.74\text{ h}$ (\texttt{Qwen4} reps) $+ 10.44\text{ h}$ (program LoRA) $+ 14.75\text{ h}$ (\texttt{27B}/test-text/small \texttt{Gen-4}) $+ 5.16\text{ h}$ (\texttt{Opus} LoRA) $+ 13.46\text{ h}$ (large \texttt{Gen-4}) $= 89.49$ GPU-hours ($84.37\text{ h}$ extensions, plus $20.77\text{ h}$ earlier $12$-task sweep), plus $15.81$ GPU-hours across all five complete \texttt{MT3} GRPO arms ($11.95\text{ h}$ on jobs \texttt{9321}, \texttt{9366}, \texttt{9367}, \texttt{9371}, \texttt{9417}; $3.00\text{ h}$ pre-timeout \texttt{9416} plus $0.86\text{ h}$ resumed \texttt{9433}; plus Colab A100 replicate) and $19.11$ GPU-hours on \texttt{Clean LLF-8} GRPO (jobs \texttt{9378}, \texttt{9379}, \texttt{9380}, \texttt{9418}; all complete arms verified with $0$ JSONL mismatches). Program-student SFT takes $1.03$ (\texttt{Gemma-4-E4B-it}) and $1.96$ (\texttt{Qwen3.5-9B}) training GPU-hours and amortizes against \texttt{Gen-1} evaluation in $\sim 1{,}121$ and $\sim 2{,}373$ episodes.
 
 \begin{table}[ht]
 \centering
@@ -820,7 +633,7 @@ $d_{\text{NN}} \ge 50\text{ mm}$ ($n=68$) & $10.3\%$ & $32.4\%$ & $\mathbf{76.5\
 \section{Online Episodic GRPO Breakdown on MT3 and Clean LLF-8}
 \label{app:rl}
 
-Tables~\ref{tab:rl_app} and~\ref{tab:rl_llf8} detail all nine greedy checkpoints (\texttt{it0..8}, $0$ invalid of $2{,}160$ \texttt{MT3} and $5{,}760$ \texttt{Clean LLF-8} complete-run eval episodes) for Section~\ref{sec:res_rl}. On \texttt{MT3}, \textbf{\emph{facts} (shaped)} hit $60/60$ at \texttt{it3} ($97.2\%$ train solve rate at \texttt{it4}) before \texttt{pick-place} declines ($20 \to 14/20$), whereas \textbf{\emph{facts} (binary $R$)} finish at $60/60$ ($20/20$ each task; independent Colab A100 replicate $33 \to 58/60$, peak $60/60$ at \texttt{it7}, AUC $88.5\%$, $48.4\text{M}$ tokens); pre-timeout \emph{hint}-only (\texttt{9416}, \texttt{it0..6}) reaches $28 \to 33 \to 30 \to 28 \to 29 \to 29 \to 31/60$ ($51.7\%$). On \texttt{Clean LLF-8}, \emph{facts} lift \texttt{push} ($4 \to 19/20$), \texttt{pick-place} ($7 \to 17/20$), \texttt{button-press-wall} ($4 \to 20/20$), \texttt{hand-insert} ($3 \to 20/20$), and \texttt{faucet-open} ($7 \to 16/20$), leaving \texttt{bin-picking} at $0/20$; warm-started \sftrl{} (\emph{none}, $6$ train seeds/task) reaches $129/160$ (\texttt{it7}) and $123/160$ (\texttt{it8}), lifting \texttt{bin-picking} from $1$ to $11/20$ (\texttt{it7}; $9/20$ final).
+Tables~\ref{tab:rl_app} and~\ref{tab:rl_llf8} detail all nine greedy checkpoints (\texttt{it0..8}, $0$ invalid of $2{,}700$ \texttt{MT3} and $5{,}760$ \texttt{Clean LLF-8} complete-run eval episodes) for Section~\ref{sec:res_rl}. On \texttt{MT3}, \textbf{\emph{facts} (shaped)} hit $60/60$ at \texttt{it3} ($97.2\%$ train solve rate at \texttt{it4}) before \texttt{pick-place} declines ($20 \to 14/20$), whereas \textbf{\emph{facts} (binary $R$)} finish at $60/60$ ($20/20$ each task; independent Colab A100 replicate $33 \to 58/60$, peak $60/60$ at \texttt{it7}, AUC $88.5\%$, $48.4\text{M}$ tokens); complete \emph{hint}-only (jobs \texttt{9416}+\texttt{9433}, \texttt{it0..8}) reaches $28 \to 33 \to 30 \to 28 \to 29 \to 29 \to 31 \to 27 \to 27/60$ ($45.0\%$, AUC $48.8\%$, $103.1\text{M}$ tokens). On \texttt{Clean LLF-8}, \emph{facts} lift \texttt{push} ($4 \to 19/20$), \texttt{pick-place} ($7 \to 17/20$), \texttt{button-press-wall} ($4 \to 20/20$), \texttt{hand-insert} ($3 \to 20/20$), and \texttt{faucet-open} ($7 \to 16/20$), leaving \texttt{bin-picking} at $0/20$; warm-started \sftrl{} (\emph{none}, $6$ train seeds/task) reaches $129/160$ (\texttt{it7}) and $123/160$ (\texttt{it8}), lifting \texttt{bin-picking} from $1$ to $11/20$ (\texttt{it7}; $9/20$ final).
 
 \begin{table}[ht]
 \centering
@@ -835,8 +648,9 @@ Environment Arm & Trajectory \texttt{it0..8} ($/60$ solved) & \texttt{it0} (\tex
 \midrule
 \emph{none} (shaped) & $21 \to 22 \to 22 \to 26 \to 29 \to 28 \to 28 \to 28 \to 26$ & $21$ ($20/1/0$) & $29$ (\texttt{it4}) / $26$ ($20/6/0$) & $43.5\%$ & $20.93 \to 18.35$ & $100.5\text{M}$ / $3.51\text{ h}$ & $p = 1.49\times 10^{-8}$ ($27/0$) \\
 \emph{hn} (shaped) & $24 \to 24 \to 28 \to 29 \to 29 \to 32 \to 30 \to 31 \to 31$ & $24$ ($20/4/0$) & $32$ (\texttt{it5}) / $31$ ($20/11/0$) & $48.8\%$ & $19.75 \to 16.30$ & $109.0\text{M}$ / $3.89\text{ h}$ & $p = 4.77\times 10^{-7}$ ($22/0$) \\
+\emph{hint}-only (shaped) & $28 \to 33 \to 30 \to 28 \to 29 \to 29 \to 31 \to 27 \to 27$ & $28$ ($20/8/0$) & $33$ (\texttt{it1}) / $27$ ($20/7/0$) & $48.8\%$ & $18.67 \to 19.57$ & $103.1\text{M}$ / $3.86\text{ h}$ & $p = 2.98\times 10^{-8}$ ($26/0$) \\
 \textbf{\emph{facts} (shaped)} & $\mathbf{35 \to 48 \to 52 \to 60 \to 57 \to 56 \to 56 \to 54 \to 53}$ & $\mathbf{35}$ ($\mathbf{20/3/12}$) & $\mathbf{60}$ (\texttt{it3}) / $\mathbf{53}$ ($\mathbf{20/19/14}$) & $\mathbf{90.8\%}$ & $\mathbf{15.68 \to 7.82}$ ($5.28$ \texttt{it3}) & $\mathbf{43.0}$\textbf{M} / $\mathbf{2.26}$\textbf{ h} & Reference (\texttt{it3} vs.\ \texttt{it0}: $p=5.96\text{e-}8$) \\
-\textbf{\emph{facts} (binary $R$)} & $\mathbf{35 \to 36 \to 57 \to 57 \to 59 \to 59 \to 59 \to 60 \to 60}$ & $\mathbf{35}$ ($\mathbf{20/5/10}$) & $\mathbf{60}$ (\texttt{it8}) / $\mathbf{60}$ ($\mathbf{20/20/20}$) & $\mathbf{93.1\%}$ & $\mathbf{16.22 \to 4.72}$ & $\mathbf{42.6}$\textbf{M} / $\mathbf{2.29}$\textbf{ h} & $p = 1.56\times 10^{-2}$ ($0/7$) \\
+\textbf{\emph{facts} (binary $R$)} & $\mathbf{35 \to 36 \to 57 \to 57 \to 59 \to 59 \to 59 \to 60 \to 60}$ & $\mathbf{35}$ ($\mathbf{20/5/10}$) & $\mathbf{60}$ (\texttt{it7}) / $\mathbf{60}$ ($\mathbf{20/20/20}$) & $\mathbf{93.1\%}$ & $\mathbf{16.22 \to 4.72}$ & $\mathbf{42.6}$\textbf{M} / $\mathbf{2.29}$\textbf{ h} & $p = 1.56\times 10^{-2}$ ($0/7$) \\
 \bottomrule
 \end{tabular}%
 }
@@ -866,8 +680,17 @@ Environment Arm & Trajectory \texttt{it0..8} ($/160$ solved) & \texttt{it0} & Pe
 \label{app:pilots}
 
 Three pre-registered pilots preceded \texttt{Gen-0}--\texttt{Gen-4}:
-(i) \textbf{G1} (\texttt{Qwen3.8-27B-FP8}, \texttt{pick-place}, $n=50$): $20/50$ baseline, $49/50$ hint-only, $50/50$ hint+\texttt{G1} ($p=1.9\times 10^{-9}$ vs.\ baseline; $p=1.0$ vs.\ hint-only, per-step text unseparated from hint; \texttt{push} $9 \rightarrow 30 \rightarrow 34/50$, descriptive);
-(ii) \textbf{G2} (\texttt{Qwen3.8-27B-FP8}, \texttt{push}, $n=100$): $53/100$ hint+\texttt{G2} vs.\ $54/100$ hint-only ($p=1.0$, $95\%$ CI $[-0.096, +0.076]$, no gain detected); and
+(i) \textbf{Pilot-1} (\texttt{Qwen3.8-27B-FP8}, \texttt{pick-place}, $n=50$): $20/50$ baseline, $49/50$ hint-only, $50/50$ hint+\texttt{P1} ($p=1.9\times 10^{-9}$ vs.\ baseline; $p=1.0$ vs.\ hint-only, per-step text unseparated from hint; \texttt{push} $9 \rightarrow 30 \rightarrow 34/50$, descriptive);
+(ii) \textbf{Pilot-2} (\texttt{Qwen3.8-27B-FP8}, \texttt{push}, $n=100$): $53/100$ hint+\texttt{P2} vs.\ $54/100$ hint-only ($p=1.0$, $95\%$ CI $[-0.096, +0.076]$, no gain detected); and
 (iii) \textbf{Multi-task $1.7$B distillation} (\texttt{Qwen3-1.7B} full SFT on $8$ expert tasks, $283$ train demos, $10$ held-out tasks $= 300$ pairs): $61/300$ student vs.\ $83/300$ untrained (McNemar $p=0.0092$, task sign-test $3/3/4$, $p=1.0$; invalid steps $3.3\%$ untrained vs.\ $0\%$ student; in-task $74$ vs.\ $17/78$; scoped strictly to these $10$ tasks and one student with no program arm).
+
+\section{AI-Assistance, Verification, and Reproducibility Disclosure}
+\label{app:disclosure}
+
+\paragraph{AI assistance.}
+In addition to the evaluated foundation models (\texttt{Claude Opus 5.5}, \texttt{gpt-5.4-nano}, \texttt{DeepSeek}, \texttt{MiMo}, \texttt{GLM}, and open-weight policy/teacher models), coding and writing assistants helped draft Python infrastructure scripts, calibration/verification passes, and LaTeX prose; all claims, experimental runs, and numbers were verified and approved by the authors.
+
+\paragraph{Verification, harness, and anonymity.}
+Automated raw-log recomputation scripts verified $0$ mismatches across all reported counts and exact tests (Appendix~\ref{app:compute}). Seventy-three \texttt{Claude Opus 5.5} API evaluation episodes executed through the \texttt{kiro-cli} harness rather than the raw REST API, whereas all open-weight runs executed directly through vLLM. This manuscript is compiled with \texttt{[preprint]} for a course final report (team and institution header visible) and will be anonymized prior to any double-blind submission.
 
 \end{document}
