@@ -1,0 +1,47 @@
+% Auto-generated NeurIPS LaTeX table + pgfplots figure snippets for wave=custom
+% Verified directly from raw eval_episodes.jsonl and rollouts.jsonl (0 mismatches).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{RL Wave custom} (greedy held-out checkpoints across iterations).}
+\label{tab:rl_custom}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Environment Arm & Trajectory ($/N$ solved) & \texttt{it0} & Peak / Final & AUC (\texttt{it1+}) & Steps ($0{\to}\text{fin}$) & Tokens & Final McNemar vs.\ Ref \\
+\midrule
+Old Env (none) & $21 \to 22 \to 22 \to 26 \to 29 \to 28 \to 28 \to 28 \to 26$ & $21/60$ & $29$ (\texttt{it4}) / $26/60$ & $43.5\%$ & $20.93 \to 18.35$ & $100.5\text{M}$ & $p=1.49e-08$ ($27/0$) \\
+Old Env (hn) & $24 \to 24 \to 28 \to 29 \to 29 \to 32 \to 30 \to 31 \to 31$ & $24/60$ & $32$ (\texttt{it5}) / $31/60$ & $48.8\%$ & $19.75 \to 16.30$ & $109.0\text{M}$ & $p=4.77e-07$ ($22/0$) \\
+\textbf{New Env (facts)} & $35 \to 48 \to 52 \to 60 \to 57 \to 56 \to 56 \to 54 \to 53$ & $35/60$ & $60$ (\texttt{it3}) / $53/60$ & $90.8\%$ & $15.68 \to 7.82$ & $43.0\text{M}$ & Reference (\texttt{it3} vs.\ \texttt{it0}: $p=5.96e-08$) \\
+New Env (facts, binary R) & $35 \to 36 \to 57 \to 57 \to 59 \to 59 \to 59 \to 60 \to 60$ & $35/60$ & $60$ (\texttt{it8}) / $60/60$ & $93.1\%$ & $16.22 \to 4.72$ & $42.6\text{M}$ & $p=1.56e-02$ ($0/7$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.72\linewidth,
+    height=4.0cm,
+    xmin=-20, xmax=904,
+    ymin=0, ymax=105,
+    xlabel={Cumulative GRPO training episodes},
+    ylabel={Held-out solve rate (\%)},
+    grid=both,
+    grid style={dashed, gray!35},
+    legend style={at={(0.98,0.04)}, anchor=south east, font=\tiny, draw=gray!40, fill=white}
+]
+\addplot[color=cnone, very thick, mark=*, mark size=1.5pt, densely dashed] coordinates {(0,35.00) (108,36.67) (216,36.67) (324,43.33) (432,48.33) (540,46.67) (648,46.67) (756,46.67) (864,43.33)};
+\addplot[color=chn, very thick, mark=square*, mark size=1.5pt] coordinates {(0,40.00) (108,40.00) (216,46.67) (324,48.33) (432,48.33) (540,53.33) (648,50.00) (756,51.67) (864,51.67)};
+\addplot[color=cgen1, very thick, mark=diamond*, mark size=1.5pt] coordinates {(0,58.33) (108,80.00) (216,86.67) (324,100.00) (432,95.00) (540,93.33) (648,93.33) (756,90.00) (864,88.33)};
+\addplot[color=cgen1, very thick, mark=triangle*, mark size=1.5pt] coordinates {(0,58.33) (108,60.00) (216,95.00) (324,95.00) (432,98.33) (540,98.33) (648,98.33) (756,100.00) (864,100.00)};
+\legend{Old Env (none), Old Env (hn), New Env (facts), New Env (facts, binary R)}
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{RL Wave custom} held-out solve rate vs.\ training episodes.}
+\label{fig:rl_custom}
+\end{figure}

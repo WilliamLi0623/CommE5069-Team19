@@ -246,7 +246,7 @@
 \maketitle
 
 \begin{abstract}
-Language-feedback benchmarks should test whether agents turn verbal state into control, yet LLF-Bench Meta-World's built-in feedback states the scripted expert's target action on over $99\%$ of audited steps. We ask whether feedback omitting that action can still teach control. We replace these critiques with one closed-loop Python program, \texttt{feedback\_mw.py}, pairing eight manipulation-family plans with $50$ per-task parameter files calibrated only from self-play. Standalone, it solves $925/1{,}000$ episodes across all $50$ tasks ($914$ without the simulator's goal distance, which no baseline reads), vs.\ at most $790$ for $t=0$ open-loop planning and $744$ for one-shot \texttt{Claude Opus 5.5} code synthesis. The program serves three uses. As in-context \emph{facts} for frozen models, a failure-driven revision (\texttt{Gen-0} $\rightarrow$ \texttt{Gen-1}) establishes gains on $32$ fresh layouts for $3$ of $5$ open-weight models and on $27$ tasks excluded from revision for $1$ of $4$. As a zero-API-cost \emph{action} teacher, it trains LoRA students that solve $399$ and $433$ of $540$ episodes on these $27$ tasks ($24$ trained on from non-identical starts) with no test-time text, at $0.16\times$--$0.17\times$ the evaluation tokens of in-context \texttt{Gen-1}. Their $+36$ and $+67$ margins over program-free \texttt{Claude Opus 5.5} students are not established by the primary task-level test. As a train- and test-time reinforcement learning (RL) scaffold, \emph{facts} lift \texttt{Gemma-4-E4B-it} under episodic GRPO on \texttt{Clean LLF-8} from a $45/160$ tie with LLF-Bench hindsight critiques to $112/160$, vs.\ $51/160$ (hindsight) and $44/160$ (no feedback). One self-calibrated program thus replaces target-action critiques as guidance, teacher, and RL scaffold.
+Language-feedback benchmarks should test whether agents turn verbal state into control, yet LLF-Bench Meta-World's built-in feedback states the scripted expert's target action on over $99\%$ of audited steps. We ask whether feedback omitting that action can still teach control. We replace these critiques with one closed-loop Python program, \texttt{feedback\_mw.py}, pairing eight manipulation-family plans with $50$ per-task parameter files calibrated only from self-play. Standalone, it solves $925/1{,}000$ episodes across all $50$ tasks ($914$ without the simulator's goal distance, which no baseline reads), vs.\ at most $790$ for $t=0$ open-loop planning and $744$ for one-shot \texttt{Claude Opus 5.5} code synthesis. The program serves three uses. As in-context \emph{facts} for frozen models, a failure-driven revision (\texttt{Gen-0} $\rightarrow$ \texttt{Gen-1}) establishes gains on $32$ fresh layouts for $3$ of $5$ open-weight models and on $27$ tasks excluded from revision for $1$ of $4$. As a zero-API-cost \emph{action} teacher, it trains LoRA students that solve $399$ and $433$ of $540$ episodes on these $27$ tasks ($24$ trained on from non-identical starts) with no test-time text, at $0.16\times$--$0.17\times$ the evaluation tokens of in-context \texttt{Gen-1}. Their $+36$ and $+67$ margins over program-free \texttt{Claude Opus 5.5} students are not established by the primary task-level test. As a reinforcement learning (RL) scaffold, \emph{facts} lift \texttt{Gemma-4-E4B-it} under episodic GRPO on \texttt{Clean LLF-8} from a $45/160$ tie with LLF-Bench hindsight critiques to $112/160$, vs.\ $51/160$ (hindsight) and $44/160$ (no feedback), while SFT warm-starting climbs under zero-text RL to $123/160$ (peak $129/160$) at $0.37\times$ the tokens; on \texttt{MT3}, \emph{facts} also reach $60/60$ under pure binary terminal reward. One self-calibrated program thus replaces target-action critiques as guidance, teacher, and RL scaffold.
 \end{abstract}
 
 \section{Introduction}
@@ -265,7 +265,7 @@ Our contributions are as follows.
   \item \textbf{Oracle-free closed-loop feedback and $50$-task mechanistic ablations:} We document $>99\%$ target-action leakage in default LLF-Bench Meta-World and calibrate a three-level self-play feedback program (\emph{facts}, \emph{direction}, \emph{action}). Across $12{,}000$ episodes on all $50$ tasks, closed-loop play-calibrated control ($925/1{,}000$ clean, $775/1{,}000$ noisy; $914$ clean without \texttt{obj\_to\_target}) outperforms $t=0$ open-loop planning ($687$--$790$ clean) and one-shot \texttt{Claude Opus 5.5} code synthesis ($631$--$744$ clean).
   \item \textbf{Pre-registered phrasing refinement and single-sentence sensitivity:} Revising four recurring \emph{facts} failure modes (\texttt{Gen-0} $\rightarrow$ \texttt{Gen-1}) establishes gains on $32$ fresh layouts for $3/5$ open-weight models and on $27$ tasks outside revision for \texttt{Qwen3.8-27B-FP8} ($236 \rightarrow 350/540$, primary $p=0.0011$). Reversing one position sentence (\texttt{Gen-3}) flips task outcomes on the three step-reproducible models, and per-model family selection (\texttt{Gen-4}) establishes gains on \texttt{Qwen3.5-9B} ($218 \rightarrow 252$, $p_{\text{Holm}}=0.00049$).
   \item \textbf{Zero-API-cost program distillation vs.\ open-weight and frontier teachers:} On the $27$ tasks ($24$ in $32$-task training on non-identical starts), program-taught no-text LoRA students solve $399$ (\texttt{Gemma-4-E4B-it}) and $433/540$ (\texttt{Qwen3.5-9B}) episodes at $0.16\times$--$0.17\times$ the tokens of in-context \texttt{Gen-1} ($76.5\%$--$83.8\%$ at $\ge 50\text{ mm}$ from any training start). They establish gains over untrained \texttt{Gen-1}, $8$-task-expert, and \texttt{27B}-taught students (teacher, task coverage, and demo yield co-vary); the $+36$ and $+67$ margins over program-free \texttt{Claude Opus 5.5} students are not established (primary $p_{\text{Holm}}=0.200, 0.103$).
-  \item \textbf{Online reinforcement learning (RL):} On Trace's three-task \texttt{MT3} and the $8$-task \texttt{Clean LLF-8}, disjoint-seed episodic GRPO with a terminal-dominant return and each wrapper active at train and test time moves \texttt{Gemma-4-E4B-it} under \emph{facts} from $35/60$ to $53/60$ (peak $60/60$) on \texttt{MT3}. On \texttt{Clean LLF-8}, \emph{facts} and LLF-Bench hindsight critiques (\emph{hn}) tie at $45/160$ before RL; \emph{facts} then reaches $112/160$ against $51/160$ (\emph{hn}) and $44/160$ (\emph{none}).
+  \item \textbf{Online reinforcement learning (RL):} On Trace's \texttt{MT3} and \texttt{Clean LLF-8}, disjoint-seed episodic GRPO with each wrapper active at train and test time moves \texttt{Gemma-4-E4B-it} under \emph{facts} from $35/60$ to $53/60$ (shaped, peak $60/60$) and $60/60$ (pure binary reward) on \texttt{MT3}. On \texttt{Clean LLF-8}, \emph{facts} ties hindsight critiques (\emph{hn}) at $45/160$ before RL and reaches $112/160$ against $51/160$ (\emph{hn}) and $44/160$ (\emph{none}); warm-starting zero-text RL from our SFT student climbs from $105/160$ to $123/160$ (peak $129/160$) at $0.37\times$ the tokens.
 \end{itemize}
 
 \section{Related Work}
@@ -604,7 +604,7 @@ On \emph{Excl-3}, no-text program students score $0/60$, so the gains reflect wi
 \label{sec:res_rl}
 
 \paragraph{Disjoint-seed episodic GRPO and terminal-dominant episode return.}
-We run single-seed wrapper-conditioned RL with \texttt{Gemma-4-E4B-it} (LoRA $r=16, \alpha=32$, $\text{lr}=3\times 10^{-5}$, Kullback--Leibler (KL) penalty $\beta=0.02$, clip $\epsilon=0.2$, $8$ iterations). On \texttt{MT3}~\citep{cheng2024trace} ($3$ tasks; $0/3$ use \texttt{info['obj\_to\_target']}), we run $6$ train seeds/task ($108$ ep/iter, $864$/arm) and $60$ eval ep. On \texttt{Clean LLF-8} ($8$ LLF-Bench tasks with action-free wrappers: \texttt{reach}, \texttt{push}, \texttt{pick-place}, \texttt{button-press-wall}, \texttt{hand-insert}, \texttt{faucet-open}, \texttt{bin-picking}, \texttt{assembly}~\citep{cheng2023llfbench}; $0/8$ drop without \texttt{info['obj\_to\_target']}), we run $4$ train seeds/task ($192$ ep/iter, $1{,}536$/arm) and $160$ eval ep. Wrappers stay active at train and test time: native state (\textbf{\emph{none}}), LLF-Bench reward plus hindsight critiques (\textbf{\emph{hn}}: \texttt{r}, \texttt{hp}, \texttt{hn}; runtime-checked action-free), and \textbf{\emph{facts}} (\texttt{feedback\_mw\_gen1.py} with its program instruction, free of target actions and \texttt{Next:} lines). Training samples $G=6$ rollouts/group at temp $0.7$ on \texttt{TRAIN\_LAYOUTS=1000}, weights up to $8$ valid turns (retained set $S_g$) by $w_{g,t}=1/|S_g|$ ($\sum w_{g,t} A_g = 0$, omitting invalid turns when $A_g>0$), and evaluates greedily on \texttt{EVAL\_LAYOUTS=0} (disjoint seeds; $50$-layout ID overlap unaudited).
+We run single-seed wrapper-conditioned RL with \texttt{Gemma-4-E4B-it} (LoRA $r=16, \alpha=32$, $\text{lr}=3\times 10^{-5}$, Kullback--Leibler (KL) penalty $\beta=0.02$, clip $\epsilon=0.2$, $8$ iterations). On \texttt{MT3}~\citep{cheng2024trace} ($3$ tasks; $0/3$ use \texttt{info['obj\_to\_target']}), we run $6$ train seeds/task ($108$ ep/iter, $864$/arm) and $60$ eval ep. On \texttt{Clean LLF-8} ($8$ LLF-Bench tasks with action-free wrappers: \texttt{reach}, \texttt{push}, \texttt{pick-place}, \texttt{button-press-wall}, \texttt{hand-insert}, \texttt{faucet-open}, \texttt{bin-picking}, \texttt{assembly}~\citep{cheng2023llfbench}; $0/8$ drop without \texttt{info['obj\_to\_target']}), we run $4$ train seeds/task ($192$ ep/iter, $1{,}536$/arm; $6$ seeds/task $=2{,}304$ ep for SFT$\to$RL) and $160$ eval ep. Wrappers stay active at train and test time: native state (\textbf{\emph{none}}), LLF-Bench reward plus hindsight critiques (\textbf{\emph{hn}}: \texttt{r}, \texttt{hp}, \texttt{hn}; runtime-checked action-free), \textbf{\emph{facts}} (\texttt{feedback\_mw\_gen1.py} with its program instruction, free of target actions and \texttt{Next:} lines), plus an \texttt{SFT$\to$RL} (\emph{none}) arm initialized from Use~2's no-text program LoRA. Training samples $G=6$ rollouts/group at temp $0.7$ on \texttt{TRAIN\_LAYOUTS=1000}, weights up to $8$ valid turns (retained set $S_g$) by $w_{g,t}=1/|S_g|$ ($\sum w_{g,t} A_g = 0$, omitting invalid turns when $A_g>0$), and evaluates greedily on \texttt{EVAL\_LAYOUTS=0} (disjoint seeds; $50$-layout ID overlap unaudited).
 All arms optimize one scalar return over horizon $T \in [1, T_{\max}]$ ($T_{\max}=30$), simulator reward $\sum_{t=1}^T r_t$, invalid count $N_{\text{inv}}$, and $\mathbb{I}[\text{success}]$:
 \begin{equation}
 \label{eq:rl_return}
@@ -621,67 +621,74 @@ For $r_t \ge 0$, Eq.~\eqref{eq:rl_return} enforces \textbf{strict terminal domin
 \begin{axis}[
     name=rl1,
     width=0.50\linewidth,
-    height=3.62cm,
-    xmin=-35, xmax=925,
-    ymin=-6, ymax=112,
+    height=3.80cm,
+    xmin=-35, xmax=960,
+    ymin=-8, ymax=116,
     xtick={0,216,432,648,864},
     ytick={20,40,60,80,100},
     xlabel={Cumulative GRPO train episodes (\texttt{MT3}, $108$/iter.)},
     ylabel={Held-out solve rate (\%)},
     xlabel style={font=\scriptsize, yshift=2pt},
     ylabel style={font=\scriptsize},
-    title={\textbf{(a) \texttt{MT3} ($60$ ep, $3$ tasks): Peak $100\%$ at it3}},
-    title style={font=\scriptsize, yshift=-2pt},
-    tick label style={font=\scriptsize},
-    grid=both,
-    grid style={dashed, gray!35}
-]
-\addplot[color=cgen1, very thick, mark=*, mark size=1.6pt] coordinates {(0,58.33) (108,80.00) (216,86.67) (324,100.00) (432,95.00) (540,93.33) (648,93.33) (756,90.00) (864,88.33)};
-\addplot[color=chn, very thick, mark=square*, mark size=1.5pt] coordinates {(0,40.00) (108,40.00) (216,46.67) (324,48.33) (432,48.33) (540,53.33) (648,50.00) (756,51.67) (864,51.67)};
-\addplot[color=cnone, very thick, densely dashed, mark=diamond*, mark size=1.7pt] coordinates {(0,35.00) (108,36.67) (216,36.67) (324,43.33) (432,48.33) (540,46.67) (648,46.67) (756,46.67) (864,43.33)};
-\node[font=\tiny\bfseries, text=cgen1, above] at (axis cs:32,61.5) {$35$};
-\node[font=\tiny\bfseries, text=cgen1, below] at (axis cs:324,96.5) {$60/60$};
-\node[font=\tiny\bfseries, text=cgen1, below] at (axis cs:840,85.0) {$53$};
-\node[font=\tiny, text=chn, above] at (axis cs:840,53.5) {$31$};
-\node[font=\tiny, text=cnone, below] at (axis cs:840,40.5) {$26$};
-\end{axis}
-\begin{axis}[
-    at={(rl1.east)}, anchor=west, xshift=0.85cm,
-    width=0.50\linewidth,
-    height=3.62cm,
-    xmin=-60, xmax=1640,
-    ymin=-6, ymax=116,
-    xtick={0,384,768,1152,1536},
-    ytick={20,40,60,80,100},
-    xlabel={Cumulative GRPO train episodes (\texttt{LLF-8}, $192$/iter.)},
-    xlabel style={font=\scriptsize, yshift=2pt},
-    title={\textbf{(b) \texttt{Clean LLF-8} ($160$ ep, $8$ tasks): Tied \texttt{it0} $\to 72.5\%$}},
+    title={\textbf{(a) \texttt{MT3} ($60$ ep, $3$ tasks): \emph{facts} reach $60/60$}},
     title style={font=\scriptsize, yshift=-2pt},
     tick label style={font=\scriptsize},
     grid=both,
     grid style={dashed, gray!35},
-    legend style={at={(0.02,0.97)}, anchor=north west, legend columns=2, font=\tiny, draw=gray!40, fill=white, fill opacity=0.94, inner sep=1.1pt, column sep=2pt}
+    legend style={at={(0.52,0.03)}, anchor=south, legend columns=2, font=\tiny, draw=gray!40, fill=white, fill opacity=0.94, inner sep=1.0pt, column sep=2pt}
 ]
-\addplot[color=cgen1, very thick, mark=*, mark size=1.6pt] coordinates {(0,28.125) (192,35.625) (384,40.00) (576,43.125) (768,52.50) (960,63.125) (1152,70.625) (1344,72.50) (1536,70.00)};
-\addplot[color=chn, very thick, mark=square*, mark size=1.5pt] coordinates {(0,28.125) (192,29.375) (384,31.25) (576,32.50) (768,28.75) (960,31.875) (1152,32.50) (1344,32.50) (1536,31.875)};
-\addplot[color=cnone, very thick, densely dashed, mark=diamond*, mark size=1.7pt] coordinates {(0,24.375) (192,25.625) (384,24.375) (576,25.00) (768,28.125) (960,28.125) (1152,30.00) (1344,28.125) (1536,27.50)};
-\node[font=\tiny\bfseries, text=black!80, below] at (axis cs:180,21.0) {\texttt{it0} tie $45$};
-\node[font=\tiny\bfseries, text=cgen1, above] at (axis cs:1344,75.5) {$116/160$};
-\node[font=\tiny\bfseries, text=cgen1, below] at (axis cs:1515,66.5) {$112$};
-\node[font=\tiny, text=chn, above] at (axis cs:1515,34.5) {$51$};
-\node[font=\tiny, text=cnone, below] at (axis cs:1515,24.0) {$44$};
-\legend{\emph{facts}, \emph{hn}, \emph{none}}
+\addplot[color=cgen1, very thick, mark=*, mark size=1.5pt] coordinates {(0,58.33) (108,80.00) (216,86.67) (324,100.00) (432,95.00) (540,93.33) (648,93.33) (756,90.00) (864,88.33)};
+\addplot[color=cdir, thick, dash dot, mark=triangle*, mark size=1.6pt] coordinates {(0,58.33) (108,60.00) (216,95.00) (324,95.00) (432,98.33) (540,98.33) (648,98.33) (756,100.00) (864,100.00)};
+\addplot[color=chn, very thick, mark=square*, mark size=1.4pt] coordinates {(0,40.00) (108,40.00) (216,46.67) (324,48.33) (432,48.33) (540,53.33) (648,50.00) (756,51.67) (864,51.67)};
+\addplot[color=cnone, very thick, densely dashed, mark=diamond*, mark size=1.6pt] coordinates {(0,35.00) (108,36.67) (216,36.67) (324,43.33) (432,48.33) (540,46.67) (648,46.67) (756,46.67) (864,43.33)};
+\node[font=\tiny\bfseries, text=cgen1, above] at (axis cs:32,61.5) {$35$};
+\node[font=\tiny\bfseries, text=cgen1, above] at (axis cs:324,101.0) {$60$};
+\node[font=\tiny\bfseries, text=cdir, right] at (axis cs:870,101.0) {$60$};
+\node[font=\tiny\bfseries, text=cgen1, right] at (axis cs:870,87.0) {$53$};
+\node[font=\tiny, text=chn, right] at (axis cs:870,52.5) {$31$};
+\node[font=\tiny, text=cnone, right] at (axis cs:870,41.5) {$26$};
+\legend{\emph{facts} (sh.), \emph{facts} (bin.), \emph{hn}, \emph{none}}
+\end{axis}
+\begin{axis}[
+    at={(rl1.east)}, anchor=west, xshift=0.85cm,
+    width=0.50\linewidth,
+    height=3.80cm,
+    xmin=-80, xmax=2580,
+    ymin=-8, ymax=138,
+    xtick={0,576,1152,1728,2304},
+    ytick={20,40,60,80,100},
+    xlabel={Cumulative GRPO train episodes (\texttt{LLF-8})},
+    xlabel style={font=\scriptsize, yshift=2pt},
+    title={\textbf{(b) \texttt{Clean LLF-8} ($160$ ep, $8$ tasks)}},
+    title style={font=\scriptsize, yshift=-2pt},
+    tick label style={font=\scriptsize},
+    grid=both,
+    grid style={dashed, gray!35},
+    legend style={at={(0.02,0.97)}, anchor=north west, legend columns=2, font=\tiny, draw=gray!40, fill=white, fill opacity=0.94, inner sep=1.0pt, column sep=2pt}
+]
+\addplot[color=cact, very thick, mark=triangle*, mark size=1.6pt] coordinates {(0,65.625) (288,65.00) (576,68.75) (864,71.875) (1152,78.75) (1440,78.75) (1728,78.75) (2016,80.625) (2304,76.875)};
+\addplot[color=cgen1, very thick, mark=*, mark size=1.5pt] coordinates {(0,28.125) (192,35.625) (384,40.00) (576,43.125) (768,52.50) (960,63.125) (1152,70.625) (1344,72.50) (1536,70.00)};
+\addplot[color=chn, very thick, mark=square*, mark size=1.4pt] coordinates {(0,28.125) (192,29.375) (384,31.25) (576,32.50) (768,28.75) (960,31.875) (1152,32.50) (1344,32.50) (1536,31.875)};
+\addplot[color=cnone, very thick, densely dashed, mark=diamond*, mark size=1.6pt] coordinates {(0,24.375) (192,25.625) (384,24.375) (576,25.00) (768,28.125) (960,28.125) (1152,30.00) (1344,28.125) (1536,27.50)};
+\node[font=\tiny\bfseries, text=black!80, below] at (axis cs:280,19.5) {\texttt{it0} tie $45$};
+\node[font=\tiny\bfseries, text=cact, above] at (axis cs:2016,83.0) {$129$};
+\node[font=\tiny\bfseries, text=cact, right] at (axis cs:2315,76.5) {$123$};
+\node[font=\tiny\bfseries, text=cgen1, below] at (axis cs:1344,69.0) {$116$};
+\node[font=\tiny\bfseries, text=cgen1, right] at (axis cs:1555,66.0) {$112$};
+\node[font=\tiny, text=chn, right] at (axis cs:1555,33.5) {$51$};
+\node[font=\tiny, text=cnone, right] at (axis cs:1555,22.5) {$44$};
+\legend{SFT$\rightarrow$RL (\emph{none}), \emph{facts}, \emph{hn}, \emph{none}}
 \end{axis}
 \end{tikzpicture}%
 }
-\caption{\textbf{Matched $8$-iteration online episodic GRPO on \texttt{MT3} ($60$ ep) and \texttt{Clean LLF-8} ($160$ ep)} (\texttt{Gemma-4-E4B-it}, \texttt{EVAL\_LAYOUTS=0}). \textbf{(a)} On \texttt{MT3}, \emph{facts} peaks at $60/60$ (\texttt{it3}, $324$ ep) and ends at $53/60$ ($90.8\%$ post-RL mean vs.\ $48.8\%$ \emph{hn} and $43.5\%$ \emph{none}). \textbf{(b)} On \texttt{Clean LLF-8}, \emph{facts} and \emph{hn} start tied at $45/160$ ($p=1.000$), then diverge to $112/160$ ($70.0\%$, peak $116/160$) vs.\ $51/160$ ($31.9\%$) and $44/160$ ($27.5\%$).}
+\caption{\textbf{Matched $8$-iteration online episodic GRPO on \texttt{MT3} ($60$ ep) and \texttt{Clean LLF-8} ($160$ ep)} (\texttt{Gemma-4-E4B-it}, \texttt{EVAL\_LAYOUTS=0}). \textbf{(a)} On \texttt{MT3}, \emph{facts} peaks at $60/60$ under shaped ($53/60$ final) and binary reward ($60/60$ final, AUC $93.1\%$). \textbf{(b)} On \texttt{Clean LLF-8}, \emph{facts} and \emph{hn} tie at $45/160$, then diverge ($112$ vs.\ $51, 44$); SFT$\to$RL (\emph{none}, $288$ ep/iter) climbs from $105$ to $123/160$ ($129$ peak) at $0.37\times$ the tokens.}
 \label{fig:rl}
 \end{figure}
 
-\paragraph{\texttt{MT3} and \texttt{Clean LLF-8} trajectories: separating prompt lift from RL gain.}
-Figure~\ref{fig:rl} and Tables~\ref{tab:rl_app}--\ref{tab:rl_llf8} (Appendix~\ref{app:rl}) list all checkpoints ($0$ invalid of $5{,}940$ eval ep).
-On \texttt{MT3}, \emph{facts} starts at $35/60$ vs.\ $24/60$ (\emph{hn}) and $21/60$ (\emph{none}), leading by $12$ on \texttt{pick-place}. It peaks at \textbf{$60/60$ ($5.28$ steps) at \texttt{it3}} and finishes at \textbf{$53/60$ ($88.3\%$)} ($p=4.77\times 10^{-7}$ vs.\ \emph{hn} $31/60$, $1.49\times 10^{-8}$ vs.\ \emph{none} $26/60$; $43.0\text{M}$ vs.\ $109.0\text{M}$ and $100.5\text{M}$ tokens, $2.26\text{ h}$ vs.\ $3.89\text{ h}, 3.51\text{ h}$).
-On \texttt{Clean LLF-8}, \textbf{\emph{facts} and \emph{hn} start tied at \texttt{it0} ($45/160 = 28.1\%$, McNemar $p=1.000$; \emph{none} $39/160$, $p=0.377$)}, so \emph{facts} starts with no edge over \emph{hn}. After $1{,}536$ train ep, \emph{facts} rises $+67$ to $112/160$ ($70.0\%$; peak $116/160$ at \texttt{it7}; within-arm $p=2.37\times 10^{-19}$), while \emph{hn} gains $+6$ ($51/160$, $p=0.210$) and \emph{none} $+5$ ($44/160$, $p=0.359$). Final episode McNemar favors \emph{facts} over \emph{hn} ($62/1$, $p=1.39\times 10^{-17}$) and \emph{none} ($71/3$, $p=7.16\times 10^{-18}$; both Holm $1.43\times 10^{-17}$). Five of eight tasks rise by $+9$ to $+17/20$ and none falls, so task-level sign-flip hits its minimum $p=0.0625$ (one seed; not a task-level verdict). Over $256$ groups, \emph{facts} yields $108$ mixed-solve groups vs.\ $37$ (\emph{hn}) and $39$ (\emph{none}).
+\paragraph{\texttt{MT3} and \texttt{Clean LLF-8} trajectories: reward and SFT warm-start ablations.}
+Figure~\ref{fig:rl} and Tables~\ref{tab:rl_app}--\ref{tab:rl_llf8} (Appendix~\ref{app:rl}) list all checkpoints ($0$ invalid of $7{,}920$ complete eval ep).
+On \texttt{MT3}, \emph{facts} (shaped) starts at $35/60$ vs.\ $24/60$ (\emph{hn}) and $21/60$ (\emph{none}), peaks at \textbf{$60/60$ ($5.28$ steps) at \texttt{it3}}, and finishes at \textbf{$53/60$ ($88.3\%$)} ($p=4.77\times 10^{-7}$ vs.\ \emph{hn} $31/60$, $1.49\times 10^{-8}$ vs.\ \emph{none} $26/60$). With pure binary terminal reward $\mathbb{I}[\text{success}]$ under \emph{facts}, GRPO also starts at $35/60$ ($p=1.000$) and finishes at \textbf{$60/60$ ($100.0\%$, $4.72$ steps, AUC $93.1\%$, $42.6\text{M}$ tokens; $p=0.0156$ vs.\ shaped \texttt{it8})}, replicating on an independent A100 run ($33 \rightarrow 58/60$, peak $60/60$, AUC $88.5\%$); pre-timeout \emph{hint}-only (\texttt{it0..6}) stays near $28 \rightarrow 31/60$.
+On \texttt{Clean LLF-8}, \textbf{\emph{facts} and \emph{hn} tie at \texttt{it0} ($45/160 = 28.1\%$, $p=1.000$; \emph{none} $39/160$, $p=0.377$)}, then \emph{facts} rises $+67$ to $112/160$ ($70.0\%$; peak $116/160$ at \texttt{it7}; within-arm $p=2.37\times 10^{-19}$), beating \emph{hn} ($51/160$, $p=1.39\times 10^{-17}$) and \emph{none} ($44/160$, $p=7.16\times 10^{-18}$; both Holm $2.78\times 10^{-17}$; task sign-flip $p=0.0625$). Warm-starting zero-text (\emph{none}) GRPO from Use~2's LoRA (\texttt{SFT$\rightarrow$RL}) moves $105/160$ ($65.6\%$) to \textbf{$123/160$ ($76.9\%$; peak $129/160 = 80.6\%$ at \texttt{it7}}; within-arm $p=8.05\times 10^{-7}$ peak / $9.12\times 10^{-4}$ final; vs.\ \emph{facts} $p=0.00235$ at \texttt{it7}, $0.0266$ final) using $83.8\text{M}$ tokens ($0.37\times$ \emph{facts}) and raising \texttt{bin-picking} from $1$ to $11/20$ ($9/20$ final).
 
 \section{Limitations and Conclusion}
 \label{sec:conclusion}
@@ -689,11 +696,11 @@ On \texttt{Clean LLF-8}, \textbf{\emph{facts} and \emph{hn} start tied at \textt
 \paragraph{Limitations.}
 First, because models differ in architecture, precision, serving build, or API backend, we test each model separately without cross-model pooling, with Holm adjustments per wave.
 Second, although the $27$ tasks were outside \texttt{Gen-1} design, all $50$ share \texttt{feedback\_mw.py}'s eight family plans and self-played JSON parameters (reading \texttt{info['obj\_to\_target']} on hidden goals). Those parameters are calibrated on seeds $\ge 1000$ that draw from the same $50$ layouts per task, so ``fresh'' denotes layouts unused in text design, not layouts unseen by the program; \texttt{Gen-4} tests fresh layouts of those $27$ tasks. In distillation, $24/27$ appear in $32$-task training on non-identical starts ($76.5\%$--$83.8\%$ at $d_{\text{NN}} \ge 50\text{ mm}$, $0/60$ on the $3$ excluded; Appendix~\ref{app:compute}), and the $27$ tasks include eight push and six press variants, so T1 units are not independent.
-Third, CPU wall-clock for the $96{,}101$ self-play episodes was unlogged, \texttt{Gen-1} bundled four edits without leave-one-out ablation, and Use~3 runs single-seed GRPO with test-time \emph{facts}; multi-seed and SFT-warm-started zero-text RL remain open.
+Third, CPU wall-clock for self-play was unlogged, \texttt{Gen-1} bundled four edits without leave-one-out ablation, \texttt{MT3} \emph{hint}-only timed out after \texttt{it6} (continuation queued), and Use~3 runs single-seed RL (multi-seed variance and \texttt{Qwen3-4B} queue runs remain open).
 
 \paragraph{Conclusion.}
 Default LLF-Bench Meta-World critiques ($>99\%$ target-action disclosure) and unguided numeric states both obscure how language teaches control.
-Self-play calibration of eight closed-loop primitives across $50$ tasks yields one oracle-free scaffold with three uses. In-context \emph{facts} establish gains for $3$ of $5$ frozen models on fresh layouts and expose sentence sensitivity on step-reproducible models; \emph{action} rollouts distill no-text LoRA students at $0.16\times$--$0.17\times$ tokens ($+36$ and $+67$ over \texttt{Opus} students, primary test not established). Finally, \emph{facts}-conditioned GRPO reaches $53/60$ ($100\%$ peak) on \texttt{MT3} and rises from a tied $45/160$ start to $112/160$ ($72.5\%$ peak) on \texttt{Clean LLF-8}, vs.\ $51/160$ (\emph{hn}) and $44/160$ (\emph{none}).\label{end:maintext}
+Self-play calibration of eight closed-loop primitives across $50$ tasks yields one oracle-free scaffold with three uses. In-context \emph{facts} establish gains for $3$ of $5$ frozen models on fresh layouts and expose sentence sensitivity on step-reproducible models; \emph{action} rollouts distill no-text LoRA students at $0.16\times$--$0.17\times$ tokens ($+36$ and $+67$ over \texttt{Opus} students, primary test not established). Finally, \emph{facts}-conditioned GRPO reaches $53/60$ (shaped) and $60/60$ (binary reward) on \texttt{MT3}, rises from a tied $45/160$ start to $112/160$ on \texttt{Clean LLF-8} vs.\ $51/160$ (\emph{hn}) and $44/160$ (\emph{none}), and SFT$\to$RL lifts zero-text RL to $123/160$ ($129/160$ peak).\label{end:maintext}
 
 \newpage
 \bibliographystyle{plainnat}
@@ -787,7 +794,7 @@ $27$ Tasks ($540$) & \texttt{Claude Opus 5.5} (Anthropic + Kiro) & G0: $502$ & G
 
 Table~\ref{tab:dnn} stratifies solved rates across the $480$ \emph{Cov-24} evaluation episodes by nearest-neighbor 3D Euclidean start distance $d_{\text{NN}}$ to the $32$-task training set ($0$ identical within-task starts). Under a looser per-coordinate criterion ($L_\infty < 5\text{ mm}$, vs.\ Euclidean $d_{\text{NN}} < 5\text{ mm}$ with $n=63$), $68/480$ \emph{Cov-24} evaluation starts lie within $5\text{ mm}$ per coordinate of a training demo, and $11$ \texttt{button-press-topdown}/\texttt{-wall} training demos match a sibling-task evaluation start ($5$ on the $27$-task suite).
 Independent raw-log recomputations verified $0$ mismatches across all waves (blind from \texttt{Gen-3} onward: $2{,}573$ main-table, $1{,}087$ follow-up, $246+374$ \texttt{Opus}-teacher, and $80+90$ large-model \texttt{Gen-4} checks; minor pre-completion peeks occurred on $3$ running episodes of job \texttt{8605} and on \texttt{Gemma} \texttt{8795} before \texttt{8797} finished).
-Registered GPU usage totaled $5.12\text{ h}$ (\texttt{Gen-2} gate/$32$-layout) $+ 6.78\text{ h}$ ($32$-layout extension) $+ 3.02\text{ h}$ (parser) $+ 1.32\text{ h}$ (\texttt{Gen-3} gate) $+ 18.70\text{ h}$ ($27$-task $4\times 3$) $+ 10.74\text{ h}$ (\texttt{Qwen4} reps) $+ 10.44\text{ h}$ (program LoRA) $+ 14.75\text{ h}$ (\texttt{27B}/test-text/small \texttt{Gen-4}) $+ 5.16\text{ h}$ (\texttt{Opus} LoRA) $+ 13.46\text{ h}$ (large \texttt{Gen-4}) $= 89.49$ GPU-hours ($84.37\text{ h}$ extensions, plus $20.77\text{ h}$ earlier $12$-task sweep), plus $9.66$ GPU-hours on \texttt{MT3} GRPO (jobs \texttt{9321}, \texttt{9366}, \texttt{9367}, \texttt{9371}) and $15.73$ GPU-hours on \texttt{Clean LLF-8} GRPO (jobs \texttt{9378}, \texttt{9379}, \texttt{9380}; all verified with $0$ JSONL mismatches).
+Registered GPU usage totaled $5.12\text{ h}$ (\texttt{Gen-2} gate/$32$-layout) $+ 6.78\text{ h}$ ($32$-layout extension) $+ 3.02\text{ h}$ (parser) $+ 1.32\text{ h}$ (\texttt{Gen-3} gate) $+ 18.70\text{ h}$ ($27$-task $4\times 3$) $+ 10.74\text{ h}$ (\texttt{Qwen4} reps) $+ 10.44\text{ h}$ (program LoRA) $+ 14.75\text{ h}$ (\texttt{27B}/test-text/small \texttt{Gen-4}) $+ 5.16\text{ h}$ (\texttt{Opus} LoRA) $+ 13.46\text{ h}$ (large \texttt{Gen-4}) $= 89.49$ GPU-hours ($84.37\text{ h}$ extensions, plus $20.77\text{ h}$ earlier $12$-task sweep), plus $11.95$ GPU-hours on complete \texttt{MT3} GRPO (jobs \texttt{9321}, \texttt{9366}, \texttt{9367}, \texttt{9371}, \texttt{9417}; plus $3.00\text{ h}$ pre-timeout \texttt{9416} and Colab A100 replicate) and $19.11$ GPU-hours on \texttt{Clean LLF-8} GRPO (jobs \texttt{9378}, \texttt{9379}, \texttt{9380}, \texttt{9418}; all complete arms verified with $0$ JSONL mismatches).
 
 \begin{table}[ht]
 \centering
@@ -811,7 +818,7 @@ $d_{\text{NN}} \ge 50\text{ mm}$ ($n=68$) & $10.3\%$ & $32.4\%$ & $\mathbf{76.5\
 \section{Online Episodic GRPO Breakdown on MT3 and Clean LLF-8}
 \label{app:rl}
 
-Tables~\ref{tab:rl_app} and~\ref{tab:rl_llf8} detail all nine greedy checkpoints (\texttt{it0..8}, \texttt{EVAL\_LAYOUTS=0}, $0$ invalid of $1{,}620$ \texttt{MT3} and $4{,}320$ \texttt{Clean LLF-8} episodes) for Section~\ref{sec:res_rl}. After \textbf{\emph{facts}} hits $60/60$ on \texttt{MT3} (\texttt{it3}) and $97.2\%$ train solve rate (\texttt{it4}), rising KL ($0.052 \to 0.244$) coincides with mild drift on \texttt{pick-place} ($20 \to 14/20$). On \texttt{Clean LLF-8}, \emph{facts} lifts \texttt{push} ($4 \to 19/20$), \texttt{pick-place} ($7 \to 17/20$, peak $19$), \texttt{button-press-wall} ($4 \to 20/20$), \texttt{hand-insert} ($3 \to 20/20$), and \texttt{faucet-open} ($7 \to 16/20$, peak $20$), holds \texttt{reach} at $20/20$, and leaves \texttt{bin-picking} and \texttt{assembly} at $0/20$.
+Tables~\ref{tab:rl_app} and~\ref{tab:rl_llf8} detail all nine greedy checkpoints (\texttt{it0..8}, \texttt{EVAL\_LAYOUTS=0}, $0$ invalid of $2{,}160$ \texttt{MT3} and $5{,}760$ \texttt{Clean LLF-8} complete-run eval episodes) for Section~\ref{sec:res_rl}. On \texttt{MT3}, \textbf{\emph{facts} (shaped)} hits $60/60$ at \texttt{it3} ($97.2\%$ train solve rate at \texttt{it4}) before mild KL drift on \texttt{pick-place} ($20 \to 14/20$), whereas \textbf{\emph{facts} (binary $R$)} finishes at $60/60$ ($20/20$ each task; independent Colab A100 replicate $33 \to 58/60$, peak $60/60$ at \texttt{it7}, AUC $88.5\%$, $48.4\text{M}$ tokens); pre-timeout \emph{hint}-only (\texttt{9416}, \texttt{it0..6}) reaches $28 \to 33 \to 30 \to 28 \to 29 \to 29 \to 31/60$ ($51.7\%$). On \texttt{Clean LLF-8}, \emph{facts} lifts \texttt{push} ($4 \to 19/20$), \texttt{pick-place} ($7 \to 17/20$), \texttt{button-press-wall} ($4 \to 20/20$), \texttt{hand-insert} ($3 \to 20/20$), and \texttt{faucet-open} ($7 \to 16/20$), leaving \texttt{bin-picking} at $0/20$; warm-started \texttt{SFT$\to$RL} (\emph{none}, $6$ train seeds/task) reaches $129/160$ (\texttt{it7}) and $123/160$ (\texttt{it8}), lifting \texttt{bin-picking} from $1$ to $11/20$ (\texttt{it7}; $9/20$ final).
 
 \begin{table}[ht]
 \centering
@@ -824,9 +831,10 @@ Tables~\ref{tab:rl_app} and~\ref{tab:rl_llf8} detail all nine greedy checkpoints
 \toprule
 Environment Arm & Trajectory \texttt{it0..8} ($/60$ solved) & \texttt{it0} (\texttt{r/p/pp}) & Peak / \texttt{it8} (\texttt{r/p/pp}) & AUC (\texttt{it1..8}) & Mean Steps ($0{\to}8$) & Tokens / GPU-h & \texttt{it8} McNemar vs.\ \emph{facts} \\
 \midrule
-\emph{none} & $21 \to 22 \to 22 \to 26 \to 29 \to 28 \to 28 \to 28 \to 26$ & $21$ ($20/1/0$) & $29$ (\texttt{it4}) / $26$ ($20/6/0$) & $43.5\%$ & $20.93 \to 18.35$ & $100.5\text{M}$ / $3.51\text{ h}$ & $p = 1.49\times 10^{-8}$ ($27/0$) \\
-\emph{hn} & $24 \to 24 \to 28 \to 29 \to 29 \to 32 \to 30 \to 31 \to 31$ & $24$ ($20/4/0$) & $32$ (\texttt{it5}) / $31$ ($20/11/0$) & $48.8\%$ & $19.75 \to 16.30$ & $109.0\text{M}$ / $3.89\text{ h}$ & $p = 4.77\times 10^{-7}$ ($22/0$) \\
-\textbf{\emph{facts}} & $\mathbf{35 \to 48 \to 52 \to 60 \to 57 \to 56 \to 56 \to 54 \to 53}$ & $\mathbf{35}$ ($\mathbf{20/3/12}$) & $\mathbf{60}$ (\texttt{it3}) / $\mathbf{53}$ ($\mathbf{20/19/14}$) & $\mathbf{90.8\%}$ & $\mathbf{15.68 \to 7.82}$ ($5.28$ \texttt{it3}) & $\mathbf{43.0}$\textbf{M} / $\mathbf{2.26}$\textbf{ h} & Reference (\texttt{it3} vs.\ \texttt{it0}: $p=5.96\text{e-}8$) \\
+\emph{none} (shaped) & $21 \to 22 \to 22 \to 26 \to 29 \to 28 \to 28 \to 28 \to 26$ & $21$ ($20/1/0$) & $29$ (\texttt{it4}) / $26$ ($20/6/0$) & $43.5\%$ & $20.93 \to 18.35$ & $100.5\text{M}$ / $3.51\text{ h}$ & $p = 1.49\times 10^{-8}$ ($27/0$) \\
+\emph{hn} (shaped) & $24 \to 24 \to 28 \to 29 \to 29 \to 32 \to 30 \to 31 \to 31$ & $24$ ($20/4/0$) & $32$ (\texttt{it5}) / $31$ ($20/11/0$) & $48.8\%$ & $19.75 \to 16.30$ & $109.0\text{M}$ / $3.89\text{ h}$ & $p = 4.77\times 10^{-7}$ ($22/0$) \\
+\textbf{\emph{facts} (shaped)} & $\mathbf{35 \to 48 \to 52 \to 60 \to 57 \to 56 \to 56 \to 54 \to 53}$ & $\mathbf{35}$ ($\mathbf{20/3/12}$) & $\mathbf{60}$ (\texttt{it3}) / $\mathbf{53}$ ($\mathbf{20/19/14}$) & $\mathbf{90.8\%}$ & $\mathbf{15.68 \to 7.82}$ ($5.28$ \texttt{it3}) & $\mathbf{43.0}$\textbf{M} / $\mathbf{2.26}$\textbf{ h} & Reference (\texttt{it3} vs.\ \texttt{it0}: $p=5.96\text{e-}8$) \\
+\textbf{\emph{facts} (binary $R$)} & $\mathbf{35 \to 36 \to 57 \to 57 \to 59 \to 59 \to 59 \to 60 \to 60}$ & $\mathbf{35}$ ($\mathbf{20/5/10}$) & $\mathbf{60}$ (\texttt{it8}) / $\mathbf{60}$ ($\mathbf{20/20/20}$) & $\mathbf{93.1\%}$ & $\mathbf{16.22 \to 4.72}$ & $\mathbf{42.6}$\textbf{M} / $\mathbf{2.29}$\textbf{ h} & $p = 1.56\times 10^{-2}$ ($0/7$) \\
 \bottomrule
 \end{tabular}%
 }
@@ -834,7 +842,7 @@ Environment Arm & Trajectory \texttt{it0..8} ($/60$ solved) & \texttt{it0} (\tex
 
 \begin{table}[ht]
 \centering
-\caption{\textbf{Matched $8$-iteration ($1{,}536$-episode) online episodic GRPO checkpoints on \texttt{Clean LLF-8}} (\texttt{Gemma-4-E4B-it}, $192$ seed-disjoint training episodes/iteration on \texttt{TRAIN\_LAYOUTS=1000}; $160$ paired evaluation episodes on \texttt{EVAL\_LAYOUTS=0}).}
+\caption{\textbf{Online episodic GRPO checkpoints on \texttt{Clean LLF-8}} (\texttt{Gemma-4-E4B-it}, $192$ seed-disjoint train ep/iter on \texttt{TRAIN\_LAYOUTS=1000}, $288$ ep/iter for \texttt{SFT$\to$RL}; $160$ paired eval ep on \texttt{EVAL\_LAYOUTS=0}).}
 \label{tab:rl_llf8}
 \footnotesize
 \setlength{\tabcolsep}{3.2pt}
@@ -843,9 +851,10 @@ Environment Arm & Trajectory \texttt{it0..8} ($/60$ solved) & \texttt{it0} (\tex
 \toprule
 Environment Arm & Trajectory \texttt{it0..8} ($/160$ solved) & \texttt{it0} & Peak / \texttt{it8} & AUC (\texttt{it1..8}) & Mean Steps ($0{\to}8$) & Tokens / GPU-h & \texttt{it8} McNemar vs.\ \emph{facts} \\
 \midrule
-\emph{none} & $39 \to 41 \to 39 \to 40 \to 45 \to 45 \to 48 \to 45 \to 44$ & $39$ ($24.4\%$) & $48$ (\texttt{it6}) / $44$ ($27.5\%$) & $27.1\%$ & $23.93 \to 22.94$ & $179.2\text{M}$ / $4.77\text{ h}$ & $p = 7.16\times 10^{-18}$ ($71/3$) \\
-\emph{hn} & $45 \to 47 \to 50 \to 52 \to 46 \to 51 \to 52 \to 52 \to 51$ & $45$ ($28.1\%$) & $52$ (\texttt{it3}) / $51$ ($31.9\%$) & $31.3\%$ & $23.13 \to 22.41$ & $209.9\text{M}$ / $5.30\text{ h}$ & $p = 1.39\times 10^{-17}$ ($62/1$) \\
-\textbf{\emph{facts}} & $\mathbf{45 \to 57 \to 64 \to 69 \to 84 \to 101 \to 113 \to 116 \to 112}$ & $\mathbf{45}$ ($\mathbf{28.1\%}$) & $\mathbf{116}$ (\texttt{it7}) / $\mathbf{112}$ ($\mathbf{70.0\%}$) & $\mathbf{55.9\%}$ & $\mathbf{23.60 \to 12.96}$ ($11.96$ \texttt{it7}) & $\mathbf{224.9}$\textbf{M} / $\mathbf{5.65}$\textbf{ h} & Reference (\texttt{it7} vs.\ \texttt{it0}: $p=1.01\text{e-}18$) \\
+\emph{none} (shaped) & $39 \to 41 \to 39 \to 40 \to 45 \to 45 \to 48 \to 45 \to 44$ & $39$ ($24.4\%$) & $48$ (\texttt{it6}) / $44$ ($27.5\%$) & $27.1\%$ & $23.93 \to 22.94$ & $179.2\text{M}$ / $4.77\text{ h}$ & $p = 7.16\times 10^{-18}$ ($71/3$) \\
+\emph{hn} (shaped) & $45 \to 47 \to 50 \to 52 \to 46 \to 51 \to 52 \to 52 \to 51$ & $45$ ($28.1\%$) & $52$ (\texttt{it3}) / $51$ ($31.9\%$) & $31.3\%$ & $23.13 \to 22.41$ & $209.9\text{M}$ / $5.30\text{ h}$ & $p = 1.39\times 10^{-17}$ ($62/1$) \\
+\textbf{\emph{facts} (shaped)} & $\mathbf{45 \to 57 \to 64 \to 69 \to 84 \to 101 \to 113 \to 116 \to 112}$ & $\mathbf{45}$ ($\mathbf{28.1\%}$) & $\mathbf{116}$ (\texttt{it7}) / $\mathbf{112}$ ($\mathbf{70.0\%}$) & $\mathbf{55.9\%}$ & $\mathbf{23.60 \to 12.96}$ ($11.96$ \texttt{it7}) & $\mathbf{224.9}$\textbf{M} / $\mathbf{5.65}$\textbf{ h} & Reference (\texttt{it7} vs.\ \texttt{it0}: $p=1.01\text{e-}18$) \\
+\textbf{\texttt{SFT$\to$RL} (\emph{none})} & $\mathbf{105 \to 104 \to 110 \to 115 \to 126 \to 126 \to 126 \to 129 \to 123}$ & $\mathbf{105}$ ($\mathbf{65.6\%}$) & $\mathbf{129}$ (\texttt{it7}) / $\mathbf{123}$ ($\mathbf{76.9\%}$) & $\mathbf{74.9\%}$ & $\mathbf{14.64 \to 11.21}$ ($10.87$ \texttt{it7}) & $\mathbf{83.8}$\textbf{M} / $\mathbf{3.38}$\textbf{ h} & $p = 2.66\times 10^{-2}$ ($5/16$) \\
 \bottomrule
 \end{tabular}%
 }

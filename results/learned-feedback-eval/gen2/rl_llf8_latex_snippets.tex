@@ -1,0 +1,47 @@
+% Auto-generated NeurIPS LaTeX table + pgfplots figure snippets for wave=llf8
+% Verified directly from raw eval_episodes.jsonl and rollouts.jsonl (0 mismatches).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Clean LLF-8 Online Episodic GRPO (Old Env vs. New Env facts)} (greedy held-out checkpoints across iterations).}
+\label{tab:rl_llf8}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Environment Arm & Trajectory ($/N$ solved) & \texttt{it0} & Peak / Final & AUC (\texttt{it1+}) & Steps ($0{\to}\text{fin}$) & Tokens & Final McNemar vs.\ Ref \\
+\midrule
+Old Env (none) & $39 \to 41 \to 39 \to 40 \to 45 \to 45 \to 48 \to 45 \to 44$ & $39/160$ & $48$ (\texttt{it6}) / $44/160$ & $27.1\%$ & $23.93 \to 22.94$ & $179.2\text{M}$ & $p=7.16e-18$ ($71/3$) \\
+Old Env (hn) & $45 \to 47 \to 50 \to 52 \to 46 \to 51 \to 52 \to 52 \to 51$ & $45/160$ & $52$ (\texttt{it3}) / $51/160$ & $31.3\%$ & $23.12 \to 22.41$ & $209.9\text{M}$ & $p=1.39e-17$ ($62/1$) \\
+\textbf{New Env (facts)} & $45 \to 57 \to 64 \to 69 \to 84 \to 101 \to 113 \to 116 \to 112$ & $45/160$ & $116$ (\texttt{it7}) / $112/160$ & $55.9\%$ & $23.60 \to 12.96$ & $224.9\text{M}$ & Reference (\texttt{it7} vs.\ \texttt{it0}: $p=1.01e-18$) \\
+SFT$\to$RL (none) & $105 \to 104 \to 110 \to 115 \to 126 \to 126 \to 126 \to 129 \to 123$ & $105/160$ & $129$ (\texttt{it7}) / $123/160$ & $74.9\%$ & $14.64 \to 11.21$ & $83.8\text{M}$ & $p=2.66e-02$ ($5/16$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.72\linewidth,
+    height=4.0cm,
+    xmin=-20, xmax=2344,
+    ymin=0, ymax=105,
+    xlabel={Cumulative GRPO training episodes},
+    ylabel={Held-out solve rate (\%)},
+    grid=both,
+    grid style={dashed, gray!35},
+    legend style={at={(0.98,0.04)}, anchor=south east, font=\tiny, draw=gray!40, fill=white}
+]
+\addplot[color=cnone, very thick, mark=*, mark size=1.5pt, densely dashed] coordinates {(0,24.38) (192,25.62) (384,24.38) (576,25.00) (768,28.12) (960,28.12) (1152,30.00) (1344,28.12) (1536,27.50)};
+\addplot[color=chn, very thick, mark=square*, mark size=1.5pt] coordinates {(0,28.12) (192,29.38) (384,31.25) (576,32.50) (768,28.75) (960,31.87) (1152,32.50) (1344,32.50) (1536,31.87)};
+\addplot[color=cgen1, very thick, mark=diamond*, mark size=1.5pt] coordinates {(0,28.12) (192,35.62) (384,40.00) (576,43.12) (768,52.50) (960,63.12) (1152,70.62) (1344,72.50) (1536,70.00)};
+\addplot[color=cact, very thick, mark=triangle*, mark size=1.5pt] coordinates {(0,65.62) (288,65.00) (576,68.75) (864,71.88) (1152,78.75) (1440,78.75) (1728,78.75) (2016,80.62) (2304,76.88)};
+\legend{Old Env (none), Old Env (hn), New Env (facts), SFT$\to$RL (none)}
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{Clean LLF-8 Online Episodic GRPO (Old Env vs. New Env facts)} held-out solve rate vs.\ training episodes.}
+\label{fig:rl_llf8}
+\end{figure}
