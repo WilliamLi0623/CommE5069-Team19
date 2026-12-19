@@ -143,12 +143,12 @@ style: |
 
 # One Feedback Program, Three Uses
 
-Oracle-Free Guidance, Zero-API Distillation, and Online GRPO in LLF-Bench Meta-World
+Action-Free Guidance, Zero-API Distillation, and Online GRPO in LLF-Bench Meta-World
 
 <div class="sub">12/24 Final Presentation &bull; 5-Minute Talk</div>
 
 <!--
-Slide 1 (0:00 to 0:25). Welcome the audience and deliver the thesis in one sentence before advancing. We show that one self-play calibrated Python program replaces oracle-leaking environment critiques across prompting, distillation, and online RL. Scan the room briefly before moving to the benchmark flaw.
+Slide 1 (0:00 to 0:25). Welcome the audience and deliver the thesis in one sentence before advancing. We show that one self-play calibrated Python program replaces scripted-expert target-action critiques across prompting, distillation, and online RL. Scan the room briefly before moving to the benchmark flaw.
 -->
 
 ---
@@ -171,7 +171,7 @@ Slide 1 (0:00 to 0:25). Welcome the audience and deliver the thesis in one sente
 </div>
 
 - **Broken signal:** Default `fp` feedback reduces control to action copying; stripping feedback leaves compact open-weight agents stuck near floor.
-- **Open question:** Can oracle-free verbal state teach real control?
+- **Open question:** Can action-free verbal state teach real control?
 
 <!--
 Slide 2 (0:25 to 1:05). Pause on the two numbers side by side so the contrast lands. Explain that built-in critiques in LLF-Bench Meta-World state exact action vectors over 99 percent of the time, while removing them drops 4B and 9B models to roughly one-quarter solved. Transition cleanly: so we replaced the oracle with one deterministic program.
@@ -181,7 +181,7 @@ Slide 2 (0:25 to 1:05). Pause on the two numbers side by side so the contrast la
 
 <!-- _class: accent-blue -->
 
-<div class="kicker">02 &bull; Our Oracle-Free Scaffold</div>
+<div class="kicker">02 &bull; Our Scripted-Expert-Free Scaffold</div>
 
 ## One self-played program, three nested levels
 
@@ -214,7 +214,7 @@ Slide 3 (1:05 to 1:50). Emphasize how a single module serves all three uses with
   <div>
     <ul>
       <li><strong>Failure-driven <code>Gen-1</code>:</strong> Signed axis offsets and anti-repeat prompts cut repetition on <code>Qwen3.8-27B</code> (45.6% &rarr; 17.2%) and lift solves <strong>236 &rarr; 350/540</strong> (<code>p=0.0011</code>).</li>
-      <li><strong>32 fresh layouts:</strong> Established gains on 3/5 open-weight models (<code>9B</code>, <code>14B</code>, <code>27B</code>).</li>
+      <li><strong>32 fresh layouts vs. 27 tasks:</strong> Established on <code>3/5</code> models (layout rule, 32 layouts) and <code>1/4</code> (stricter task rule, 27 tasks); <code>Gen-S</code>/<code>Gen-O</code> paraphrases show no diff / not established.</li>
       <li><strong>Sentence flip caveat:</strong> Reversing one position sentence (<code>Gen-3</code>) causes deterministic per-model task flips on step-reproducible models; per-model selection (<code>Gen-4</code>) gains on <code>9B</code> (<strong>218 &rarr; 252</strong>, <code>p_Holm=0.00049</code>).</li>
     </ul>
   </div>
@@ -259,21 +259,21 @@ Slide 5 (2:35 to 3:20). Point directly at the bottom two rows of the table. At z
 
 <div class="strip">
   <div class="card">
-    <strong>MT3 Peak &amp; Binary <em>R</em> (<code>E4B</code>)</strong><br>
-    <code>facts</code>: 35&rarr;<strong>60/60</strong> (it3, 53 final); binary <strong>60/60</strong> (4.72 st., AUC 93.1%)
+    <strong>MT3 Multi-Model (Shaped / Bin.)</strong><br>
+    <code>E4B</code>: 35&rarr;<strong>53/60</strong> (bin. <strong>60</strong>); <code>9B</code>: 48&rarr;<strong>60</strong> (<code>hn</code> 18&rarr;60, it1 vs it5); <code>14B</code>: 29&rarr;<strong>47</strong> vs 27/22
   </div>
   <div class="card">
-    <strong>Clean LLF-8 (Tied it0 45)</strong><br>
-    <code>facts</code>: <strong>112/160</strong> (116 peak) vs. <code>hn</code> 51 (<code>p=1.39e-17</code>), <code>none</code> 44
+    <strong>Clean LLF-8 (<code>E4B</code>, it0 Tie 45)</strong><br>
+    <code>facts</code>: <strong>112/160</strong> (224.9M tok) vs <code>hn</code> 51, <code>none</code> 44; layout-disjoint <strong>53/72</strong> vs 22/20
   </div>
   <div class="card">
     <strong>SFT&rarr;RL Zero-Text (<code>none</code>)</strong><br>
-    105&rarr;<strong>123/160</strong> (129 peak), <strong>83.8M</strong> tok (<code>0.37x</code>), <code>bin-picking</code> 1&rarr;11/20
+    105&rarr;<strong>123/160</strong> (129 peak, 83.8M tok); unmatched &amp; near rerun noise vs <code>facts</code>
   </div>
 </div>
 
 <!--
-Slide 6 (3:20 to 4:05). Show both panels: on MT3, shaped `facts` peaks at 60/60 by iter 3 and pure binary terminal reward finishes cleanly at 60/60 (4.72 steps, AUC 93.1%, replicated independently at 58/60 peak 60 on A100). On Clean LLF-8, where `facts` and `hn` start tied at 45/160, `facts` jumps to 112/160 vs 51 (`hn`) and 44 (`none`), while warm-starting zero-text GRPO from our Use 2 SFT student reaches 123/160 (129 peak) at 0.37x RL tokens.
+Slide 6 (3:20 to 4:05). Show both panels for Gemma-4-E4B-it, then call out the multi-model MT3 replication: Qwen3-14B mirrors E4B (29->47 vs 27/22), while Qwen3.5-9B reaches 60/60 under both facts and hindsight (facts hits 58/60 at it1 vs it5 for hn; AUC includes it0). On Clean LLF-8, strictly layout-disjoint episodes (72/160) confirm the gain (53/72 vs 22/72 and 20/72), though facts uses the most tokens (224.9M vs 209.9M/179.2M). SFT->RL reaches 123/160 without test text, unmatched and within measured rerun noise of 112/160.
 -->
 
 ---
@@ -297,7 +297,7 @@ Slide 6 (3:20 to 4:05). Show both panels: on MT3, shaped `facts` peaks at 60/60 
     <ul>
       <li><strong>No cross-task SFT jump:</strong> Uncovered <code>Excl-3</code> stays at <strong>0/60</strong> without test text.</li>
       <li><strong>Distribution mismatch:</strong> Appending unseen <code>Gen-1</code> text at test time drops SFT accuracy (<code>399&rarr;243</code>, <code>433&rarr;336</code>).</li>
-      <li><strong>Scope limits:</strong> Use 3 uses single-seed seed-disjoint GRPO without 50-layout ID audit; <code>SFT&rarr;RL</code> is unmatched (init, budget 2,304 vs. 1,536, test text); <code>MT3 hint</code> reached it6 (28&rarr;31/60) before timeout.</li>
+      <li><strong>Scope limits:</strong> Single-seed RL (<code>E4B</code> only on <code>LLF-8</code>); <code>MT3 hint</code> finished at 28&rarr;27/60 (AUC 48.8%); <code>Clean LLF-8</code> overlaps 88/160 train layouts (53/72 disjoint confirmed); <code>SFT&rarr;RL</code> is unmatched (init, budget 2,304 vs 1,536, unaudited SFT overlap).</li>
     </ul>
   </div>
 </div>
@@ -316,7 +316,7 @@ Slide 7 (4:05 to 4:30). Honesty builds trust in a course talk. Briefly note why 
 
 - **Audit &amp; scaffold:** Replace &gt;99% oracle leaks with one self-played `facts/direction/action` channel (`925/1,000` clean).
 - **Zero-API distillation:** Train compact no-text LoRA students scoring `399–433/540` at `0.16x–0.17x` tokens.
-- **Online RL acceleration:** Reach `60/60` on `MT3` (shaped peak &amp; binary), diverge `45&rarr;112/160` on `Clean LLF-8`, and lift zero-text `SFT&rarr;RL` to `123/160` (`129` peak).
+- **Online RL acceleration:** On `Clean LLF-8`, `facts` jump `45&rarr;112/160` (`53/72` layout-disjoint vs. `22/20`); on `MT3`, highest descriptive AUC on all 3 models (`53`/`60`/`47` vs. `31`/`60`/`27` `hn`).
 
 <div class="sub">Code, raw-JSONL audits, &amp; NeurIPS report: <code>WilliamLi0623/CommE5069-Team19</code></div>
 

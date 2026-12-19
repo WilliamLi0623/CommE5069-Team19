@@ -14,6 +14,7 @@
 \definecolor{cact}{HTML}{14213D}
 \definecolor{chn0}{HTML}{F4A582}
 \definecolor{chn}{HTML}{D55E00}
+\newcommand{\sftrl}{\texttt{SFT$\to$RL}}
 \pagestyle{empty}
 \begin{document}
 \noindent\begin{minipage}{\textwidth}
@@ -28,10 +29,10 @@
     xtick={0,216,432,648,864},
     ytick={20,40,60,80,100},
     xlabel={Cumulative GRPO train episodes (\texttt{MT3}, $108$/iter.)},
-    ylabel={Held-out solve rate (\%)},
+    ylabel={Eval solve rate (\%)},
     xlabel style={font=\scriptsize, yshift=2pt},
     ylabel style={font=\scriptsize},
-    title={\textbf{(a) \texttt{MT3} ($60$ ep, $3$ tasks): \emph{facts} reach $60/60$}},
+    title={\textbf{(a) \texttt{MT3} ($60$ ep, $3$ tasks)}},
     title style={font=\scriptsize, yshift=-2pt},
     tick label style={font=\scriptsize},
     grid=both,
@@ -78,7 +79,7 @@
 \node[font=\tiny\bfseries, text=cgen1, right] at (axis cs:1555,66.0) {$112$};
 \node[font=\tiny, text=chn, right] at (axis cs:1555,33.5) {$51$};
 \node[font=\tiny, text=cnone, right] at (axis cs:1555,22.5) {$44$};
-\legend{SFT$\rightarrow$RL (\emph{none}), \emph{facts}, \emph{hn}, \emph{none}}
+\legend{\sftrl{} (\emph{none}), \emph{facts}, \emph{hn}, \emph{none}}
 \end{axis}
 \end{tikzpicture}
 \end{minipage}
