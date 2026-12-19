@@ -28,7 +28,7 @@ Per-task `hint` (`it0 -> it8`, `/20`): `reach 20->20`, `push 8->5`, `pick-place 
 | `facts it8` vs `hint it8` (`n=160`) | `112` vs `44` | `+42.5 [+34.2, +49.7]` | `69/1` | `1.203e-19` | `+0.878` |
 | `hint it8` vs `hn it8` (`n=160`) | `44` vs `51` | `-4.4 [-8.5, -0.3]` | `2/9` | `0.0654` | `-0.096` |
 | `hint it8` vs `none it8` (`n=160`) | `44` vs `44` | `+0.0 [-4.3, +4.3]` | `6/6` | `1.0` | `0.000` |
-| `sft2rl it8` vs `hint it8` (`n=160`) | `123` vs `44` | `+49.4` | `81/2` | `7.211e-22` | — |
+| `sft2rl it8` vs `hint it8` (`n=160`) | `123` vs `44` | `+49.4` | `81/2` | `7.211e-22` | N/A |
 | `hint it8` vs `it0` (disjoint `n=72`) | `19` vs `18` | `+1.4 [-3.8, +6.6]` | `2/1` | `1.0` | `+0.032` |
 | `facts it8` vs `hint it8` (disjoint `n=72`) | `53` vs `19` | `+47.2 [+34.6, +57.2]` | `34/0` | `1.164e-10` | `+0.984` |
 
@@ -36,4 +36,4 @@ Holm `m=3` on `Clean LLF-8` `facts it8` vs `{hint, none, hn}`: `3.61e-19` (`hint
 
 ## 3. Takeaway
 
-A static task hint (without per-step `facts`) ties both `facts` and `hn` at `it0` (`44` vs `45/160`) and stays completely flat across 8 GRPO iterations (`44 -> 44/160`, disjoint `18 -> 19/72`), confirming that per-step dynamic `facts`—not the static task hint—drive the `Clean LLF-8` online RL gain (`112` vs `44/160`, `69/1`, `p=1.20e-19`).
+A static task hint (without per-step `facts`) ties both `facts` and `hn` at `it0` (`44` vs `45/160`) and stays completely flat across 8 GRPO iterations (`44 -> 44/160`, disjoint `18 -> 19/72`), confirming that per-step dynamic `facts`, not the static task hint, drive the `Clean LLF-8` online RL gain (`112` vs `44/160`, `69/1`, `p=1.20e-19`).
