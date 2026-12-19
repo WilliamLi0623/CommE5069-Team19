@@ -1,3 +1,4 @@
+\RequirePackage{fix-cm}
 \documentclass{article}
 
 % NeurIPS 2026 style (compile with [preprint] for course final report)
@@ -52,6 +53,7 @@
 \raggedbottom
 \widowpenalty=10000
 \clubpenalty=10000
+\emergencystretch=1.5em
 \setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
 \setlength{\floatsep}{8pt plus 2pt minus 2pt}
 \setlength{\intextsep}{8pt plus 2pt minus 2pt}
@@ -87,8 +89,8 @@ Our contributions are as follows.
 \begin{itemize}[leftmargin=*,itemsep=1pt,topsep=1pt]
   \item \textbf{Scripted-expert-free feedback program:} We quantify $>99\%$ target-action disclosure in default LLF-Bench Meta-World feedback and fit a three-level program from $96{,}101$ play episodes that solves $925/1{,}000$ clean episodes on all $50$ tasks, above $t=0$ open-loop planning ($\le 790$) and one-shot \texttt{Claude Opus 5.5} code synthesis ($\le 862$).
   \item \textbf{Registered text revision and single-sentence sensitivity:} Revising four recurring \emph{facts} failure modes (\texttt{Gen-0} $\rightarrow$ \texttt{Gen-1}) is \emph{established} on $32$ layouts unused in text design for $3$ of $5$ open-weight models, but on $27$ tasks outside the revision only for \texttt{Qwen3.8-27B-FP8}. Reversing one sentence (\texttt{Gen-3}) flips whole tasks on step-reproducible models (\texttt{Qwen3.5-9B} \texttt{window-close}: $19$, $0$, $19$ of $20$ under \texttt{Gen-0}/\texttt{1}/\texttt{3}), yet no wording revision is established on every model.
-  \item \textbf{API-free program distillation:} Program-taught no-text LoRA students solve $399$ (\texttt{Gemma-4-E4B-it}) and $433$ (\texttt{Qwen3.5-9B}) of $540$ episodes on the $27$ tasks, \emph{established} over untrained \texttt{Gen-1} readers and over $8$-task-expert and \texttt{27B}-taught students (task coverage and yield co-vary). Their $+36$ and $+67$ margins over \texttt{Opus}-taught students are \emph{not established}, and the gains are within-task ($0/60$ on held-out tasks).
-  \item \textbf{Single-seed online RL:} With each arm's text active at train and test time, \emph{facts} lift \texttt{Gemma-4-E4B-it} on \texttt{Clean LLF-8} from a $45/160$ tie with hindsight critiques (\emph{hn}) to $112/160$, vs.\ $51$ (\emph{hn}) and $44$ (\emph{none}). On \texttt{MT3} they lead descriptive post-RL AUC on all three models (finishing at $53$, $60$, $47/60$ vs.\ $31$, $60$, $27/60$ for \emph{hn}). GRPO warm-started from our SFT student finishes at $123/160$ without test-time text (vs.\ $112/160$ for \emph{facts}; unmatched arms, within measured greedy rerun noise).
+  \item \textbf{API-free program distillation:} Program-taught no-text LoRA students solve $399$ (\texttt{Gemma-4-\allowbreak E4B-it}) and $433$ (\texttt{Qwen3.5-\allowbreak 9B}) of $540$ episodes on the $27$ tasks, \emph{established} over untrained \texttt{Gen-1} readers and over $8$-task-expert and \texttt{27B}-taught students (task coverage and yield co-vary). Their $+36$ and $+67$ margins over \texttt{Opus}-taught students are \emph{not established}, and the gains are within-task ($0/60$ on held-out tasks).
+  \item \textbf{Single-seed online RL:} With each arm's text active at train and test time, \emph{facts} lift \texttt{Gemma-4-\allowbreak E4B-it} on \texttt{Clean LLF-8} from a $45/160$ tie with hindsight critiques (\emph{hn}) to $112/160$, vs.\ $51$ (\emph{hn}) and $44$ (\emph{none}). On \texttt{MT3} they lead descriptive post-RL AUC on all three models (finishing at $53$, $60$, $47/60$ vs.\ $31$, $60$, $27/60$ for \emph{hn}). GRPO warm-started from our SFT student finishes at $123/160$ without test-time text (vs.\ $112/160$ for \emph{facts}; unmatched arms, within measured greedy rerun noise).
 \end{itemize}
 
 \section{Related Work}
@@ -124,7 +126,7 @@ First, $400$ exploratory ep/task run randomized primitives (up to $1{,}200$ more
 Second, $300$--$400$-episode probes sweep approach sides, contact boxes, push strengths, and start poses, then $2$--$3$ noisy self-rollout rounds ($\sigma=0.02$, $200$ ep/round; $96{,}101$ CPU play ep total, $800$--$5{,}300$/task as simpler families omit multi-round probes).
 Third, \texttt{analyze\_mw.py} fits step caps, floor clamps (\texttt{hand\_min\_z}), gripper responses, hidden goals via \texttt{info['obj\_to\_target']} multilateration (or terminal \texttt{info['success']} states), and contact/grasp offsets.
 
-At runtime, \texttt{feedback\_mw.py} reads observation history, its JSON file, and \texttt{info['obj\_to\_target']} (only to triangulate seed-varying hidden goals, as in \texttt{plate-slide-*}); it never reads scripted experts, LLF-Bench text, or source code (\emph{no feedback} and \texttt{OneShot\_*} omit \texttt{info['obj\_to\_target']}).
+At runtime, \texttt{feedback\_mw.py} reads observation history, its JSON file, and \texttt{info['obj\_\allowbreak to\_\allowbreak target']} (only to triangulate seed-varying hidden goals, as in \texttt{plate-slide-*}); it never reads scripted experts, LLF-Bench text, or source code (\emph{no feedback} and \texttt{OneShot\_*} omit \texttt{info['obj\_\allowbreak to\_\allowbreak target']}).
 Standalone, its suggested actions pass the no-LLM gate ($\ge 99\%$ clean, $\ge 90\%$ of valid perturbed-action episodes) on $40/50$ tasks on seeds $1$--$100$ and $38/50$ on seeds $101$--$130$.
 
 \paragraph{Three nested output levels.}
@@ -667,7 +669,7 @@ Tables~\ref{tab:rl_app} and~\ref{tab:rl_llf8} detail all nine greedy checkpoints
 
 \begin{table}[ht]
 \centering
-\caption{\textbf{Matched $8$-iteration ($864$-episode) online episodic GRPO checkpoints on \texttt{MT3}} across \texttt{Gemma-4-E4B-it}, \texttt{Qwen3.5-9B}, and \texttt{Qwen3-14B} ($108$ train ep/iter, seed-offset \texttt{TRAIN\_LAYOUTS=1000}; $60$ eval ep, \texttt{EVAL\_LAYOUTS=0}; \emph{hn} checks omit actions via \texttt{assert\_no\_action\_leak}). Comparisons are within-model without pooling; the last column shows raw $p$ for \texttt{E4B-it} (Holm $m=3$ in Sec.~\ref{sec:res_rl}) and Holm $p$ (``H'', $m=2$) for \texttt{Qwen}.}
+\caption{\textbf{Matched $8$-iteration ($864$-episode) online episodic GRPO checkpoints on \texttt{MT3}} across \texttt{Gemma-4-E4B-it}, \texttt{Qwen3.5-9B}, and \texttt{Qwen3-14B} ($108$ train ep/iter, seed-offset \texttt{TRAIN\_\allowbreak LAYOUTS=1000}; $60$ eval ep, \texttt{EVAL\_\allowbreak LAYOUTS=0}; \emph{hn} checks omit actions via \texttt{assert\_\allowbreak no\_\allowbreak action\_\allowbreak leak}). Comparisons are within-model without pooling; the last column shows raw $p$ for \texttt{E4B-it} (Holm $m=3$ in Sec.~\ref{sec:res_rl}) and Holm $p$ (``H'', $m=2$) for \texttt{Qwen}.}
 \label{tab:rl_app}
 \footnotesize
 \setlength{\tabcolsep}{2.4pt}
