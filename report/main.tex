@@ -208,9 +208,9 @@ On Original-8 (eight teammate-proposed tasks; $240$ ep/cell, seeds $101$--$130$,
 \paragraph{Closed-loop play-calibrated feedback vs.\ open-loop and one-shot alternatives.}
 We test two alternatives across all $50$ tasks on $20$ start layouts/task ($1{,}000$ ep/arm, horizon $30$, disjoint from \texttt{seed=1}; $15/20$ overlap standalone seeds $1$--$100$) under clean and noisy execution ($12{,}000$ episodes; Table~\ref{tab:ablations}, Appendix~\ref{app:ablations}).
 First, \emph{$t=0$ open-loop planning} uses the same \texttt{knowledge\_mw} constants via waypoint slicing (\texttt{OL\_Direct}) or $30$-step kinematic-surrogate rollouts (\texttt{OL\_InternalSim}).
-Second, \emph{blind one-shot code synthesis} tests zero-interaction priors. Given the native instruction and one \texttt{seed=1} $t=0$ snapshot, \texttt{Claude Opus 5.5} writes one $50$-task controller (\texttt{OneShot\_Universal}) or $50$ per-task modules (\texttt{OneShot\_PerTask}; $51/51$ run exception-free). It sees none of the program's play episodes, so it bounds one-shot synthesis, not interaction-matched synthesis.
+Second, \emph{code synthesis} tests zero- and low-interaction priors: \texttt{Claude Opus 5.5} writes one $50$-task controller (\texttt{OneShot\_Universal}) or $50$ modules (\texttt{OneShot\_PerTask}; $51/51$ exception-free) from one \texttt{seed=1} snapshot, and \texttt{IterCode\_4x} refines \texttt{OneShot\_Universal} over $4$ rounds on \texttt{seeds 101--105} ($2{,}000$ cal.\ ep, $\$2.20$, $0$ errors; vs.\ $96{,}101$ play ep for \texttt{CL\_Full}).
 
-Full closed-loop \texttt{feedback\_mw.py} (\texttt{CL\_Full}) solves \textbf{$925/1{,}000$} clean and \textbf{$775/1{,}000$} noisy episodes ($537/540 = 99.4\%$ clean on the $27$-task suite, which the standalone gate selected), topping per-task oracle $\max(\text{\texttt{OneShot\_Uni}}, \text{\texttt{OneShot\_PT}})$ ($862/1{,}000$; $481/540$). Deleting \texttt{info['obj\_to\_target']} at runtime still solves \textbf{$914/1{,}000$} ($527/540 = 97.6\%$, losing $10$ on \texttt{plate-slide-*} and $1$ on \texttt{box-close}). Three failure modes account for the largest drops.
+Full closed-loop \texttt{feedback\_mw.py} (\texttt{CL\_Full}) solves \textbf{$925/1{,}000$} clean and \textbf{$775/1{,}000$} noisy ($537/540 = 99.4\%$ on the $27$-task suite), topping per-task one-shot oracle ($862/1{,}000$; $481/540$). \texttt{IterCode\_4x} jumps from $752/485$ to \textbf{$900/550$} clean/noisy ($511/540$ on $27$ tasks, $43/50\ge 18/20$), closing $86\%$ of the clean gap yet trailing by $225$ noisy episodes (\emph{grasp} $68$ vs.\ $240$, \emph{insert} $42$ vs.\ $87$). Deleting \texttt{info['obj\_to\_target']} at runtime still solves \textbf{$914/1{,}000$} ($527/540 = 97.6\%$, losing $10$ on \texttt{plate-slide-*} and $1$ on \texttt{box-close}). Three failure modes account for the largest drops.
 (1) \textbf{Curved hinges and hidden goals:} \texttt{OL\_InternalSim} scores $0/20$ clean on \texttt{door-open}, \texttt{door-close}, and \texttt{plate-slide-back} vs.\ $20/20$ closed-loop, and its noisy \emph{grasp} count falls to $105/320$ vs.\ $240/320$.
 (2) \textbf{Multi-step stall diagnostics:} stripping history (\texttt{CL\_NoRecovery}, $864/1{,}000$ clean) loses $61$ episodes (\texttt{coffee-button} $20 \rightarrow 0$, \texttt{dial-turn} $20 \rightarrow 9$).
 (3) \textbf{Floor clamps and 3D hinges:} \texttt{OneShot\_PerTask} waits for $\Delta z < 0.015$, but the table clamps the Sawyer gripper at $z \approx 0.045$ above $z \approx 0.02$ objects, so it stalls at $0/20$ on \texttt{pick-place} and \texttt{bin-picking}; without hinge probing, \texttt{OneShot\_Universal} scores $25/160$ on \emph{rotate}.
@@ -228,6 +228,7 @@ Controller Arm & \texttt{knowledge\_mw} & Closed-loop $\text{obs}_t$ & History r
 \midrule
 \texttt{OneShot\_PerTask} ($50$ \texttt{Opus 5.5} modules) & No & Partial & Uncalibrated & $631$ ($63.1\%$) & $579$ ($57.9\%$) & $349/540$ ($64.6\%$) & $29/50$ \\
 \texttt{OneShot\_Universal} ($1$ \texttt{Opus 5.5} module) & No & Hand-only & Timeout & $744$ ($74.4\%$) & $492$ ($49.2\%$) & $401/540$ ($74.3\%$) & $34/50$ \\
+\texttt{IterCode\_4x} ($4$ rounds, $2\text{k}$ cal.\ ep) & No & Hand-only & Refined & $900$ ($90.0\%$) & $550$ ($55.0\%$) & $511/540$ ($94.6\%$) & $43/50$ \\
 \texttt{OL\_Direct} ($t=0$ step-slicing) & Yes & No & No & $687$ ($68.7\%$) & $449$ ($44.9\%$) & $366/540$ ($67.8\%$) & $31/50$ \\
 \texttt{OL\_InternalSim} ($t=0$ surrogate rollout) & Yes & No & Surrogate & $790$ ($79.0\%$) & $514$ ($51.4\%$) & $458/540$ ($84.8\%$) & $36/50$ \\
 \texttt{CL\_NoRecovery} (history stripped) & Yes & Yes & No & $864$ ($86.4\%$) & $757$ ($75.7\%$) & $495/540$ ($91.7\%$) & $38/50$ \\
@@ -521,12 +522,12 @@ On \texttt{9B} (L40S; only \emph{facts} given a $24{,}576$-token context, after 
 \label{sec:conclusion}
 
 \paragraph{Limitations.}
-\emph{Information and budget.} \emph{Facts} omit numeric action vectors but state stage waypoints as formulas; the program reads privileged \texttt{info['obj\_to\_target']} on hidden-goal tasks and fits constants from $96{,}101$ play episodes using \texttt{info['success']}. No baseline receives this budget; play CPU time was unlogged; no prompt optimizer, interaction-matched synthesis, or $32$-task expert teacher ran. \emph{Scope.} One simulator and gate-passing tasks; students show no cross-task transfer, and a $1.7$B student fell below untrained ($61$ vs.\ $83/300$, App.~\ref{app:pilots}).
-\emph{Overlap.} Calibration (seeds $\ge 1000$) draws from each task's $50$ layouts, so ``fresh'' means unused in text design. The $27$ tasks omit \emph{tool} tasks and include $5$ stem siblings, $8$ earlier-distillation tasks, and $24$ distillation-train tasks on distinct starts; \texttt{Gen-4} selects families on their outcomes, making T1 units dependent. RL suites include design tasks and overlap train layouts ($88/160$ \texttt{LLF-8}, $45/60$ \texttt{MT3}; App.~\ref{app:rl}); \sftrl{}'s SFT covers $7/8$ tasks ($20/160$ exact layout overlap).
-\emph{Inference.} Registration is internal across separate families without paper-wide control, models are tested separately, \emph{no feedback} ran on all four open-weight models (\texttt{E4B} $145$, \texttt{9B} $146$, \texttt{27B} $142$, \texttt{Qwen4} $235$ [$n=1$]; not \texttt{Opus}), \texttt{Qwen4} uses a different vLLM build ($\sim 28\%$ prose-wrapped replies), \texttt{Gen-1} drops on fresh \texttt{Gen-4} layouts for all four models, and \texttt{Gen-1} bundles four edits without leave-one-out. Use~3 is single-seed (\texttt{LLF-8} on \texttt{E4B} only) with rerun-variable greedy eval, split hardware/context, test-time \emph{facts}, and no Eq.~\eqref{eq:rl_return} term ablation.
+\emph{Information and budget.} \emph{Facts} omit numeric action vectors but give stage-waypoint formulas; the program reads \texttt{info['obj\_to\_target']} on hidden-goal tasks and fits constants from $96{,}101$ play ep (\texttt{info['success']}). No baseline matches this budget; play CPU time was unlogged; \texttt{OPRO} and $32$-task expert teacher are pending (\texttt{IterCode\_4x}: $2\text{k}$ cal.\ ep). \emph{Scope.} One LLM-tested simulator (\texttt{llf-gridworld-v0} audited: $92.5\%$ \texttt{fp} leak, online program $75/100$ [$h=20$], $100/100$ [$h=40$]; GPU queued) and gate-passing tasks; no cross-task student transfer; $1.7$B fell below untrained ($61$ vs.\ $83/300$, App.~\ref{app:pilots}).
+\emph{Overlap.} Calibration (seeds $\ge 1000$) draws from each task's $50$ layouts, so ``fresh'' means unused in text design. The $27$ tasks omit \emph{tool} tasks and include $5$ stem siblings, $8$ earlier-distillation tasks, and $24$ distillation-train tasks on distinct starts; \texttt{Gen-4} selects on their outcomes, making T1 units dependent. RL suites include design tasks and overlap train layouts ($88/160$ \texttt{LLF-8}, $45/60$ \texttt{MT3}; App.~\ref{app:rl}); \sftrl{}'s SFT covers $7/8$ tasks ($20/160$ exact overlap).
+\emph{Inference.} Internal registration spans separate families without paper-wide control; models run separately; \emph{no feedback} ran on all four open-weight models (\texttt{E4B} $145$, \texttt{9B} $146$, \texttt{27B} $142$, \texttt{Qwen4} $235$ [$n=1$]; not \texttt{Opus}); \texttt{Qwen4} uses a different vLLM build ($\sim 28\%$ prose-wrapped); \texttt{Gen-1} drops on fresh \texttt{Gen-4} layouts; and \texttt{Gen-1} bundles four edits without leave-one-out. Use~3 is single-seed (\texttt{LLF-8}: \texttt{E4B} only) with rerun drift, split hardware/context, test-time \emph{facts}, and no Eq.~\eqref{eq:rl_return} term ablation.
 
 \paragraph{Conclusion.}
-Default LLF-Bench Meta-World feedback discloses the target action on over $99\%$ of steps. A play-calibrated controller that reads no scripted expert at runtime offers an action-vector-free alternative: its revised \emph{facts} are established over the original for $3/5$ models on held-out layouts but pass the task-level rule for one model per split; its \emph{action} rollouts train no-text students at $0.16\times$--$0.17\times$ the evaluation tokens; and in single-seed GRPO its \emph{facts} lift \texttt{E4B-it} from $45$ to $112/160$ on \texttt{Clean LLF-8}, where RL makes fitted task information usable.\label{end:maintext}
+Default LLF-Bench Meta-World feedback exposes target actions on $>99\%$ of steps. A play-calibrated controller reading no scripted expert at runtime offers an action-vector-free alternative: \texttt{Gen-1} \emph{facts} pass on $3/5$ models on held-out layouts but $1$ model per split under the task-level rule; \emph{action} rollouts train no-text students at $0.16\times$--$0.17\times$ eval tokens; and single-seed GRPO lifts \texttt{E4B-it} from $45$ to $112/160$ on \texttt{Clean LLF-8}.\label{end:maintext}
 
 \newpage
 \bibliographystyle{plainnat}
@@ -605,23 +606,25 @@ Table~\ref{tab:ablation_fam} reports clean and noisy solved counts across all ei
 \caption{\textbf{Solved episodes by manipulation family across all $50$ Meta-World tasks} (Clean / Noisy).}
 \label{tab:ablation_fam}
 \footnotesize
-\setlength{\tabcolsep}{4.0pt}
-\begin{tabular}{@{}lccccccc@{}}
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccccccc@{}}
 \toprule
-Family & Tasks (Eps) & \texttt{OneShot\_PT} & \texttt{OneShot\_Uni} & \texttt{OL\_Direct} & \texttt{OL\_InternalSim} & \texttt{CL\_NoRecovery} & \textbf{\texttt{CL\_Full}} \\
+Family & Tasks (Eps) & \texttt{OneShot\_PT} & \texttt{OneShot\_Uni} & \texttt{IterCode\_4x} & \texttt{OL\_Direct} & \texttt{OL\_InternalSim} & \texttt{CL\_NoRecovery} & \textbf{\texttt{CL\_Full}} \\
 \midrule
-\texttt{grasp} & $16$ ($320$) & $122 / 98$ & $283 / 76$ & $237 / 93$ & $243 / 105$ & $297 / 229$ & $\mathbf{309 / 240}$ \\
-\texttt{rotate} & $8$ ($160$) & $100 / 97$ & $25 / 57$ & $94 / 65$ & $92 / 86$ & $121 / 128$ & $\mathbf{140 / 130}$ \\
-\texttt{press} & $7$ ($140$) & $88 / 112$ & $109 / 106$ & $120 / 112$ & $135 / 110$ & $114 / 112$ & $\mathbf{140 / 117}$ \\
-\texttt{linear} & $6$ ($120$) & $117 / 83$ & $101 / \mathbf{107}$ & $72 / 71$ & $119 / 70$ & $\mathbf{120} / 87$ & $\mathbf{120} / 89$ \\
-\texttt{insert} & $5$ ($100$) & $79 / 69$ & $\mathbf{99} / 42$ & $56 / 25$ & $75 / 52$ & $86 / 86$ & $86 / \mathbf{87}$ \\
-\texttt{push} & $4$ ($80$) & $65 / \mathbf{59}$ & $67 / 55$ & $48 / 35$ & $67 / 40$ & $66 / 56$ & $\mathbf{70} / 53$ \\
-\texttt{reach} & $2$ ($40$) & $\mathbf{40 / 40}$ & $\mathbf{40 / 40}$ & $\mathbf{40 / 40}$ & $\mathbf{40 / 40}$ & $\mathbf{40 / 40}$ & $\mathbf{40 / 40}$ \\
-\texttt{tool} & $2$ ($40$) & $\mathbf{20 / 21}$ & $\mathbf{20} / 9$ & $\mathbf{20} / 8$ & $19 / 11$ & $\mathbf{20} / 19$ & $\mathbf{20} / 19$ \\
+\texttt{grasp} & $16$ ($320$) & $122 / 98$ & $283 / 76$ & $305 / 68$ & $237 / 93$ & $243 / 105$ & $297 / 229$ & $\mathbf{309 / 240}$ \\
+\texttt{rotate} & $8$ ($160$) & $100 / 97$ & $25 / 57$ & $126 / 114$ & $94 / 65$ & $92 / 86$ & $121 / 128$ & $\mathbf{140 / 130}$ \\
+\texttt{press} & $7$ ($140$) & $88 / 112$ & $109 / 106$ & $\mathbf{140 / 129}$ & $120 / 112$ & $135 / 110$ & $114 / 112$ & $\mathbf{140} / 117$ \\
+\texttt{linear} & $6$ ($120$) & $117 / 83$ & $101 / \mathbf{107}$ & $102 / 104$ & $72 / 71$ & $119 / 70$ & $\mathbf{120} / 87$ & $\mathbf{120} / 89$ \\
+\texttt{insert} & $5$ ($100$) & $79 / 69$ & $\mathbf{99} / 42$ & $\mathbf{99} / 42$ & $56 / 25$ & $75 / 52$ & $86 / 86$ & $86 / \mathbf{87}$ \\
+\texttt{push} & $4$ ($80$) & $65 / \mathbf{59}$ & $67 / 55$ & $68 / 44$ & $48 / 35$ & $67 / 40$ & $66 / 56$ & $\mathbf{70} / 53$ \\
+\texttt{reach} & $2$ ($40$) & $\mathbf{40 / 40}$ & $\mathbf{40 / 40}$ & $\mathbf{40 / 40}$ & $\mathbf{40 / 40}$ & $\mathbf{40 / 40}$ & $\mathbf{40 / 40}$ & $\mathbf{40 / 40}$ \\
+\texttt{tool} & $2$ ($40$) & $\mathbf{20 / 21}$ & $\mathbf{20} / 9$ & $\mathbf{20} / 9$ & $\mathbf{20} / 8$ & $19 / 11$ & $\mathbf{20} / 19$ & $\mathbf{20} / 19$ \\
 \midrule
-\textbf{All 50} & $\mathbf{50}$ ($\mathbf{1000}$) & $631 / 579$ & $744 / 492$ & $687 / 449$ & $790 / 514$ & $864 / 757$ & $\mathbf{925 / 775}$ \\
+\textbf{All 50} & $\mathbf{50}$ ($\mathbf{1000}$) & $631 / 579$ & $744 / 492$ & $900 / 550$ & $687 / 449$ & $790 / 514$ & $864 / 757$ & $\mathbf{925 / 775}$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \section{Commercial and API Breakdowns (27 Tasks Outside Revision and MT10)}
