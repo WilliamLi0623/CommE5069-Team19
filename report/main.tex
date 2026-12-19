@@ -37,7 +37,7 @@
   \fcolorbox{boxborder}{boxbg}{%
     \begin{minipage}{0.96\linewidth}
     \small\raggedright
-    \setlength{\tabcolsep}{3.5pt}
+    \setlength{\tabcolsep}{3.0pt}
     \textbf{#1}\par\smallskip
     #2
     \end{minipage}
@@ -130,67 +130,70 @@ On Original-8 (eight teammate-proposed tasks; $240$ ep/cell, seeds $101$--$130$,
 \begin{figure}[t]
 \centering
 \IfFileExists{figures/fig1_discrim.pdf}{%
-  \includegraphics{figures/fig1_discrim.pdf}%
+  \includegraphics[width=\linewidth]{figures/fig1_discrim.pdf}%
 }{%
 \begin{tikzpicture}
 \begin{axis}[
     name=ax1,
-    ybar=0.9pt,
-    bar width=3.4pt,
-    width=0.455\linewidth,
-    height=3.85cm,
-    ymin=0, ymax=134,
+    ybar=1.0pt,
+    bar width=4.2pt,
+    width=0.47\linewidth,
+    height=3.95cm,
+    ymin=0, ymax=128,
+    ytick={0,25,50,75,100},
     ylabel={Solved episodes (\%)},
     ylabel style={font=\scriptsize},
     title={\textbf{(a) Original-8 Across Levels ($240$ ep/cell)}},
-    title style={font=\scriptsize, yshift=-2pt},
+    title style={font=\scriptsize, yshift=14pt},
     symbolic x coords={1.7B,E4B-it,9B,14B},
     xtick=data,
-    enlarge x limits=0.19,
+    enlarge x limits=0.18,
     tick label style={font=\scriptsize},
     ymajorgrids=true,
     grid style={dashed, gray!35},
-    legend style={at={(0.02,0.97)}, anchor=north west, legend columns=2, font=\tiny, draw=gray!40, fill=white, fill opacity=0.94, inner sep=1.1pt, column sep=2pt},
+    legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, font=\tiny, draw=gray!35, fill=white, inner sep=1.2pt, column sep=3pt, /tikz/every even column/.append style={column sep=3pt}},
     nodes near coords={\pgfmathprintnumber[precision=0]{\pgfplotspointmeta}},
-    every node near coord/.append style={font=\fontsize{4.3}{5}\selectfont, inner sep=0.4pt, yshift=0.5pt}
+    every node near coord/.append style={rotate=90, anchor=west, font=\fontsize{4.6}{5}\selectfont, inner sep=0.8pt, xshift=0pt, yshift=0pt}
 ]
 \addplot[fill=cnone, draw=white, line width=0.2pt] coordinates {(1.7B,6.7) (E4B-it,17.1) (9B,15.4) (14B,11.2)};
 \addplot[fill=cgen0, draw=white, line width=0.2pt] coordinates {(1.7B,7.9) (E4B-it,24.2) (9B,39.2) (14B,18.8)};
 \addplot[fill=cdir,  draw=white, line width=0.2pt] coordinates {(1.7B,1.7) (E4B-it,43.8) (9B,64.6) (14B,53.8)};
 \addplot[fill=cact,  draw=white, line width=0.2pt] coordinates {(1.7B,53.3) (E4B-it,84.6) (9B,100.0) (14B,91.7)};
-\legend{No fb, \texttt{Gen-0} facts, \texttt{Gen-0} dir., \texttt{Gen-0} act.}
+\legend{No fb, \texttt{G0} facts, \texttt{G0} dir., \texttt{G0} act.}
 \end{axis}
 \begin{axis}[
-    at={(ax1.east)}, anchor=west, xshift=1.05cm,
-    ybar=0.8pt,
-    bar width=3.0pt,
-    width=0.535\linewidth,
-    height=3.85cm,
-    ymin=0, ymax=134,
-    title={\textbf{(b) 27 Tasks Outside Revision: \texttt{Gen-0} vs.\ \texttt{Gen-1} ($540$ ep)}},
-    title style={font=\scriptsize, yshift=-2pt},
-    xtick={1,2,3,4,5.25,6.25},
+    at={(ax1.east)}, anchor=west, xshift=0.72cm,
+    ybar=0.9pt,
+    bar width=3.5pt,
+    width=0.55\linewidth,
+    height=3.95cm,
+    ymin=0, ymax=128,
+    ytick={0,25,50,75,100},
+    yticklabels={},
+    title={\textbf{(b) 27 Tasks Outside Revision (\texttt{G0} vs.\ \texttt{G1}, $540$ ep)}},
+    title style={font=\scriptsize, yshift=14pt},
+    xtick={1,2,3,4,5.2,6.2},
     xticklabels={E4B,9B,27B,35B,nano,Opus},
-    xmin=0.4, xmax=6.85,
+    xmin=0.45, xmax=6.78,
     tick label style={font=\scriptsize},
     ymajorgrids=true,
     grid style={dashed, gray!35},
-    legend style={at={(0.02,0.86)}, anchor=north west, legend columns=3, font=\tiny, draw=gray!40, fill=white, fill opacity=0.94, inner sep=1.1pt, column sep=2pt},
+    legend style={at={(0.5,1.03)}, anchor=south, legend columns=3, font=\tiny, draw=gray!35, fill=white, inner sep=1.2pt, column sep=5pt},
     nodes near coords={\pgfmathprintnumber[precision=0]{\pgfplotspointmeta}},
-    every node near coord/.append style={font=\fontsize{4.3}{5}\selectfont, inner sep=0.4pt, yshift=0.5pt}
+    every node near coord/.append style={rotate=90, anchor=west, font=\fontsize{4.6}{5}\selectfont, inner sep=0.8pt, xshift=0pt, yshift=0pt}
 ]
 \addplot[fill=cnone, draw=white, line width=0.2pt] coordinates {(1,26.9) (2,27.0)};
-\addplot[fill=cgen0, draw=white, line width=0.2pt] coordinates {(1,26.1) (2,34.6) (3,43.7) (4,67.6) (5.25,60.4) (6.25,93.0)};
-\addplot[fill=cgen1, draw=white, line width=0.2pt] coordinates {(1,30.6) (2,43.5) (3,64.8) (4,65.1) (5.25,67.8) (6.25,95.4)};
-\draw[densely dotted, thick, gray!80] (axis cs:4.62,0) -- (axis cs:4.62,134);
-\node[font=\tiny, text=black!75] at (axis cs:2.5,125) {Open-weight vLLM};
-\node[font=\tiny, text=black!75] at (axis cs:5.75,125) {API checks};
-\node[font=\tiny\bfseries, text=cgen1] at (axis cs:3.18,77) {$^*$};
+\addplot[fill=cgen0, draw=white, line width=0.2pt] coordinates {(1,26.1) (2,34.6) (3,43.7) (4,67.6) (5.2,60.4) (6.2,93.0)};
+\addplot[fill=cgen1, draw=white, line width=0.2pt] coordinates {(1,30.6) (2,43.5) (3,64.8) (4,65.1) (5.2,67.8) (6.2,95.4)};
+\draw[densely dotted, thick, gray!80] (axis cs:4.58,0) -- (axis cs:4.58,128);
+\node[font=\tiny, text=black!75] at (axis cs:2.45,119) {Open-weight vLLM};
+\node[font=\tiny, text=black!75] at (axis cs:5.68,119) {API checks};
+\node[font=\scriptsize\bfseries, text=cgen1] at (axis cs:3.22,87) {$^*$};
 \legend{No fb, \texttt{Gen-0}, \texttt{Gen-1}}
 \end{axis}
 \end{tikzpicture}%
 }
-\caption{\textbf{Program feedback across levels and on tasks outside revision.} \textbf{(a)} Original-8 suite ($240$ episodes/cell, seeds $101$--$130$, \texttt{Gen-0} program). \textbf{(b)} $27$ tasks outside revision ($540$ paired episodes/model across $20$ distinct start layouts): per-model solve rates under \emph{no feedback} (where run), \texttt{Gen-0}, and \texttt{Gen-1} \emph{facts} ($^*$\emph{established} under the registered T1--T3 rule, T1 $p=0.0011$; models analyzed separately).}
+\caption{\textbf{Program feedback across levels and tasks.} \textbf{(a)} Original-8 (seeds $101$--$130$, \texttt{Gen-0}). \textbf{(b)} $27$ tasks outside revision ($20$ layouts, \emph{facts} level; $^*$\emph{established} under T1--T3, T1 $p=0.0011$; models analyzed separately).}
 \label{fig:discrim}
 \end{figure}
 
@@ -209,18 +212,18 @@ Full closed-loop \texttt{feedback\_mw.py} (\texttt{CL\_Full}) solves \textbf{$92
 \caption{\textbf{All-$50$-task controller ablations} ($20$ distinct start layouts/task $= 1{,}000$ episodes/arm; $12{,}000$ episodes total). \emph{Noisy} adds $0.02$ Gaussian position jitter and $10\%$ gripper flips.}
 \label{tab:ablations}
 \footnotesize
-\setlength{\tabcolsep}{3.8pt}
+\setlength{\tabcolsep}{3.0pt}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
-Controller Arm & \texttt{knowledge\_mw} & Closed-loop $\text{obs}_t$ & History recovery & All-50 Clean & All-50 Noisy & $27$-Task Suite Clean & Tasks $\ge 18/20$ \\
+Controller Arm & \texttt{knowledge\_mw} & Closed-loop $\text{obs}_t$ & History rec. & All-50 Clean & All-50 Noisy & $27$-Task Clean & $\ge 18/20$ \\
 \midrule
-\texttt{OneShot\_PerTask} ($50$ blind \texttt{Opus 5.5} modules) & No & Partial & Uncalibrated & $631$ ($63.1\%$) & $579$ ($57.9\%$) & $349/540$ ($64.6\%$) & $29/50$ \\
-\texttt{OneShot\_Universal} ($1$ blind \texttt{Opus 5.5} module) & No & Hand-only & Timeout-only & $744$ ($74.4\%$) & $492$ ($49.2\%$) & $401/540$ ($74.3\%$) & $34/50$ \\
-\texttt{OL\_Direct} ($t=0$ geometric step-slicing) & Yes & No & No & $687$ ($68.7\%$) & $449$ ($44.9\%$) & $366/540$ ($67.8\%$) & $31/50$ \\
-\texttt{OL\_InternalSim} ($t=0$ $30$-step surrogate rollout) & Yes & No & Surrogate-only & $790$ ($79.0\%$) & $514$ ($51.4\%$) & $458/540$ ($84.8\%$) & $36/50$ \\
-\texttt{CL\_NoRecovery} (closed-loop, history stripped) & Yes & Yes & No & $864$ ($86.4\%$) & $757$ ($75.7\%$) & $495/540$ ($91.7\%$) & $38/50$ \\
-\textbf{\texttt{CL\_Full} (\texttt{feedback\_mw.py} full closed-loop)} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} & $\mathbf{925}$ ($\mathbf{92.5\%}$) & $\mathbf{775}$ ($\mathbf{77.5\%}$) & $\mathbf{537/540}$ ($\mathbf{99.4\%}$) & $\mathbf{45/50}$ \\
+\texttt{OneShot\_PerTask} ($50$ \texttt{Opus 5.5} modules) & No & Partial & Uncalibrated & $631$ ($63.1\%$) & $579$ ($57.9\%$) & $349/540$ ($64.6\%$) & $29/50$ \\
+\texttt{OneShot\_Universal} ($1$ \texttt{Opus 5.5} module) & No & Hand-only & Timeout & $744$ ($74.4\%$) & $492$ ($49.2\%$) & $401/540$ ($74.3\%$) & $34/50$ \\
+\texttt{OL\_Direct} ($t=0$ step-slicing) & Yes & No & No & $687$ ($68.7\%$) & $449$ ($44.9\%$) & $366/540$ ($67.8\%$) & $31/50$ \\
+\texttt{OL\_InternalSim} ($t=0$ surrogate rollout) & Yes & No & Surrogate & $790$ ($79.0\%$) & $514$ ($51.4\%$) & $458/540$ ($84.8\%$) & $36/50$ \\
+\texttt{CL\_NoRecovery} (history stripped) & Yes & Yes & No & $864$ ($86.4\%$) & $757$ ($75.7\%$) & $495/540$ ($91.7\%$) & $38/50$ \\
+\textbf{\texttt{CL\_Full} (\texttt{feedback\_mw.py})} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} & $\mathbf{925}$ ($\mathbf{92.5\%}$) & $\mathbf{775}$ ($\mathbf{77.5\%}$) & $\mathbf{537/540}$ ($\mathbf{99.4\%}$) & $\mathbf{45/50}$ \\
 \bottomrule
 \end{tabular}%
 }
@@ -246,7 +249,7 @@ Follow-up revisions faced a pre-registered screening gate on design seeds $101$-
 \fboxmsg{Box 1. Verbatim \emph{facts} (\texttt{Gen-1}) vs.\ \texttt{Gen-0} (\texttt{handle-press}, seed 401, step 1, \texttt{Qwen3.8-27B-FP8}); both state $-0.02$ in $z$, and \texttt{Gen-1}'s waypoint formula shifts step-1 $z$ from $0.17$ to $0.21$.}{%
 \textbf{\texttt{Gen-1} full message:} \texttt{Stage 1/2 - position: bring the hand to the contact point beside handle\_pos.}\\
 \texttt{The hand is -0.04 in x, -0.01 in y, and -0.02 in z from the contact point (x = handle\_pos x, y = handle\_pos y, z = handle\_pos z +0.04); handle\_pos is 0.10 from the target point (x = handle\_pos at the start x, y = handle\_pos at the start y, z = handle\_pos at the start z -0.10); gripper reading 1.00 = open (actions: -1 opens, 1 closes, 0 barely moves it). Steps left: 30.}\par\smallskip
-\begin{tabular}{@{}p{0.08\linewidth}>{\raggedright\arraybackslash}p{0.51\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}@{}}
+\begin{tabular}{@{}p{0.08\linewidth}>{\raggedright\arraybackslash}p{0.46\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}@{}}
 \toprule
 Version & State line (opening clause) & Step-1 reply & Episode \\
 \midrule
@@ -346,11 +349,11 @@ Per-model family selection (\texttt{Gen-4} vs.\ \texttt{Gen-1}, Table~\ref{tab:g
 \caption{\textbf{Use 1c: Per-model plan-family selection (\texttt{Gen-4} vs.\ \texttt{Gen-1})} on $20$ fresh layouts of the $27$ tasks ($540$ pairs/model). Confirmatory tests are T2 (Holm $m=2$ per size wave) and T3; T1 is descriptive. \texttt{G1} counts differ from Table~\ref{tab:newtasks}a because the layouts differ.}
 \label{tab:gen4}
 \footnotesize
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{2.6pt}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}llccccccc@{}}
 \toprule
-Model & Families switched to \texttt{Gen-3} & G1 $\to$ G4 & Tasks ($+/-/=$) & Same-text div. & T1 (desc.) & T2 (Holm) & T3 & Reading \\
+Model & Switched families & G1 $\to$ G4 & Tasks ($+/-/=$) & Same div. & T1 (desc.) & T2 (Holm) & T3 & Reading \\
 \midrule
 \texttt{Gemma-4-E4B-it} & \{\texttt{press}\} ($6$ tasks) & $146 \to 154$ ($+8$) & $4/2/21$ & $0 / 420$ & $0.1875$ & $0.3181$ ($0.3181$) & $0.1849$ & No diff.\ shown \\
 \texttt{Qwen3.5-9B} & \{\texttt{push, press, linear}\} ($13$ tasks) & $218 \to 252$ ($+34$) & $7/4/16$ & $0 / 280$ & $0.1650$ & $0.00024$ ($0.00049$) & $0.00111$ & \textbf{Established: more} \\
@@ -430,15 +433,15 @@ For $r_t \ge 0$, Eq.~\eqref{eq:rl_return} enforces \textbf{strict terminal domin
 \begin{figure}[t]
 \centering
 \IfFileExists{figures/fig2_rl_mt3.pdf}{%
-  \includegraphics{figures/fig2_rl_mt3.pdf}%
+  \includegraphics[width=\linewidth]{figures/fig2_rl_mt3.pdf}%
 }{%
 \begin{tikzpicture}
 \begin{axis}[
     name=rl1,
-    width=0.50\linewidth,
-    height=3.80cm,
-    xmin=-35, xmax=960,
-    ymin=-8, ymax=116,
+    width=0.49\linewidth,
+    height=3.85cm,
+    xmin=-45, xmax=1050,
+    ymin=-6, ymax=122,
     xtick={0,216,432,648,864},
     ytick={20,40,60,80,100},
     xlabel={Cumulative GRPO train episodes (\texttt{MT3}, $108$/iter.)},
@@ -446,57 +449,57 @@ For $r_t \ge 0$, Eq.~\eqref{eq:rl_return} enforces \textbf{strict terminal domin
     xlabel style={font=\scriptsize, yshift=2pt},
     ylabel style={font=\scriptsize},
     title={\textbf{(a) \texttt{MT3} ($60$ ep, $3$ tasks)}},
-    title style={font=\scriptsize, yshift=-2pt},
+    title style={font=\scriptsize, yshift=14pt},
     tick label style={font=\scriptsize},
     grid=both,
     grid style={dashed, gray!35},
-    legend style={at={(0.52,0.03)}, anchor=south, legend columns=2, font=\tiny, draw=gray!40, fill=white, fill opacity=0.94, inner sep=1.0pt, column sep=2pt}
+    legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, font=\tiny, draw=gray!35, fill=white, inner sep=1.1pt, column sep=2.5pt}
 ]
 \addplot[color=cgen1, very thick, mark=*, mark size=1.5pt] coordinates {(0,58.33) (108,80.00) (216,86.67) (324,100.00) (432,95.00) (540,93.33) (648,93.33) (756,90.00) (864,88.33)};
 \addplot[color=cdir, thick, dash dot, mark=triangle*, mark size=1.6pt] coordinates {(0,58.33) (108,60.00) (216,95.00) (324,95.00) (432,98.33) (540,98.33) (648,98.33) (756,100.00) (864,100.00)};
 \addplot[color=chn, very thick, mark=square*, mark size=1.4pt] coordinates {(0,40.00) (108,40.00) (216,46.67) (324,48.33) (432,48.33) (540,53.33) (648,50.00) (756,51.67) (864,51.67)};
 \addplot[color=cnone, very thick, densely dashed, mark=diamond*, mark size=1.6pt] coordinates {(0,35.00) (108,36.67) (216,36.67) (324,43.33) (432,48.33) (540,46.67) (648,46.67) (756,46.67) (864,43.33)};
-\node[font=\tiny\bfseries, text=cgen1, above] at (axis cs:32,61.5) {$35$};
-\node[font=\tiny\bfseries, text=cgen1, above] at (axis cs:324,101.0) {$60$};
-\node[font=\tiny\bfseries, text=cdir, right] at (axis cs:870,101.0) {$60$};
-\node[font=\tiny\bfseries, text=cgen1, right] at (axis cs:870,87.0) {$53$};
-\node[font=\tiny, text=chn, right] at (axis cs:870,52.5) {$31$};
-\node[font=\tiny, text=cnone, right] at (axis cs:870,41.5) {$26$};
+\node[font=\tiny\bfseries, text=cgen1, fill=white, fill opacity=0.88, text opacity=1, inner sep=0.6pt] at (axis cs:20,73) {$35$};
+\node[font=\tiny\bfseries, text=cgen1, fill=white, fill opacity=0.88, text opacity=1, inner sep=0.6pt] at (axis cs:324,111) {$60$};
+\node[font=\tiny\bfseries, text=cdir, anchor=west, fill=white, fill opacity=0.88, text opacity=1, inner sep=0.6pt] at (axis cs:888,104) {$60$};
+\node[font=\tiny\bfseries, text=cgen1, anchor=west, fill=white, fill opacity=0.88, text opacity=1, inner sep=0.6pt] at (axis cs:888,85) {$53$};
+\node[font=\tiny, text=chn, anchor=west, fill=white, fill opacity=0.88, text opacity=1, inner sep=0.6pt] at (axis cs:888,54) {$31$};
+\node[font=\tiny, text=cnone, anchor=west, fill=white, fill opacity=0.88, text opacity=1, inner sep=0.6pt] at (axis cs:888,39) {$26$};
 \legend{\emph{facts} (sh.), \emph{facts} (bin.), \emph{hn}, \emph{none}}
 \end{axis}
 \begin{axis}[
-    at={(rl1.east)}, anchor=west, xshift=0.85cm,
-    width=0.50\linewidth,
-    height=3.80cm,
-    xmin=-80, xmax=2580,
-    ymin=-8, ymax=138,
+    at={(rl1.east)}, anchor=west, xshift=0.72cm,
+    width=0.49\linewidth,
+    height=3.85cm,
+    xmin=-100, xmax=2760,
+    ymin=-6, ymax=122,
     xtick={0,576,1152,1728,2304},
     ytick={20,40,60,80,100},
     xlabel={Cumulative GRPO train episodes (\texttt{LLF-8})},
     xlabel style={font=\scriptsize, yshift=2pt},
     title={\textbf{(b) \texttt{Clean LLF-8} ($160$ ep, $8$ tasks)}},
-    title style={font=\scriptsize, yshift=-2pt},
+    title style={font=\scriptsize, yshift=14pt},
     tick label style={font=\scriptsize},
     grid=both,
     grid style={dashed, gray!35},
-    legend style={at={(0.02,0.97)}, anchor=north west, legend columns=2, font=\tiny, draw=gray!40, fill=white, fill opacity=0.94, inner sep=1.0pt, column sep=2pt}
+    legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, font=\tiny, draw=gray!35, fill=white, inner sep=1.1pt, column sep=2.5pt}
 ]
 \addplot[color=cact, very thick, mark=triangle*, mark size=1.6pt] coordinates {(0,65.625) (288,65.00) (576,68.75) (864,71.875) (1152,78.75) (1440,78.75) (1728,78.75) (2016,80.625) (2304,76.875)};
 \addplot[color=cgen1, very thick, mark=*, mark size=1.5pt] coordinates {(0,28.125) (192,35.625) (384,40.00) (576,43.125) (768,52.50) (960,63.125) (1152,70.625) (1344,72.50) (1536,70.00)};
 \addplot[color=chn, very thick, mark=square*, mark size=1.4pt] coordinates {(0,28.125) (192,29.375) (384,31.25) (576,32.50) (768,28.75) (960,31.875) (1152,32.50) (1344,32.50) (1536,31.875)};
 \addplot[color=cnone, very thick, densely dashed, mark=diamond*, mark size=1.6pt] coordinates {(0,24.375) (192,25.625) (384,24.375) (576,25.00) (768,28.125) (960,28.125) (1152,30.00) (1344,28.125) (1536,27.50)};
-\node[font=\tiny\bfseries, text=black!80, below] at (axis cs:280,19.5) {\texttt{it0} tie $45$};
-\node[font=\tiny\bfseries, text=cact, above] at (axis cs:2016,83.0) {$129$};
-\node[font=\tiny\bfseries, text=cact, right] at (axis cs:2315,76.5) {$123$};
-\node[font=\tiny\bfseries, text=cgen1, below] at (axis cs:1344,69.0) {$116$};
-\node[font=\tiny\bfseries, text=cgen1, right] at (axis cs:1555,66.0) {$112$};
-\node[font=\tiny, text=chn, right] at (axis cs:1555,33.5) {$51$};
-\node[font=\tiny, text=cnone, right] at (axis cs:1555,22.5) {$44$};
-\legend{\sftrl{} (\emph{none}), \emph{facts}, \emph{hn}, \emph{none}}
+\node[font=\tiny\bfseries, text=black!80, anchor=west, fill=white, fill opacity=0.90, text opacity=1, inner sep=0.7pt] at (axis cs:20,9) {\texttt{it0} tie $45$};
+\node[font=\tiny\bfseries, text=cact, fill=white, fill opacity=0.88, text opacity=1, inner sep=0.6pt] at (axis cs:2016,92) {$129$};
+\node[font=\tiny\bfseries, text=cact, anchor=west, fill=white, fill opacity=0.88, text opacity=1, inner sep=0.6pt] at (axis cs:2350,76.5) {$123$};
+\node[font=\tiny\bfseries, text=cgen1, fill=white, fill opacity=0.88, text opacity=1, inner sep=0.6pt] at (axis cs:1250,59) {$116$};
+\node[font=\tiny\bfseries, text=cgen1, anchor=west, fill=white, fill opacity=0.88, text opacity=1, inner sep=0.6pt] at (axis cs:1580,66) {$112$};
+\node[font=\tiny, text=chn, anchor=west, fill=white, fill opacity=0.88, text opacity=1, inner sep=0.6pt] at (axis cs:1580,35.5) {$51$};
+\node[font=\tiny, text=cnone, anchor=west, fill=white, fill opacity=0.88, text opacity=1, inner sep=0.6pt] at (axis cs:1580,21) {$44$};
+\legend{\sftrl{}, \emph{facts}, \emph{hn}, \emph{none}}
 \end{axis}
 \end{tikzpicture}%
 }
-\caption{\textbf{Eight-iteration episodic GRPO on \texttt{MT3} ($60$ ep) and \texttt{Clean LLF-8} ($160$ ep)} (\texttt{Gemma-4-E4B-it}, one training seed, greedy eval on disjoint seeds). \textbf{(a)} On \texttt{MT3}, \emph{facts} finish at $53/60$ (shaped) and $60/60$ (binary); \texttt{reach} sits at ceiling in every arm.  \textbf{(b)} On \texttt{Clean LLF-8}, \emph{facts} and \emph{hn} tie at $45/160$, then diverge ($112$ vs.\ $51, 44$); \sftrl{} (\emph{none}, $288$ ep/iter) climbs $105 \to 123/160$ ($129$ peak).}
+\caption{\textbf{Eight-iteration episodic GRPO (\texttt{Gemma-4-E4B-it}, one seed, disjoint eval seeds).} \textbf{(a)} \texttt{MT3}: \emph{facts} end at $53$ (shaped) and $60/60$ (binary); \texttt{reach} sits at ceiling. \textbf{(b)} \texttt{Clean LLF-8}: \emph{facts} and \emph{hn} tie at $45/160$ then diverge ($112$ vs.\ $51, 44$); \sftrl{} ($288$ ep/iter) moves $105 \to 123/160$.}
 \label{fig:rl}
 \end{figure}
 
@@ -536,7 +539,7 @@ Default LLF-Bench Meta-World critiques ($>99\%$ action disclosure) and bare stat
 On the $27$ tasks outside revision, \texttt{Gen-1} and \texttt{Gen-3} emit byte-identical prompts on the $10$ tasks lacking a position stage, and \texttt{Gemma-4-E4B-it}, \texttt{Qwen3.5-9B}, and \texttt{Qwen3.8-27B-FP8} reproduce $200/200$ episode pairs step for step. Every per-task shift across the $17$ position-stage tasks follows the reversal of the single position sentence (Box~2, altering sign and subject-reference order simultaneously).
 
 \fboxmsg{Box 2. Single-line reversal (\texttt{window-close}, seed 401, \texttt{Qwen3.5-9B}, step 1). Solved of $20$: \texttt{Gen-0} $19$, \texttt{Gen-1} $0$, \texttt{Gen-3} $19$.}{%
-\begin{tabular}{@{}p{0.08\linewidth}>{\raggedright\arraybackslash}p{0.51\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}@{}}
+\begin{tabular}{@{}p{0.08\linewidth}>{\raggedright\arraybackslash}p{0.46\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}@{}}
 \toprule
 Version & State line (opening clause) & First reply & Outcome \\
 \midrule
@@ -664,31 +667,31 @@ Tables~\ref{tab:rl_app} and~\ref{tab:rl_llf8} detail all nine greedy checkpoints
 
 \begin{table}[ht]
 \centering
-\caption{\textbf{Matched $8$-iteration ($864$-episode) online episodic GRPO checkpoints on \texttt{MT3}} across \texttt{Gemma-4-E4B-it}, \texttt{Qwen3.5-9B}, and \texttt{Qwen3-14B} ($108$ training ep/iter under seed-offset flag \texttt{TRAIN\_LAYOUTS=1000}; $60$ paired eval ep under \texttt{EVAL\_LAYOUTS=0}; \emph{hn} checks omit target actions at runtime via \texttt{assert\_no\_action\_leak}). All comparisons are within-model without pooling; the last column gives raw $p$ for \texttt{Gemma-4-E4B-it} (Holm over three contrasts in Section~\ref{sec:res_rl}) and Holm $p$ ($m=2$) for the \texttt{Qwen} models.}
+\caption{\textbf{Matched $8$-iteration ($864$-episode) online episodic GRPO checkpoints on \texttt{MT3}} across \texttt{Gemma-4-E4B-it}, \texttt{Qwen3.5-9B}, and \texttt{Qwen3-14B} ($108$ train ep/iter, seed-offset \texttt{TRAIN\_LAYOUTS=1000}; $60$ eval ep, \texttt{EVAL\_LAYOUTS=0}; \emph{hn} checks omit actions via \texttt{assert\_no\_action\_leak}). Comparisons are within-model without pooling; the last column shows raw $p$ for \texttt{E4B-it} (Holm $m=3$ in Sec.~\ref{sec:res_rl}) and Holm $p$ (``H'', $m=2$) for \texttt{Qwen}.}
 \label{tab:rl_app}
 \footnotesize
-\setlength{\tabcolsep}{3.0pt}
+\setlength{\tabcolsep}{2.4pt}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}llcccccc@{}}
 \toprule
-Environment Arm & Trajectory \texttt{it0..8} ($/60$ solved) & \texttt{it0} (\texttt{r/p/pp}) & Peak / \texttt{it8} (\texttt{r/p/pp}) & AUC (\texttt{it1..8}) & Mean Steps ($0{\to}8$) & Tokens / GPU-h & \texttt{it8} McNemar vs.\ \emph{facts} \\
+Arm & Trajectory \texttt{it0..8} ($/60$) & \texttt{it0} (\texttt{r/p/pp}) & Peak / \texttt{it8} (\texttt{r/p/pp}) & AUC & Steps ($0{\to}8$) & Tok / GPU-h & \texttt{it8} vs.\ \emph{facts} \\
 \midrule
 \multicolumn{8}{@{}l}{\textbf{\texttt{Gemma-4-E4B-it} (all on L40S; $0$ eval invalid)}} \\
-\emph{none} (shaped) & $21 \to 22 \to 22 \to 26 \to 29 \to 28 \to 28 \to 28 \to 26$ & $21$ ($20/1/0$) & $29$ (\texttt{it4}) / $26$ ($20/6/0$) & $43.5\%$ & $20.93 \to 18.35$ & $100.5\text{M}$ / $3.51\text{ h}$ & $p = 1.49\times 10^{-8}$ ($27/0$) \\
-\emph{hn} (shaped) & $24 \to 24 \to 28 \to 29 \to 29 \to 32 \to 30 \to 31 \to 31$ & $24$ ($20/4/0$) & $32$ (\texttt{it5}) / $31$ ($20/11/0$) & $48.8\%$ & $19.75 \to 16.30$ & $109.0\text{M}$ / $3.89\text{ h}$ & $p = 4.77\times 10^{-7}$ ($22/0$) \\
-\emph{hint}-only (shaped) & $28 \to 33 \to 30 \to 28 \to 29 \to 29 \to 31 \to 27 \to 27$ & $28$ ($20/8/0$) & $33$ (\texttt{it1}) / $27$ ($20/7/0$) & $48.8\%$ & $18.67 \to 19.57$ & $103.1\text{M}$ / $3.86\text{ h}$ & $p = 2.98\times 10^{-8}$ ($26/0$) \\
-\textbf{\emph{facts} (shaped)} & $\mathbf{35 \to 48 \to 52 \to 60 \to 57 \to 56 \to 56 \to 54 \to 53}$ & $\mathbf{35}$ ($\mathbf{20/3/12}$) & $\mathbf{60}$ (\texttt{it3}) / $\mathbf{53}$ ($\mathbf{20/19/14}$) & $\mathbf{90.8\%}$ & $\mathbf{15.68 \to 7.82}$ ($5.28$ \texttt{it3}) & $\mathbf{43.0}$\textbf{M} / $\mathbf{2.26}$\textbf{ h} & Reference (\texttt{it3} vs.\ \texttt{it0}: $p=5.96\text{e-}8$) \\
-\textbf{\emph{facts} (binary $R$)} & $\mathbf{35 \to 36 \to 57 \to 57 \to 59 \to 59 \to 59 \to 60 \to 60}$ & $\mathbf{35}$ ($\mathbf{20/5/10}$) & $\mathbf{60}$ (\texttt{it7}) / $\mathbf{60}$ ($\mathbf{20/20/20}$) & $\mathbf{93.1\%}$ & $\mathbf{16.22 \to 4.72}$ & $\mathbf{42.6}$\textbf{M} / $\mathbf{2.29}$\textbf{ h} & $p = 1.56\times 10^{-2}$ ($0/7$) \\
+\emph{none} (sh.) & $21\!\to\!22\!\to\!22\!\to\!26\!\to\!29\!\to\!28\!\to\!28\!\to\!28\!\to\!26$ & $21$ ($20/1/0$) & $29$ (\texttt{it4}) / $26$ ($20/6/0$) & $43.5\%$ & $20.9\!\to\!18.4$ & $100.5\text{M}$/$3.51\text{h}$ & $1.5\text{e-}8$ ($27/0$) \\
+\emph{hn} (sh.) & $24\!\to\!24\!\to\!28\!\to\!29\!\to\!29\!\to\!32\!\to\!30\!\to\!31\!\to\!31$ & $24$ ($20/4/0$) & $32$ (\texttt{it5}) / $31$ ($20/11/0$) & $48.8\%$ & $19.8\!\to\!16.3$ & $109.0\text{M}$/$3.89\text{h}$ & $4.8\text{e-}7$ ($22/0$) \\
+\emph{hint} (sh.) & $28\!\to\!33\!\to\!30\!\to\!28\!\to\!29\!\to\!29\!\to\!31\!\to\!27\!\to\!27$ & $28$ ($20/8/0$) & $33$ (\texttt{it1}) / $27$ ($20/7/0$) & $48.8\%$ & $18.7\!\to\!19.6$ & $103.1\text{M}$/$3.86\text{h}$ & $3.0\text{e-}8$ ($26/0$) \\
+\textbf{\emph{facts} (sh.)} & $\mathbf{35\!\to\!48\!\to\!52\!\to\!60\!\to\!57\!\to\!56\!\to\!56\!\to\!54\!\to\!53}$ & $\mathbf{35}$ ($\mathbf{20/3/12}$) & $\mathbf{60}$ (\texttt{it3}) / $\mathbf{53}$ ($\mathbf{20/19/14}$) & $\mathbf{90.8\%}$ & $\mathbf{15.7\!\to\!7.8}$ & $\mathbf{43.0}$\textbf{M}/$\mathbf{2.26\text{h}}$ & Ref. (\texttt{it3/0}: $6.0\text{e-}8$) \\
+\textbf{\emph{facts} (bin.)} & $\mathbf{35\!\to\!36\!\to\!57\!\to\!57\!\to\!59\!\to\!59\!\to\!59\!\to\!60\!\to\!60}$ & $\mathbf{35}$ ($\mathbf{20/5/10}$) & $\mathbf{60}$ (\texttt{it7}) / $\mathbf{60}$ ($\mathbf{20/20/20}$) & $\mathbf{93.1\%}$ & $\mathbf{16.2\!\to\!4.7}$ & $\mathbf{42.6}$\textbf{M}/$\mathbf{2.29\text{h}}$ & $1.6\text{e-}2$ ($0/7$) \\
 \midrule
-\multicolumn{8}{@{}l}{\textbf{\texttt{Qwen3.5-9B} (all on L40S; \emph{facts} context $24{,}576$ tokens; eval invalids $63/31/1$)}} \\
-\emph{none} (shaped) & $16 \to 26 \to 28 \to 41 \to 39 \to 40 \to 40 \to 20 \to 20$ & $16$ ($16/0/0$) & $41$ (\texttt{it3}) / $20$ ($20/0/0$) & $52.9\%$ & $23.13 \to 21.00$ & $68.9\text{M}$ / $4.71\text{ h}$ & Holm $p = 3.64\times 10^{-12}$ ($40/0$) \\
-\emph{hn} (shaped) & $18 \to 22 \to 28 \to 37 \to 40 \to 58 \to 57 \to 59 \to 60$ & $18$ ($17/0/1$) & $60$ (\texttt{it8}) / $60$ ($20/20/20$) & $75.2\%$ & $22.68 \to 3.70$ & $62.6\text{M}$ / $4.29\text{ h}$ & Holm $p = 1.00$ ($0/0$) \\
-\textbf{\emph{facts} (shaped)} & $\mathbf{48 \to 58 \to 58 \to 60 \to 59 \to 59 \to 59 \to 60 \to 60}$ & $\mathbf{48}$ ($\mathbf{20/12/16}$) & $\mathbf{60}$ (\texttt{it3}) / $\mathbf{60}$ ($\mathbf{20/20/20}$) & $\mathbf{98.5\%}$ & $\mathbf{9.62 \to 3.28}$ & $\mathbf{21.3}$\textbf{M} / $\mathbf{2.99}$\textbf{ h} & Reference (\texttt{it8} vs.\ \texttt{it0}: $p=4.88\text{e-}4$) \\
+\multicolumn{8}{@{}l}{\textbf{\texttt{Qwen3.5-9B} (all on L40S; \emph{facts} context $24{,}576$; eval invalids $63/31/1$)}} \\
+\emph{none} (sh.) & $16\!\to\!26\!\to\!28\!\to\!41\!\to\!39\!\to\!40\!\to\!40\!\to\!20\!\to\!20$ & $16$ ($16/0/0$) & $41$ (\texttt{it3}) / $20$ ($20/0/0$) & $52.9\%$ & $23.1\!\to\!21.0$ & $68.9\text{M}$/$4.71\text{h}$ & H $3.6\text{e-}12$ ($40/0$) \\
+\emph{hn} (sh.) & $18\!\to\!22\!\to\!28\!\to\!37\!\to\!40\!\to\!58\!\to\!57\!\to\!59\!\to\!60$ & $18$ ($17/0/1$) & $60$ (\texttt{it8}) / $60$ ($20/20/20$) & $75.2\%$ & $22.7\!\to\!3.7$ & $62.6\text{M}$/$4.29\text{h}$ & H $1.00$ ($0/0$) \\
+\textbf{\emph{facts} (sh.)} & $\mathbf{48\!\to\!58\!\to\!58\!\to\!60\!\to\!59\!\to\!59\!\to\!59\!\to\!60\!\to\!60}$ & $\mathbf{48}$ ($\mathbf{20/12/16}$) & $\mathbf{60}$ (\texttt{it3}) / $\mathbf{60}$ ($\mathbf{20/20/20}$) & $\mathbf{98.5\%}$ & $\mathbf{9.6\!\to\!3.3}$ & $\mathbf{21.3}$\textbf{M}/$\mathbf{2.99\text{h}}$ & Ref. (\texttt{it8/0}: $4.9\text{e-}4$) \\
 \midrule
-\multicolumn{8}{@{}l}{\textbf{\texttt{Qwen3-14B} (\emph{none} on L40S; \emph{hn} and \emph{facts} on Colab A100; $0$ eval invalid)}} \\
-\emph{none} (shaped) & $14 \to 15 \to 17 \to 18 \to 19 \to 19 \to 22 \to 20 \to 22$ & $14$ ($14/0/0$) & $22$ (\texttt{it6}) / $22$ ($20/1/1$) & $31.7\%$ & $24.07 \to 20.15$ & $118.2\text{M}$ / $4.30\text{ h}$ & Holm $p = 1.19\times 10^{-7}$ ($25/0$) \\
-\emph{hn} (shaped) & $19 \to 18 \to 20 \to 22 \to 24 \to 24 \to 25 \to 25 \to 27$ & $19$ ($18/0/1$) & $27$ (\texttt{it8}) / $27$ ($20/2/5$) & $38.5\%$ & $21.93 \to 19.77$ & $124.8\text{M}$ / $5.12\text{ h}$ & Holm $p = 3.59\times 10^{-5}$ ($22/2$) \\
-\textbf{\emph{facts} (shaped)} & $\mathbf{29 \to 34 \to 37 \to 37 \to 45 \to 43 \to 44 \to 47 \to 47}$ & $\mathbf{29}$ ($\mathbf{20/5/4}$) & $\mathbf{47}$ (\texttt{it7}) / $\mathbf{47}$ ($\mathbf{20/14/13}$) & $\mathbf{69.6\%}$ & $\mathbf{19.58 \to 12.53}$ & $\mathbf{90.7}$\textbf{M} / $\mathbf{4.60}$\textbf{ h} & Reference (\texttt{it8} vs.\ \texttt{it0}: $p=4.01\text{e-}5$) \\
+\multicolumn{8}{@{}l}{\textbf{\texttt{Qwen3-14B} (\emph{none} L40S; \emph{hn}/\emph{facts} Colab A100; $0$ eval invalid)}} \\
+\emph{none} (sh.) & $14\!\to\!15\!\to\!17\!\to\!18\!\to\!19\!\to\!19\!\to\!22\!\to\!20\!\to\!22$ & $14$ ($14/0/0$) & $22$ (\texttt{it6}) / $22$ ($20/1/1$) & $31.7\%$ & $24.1\!\to\!20.2$ & $118.2\text{M}$/$4.30\text{h}$ & H $1.2\text{e-}7$ ($25/0$) \\
+\emph{hn} (sh.) & $19\!\to\!18\!\to\!20\!\to\!22\!\to\!24\!\to\!24\!\to\!25\!\to\!25\!\to\!27$ & $19$ ($18/0/1$) & $27$ (\texttt{it8}) / $27$ ($20/2/5$) & $38.5\%$ & $21.9\!\to\!19.8$ & $124.8\text{M}$/$5.12\text{h}$ & H $3.6\text{e-}5$ ($22/2$) \\
+\textbf{\emph{facts} (sh.)} & $\mathbf{29\!\to\!34\!\to\!37\!\to\!37\!\to\!45\!\to\!43\!\to\!44\!\to\!47\!\to\!47}$ & $\mathbf{29}$ ($\mathbf{20/5/4}$) & $\mathbf{47}$ (\texttt{it7}) / $\mathbf{47}$ ($\mathbf{20/14/13}$) & $\mathbf{69.6\%}$ & $\mathbf{19.6\!\to\!12.5}$ & $\mathbf{90.7}$\textbf{M}/$\mathbf{4.60\text{h}}$ & Ref. (\texttt{it8/0}: $4.0\text{e-}5$) \\
 \bottomrule
 \end{tabular}%
 }
@@ -699,16 +702,16 @@ Environment Arm & Trajectory \texttt{it0..8} ($/60$ solved) & \texttt{it0} (\tex
 \caption{\textbf{Online episodic GRPO checkpoints on \texttt{Clean LLF-8}} (\texttt{Gemma-4-E4B-it}, $192$ seed-disjoint train ep/iter under \texttt{TRAIN\_LAYOUTS=1000}, $288$ ep/iter for \sftrl; $160$ paired eval ep under \texttt{EVAL\_LAYOUTS=0}).}
 \label{tab:rl_llf8}
 \footnotesize
-\setlength{\tabcolsep}{3.2pt}
+\setlength{\tabcolsep}{2.4pt}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}llcccccc@{}}
 \toprule
-Environment Arm & Trajectory \texttt{it0..8} ($/160$ solved) & \texttt{it0} & Peak / \texttt{it8} & AUC (\texttt{it1..8}) & Mean Steps ($0{\to}8$) & Tokens / GPU-h & \texttt{it8} McNemar vs.\ \emph{facts} \\
+Arm & Trajectory \texttt{it0..8} ($/160$) & \texttt{it0} & Peak / \texttt{it8} & AUC & Steps ($0{\to}8$) & Tok / GPU-h & \texttt{it8} vs.\ \emph{facts} \\
 \midrule
-\emph{none} (shaped) & $39 \to 41 \to 39 \to 40 \to 45 \to 45 \to 48 \to 45 \to 44$ & $39$ ($24.4\%$) & $48$ (\texttt{it6}) / $44$ ($27.5\%$) & $27.1\%$ & $23.93 \to 22.94$ & $179.2\text{M}$ / $4.77\text{ h}$ & $p = 7.16\times 10^{-18}$ ($71/3$) \\
-\emph{hn} (shaped) & $45 \to 47 \to 50 \to 52 \to 46 \to 51 \to 52 \to 52 \to 51$ & $45$ ($28.1\%$) & $52$ (\texttt{it3}) / $51$ ($31.9\%$) & $31.3\%$ & $23.13 \to 22.41$ & $209.9\text{M}$ / $5.30\text{ h}$ & $p = 1.39\times 10^{-17}$ ($62/1$) \\
-\textbf{\emph{facts} (shaped)} & $\mathbf{45 \to 57 \to 64 \to 69 \to 84 \to 101 \to 113 \to 116 \to 112}$ & $\mathbf{45}$ ($\mathbf{28.1\%}$) & $\mathbf{116}$ (\texttt{it7}) / $\mathbf{112}$ ($\mathbf{70.0\%}$) & $\mathbf{55.9\%}$ & $\mathbf{23.60 \to 12.96}$ ($11.96$ \texttt{it7}) & $\mathbf{224.9}$\textbf{M} / $\mathbf{5.65}$\textbf{ h} & Reference (\texttt{it7} vs.\ \texttt{it0}: $p=1.01\text{e-}18$) \\
-\textbf{\sftrl{} (\emph{none})} & $\mathbf{105 \to 104 \to 110 \to 115 \to 126 \to 126 \to 126 \to 129 \to 123}$ & $\mathbf{105}$ ($\mathbf{65.6\%}$) & $\mathbf{129}$ (\texttt{it7}) / $\mathbf{123}$ ($\mathbf{76.9\%}$) & $\mathbf{74.9\%}$ & $\mathbf{14.64 \to 11.21}$ ($10.87$ \texttt{it7}) & $\mathbf{83.8}$\textbf{M} / $\mathbf{3.38}$\textbf{ h} & $p = 2.66\times 10^{-2}$ ($5/16$) \\
+\emph{none} (sh.) & $39\!\to\!41\!\to\!39\!\to\!40\!\to\!45\!\to\!45\!\to\!48\!\to\!45\!\to\!44$ & $39$ ($24.4\%$) & $48$ (\texttt{it6}) / $44$ ($27.5\%$) & $27.1\%$ & $23.9\!\to\!22.9$ & $179.2\text{M}$/$4.77\text{h}$ & $7.2\text{e-}18$ ($71/3$) \\
+\emph{hn} (sh.) & $45\!\to\!47\!\to\!50\!\to\!52\!\to\!46\!\to\!51\!\to\!52\!\to\!52\!\to\!51$ & $45$ ($28.1\%$) & $52$ (\texttt{it3}) / $51$ ($31.9\%$) & $31.3\%$ & $23.1\!\to\!22.4$ & $209.9\text{M}$/$5.30\text{h}$ & $1.4\text{e-}17$ ($62/1$) \\
+\textbf{\emph{facts} (sh.)} & $\mathbf{45\!\to\!57\!\to\!64\!\to\!69\!\to\!84\!\to\!101\!\to\!113\!\to\!116\!\to\!112}$ & $\mathbf{45}$ ($\mathbf{28.1\%}$) & $\mathbf{116}$ (\texttt{it7}) / $\mathbf{112}$ ($\mathbf{70.0\%}$) & $\mathbf{55.9\%}$ & $\mathbf{23.6\!\to\!13.0}$ & $\mathbf{224.9}$\textbf{M}/$\mathbf{5.65\text{h}}$ & Ref. (\texttt{it7/0}: $1.0\text{e-}18$) \\
+\textbf{\sftrl{} (\emph{none})} & $\mathbf{105\!\to\!104\!\to\!110\!\to\!115\!\to\!126\!\to\!126\!\to\!126\!\to\!129\!\to\!123}$ & $\mathbf{105}$ ($\mathbf{65.6\%}$) & $\mathbf{129}$ (\texttt{it7}) / $\mathbf{123}$ ($\mathbf{76.9\%}$) & $\mathbf{74.9\%}$ & $\mathbf{14.6\!\to\!11.2}$ & $\mathbf{83.8}$\textbf{M}/$\mathbf{3.38\text{h}}$ & $2.7\text{e-}2$ ($5/16$) \\
 \bottomrule
 \end{tabular}%
 }
