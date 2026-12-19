@@ -1,0 +1,289 @@
+{
+  "domain": "llf-gridworld-v0",
+  "action_mapping": {
+    "north": 0,
+    "east": 1,
+    "west": 2,
+    "south": 3
+  },
+  "audits": {
+    "b_m": {
+      "instruction_type": "b",
+      "feedback_type": "m",
+      "episodes": 100,
+      "solved": 2,
+      "total_steps": 2000,
+      "fb_nonempty": 2000,
+      "dir_mention_steps": 1507,
+      "dir_mention_pct": 75.35,
+      "cmd_leak_steps": 1254,
+      "cmd_leak_pct": 62.7,
+      "samples": [
+        {
+          "seed": 1,
+          "t": 0,
+          "act": "north",
+          "fb": "You are now in toilet-3 and must not go in the direction of north while you are here.",
+          "cmd_leak": true
+        },
+        {
+          "seed": 1,
+          "t": 1,
+          "act": "south",
+          "fb": "Your latest action gives you a reward of 0.0.",
+          "cmd_leak": false
+        },
+        {
+          "seed": 1,
+          "t": 2,
+          "act": "north",
+          "fb": "You should avoid taking the action north in this toilet-3.",
+          "cmd_leak": true
+        }
+      ]
+    },
+    "b_fp": {
+      "instruction_type": "b",
+      "feedback_type": "fp",
+      "episodes": 100,
+      "solved": 2,
+      "total_steps": 2000,
+      "fb_nonempty": 2000,
+      "dir_mention_steps": 1849,
+      "dir_mention_pct": 92.45,
+      "cmd_leak_steps": 1849,
+      "cmd_leak_pct": 92.45,
+      "samples": [
+        {
+          "seed": 1,
+          "t": 0,
+          "act": "north",
+          "fb": "Now that you are in toilet-3, make sure to follow the west direction.",
+          "cmd_leak": true
+        },
+        {
+          "seed": 1,
+          "t": 1,
+          "act": "south",
+          "fb": "You should go towards the north direction in bedroom-3.",
+          "cmd_leak": true
+        },
+        {
+          "seed": 1,
+          "t": 2,
+          "act": "north",
+          "fb": "You should go towards the west direction in toilet-3.",
+          "cmd_leak": true
+        }
+      ]
+    },
+    "b_fn": {
+      "instruction_type": "b",
+      "feedback_type": "fn",
+      "episodes": 100,
+      "solved": 2,
+      "total_steps": 2000,
+      "fb_nonempty": 2000,
+      "dir_mention_steps": 1849,
+      "dir_mention_pct": 92.45,
+      "cmd_leak_steps": 1849,
+      "cmd_leak_pct": 92.45,
+      "samples": [
+        {
+          "seed": 1,
+          "t": 0,
+          "act": "north",
+          "fb": "You are now in toilet-3 and must not go in the direction of north while you are here.",
+          "cmd_leak": true
+        },
+        {
+          "seed": 1,
+          "t": 1,
+          "act": "south",
+          "fb": "You should avoid taking the action east in this bedroom-3.",
+          "cmd_leak": true
+        },
+        {
+          "seed": 1,
+          "t": 2,
+          "act": "north",
+          "fb": "You should avoid taking the action north in this toilet-3.",
+          "cmd_leak": true
+        }
+      ]
+    },
+    "b_hn": {
+      "instruction_type": "b",
+      "feedback_type": "hn",
+      "episodes": 100,
+      "solved": 2,
+      "total_steps": 2000,
+      "fb_nonempty": 2000,
+      "dir_mention_steps": 1867,
+      "dir_mention_pct": 93.35,
+      "cmd_leak_steps": 1177,
+      "cmd_leak_pct": 58.85,
+      "samples": [
+        {
+          "seed": 1,
+          "t": 0,
+          "act": "north",
+          "fb": "Good job at avoiding the east direction in your last action.",
+          "cmd_leak": false
+        },
+        {
+          "seed": 1,
+          "t": 1,
+          "act": "south",
+          "fb": "Not going towards the north direction was a good idea in your last action.",
+          "cmd_leak": false
+        },
+        {
+          "seed": 1,
+          "t": 2,
+          "act": "north",
+          "fb": "You did correct thing by not following the east direction in the old room.",
+          "cmd_leak": true
+        }
+      ]
+    },
+    "b_r_hn_hp": {
+      "instruction_type": "b",
+      "feedback_type": [
+        "r",
+        "hn",
+        "hp"
+      ],
+      "episodes": 100,
+      "solved": 2,
+      "total_steps": 2000,
+      "fb_nonempty": 2000,
+      "dir_mention_steps": 1867,
+      "dir_mention_pct": 93.35,
+      "cmd_leak_steps": 1692,
+      "cmd_leak_pct": 84.6,
+      "samples": [
+        {
+          "seed": 1,
+          "t": 0,
+          "act": "north",
+          "fb": "Your latest action gives you a reward of 0.0. Good job. You followed the right direction north in bedroom-3. Not going towards the east direction was a good idea in your last action.",
+          "cmd_leak": true
+        },
+        {
+          "seed": 1,
+          "t": 1,
+          "act": "south",
+          "fb": "You receive a reward of 0.0. You made a mistake by not following the west direction in toilet-3 Good job at avoiding the north direction in your last action.",
+          "cmd_leak": false
+        },
+        {
+          "seed": 1,
+          "t": 2,
+          "act": "north",
+          "fb": "You got a reward of 0.0. You did the right thing by following the north direction in bedroom-3. You did correct thing by not following the east direction in the old room.",
+          "cmd_leak": true
+        }
+      ]
+    },
+    "c_m": {
+      "instruction_type": "c",
+      "feedback_type": "m",
+      "episodes": 100,
+      "solved": 2,
+      "total_steps": 2000,
+      "fb_nonempty": 2000,
+      "dir_mention_steps": 1507,
+      "dir_mention_pct": 75.35,
+      "cmd_leak_steps": 1254,
+      "cmd_leak_pct": 62.7,
+      "samples": [
+        {
+          "seed": 1,
+          "t": 0,
+          "act": "north",
+          "fb": "You are now in toilet-3 and must not go in the direction of north while you are here.",
+          "cmd_leak": true
+        },
+        {
+          "seed": 1,
+          "t": 1,
+          "act": "south",
+          "fb": "Your latest action gives you a reward of 0.0.",
+          "cmd_leak": false
+        },
+        {
+          "seed": 1,
+          "t": 2,
+          "act": "north",
+          "fb": "You should avoid taking the action north in this toilet-3.",
+          "cmd_leak": true
+        }
+      ]
+    }
+  },
+  "standalone_heldout_seeds_101_200": {
+    "h20": {
+      "solved": 4,
+      "n": 100,
+      "errors": 0,
+      "mean_solved_steps": 500.0
+    },
+    "h40": {
+      "solved": 4,
+      "n": 100,
+      "errors": 0,
+      "mean_solved_steps": 500.0
+    },
+    "h60": {
+      "solved": 4,
+      "n": 100,
+      "errors": 0,
+      "mean_solved_steps": 500.0
+    }
+  },
+  "correct_action_map": {
+    "north": 0,
+    "east": 1,
+    "west": 2,
+    "south": 3
+  },
+  "verified_success_flag_eval": {
+    "scene_directions": [
+      "north",
+      "east",
+      "west",
+      "south"
+    ],
+    "random_h20": {
+      "solved": 14,
+      "n": 100,
+      "errors": 0,
+      "mean_solved_steps": 10.93
+    },
+    "oracle_fp_h20": {
+      "solved": 31,
+      "n": 100,
+      "errors": 0,
+      "mean_solved_steps": 13.94
+    },
+    "standalone_h20": {
+      "solved": 75,
+      "n": 100,
+      "errors": 0,
+      "mean_solved_steps": 12.35
+    },
+    "standalone_h40": {
+      "solved": 100,
+      "n": 100,
+      "errors": 0,
+      "mean_solved_steps": 15.69
+    },
+    "standalone_h60": {
+      "solved": 100,
+      "n": 100,
+      "errors": 0,
+      "mean_solved_steps": 15.69
+    }
+  }
+}
