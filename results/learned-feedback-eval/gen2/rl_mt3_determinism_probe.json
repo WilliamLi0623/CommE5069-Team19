@@ -1,0 +1,241 @@
+{
+  "slurm_job_id": 9483,
+  "slurm_elapsed": "00:19:09",
+  "slurm_gpu_h": 0.32,
+  "arms": {
+    "mt3_det_seq_1": {
+      "n": 60,
+      "solved": 35,
+      "mean_steps": 16.0,
+      "mean_return": 0.7384,
+      "wall_s": 308.26,
+      "invalid": 0,
+      "per_task_solved": {
+        "pick-place": 10,
+        "push": 5,
+        "reach": 20
+      },
+      "mismatches": []
+    },
+    "mt3_det_seq_2": {
+      "n": 60,
+      "solved": 35,
+      "mean_steps": 16.117,
+      "mean_return": 0.7368,
+      "wall_s": 305.84,
+      "invalid": 0,
+      "per_task_solved": {
+        "pick-place": 10,
+        "push": 5,
+        "reach": 20
+      },
+      "mismatches": []
+    },
+    "mt3_det_conc_1": {
+      "n": 60,
+      "solved": 36,
+      "mean_steps": 15.733,
+      "mean_return": 0.75714,
+      "wall_s": 112.96,
+      "invalid": 0,
+      "per_task_solved": {
+        "pick-place": 11,
+        "push": 5,
+        "reach": 20
+      },
+      "mismatches": []
+    },
+    "mt3_det_conc_2": {
+      "n": 60,
+      "solved": 35,
+      "mean_steps": 16.133,
+      "mean_return": 0.73667,
+      "wall_s": 104.9,
+      "invalid": 0,
+      "per_task_solved": {
+        "pick-place": 10,
+        "push": 5,
+        "reach": 20
+      },
+      "mismatches": []
+    }
+  },
+  "comparisons": [
+    {
+      "pair": "mt3_det_seq_1 vs mt3_det_seq_2",
+      "n": 60,
+      "a_solved": 35,
+      "b_solved": 35,
+      "only_a": 1,
+      "only_b": 1,
+      "discordant_success": 2,
+      "success_and_steps_match": 57,
+      "return_within_1e4": 52,
+      "differing_episodes_count": 3,
+      "differing_episodes": [
+        {
+          "task": "pick-place",
+          "seed": 413,
+          "a_ok": true,
+          "b_ok": false,
+          "a_st": 10,
+          "b_st": 30
+        },
+        {
+          "task": "pick-place",
+          "seed": 421,
+          "a_ok": false,
+          "b_ok": true,
+          "a_st": 30,
+          "b_st": 19
+        },
+        {
+          "task": "push",
+          "seed": 404,
+          "a_ok": true,
+          "b_ok": true,
+          "a_st": 10,
+          "b_st": 8
+        }
+      ]
+    },
+    {
+      "pair": "mt3_det_conc_1 vs mt3_det_conc_2",
+      "n": 60,
+      "a_solved": 36,
+      "b_solved": 35,
+      "only_a": 1,
+      "only_b": 0,
+      "discordant_success": 1,
+      "success_and_steps_match": 57,
+      "return_within_1e4": 50,
+      "differing_episodes_count": 3,
+      "differing_episodes": [
+        {
+          "task": "pick-place",
+          "seed": 406,
+          "a_ok": true,
+          "b_ok": true,
+          "a_st": 10,
+          "b_st": 16
+        },
+        {
+          "task": "pick-place",
+          "seed": 413,
+          "a_ok": true,
+          "b_ok": false,
+          "a_st": 10,
+          "b_st": 30
+        },
+        {
+          "task": "push",
+          "seed": 404,
+          "a_ok": true,
+          "b_ok": true,
+          "a_st": 10,
+          "b_st": 8
+        }
+      ]
+    },
+    {
+      "pair": "mt3_det_seq_1 vs mt3_det_conc_1",
+      "n": 60,
+      "a_solved": 35,
+      "b_solved": 36,
+      "only_a": 1,
+      "only_b": 2,
+      "discordant_success": 3,
+      "success_and_steps_match": 56,
+      "return_within_1e4": 49,
+      "differing_episodes_count": 4,
+      "differing_episodes": [
+        {
+          "task": "pick-place",
+          "seed": 406,
+          "a_ok": true,
+          "b_ok": true,
+          "a_st": 16,
+          "b_st": 10
+        },
+        {
+          "task": "pick-place",
+          "seed": 415,
+          "a_ok": false,
+          "b_ok": true,
+          "a_st": 30,
+          "b_st": 10
+        },
+        {
+          "task": "pick-place",
+          "seed": 416,
+          "a_ok": true,
+          "b_ok": false,
+          "a_st": 9,
+          "b_st": 30
+        },
+        {
+          "task": "pick-place",
+          "seed": 421,
+          "a_ok": false,
+          "b_ok": true,
+          "a_st": 30,
+          "b_st": 19
+        }
+      ]
+    },
+    {
+      "pair": "mt3_det_seq_1 vs mt3_det_conc_2",
+      "n": 60,
+      "a_solved": 35,
+      "b_solved": 35,
+      "only_a": 2,
+      "only_b": 2,
+      "discordant_success": 4,
+      "success_and_steps_match": 55,
+      "return_within_1e4": 50,
+      "differing_episodes_count": 5,
+      "differing_episodes": [
+        {
+          "task": "pick-place",
+          "seed": 413,
+          "a_ok": true,
+          "b_ok": false,
+          "a_st": 10,
+          "b_st": 30
+        },
+        {
+          "task": "pick-place",
+          "seed": 415,
+          "a_ok": false,
+          "b_ok": true,
+          "a_st": 30,
+          "b_st": 10
+        },
+        {
+          "task": "pick-place",
+          "seed": 416,
+          "a_ok": true,
+          "b_ok": false,
+          "a_st": 9,
+          "b_st": 30
+        },
+        {
+          "task": "pick-place",
+          "seed": 421,
+          "a_ok": false,
+          "b_ok": true,
+          "a_st": 30,
+          "b_st": 19
+        },
+        {
+          "task": "push",
+          "seed": 404,
+          "a_ok": true,
+          "b_ok": true,
+          "a_st": 10,
+          "b_st": 8
+        }
+      ]
+    }
+  ]
+}
