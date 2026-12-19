@@ -1,0 +1,158 @@
+{
+  "arms": {
+    "27b_none": {
+      "n": 540,
+      "n_tasks": 27,
+      "n_seeds": 20,
+      "solved": 142,
+      "cov24": 130,
+      "excl3": 12,
+      "ptok": 27553892,
+      "ctok": 318426,
+      "total_tokens": 27872318,
+      "inv": 0,
+      "wall_s": 8633.42,
+      "tsv_matches": true,
+      "tsv_info": {
+        "file": "summary_qwen3.8-27b-none-stay27_1797465771.tsv",
+        "n": 540,
+        "solved": 142,
+        "ptok": 27553892,
+        "ctok": 318426,
+        "inv": 0,
+        "wall_s": 8633.39
+      }
+    },
+    "27b_m32": {
+      "n": 540,
+      "n_tasks": 27,
+      "n_seeds": 20,
+      "solved": 464,
+      "cov24": 464,
+      "excl3": 0,
+      "ptok": 6038319,
+      "ctok": 163060,
+      "total_tokens": 6201379,
+      "inv": 0,
+      "wall_s": 7030.17,
+      "tsv_matches": true,
+      "tsv_info": {
+        "file": "summary_qwen3.8-27b-m32-stay27_1797659146.tsv",
+        "n": 540,
+        "solved": 464,
+        "ptok": 6038319,
+        "ctok": 163060,
+        "inv": 0,
+        "wall_s": 7030.17
+      }
+    },
+    "27b_gen0": {
+      "n": 540,
+      "n_tasks": 27,
+      "n_seeds": 20,
+      "solved": 236,
+      "cov24": 208,
+      "excl3": 28,
+      "ptok": 46390322,
+      "ctok": 276498,
+      "total_tokens": 46666820,
+      "inv": 0,
+      "wall_s": 7706.59,
+      "tsv_matches": true,
+      "tsv_info": {
+        "file": "summary_qwen3.8-27b-gen0-newtasks_1797162077.tsv",
+        "n": 540,
+        "solved": 236,
+        "ptok": 46390322,
+        "ctok": 276498,
+        "inv": 0,
+        "wall_s": 7706.58
+      }
+    },
+    "27b_gen1": {
+      "n": 540,
+      "n_tasks": 27,
+      "n_seeds": 20,
+      "solved": 350,
+      "cov24": 315,
+      "excl3": 35,
+      "ptok": 33163487,
+      "ctok": 210613,
+      "total_tokens": 33374100,
+      "inv": 3,
+      "wall_s": 5936.17,
+      "tsv_matches": true,
+      "tsv_info": {
+        "file": "summary_qwen3.8-27b-gen1-newtasks_1797168151.tsv",
+        "n": 540,
+        "solved": 350,
+        "ptok": 33163487,
+        "ctok": 210613,
+        "inv": 3,
+        "wall_s": 5936.2
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "comparison": "27b_m32_vs_27b_none",
+      "pairs": 540,
+      "a_solved": 464,
+      "b_solved": 142,
+      "diff": 322,
+      "only_a": 338,
+      "only_b": 16,
+      "tasks_up_dn_eq": "22/1/4",
+      "t1_nz": 23,
+      "t1_p": 9.999950000249999e-06,
+      "t2_nz": 20,
+      "t2_p": 1.9073486328125e-06,
+      "t3_mcnemar_p": 1.1785739982519026e-79
+    },
+    {
+      "comparison": "27b_m32_vs_27b_gen1",
+      "pairs": 540,
+      "a_solved": 464,
+      "b_solved": 350,
+      "diff": 114,
+      "only_a": 161,
+      "only_b": 47,
+      "tasks_up_dn_eq": "17/5/5",
+      "t1_nz": 22,
+      "t1_p": 0.02540874481201172,
+      "t2_nz": 19,
+      "t2_p": 3.814697265625e-06,
+      "t3_mcnemar_p": 8.374674841667461e-16
+    },
+    {
+      "comparison": "27b_gen1_vs_27b_none",
+      "pairs": 540,
+      "a_solved": 350,
+      "b_solved": 142,
+      "diff": 208,
+      "only_a": 244,
+      "only_b": 36,
+      "tasks_up_dn_eq": "23/4/0",
+      "t1_nz": 27,
+      "t1_p": 0.00021999890000549998,
+      "t2_nz": 20,
+      "t2_p": 1.9073486328125e-06,
+      "t3_mcnemar_p": 3.8646278608626325e-39
+    },
+    {
+      "comparison": "27b_gen0_vs_27b_none",
+      "pairs": 540,
+      "a_solved": 236,
+      "b_solved": 142,
+      "diff": 94,
+      "only_a": 156,
+      "only_b": 62,
+      "tasks_up_dn_eq": "16/7/4",
+      "t1_nz": 23,
+      "t1_p": 0.04907475462622687,
+      "t2_nz": 20,
+      "t2_p": 1.9073486328125e-06,
+      "t3_mcnemar_p": 1.5677750707617797e-10
+    }
+  ]
+}
