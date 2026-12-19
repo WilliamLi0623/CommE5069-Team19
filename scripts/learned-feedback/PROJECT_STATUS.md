@@ -195,7 +195,36 @@ across setups: reward is summed per step, so long failing episodes collect more 
   launching shell, never written to a file), one condition at a time: it switches key when one makes no progress
   (daily quota) and waits an hour only when all 6 fail. The first 4 keys ran out at 21:48 on 12-05 (two were partly used earlier
   that day; assembly `facts` took ~29 steps per episode, ~860 requests); quota resets ~16:00 CST 12-06 and the loop resumes itself.
-- **DRAFT, not approved - LLM round 1 on the generic program (`feedback_mw.py`, version label `mw`, e.g. `runs_push_mw_facts_qwen2.5-7b` (user: mw1-mw5 were built very differently and
+- **RUNNING (Gemini round 2, since 2026-12-13 21:50): Gemini on the other 32 tasks that pass the gate on seeds 1-100** (user, 2026-12-13: all 40 passing tasks), same grid and program (hash 8cbb266cc9c0) as round 1, seeds 101-130, `llm_queue.sh gemini`. Status 2026-12-18 23:50: 30/40 done (plate-slide waits for one redo episode); left handle-press (running), handle-press-side, window-close, handle-pull, handle-pull-side, faucet-close, peg-unplug-side, door-unlock, disassemble, pick-place-wall. 7 usable keys of 25 (about 3,500 requests per day; quota resets about 16:00), so about 2-3 more days, finish about Dec 21; then a final redo pass and audit. Not run: the 10 failing tasks (basketball, box-close, coffee-pull, hammer, lever-pull, pick-out-of-hole, plate-slide-back, plate-slide-back-side, soccer, stick-pull); the three that were briefly queued last (12-15) were dropped again by the user on 12-18.
+
+  Round-2 results (Gemini, successes of 30, mean steps of successes):
+
+  | Task | original | action | direction | facts |
+  |---|---|---|---|---|
+  | reach-wall | 29/30 (5.7) | 30/30 (2.9) | 30/30 (3.3) | 30/30 (4.4) |
+  | button-press | 30/30 (3.4) | 30/30 (6.3) | 29/30 (5.3) | 30/30 (3.1) |
+  | drawer-close | 29/30 (5.2) | 30/30 (4.5) | 30/30 (7.0) | 30/30 (1.9) |
+  | door-close | 27/30 (7.7) | 30/30 (4.4) | 30/30 (4.9) | 24/30 (3.4) |
+  | pick-place | 24/30 (8.9) | 30/30 (4.5) | 30/30 (4.7) | 30/30 (4.7) |
+  | push-back | 10/30 (16.8) | 30/30 (5.8) | 30/30 (5.8) | 30/30 (5.4) |
+  | peg-insert-side | 12/30 (17.6) | 30/30 (6.3) | 28/30 (6.2) | 16/30 (7.3) |
+  | button-press-topdown-wall | 13/30 (5.8) | 30/30 (8.2) | 30/30 (5.5) | 27/30 (4.0) |
+  | window-open | 30/30 (7.2) | 30/30 (7.2) | 30/30 (6.2) | 30/30 (4.8) |
+  | door-lock | 25/30 (14.5) | 30/30 (3.6) | 30/30 (5.1) | 26/30 (9.7) |
+  | shelf-place | 21/30 (12.0) | 30/30 (7.2) | 28/30 (6.8) | 28/30 (5.9) |
+  | push-wall | 12/30 (7.1) | 30/30 (6.6) | 30/30 (6.4) | 24/30 (8.0) |
+  | bin-picking | 23/30 (13.0) | 28/30 (11.1) | 24/30 (9.4) | 21/30 (8.6) |
+  | sweep | 28/30 (9.2) | 30/30 (5.8) | 30/30 (5.8) | 30/30 (6.1) |
+  | sweep-into | 24/30 (4.7) | 30/30 (4.8) | 30/30 (4.7) | 30/30 (4.4) |
+  | plate-slide | 30/30 (7.1) [29 valid; 1 redo] | 24/30 (8.7) | 23/30 (7.9) | 18/30 (3.9) |
+  | plate-slide-side | 30/30 (7.4) | 30/30 (5.1) | 30/30 (4.0) | 29/30 (4.0) |
+  | coffee-push | 28/30 (7.3) | 30/30 (7.0) | 30/30 (5.8) | 16/30 (6.2) |
+  | button-press-wall | 21/30 (13.3) | 28/30 (8.6) | 30/30 (3.3) | 21/30 (6.1) |
+  | faucet-open | 30/30 (5.7) | 30/30 (7.2) | 30/30 (7.7) | 24/30 (4.4) |
+  | dial-turn | 30/30 (5.7) | 30/30 (7.3) | 30/30 (10.1) | 20/30 (13.8) |
+  | coffee-button | 30/30 (2.0) | 30/30 (3.5) | 30/30 (2.5) | 30/30 (2.0) |
+
+- **DONE 2026-12-14 20:33 (Gemini done 2026-12-11; qwen2.5 stopped 2026-12-10 by the user and its round-1 folders deleted; qwen3.5:9b and gemma4:e4b (Ollama, thinking off) ran from 2026-12-10 16:43, alternating task by task, the same 8 tasks, folder suffixes `qwen3.5-9b` / `gemma4-e4b`) - LLM round 1 on the generic program (`feedback_mw.py`, version label `mw`, e.g. `runs_push_mw_facts_qwen2.5-7b` (user: mw1-mw5 were built very differently and
   covered few tasks); if a task's feedback text changes later (`check_frozen`), its old folders are renamed before
   rerunning, so runs never mix versions), seeds 101-130.** One task per family, only tasks that
   pass the gate on seeds 1-100 AND 101-130 (user, 2026-12-10): reach, hand-insert (grasp), assembly (insert), push,
@@ -203,7 +232,110 @@ across setups: reward is summed per step, so long failing episodes collect more 
   peg-insert-side (user): they also have the task-specific programs' runs (v1-v5, seeds 1-30) to compare with. Full grid (`original`, `action`, `direction`, `facts`) on
   gemini-3.5-flash-lite and qwen2.5-7b. Estimate from past runs: ~2,000-2,400 requests per task, ~18,000 in all = ~6
   days of Gemini at 6 keys x 500 per day, one condition at a time; qwen ~6 s per step, ~32 h in all, in parallel.
-  Before a task starts: `check_frozen.py --save <task>`.
+  Snapshots saved for all 8 (`check_frozen.py --save`, unchanged from git). Queue: `./llm_queue.sh <gemini|qwen> <tasks>`
+  (per task action, direction, facts, original into `runs_<task>_mw_<mode>_<model>`; summary in `logs/`).
+  Results so far (successes / 30, mean steps of the successes in brackets):
+
+  | Task | Model | original | action | direction | facts |
+  |---|---|---|---|---|---|
+  | reach | Gemini | 30/30 (3.1) | 30/30 (2.2) | 30/30 (2.3) | 30/30 (2.2) |
+  | reach | Qwen3.5-9B | 30/30 (3.8) | 30/30 (2.7) | 28/30 (2.7) | 24/30 (3.2) |
+  | reach | Gemma-4-E4B | 30/30 (3.1) | 30/30 (2.4) | 21/30 (2.5) | 30/30 (3.9) |
+  | hand-insert | Gemini | 12/30 (23.6) | 30/30 (6.0) | 30/30 (6.0) | 30/30 (6.3) |
+  | hand-insert | Qwen3.5-9B | 27/30 (8.9) | 30/30 (6.8) | 11/30 (9.0) | 4/30 (9.8) |
+  | hand-insert | Gemma-4-E4B | 18/30 (8.4) | 30/30 (7.7) | 14/30 (14.9) | 14/30 (9.8) |
+  | assembly | Gemini | 2/30 (20.0) | 30/30 (7.0) | 30/30 (7.0) | 25/30 (8.8) |
+  | assembly | Qwen3.5-9B | 0/30 | 30/30 (7.0) | 11/30 (8.4) | 0/30 |
+  | assembly | Gemma-4-E4B | 0/30 | 30/30 (9.7) | 1/30 (12.0) | 0/30 |
+  | push | Gemini | 27/30 (4.5) | 30/30 (4.9) | 30/30 (4.9) | 30/30 (5.1) |
+  | push | Qwen3.5-9B | 1/30 (10.0) | 27/30 (6.5) | 10/30 (6.4) | 18/30 (4.1) |
+  | push | Gemma-4-E4B | 26/30 (7.2) | 25/30 (9.3) | 20/30 (8.8) | 16/30 (10.8) |
+  | button-press-topdown | Gemini | 26/30 (5.2) | 29/30 (5.8) | 30/30 (5.0) | 23/30 (3.5) |
+  | button-press-topdown | Qwen3.5-9B | 30/30 (5.4) | 30/30 (9.9) | 11/30 (8.6) | 0/30 |
+  | button-press-topdown | Gemma-4-E4B | 27/30 (6.7) | 29/30 (10.0) | 4/30 (6.8) | 0/30 |
+  | drawer-open | Gemini | 28/30 (10.5) | 30/30 (10.3) | 27/30 (12.0) | 3/30 (20.3) |
+  | drawer-open | Qwen3.5-9B | 22/30 (13.2) | 30/30 (12.3) | 10/30 (13.3) | 0/30 |
+  | drawer-open | Gemma-4-E4B | 25/30 (13.1) | 28/30 (12.2) | 2/30 (28.5) | 0/30 |
+  | door-open | Gemini | 19/30 (11.6) | 30/30 (7.0) | 30/30 (6.7) | 15/30 (13.9) |
+  | door-open | Qwen3.5-9B | 0/30 | 30/30 (14.8) | 7/30 (14.6) | 2/30 (18.0) |
+  | door-open | Gemma-4-E4B | 0/30 | 16/30 (6.5) | 0/30 | 0/30 |
+  | stick-push | Gemini | 23/30 (10.0) | 30/30 (7.5) | 30/30 (6.4) | 24/30 (8.8) |
+  | stick-push | Qwen3.5-9B | 23/30 (11.7) | 30/30 (8.8) | 12/30 (14.1) | 0/30 |
+  | stick-push | Gemma-4-E4B | 17/30 (12.1) | 30/30 (13.0) | 0/30 | 0/30 |
+  | pick-place (added 12-16) | Qwen3.5-9B | 7/30 (6.4) | 30/30 (4.5) | 14/30 (5.9) | 2/30 (5.0) |
+  | pick-place (added 12-16) | Gemma-4-E4B | 15/30 (5.7) | 29/30 (6.5) | 17/30 (8.5) | 13/30 (14.3) |
+  | bin-picking (added 12-18) | Qwen3.5-9B | 24/30 (10.1) | 29/30 (10.8) | 0/30 | 0/30 |
+  | bin-picking (added 12-18) | Gemma-4-E4B | 13/30 (17.5) | 29/30 (11.7) | 0/30 | 0/30 |
+
+  (qwen reach 28/26/23/23 of 30 for original/action/direction/facts and hand-insert action 30/30, direction 7/30
+  were run, then deleted by the user on 2026-12-10.)
+  Gemini hand-insert `original` 12/30 (seeds 1-30 earlier: 18/30): in 18 failures the puck mostly never
+  leaves the table; in ~10 the hand pushes it toward the robot (y 0.41-0.52, 0.3-0.47 from the goal) with the
+  gripper half closed (0.65); the rest get close (0.06-0.17) but run out of 30 steps. All 3 program levels 30/30.
+  Gemini assembly `facts` 25/30, 5 failures at 30 steps: 3 never finish the grasp (102 hovers 0.04-0.05 to the side,
+  lowering and lifting; 116 and 127 close the gripper while the hand is still stopped ~0.1 above the wrench and loop
+  back to approach), 1 carries the wrench but too late (113), and 1 (126) holds the wrench 0.00 sideways / +0.01 above
+  the stated target for the last 10+ steps without success - the facts text says it is not moving closer but the
+  stated target itself may be a little off; worth checking in the program.
+  Gemini push `original` 27/30: the 3 failures moved the puck only part way (ended 0.11-0.22 from the goal, closest
+  0.08-0.11) in 30 steps. Push is easy for Gemini even with the env's feedback.
+  Qwen3.5-9B reach: it leaves x at 0.0 in most failures (goal x -0.02 to -0.07) and repeats one position; seed 127
+  (direction) stays 0.05 below the stated target (goal_pos z +0.04) for 27 steps, 0.006 from goal_pos itself, no success.
+  **Layouts (found 2026-12-10):** each task has only 50 layouts (pool 0, `mw_env.make`); a seed picks one with
+  `random.choice`. Seeds 101-130 give 18 distinct layouts (e.g. 107/114/117/125/128 are the same), and 16 of the 18 were
+  already in dev seeds 1-100 (which cover 44 of 50): only 4 of 30 episodes are on layouts the bench never saw. So
+  'held-out seeds' are not held-out layouts, and 30 episodes are ~18 independent ones. Conditions still share layouts,
+  so the comparison between conditions is fair. **Decision (user, 2026-12-10): keep seeds 101-130 - it is the env's
+  design (50 layouts per task), not something to work around; mention the overlap in the write-up.**
+  Gemini button-press-topdown: almost every failure (facts 8, original 4, action 1) ends the same way: the hand is
+  jammed at z 0.246, 0.036 in front of button_pos in y (against the button housing), and Gemini keeps commanding
+  the button's x, y with a low z (0.0-0.21), so the hand never gets over the button. The facts text says the hand
+  is 0.04 sideways and 0.04 too low for the contact point, but not that it must go up first.
+  Gemma-4-E4B reach `direction` 21/30: in all 9 failures it echoes hand_pos as the action (x, y stay at the start
+  0.00, 0.60; only z changes) and never applies the 'Next: move the hand by x .., y +0.27' line; ends 0.24-0.32 away.
+  The local models run at temperature 0, so seeds on the same layout give identical episodes (103/106/118 here).
+  Gemini drawer-open `facts` 3/30: in most failures Gemini sends the hand to +y (into the drawer, e.g. y 0.90) while
+  the stated target is drawer start y -0.19 (pull out); the hand is blocked at the handle. **Program text issue to check
+  on dev seeds:** when the hand is blocked, the text alternates between stage 1 ('the hand stopped short of your
+  target') and stage 2 ('Your target was 0.18 away ... so it is still on its way'), so the facts are contradictory.
+  Gemini door-open: in both `original` (10) and `facts` (15) failures the door swings only part way (door x from
+  ~0.25 to 0.09-0.19) and stalls: `original` keeps aiming the hand at door_pos itself (it follows the handle
+  instead of pushing past it); `facts` loses contact and ends back in stage 1 (13 of 15), re-approaching the handle.
+  Qwen3.5-9B hand-insert `direction` 11/30, `facts` 4/30 (but `original` 27/30, far above Gemini's 12/30): most
+  failures grasp and start carrying, the puck slips (carried low, z ~0.10), and the episode ends back in stage 1
+  (14 of 19 direction, 16 of 26 facts) with Qwen repeating one action (often x = 0.0, the hand away from the puck)
+  for 10+ steps (12 of 19, 18 of 26). Gemini quota ran out at 01:56 on 12-11 during stick-push `direction`; the
+  queue waits for the ~16:00 reset.
+  Gemma-4-E4B hand-insert `direction` / `facts` 14/30 each: 10 of 16 failures in each end back in stage 1 (the puck
+  lost), the rest in carry; about half repeat one action for 10+ steps, mostly by echoing hand_pos as the action
+  (9 of 16 direction, 6 of 16 facts), as on reach.
+  Gemini stick-push: `original` 3 of 5 failures drag the stick away from the box (to x ~ -0.26), 2 push the box
+  to x 0.40 but 0.02-0.03 off in y; `facts` all 5 end in stage 1 with the stick dropped (2 after moving the box
+  close). **Gemini done on all 8 tasks (2026-12-11 17:38).** Program levels vs `original` (sum over 8 tasks, of 240):
+  original 170, action 238, direction 237, facts 180.
+  Qwen3.5-9B assembly: `original` never lifts the wrench (30 of 30). `facts` 0/30: 24 of 30 hold the wrench (stage 3)
+  but drag it along the table near its start (y ~0.60, z 0.05) instead of carrying it to the stated target point
+  (peg_pos x +0.12, peg_pos y ~0.82), repeating one action for 10+ steps in 27 of 30. `direction` 11/30: failures
+  split between grasp (9) and carry (9).
+  Gemma-4-E4B assembly: `original` never lifts the wrench (30 of 30). `direction` / `facts`: most failures hold
+  the wrench (stage 3: 23 of 29, 20 of 30) and then echo hand_pos as the action for 10+ steps (22 of 29, 30 of 30),
+  so the wrench never moves toward the peg.
+  Push, local models: Qwen3.5 `original` 1/30 moves the puck in all 29 failures but not to the goal (median 0.28
+  away); Gemma `original` 26/30 is its best push condition. `action` failures (Qwen 3, Gemma 5) knock the puck far off
+  (median 0.67 from the goal). `direction` / `facts` failures mostly never move the puck and repeat one action,
+  usually echoing hand_pos (Qwen 13 of 20 / 9 of 12, Gemma 7 of 10 / 11 of 14).
+  Qwen3.5 button-press-topdown: all `direction` (19) and `facts` (30) failures stay in stage 1 (never over the
+  button): Qwen sends the button's x, y with z below the button (e.g. 0.20 vs button 0.31), so the hand is blocked
+  by the housing ~0.14 in front of it, and repeats that action 10+ steps (14 of 19, 28 of 30).
+  Gemma button-press-topdown fails the same way: one action repeated 10+ steps in all 30 `facts` and 21 of 26
+  `direction` failures.
+  Qwen3.5 drawer-open: one action repeated 10+ steps in all 8 `original`, 11 of 20 `direction` and 29 of 30 `facts`
+  failures. `facts` is also Gemini's weakest drawer-open condition (3/30).
+  Gemma drawer-open: one action repeated 10+ steps in 24 of 28 `direction` and 26 of 30 `facts` failures.
+  Qwen3.5 door-open: one action repeated 10+ steps in all 30 `original`, 14 of 23 `direction` and 27 of 28 `facts`
+  failures.
+  Gemma door-open: one action repeated 10+ steps in all 30 `original`, 13 of 14 `action`, 24 of 30 `direction`
+  and 29 of 30 `facts` failures; its first `action` result below 25/30.
 - Possible later: reorganise the scripts into `agents/ feedback/ learning/ eval/ scratch/` (proposed; not done).
 
 ---
@@ -316,6 +448,7 @@ Seeds (from 2026-12-08): LLM evaluation uses seeds above 100 (101–999); the ea
 | File | What it does |
 |---|---|
 | `agent_meta.py` | The first basic runner: Gemini plays Meta-World with the env's own feedback. Read-only reference. |
+| `llm_queue.sh` | Runs the condition grid (action, direction, facts with `feedback_mw.py`; original) for given tasks on seeds 101-130, one condition at a time; Gemini key rotation from `GEMINI_KEYS`; resumable. |
 | `optimize_meta.py` | **Main runner.** An LLM plays Meta-World tasks. `--backend gemini` (default; Google API, needs `GEMINI_API_KEY`) or `--backend ollama --model <tag>` (local open models via the Ollama server; `--num_ctx`, default 16384, and `--think on/off`). Options: `--feedback_program` (replaces the env's feedback), `--fb_level facts/direction/action`, `--instruction env/program`. Writes `runs_root/<env>/run_XX/` (`steps.jsonl`, frames, `meta.json` with backend, model, quantisation and digest, `summary.json`) plus `aggregate.json`. Skips finished seeds when re-run. Stops cleanly when the daily Gemini quota runs out. Saves a copy of the program and knowledge file each run used. |
 | `agent_alf.py` | Early experiment: an agent loop on LLF-Bench ALFWorld. Not part of the Meta-World work. |
 
@@ -403,6 +536,78 @@ All share one API: `make_spec`, `parse_state`, `infer_stage`, `Record`, `make_fe
 - **2026-12-10 (plan):** refactor committed (`cc6d7a1`); step 2 (`analyze_mw.py` split) deferred to the next learner change. Drafted LLM round 1 (seeds 101-130, full grid, both models; revised per user to one passing task per family, 8 tasks: reach, hand-insert, assembly, push, button-press-topdown, drawer-open, door-open, stick-push) in §1 "Running now / next"; awaiting approval.
 - **2026-12-10 (cleanup):** deleted the step screenshots (`frames/`, 2.4 GB, images only) of all 35 `runs_*_mw1..mw5_*` folders (older program versions; user). Kept their `steps.jsonl` (prompts and LLM replies), `meta.json` and `summary.json` (146 MB in all).
 - **2026-12-10 (naming):** runs of the generic program are labelled `mw` (no number), e.g. `runs_push_mw_facts_qwen2.5-7b` (user).
+- **2026-12-10 (push):** pushed to the team repo, branch `waitingweng/initial` (commit `f3e39d1`): every tracked file except `runs_*`, `play_data/`, `CLAUDE.md`, `.gitignore` and `testing.ipynb`, copied into `scripts/learned-feedback/` (the team repo has its own history and layout); that folder's README now describes the generic program. Local remote name: `team`.
+- **2026-12-19 (commit):** committed the finished run folders since `557b7e3` (Gemini round 2 tasks through coffee-button, the redone invalid episodes, local pick-place and bin-picking), the runner fixes in `optimize_meta.py` (401/403 key drop, 503 and network retries, empty-reply retry) and three frozen snapshots. Left out: the folders still being written (Gemini handle-press, Qwen button-press-wall) and three iCloud conflict copies (`frames 2`).
+- **2026-12-18 (~23:50, only the 40):** per the user, Gemini runs only the 40 gate-passing tasks; pick-out-of-hole, plate-slide-back and plate-slide-back-side are dropped from the plan (not run). A watcher (finish40.sh) stops the launcher once pick-place-wall is complete, then runs the final redo pass (plate-slide original seed 129, set aside after a timeout) over the 40 tasks. Gemini: 30/40 done; left handle-press (running), handle-press-side, window-close, handle-pull, handle-pull-side, faucet-close, peg-unplug-side, door-unlock, disassemble, pick-place-wall; about 2-3 days of quota (finish ~Dec 21).
+- **2026-12-18 (bin-picking Gemma-4 done, ~22:35):** original 13/30, action 29/30, direction 0/30, facts 0/30 (direction: 21/30 episodes repeat one action 10+ times; facts: no such loops). Next: Qwen button-press-wall.
+- **2026-12-18 (coffee-button Gemini done, ~21:20):** 30/30 in every condition (2-3.5 steps); no empty replies. Next: handle-press.
+- **2026-12-18 (dial-turn Gemini done, ~20:50):** original 30/30, action 30/30, direction 30/30, facts 20/30; no empty replies. Gemini's part of the 9-task table is complete; it goes on with coffee-button and the other round-2 tasks.
+- **2026-12-18 (bin-picking Qwen3.5 done, ~19:15):** original 24/30 , action 29/30 , direction 0/30 , facts 0/30 . Qwen repeats one action until the 30-step limit in direction and facts. Next: Gemma bin-picking.
+- **2026-12-18 (faucet-open Gemini done, ~19:00):** original 30/30, action 30/30, direction 30/30, facts 24/30; no empty replies. Next: dial-turn.
+- **2026-12-18 (button-press-wall Gemini done, ~17:45):** original 21/30, action 28/30, direction 30/30, facts 21/30; no empty replies. Overnight the Mac slept from 01:22 (lid closed; caffeinate cannot stop clamshell sleep) and the Gemini keys hit the daily limit at 22:19, so little ran until ~17:00. Next: faucet-open. Watcher and table scripts recreated (they had gone missing from the scratch folder).
+- **2026-12-17 (coffee-push Gemini done, ~21:15):** original 28/30, action 30/30, direction 30/30, facts 16/30; no empty replies. Gemini launcher restarted (gemini_launcher2.sh) with button-press-wall first.
+- **2026-12-17 (~21:00, 9-task comparison table first):** per the user, finish the 3-model table for reach, button-press-wall, bin-picking, pick-place, assembly, push, hand-insert, faucet-open, dial-turn (box-close left out: it failed the gate). Gemini: after coffee-push the launcher restarts with button-press-wall, faucet-open, dial-turn first, then the other 14 remaining tasks. Qwen3.5-9B and Gemma-4-E4B (thinking off): bin-picking, button-press-wall, faucet-open, dial-turn, one task at a time (Qwen then Gemma). Local runs do not use Gemini keys.
+- **2026-12-17 (plate-slide-side Gemini done, ~19:30):** original 30/30, action 30/30, direction 30/30, facts 29/30; no empty replies. Next: coffee-push.
+- **2026-12-17 (plate-slide Gemini done, ~18:40):** original 30/30, action 24/30, direction 23/30, facts 18/30: the first task where the program's feedback is worse than none. In failed `action` episodes Gemini follows the suggestions while pushing, but when the plate stops short (hand at y ~0.88, plate ~0.81) the program suggests lifting (z 0.15) to re-position, and Gemini instead keeps the hand low and pushes further in y, so it never re-positions (stage 1/2 at the end in 5 of 6 failures). The text "x = shelf_x x" is not a bug: it means "x of the key shelf_x" (the goal key is named shelf_x). One episode (original seed 129, a success) got one empty reply from a network timeout ("Operation timed out"), which the runner did not retry; moved to `logs/invalid_episodes/` for redo. **Runner fix:** `call_gemini` now waits 20 s and asks again on any other error (timeouts, connection resets) and asks again (max 2x) on an empty answer, so the agent is never given an empty reply. **TODO before the final commit:** a last pass of `llm_queue.sh gemini` over all tasks to redo any moved episode (now: plate-slide original seed 129), then re-run the empty-reply audit.
+- **2026-12-17 (pick-place Gemma done, 12:50):** original 15/30, action 29/30, direction 17/30, facts 13/30; no empty replies. Unlike Qwen, few failures repeat one action (direction 2 of 13, facts 2 of 17): Gemma closes the gripper when told to open it and skips the small x/y corrections, so grasps miss or the puck is dropped, and the episode ends back in stage 1 (13 of 13 direction, 15 of 17 facts). Local queue idle.
+- **2026-12-17 (pick-place Qwen3.5 done, 06:46):** original 7/30, action 30/30, direction 14/30, facts 2/30 (Gemini: 24/30/30/30); no empty replies. Failures stall in stage 1-2 (reach / grasp the puck): direction 12 of 16 and facts 23 of 28 repeat one action 10+ steps; original failures mostly wander (5 of 23 repeat). Gemma pick-place started. Gemini: quota ran out ~00:00 during plate-slide action (19/30); resumes ~16:00.
+- **2026-12-16 (sweep-into Gemini done, ~21:10):** original 24/30, action 30/30, direction 30/30, facts 30/30; no empty replies. Next: plate-slide.
+- **2026-12-16 (pick-place on local models, ~20:20):** per the user, `llm_queue.sh` runs pick-place (full grid, seeds 101-130) on qwen3.5:9b, then gemma4:e4b (THINK=off), alongside Gemini.
+- **2026-12-16 (sweep Gemini done, ~20:05):** original 28/30, action 30/30, direction 30/30, facts 30/30; no empty replies. Next: sweep-into.
+- **2026-12-16 (bin-picking Gemini done, ~18:55):** original 23/30, action 28/30, direction 24/30, facts 21/30; no empty replies; added to the round-2 table. Quota had run out 12-15 21:29 and came back ~16:35. Next: sweep.
+- **2026-12-15 (redo done, 21:17):** the 64 invalid Gemini episodes were rerun (19:47-21:17, 8 busy-server waits, no empty replies). Check: all 80 Gemini conditions of the 20 finished tasks have 30 episodes and no step without a model reply. Gemini rows in both tables replaced. Changed cells: button-press-topdown facts 22->23; door-open original 20->19; stick-push original 25->23, action 29->30, facts 25->24; door-close original 26->27; push-back original 11->10; peg-insert-side action 26->30, facts 17->16; button-press-topdown-wall original 11->13. Corrected totals: round 1 (of 240) original 167, action 239, direction 237, facts 180; round 2 so far (12 tasks, of 360) 262 / 360 / 355 / 325. Round 2 resumed at 21:17 on 7 keys with bin-picking.
+- **2026-12-15 (order revised, ~20:10):** per the user, the three gate-failing tasks (pick-out-of-hole, plate-slide-back, plate-slide-back-side) run last, after every gate-passing task: 15 priority tasks, then peg-unplug-side, door-unlock, disassemble, pick-place-wall, dial-turn, then the three.
+- **2026-12-15 (new Gemini order, ~20:05):** per the user, after the redo Gemini runs 27 priority tasks first: reach-wall, bin-picking, shelf-place, pick-out-of-hole, peg-insert-side, push-back, sweep, sweep-into, plate-slide, plate-slide-back, plate-slide-side, plate-slide-back-side, coffee-push, button-press, button-press-topdown-wall, button-press-wall, coffee-button, handle-press, handle-press-side, window-open, window-close, handle-pull, handle-pull-side, door-close, door-lock, faucet-open, faucet-close (9 already done, so 18 new); then the other unfinished round-2 tasks (peg-unplug-side, door-unlock, disassemble, pick-place-wall, dial-turn). New in the grid: pick-out-of-hole, plate-slide-back, plate-slide-back-side (fail the dev gate; run per the user); `check_frozen.py --save` done for them.
+- **2026-12-15 (push-wall Gemini done, 19:47):** original 12/30, action 30/30, direction 30/30, facts 24/30; added to the round-2 table. Redo of the 64 invalid episodes started at 19:47 as planned.
+- **2026-12-15 (redo first, ~19:40):** per the user, the redo of the 64 invalid episodes now runs right after push-wall finishes (before peg-unplug-side); round 2 resumes after it on the usable keys (`prio_redo.sh`).
+- **2026-12-15 (invalid episodes audit, ~18:20):** audited every episode (2,293 Gemini, 960 each local) for steps with an empty model reply (an API failure, not a model choice). Local models: none. Gemini: 64 finished episodes had at least one: 4 with all 30 empty (peg-insert-side action seeds 101-104, disabled key), 4 with 3, 7 with 2, 49 with 1 (503 "high demand" or a key disabled mid-episode); 21 of them failed. All 64 were moved to `logs/invalid_episodes/` (same folder layout; not in git) and will be redone with the fixed runner, which now never gives the agent an empty reply. Per condition: assembly facts 1, original 1; button-press-topdown action 3, facts 2, original 1; button-press-topdown-wall original 5; door-close direction 2, facts 2, original 3; door-lock action 1, original 1; door-open facts 3, original 3; drawer-open action 1, direction 1, original 1; peg-insert-side action 6, facts 1, original 1; push original 1; push-back original 3; reach facts 1; shelf-place action 2, facts 2, original 4; stick-push action 2, facts 3, original 4; window-open action 2, direction 1. **Until the redo, the tables above include these episodes; the numbers will be replaced after it.** The redo runs automatically after round 2 ends (`redo_pass.sh`: `llm_queue.sh gemini` over the 14 affected tasks; finished seeds are skipped, so only the 64 missing ones run, ~1,100 requests). Supersedes the earlier peg-insert-side TODO.
+- **2026-12-15 (shelf-place Gemini done, ~17:55):** original 21/30, action 30/30, direction 28/30, facts 28/30; added to the round-2 table. Next: push-wall (6 keys).
+- **2026-12-15 (key care + runner fix, ~17:35):** found that peg-insert-side `action` runs 01-04 (seeds 101-104) got an empty reply on all 30 steps: their key had been disabled (401) and the runner fed the agent empty replies instead of switching key. So the 26/30 in the round-2 table is really 26 of 26 valid episodes; **TODO: delete those 4 run folders and redo them once the queue has finished** (no other episode has more than 2 empty replies). `optimize_meta.py` now drops a key on 401/403 (disabled or invalid) and waits 20 s and asks again on 500/503 instead of returning an empty reply. Per the user (few keys left), the hourly key check is gentler: a key that ever answered 401 is never contacted again, keys in use are not probed (the runner handles their quota), and the others are probed at most every 3 h (`usable_keys.py`, state by key number only).
+- **2026-12-15 (old runs deleted, ~17:30):** per the user, deleted all 88 pre-`mw` run folders: v1-v5 (per-task programs), mw1-mw5 (early generic-program runs) and `original` on seeds 1-30 (Gemini and qwen2.5-7b). Their results stay in the tables and change log here; the 65 that were in git can be restored with `git checkout 79f08a1 -- <folder>` (step files and summaries; frames were never committed). 23 untracked folders (mostly mw2-mw5 qwen2.5 and short Gemini checks, two hand-insert v5) are gone. Only `runs_*_mw_*` folders remain.
+- **2026-12-15 (Gemini paused, 11:45):** every usable key ran out of daily quota around 23:15 on 12-14 (keys 14-16 and 20-23 'day'; 1-13 still refused per minute; 17-19, 24, 25 disabled). shelf-place action at 22/30 (21 successes). The Mac also slept 01:15-08:56 (the launcher had no `caffeinate`); added `caffeinate -i -w <launcher pid>`. Quota resets about 16:00; the launcher retests hourly and resumes.
+- **2026-12-14 (door-lock Gemini done, ~20:35):** original 25/30, action 30/30, direction 30/30, facts 26/30; added to the round-2 table. Next: shelf-place. Key check 20:14: 6 of 25 usable.
+- **2026-12-14 (local runs all done, 20:33):** Gemma stick-push original 17/30, action 30/30, direction 0/30, facts 0/30 (direction/facts: 18 and 20 of 30 episodes repeat one action 10+ steps). Round 1 is complete for all three models; totals of 240 (original/action/direction/facts): Gemini 170/238/237/180, Qwen3.5-9B 133/237/100/48, Gemma-4-E4B 143/218/62/60. Only Gemini round 2 is still running.
+- **2026-12-14 (window-open Gemini done, ~19:04):** 30/30 in all four conditions; added to the round-2 table. Gemma stick-push direction finished 0/30; facts running.
+- **2026-12-14 (button-press-topdown-wall Gemini done, ~18:00):** original 11/30, action 30/30, direction 30/30, facts 27/30; added to the round-2 table.
+- **2026-12-14 (stick-push Qwen3.5 done, ~17:15):** original 23/30, action 30/30, direction 12/30, facts 0/30; Qwen3.5 has all 8 tasks. Gemma stick-push (the last local run) started.
+- **2026-12-14 (peg-insert-side Gemini done, ~16:20):** original 12/30, action 26/30, direction 28/30, facts 17/30; added to the round-2 table. Took ~3 h: usable keys fell to 4 (13:13) and 2 (15:13), with a 1 h wait. Keys 17-19, 24, 25 now fail with 401 UNAUTHENTICATED "The bound service account is deleted or disabled" (ACCOUNT_STATE_INVALID): Google disabled them. 1-13 still refused per minute. 16:14 test: 7 of 25 usable (14-16, 20-23).
+- **2026-12-14 (push-back Gemini done, ~13:00):** original 11/30, action 30/30, direction 30/30, facts 30/30; added to the round-2 table. Estimate: local done ~Dec 15 morning, Gemini ~Dec 18 (10-12 usable keys).
+- **2026-12-14 (pick-place Gemini done, ~11:28):** original 24/30, action 30/30, direction 30/30, facts 30/30; added to the round-2 table.
+- **2026-12-14 (door-open Gemma done, ~11:20):** original 0/30, action 16/30, direction 0/30, facts 0/30; added with notes. Local queue on stick-push (Qwen3.5, then Gemma), the last task.
+- **2026-12-14 (usable keys only, 10:43):** per the user, Gemini now runs only on keys that answer. Key test (one tiny request each): keys 1-13 refused with "request limit per minute for a region" all morning (since ~06:00), 14-16 at or near their daily 500. A launcher (scratchpad, keys in env only) tests every key hourly (`logs/gemini_keys.log`, key numbers only) and restarts `llm_queue.sh gemini` with just the usable keys when the set changes; it waits while none works. First test: 1 of 16 usable (key 15, then out of daily quota). 11:19: user added 2 keys (18 total); usable 2 of 18 (the new keys 17, 18). 11:21: user added 3 more (21 total); usable 7 of 21 (14, 15, 17-21; 1-13 still refused per minute, 16 out for the day). 12:13: user added 4 more (25 total); usable 10 of 25 (16-25; 1-13 still refused per minute, 14-15 out for the day).
+- **2026-12-14 (Gemini key rotation in the runner):** Gemini stalled ~06:10-10:30 at pick-place `original` run 21: 13 of the 16 keys returned 429 "request limit per minute for a region" while keys 14-16 worked, and the runner retried the same key (up to 30 waits per step), so the queue (which only switches keys when a whole run makes no progress) never moved on. `optimize_meta.py` now holds the whole `GEMINI_KEYS` pool: a per-minute 429 moves to the next key and it waits only when every live key was just refused; a daily-quota 429 drops that key and the run stops only when every key is out. Keys are masked in error messages. Retry behaviour only: prompts, replies and the episode logic are unchanged. Tested on dev seed 1 (scratch folder, deleted); queue restarted 10:33 (partial run_21 redone). About 3,230 requests used since the 12-13 16:00 reset.
+- **2026-12-14 (door-open Qwen3.5 done, ~07:00):** original 0/30, action 30/30, direction 7/30, facts 2/30; added with notes. Local queue on Gemma door-open.
+- **2026-12-14 (door-close Gemini done, 05:35):** original 26/30, action 30/30, direction 30/30, facts 24/30; added to the round-2 table. door-close took 5.5 h (direction alone 00:15-04:39): Google-side congestion overnight, about 340 rate-limit waits (mostly the 60 s fallback, no daily-quota detail) and 503 "high demand" errors; no key was out of quota for good. A 503 gives the agent an empty reply for that step (counted in `invalid_replies`: 7 of 120 door-close episodes had one).
+- **2026-12-14 (drawer-close Gemini done, 00:05):** original 29/30, action 30/30, direction 30/30, facts 30/30; added to the round-2 table. Estimated finish: Gemini ~Dec 17 late (16 keys, if each is its own project), local ~Dec 15 evening.
+- **2026-12-13 (button-press Gemini done, 23:17):** original 30/30, action 30/30, direction 29/30, facts 30/30; added to the round-2 table.
+- **2026-12-13 (reach-wall Gemini done, 22:30):** original 29/30, action 30/30, direction 30/30, facts 30/30; round-2 table added under RUNNING.
+- **2026-12-13 (drawer-open Gemma done, 22:10):** original 25/30, action 28/30, direction 2/30, facts 0/30; added with notes. Local queue on door-open (Qwen3.5 first).
+- **2026-12-13 (Gemini round 2 started):** per the user, Gemini on all 40 tasks that pass the gate: the 32 not yet run were queued (list under RUNNING). `check_frozen.py --save` re-saved snapshots for the 32 (the 10 earlier CHANGED snapshots predated later fixes; none had LLM runs). Started 21:50 with 6 keys, restarted at ~22:00 with 13 keys and ~22:20 with 16 (no episode lost). Local queue continues in parallel.
+- **2026-12-13 (drawer-open Qwen3.5 done, 18:37):** original 22/30, action 30/30, direction 10/30, facts 0/30; added with notes. Gemma drawer-open running.
+- **2026-12-13 (button-press-topdown Gemma done, 11:24):** original 27/30, action 29/30, direction 4/30, facts 0/30; added with notes. Queue moved on to drawer-open (Qwen3.5 first).
+- **2026-12-13 (queue restarted):** the local queue stopped ~00:30 when the previous Claude Code session ended, mid-episode in Gemma button-press-topdown `facts` (run_10 had no summary). Deleted that partial run_10 (the runner opens `steps.jsonl` in append mode, so a rerun would have added to the cut-off log) and restarted at 10:22; run_10 then finished normally. Note: after any interruption, delete run folders without `summary.json` before resuming.
+- **2026-12-12 (button-press-topdown Qwen3.5 done):** original 30/30, action 30/30, direction 11/30, facts 0/30; added with notes.
+- **2026-12-12 (push Gemma done):** original 26/30, action 25/30, direction 20/30, facts 16/30; added with notes.
+- **2026-12-12 (iCloud sync off):** the user turned off iCloud Desktop sync (11:31); macOS moved the project into iCloud Drive, the editable `llfbench` install (pointing at `LLF-Bench/` in the repo) broke and the local queue skipped every condition after Qwen3.5 push (no folders were created). The project is back at `~/Desktop/research_projects/RL_project`, now local. Checked: git fsck clean, no tracked file missing, no cloud placeholders, all 1,800 round-1 episodes parse with matching step counts, no partial or empty folders; one old conflict copy `run_01 3` in `runs_drawer-open_mw5_facts_gemini-3.5-flash-lite` (mw5, not round 1). Local queue resumed (Gemma push, then the last 4 tasks). Qwen3.5 push: original 1/30, action 27/30, direction 10/30, facts 18/30.
+- **2026-12-12 (assembly Gemma done):** original 0/30, action 30/30, direction 1/30, facts 0/30; added with notes.
+- **2026-12-11 (assembly Qwen3.5 done):** original 0/30, action 30/30, direction 11/30, facts 0/30; added with notes.
+- **2026-12-11 (Gemini round 1 done):** stick-push original 25/30, action 29/30, direction 30/30, facts 25/30; all 8 tasks done on Gemini (totals of 240: original 170, action 238, direction 237, facts 180). The queue's exit code 1 is from editing `llm_queue.sh` while it ran (zsh reads scripts lazily); harmless.
+- **2026-12-11 (iCloud duplicate):** the repo is on the Desktop, which iCloud Drive syncs; it made a conflict copy `run_02 3` in `runs_stick-push_mw_direction_gemini-3.5-flash-lite` (seed 102 counted twice, same result: success in 7 steps) and some `frames 2` folders. Deleted the copy; no other round-1 folder has a duplicate seed.
+- **2026-12-11 (hand-insert Gemma done):** original 18/30, action 30/30, direction 14/30, facts 14/30; added with notes.
+- **2026-12-11 (hand-insert Qwen3.5 done):** original 27/30, action 30/30, direction 11/30, facts 4/30; added with notes. Gemini out of quota until ~16:00 (stick-push direction at 4/5).
+- **2026-12-11 (round 1, door-open Gemini done):** original 20/30, action 30/30, direction 30/30, facts 15/30; added with notes. Qwen3.5 hand-insert direction 11/30.
+- **2026-12-10 (layouts decision):** user keeps evaluation seeds 101-130 despite the layout overlap (env design); no new layout pool.
+- **2026-12-10 (round 1, drawer-open Gemini done):** original 28/30, action 30/30, direction 27/30, facts 3/30; added with notes (a contradictory 'still on its way' note when blocked, to check on dev seeds). Gemini has used ~6,900 requests in round 1 so far.
+- **2026-12-10 (reach Gemma done):** Gemma-4-E4B reach 30/30/21/30 (original/action/direction/facts); added with notes.
+- **2026-12-10 (round 1, button-press-topdown Gemini done):** original 26/30, action 29/30, direction 30/30, facts 22/30; added with notes.
+- **2026-12-10 (reach Qwen3.5 done; layout overlap found):** Qwen3.5-9B reach 30/30/28/24 (original/action/direction/facts). Found that seeds 101-130 map to 18 of the 50 layouts of pool 0, 16 of them used in dev seeds 1-100; noted under the round-1 table.
+- **2026-12-10 (round 1, push Gemini done):** original 27/30, action / direction / facts 30/30; added to the table.
+- **2026-12-10 (new local models):** downloaded qwen3.5:9b (7.6 GB) and gemma4:e4b (9.5 GB) with Ollama; both are thinking models: with thinking on, the 256-token reply cap is spent on reasoning and the answer is empty, so both run `--think off` (as qwen2.5, which has no thinking). Too big to load together on 16 GB, so one queue alternates them per task (qwen3.5 then gemma on each of the 8 tasks; summary in `logs/llm_queue_local_summary.log`). First qwen3.5 reach episodes ok.
+- **2026-12-10 (round 1, assembly Gemini done):** original 2/30, action 30/30, direction 30/30, facts 25/30; added with notes. `llm_queue.sh` now takes any Ollama tag (suffix = tag with ':' -> '-') and THINK=on|off; qwen3.5:9b and gemma4:e4b downloading, queued on the 8 tasks.
+- **2026-12-10 (qwen folders deleted):** user asked to delete all qwen round-1 folders (`runs_*_mw_*_qwen2.5-7b`, 7 folders: reach x4, hand-insert action/direction/facts); removed their rows from the round-1 table. Older mw1/mw2 qwen folders kept.
+- **2026-12-10 (qwen stopped):** user stopped the qwen queue after hand-insert `action` 30/30, `direction` 7/30, `facts` 3/22 (run_23 left without a summary); qwen `original` hand-insert and the other 6 tasks not run. Gemini continues.
+- **2026-12-10 (round 1, hand-insert Gemini done):** original 12/30, action / direction / facts 30/30 each; added to the round-1 table with a note on the original failures.
+- **2026-12-10 (round 1 start):** `optimize_meta.py`: episodes reset with `mw_env.reset` (as the bench: clears the physics state the previous episode leaves, so a seed replays the same whatever ran before it); the program hash and snapshot now cover every local module the program loads (`feedback_mw.py` + `mw_feedback/` + `mw_tasks.py`, copied to `feedback_program_<sha>_files/`; a single-file program keeps its old hash). New `llm_queue.sh`. Pilots (push action, reach facts, reach original; seed 101, qwen) ran correctly and were deleted. qwen queue started on the 8 tasks; the `original` condition is named `runs_<task>_mw_original_<model>` because `runs_<task>_original_<model>` already holds seeds 1-30.
 - **2026-12-10:** **start-pose learner** (user asked for it; `mw_play --probe start`, `analyze_mw.start_trials / start_focus / learn_start_pose`, `feedback_mw.frame_offset / floor_clamp / approach_stalled`, `mw_build.sh` step). The pose learned from single moves pools moves made after the object had moved, so for handles it landed on top of the grip bar. Start probes run ONE trial per episode from rest: offset from the object in the push frame (along u, across 'up' - world x for a vertical push - and sideways), approach (down / +-x / +-y) and gripper drawn; candidates = the 8 best cells of the pose-from-moves table (sideways direction drawn, a third centred), 20% at the current pose (baseline), 20% uniform; later rounds sample around the 10 best distinct neighbourhoods (successive halving); execution noise 5 mm (0.02 hid the precise poses). A trial counts only on env success (half way was too weak: lever-pull). Grouped by the COMMANDED offset + approach + gripper (what a program controls; the reached offset differs where the hand is blocked). Adopted only if the best neighbourhood's Wilson lower bound (>= 15 trials within 1.2 cm) beats the baseline's upper bound. The program uses the full frame and two in-episode rules only when a start pose was adopted: a contact point below the learned floor is aimed at the floor, and a sideways approach blocked going down at its start point moves in from there (the probe does the same). In `mw_build.sh` it runs (4 x 300 episodes, seeds 15000+) only if the clean check still fails. Results, rebuilt from scratch with the final code: **handle-pull 0 -> 100/100, 70/70; handle-pull-side 0 -> 100/100, 65/69** (seeds 15000-16199 / 16200-17399); lever-pull adopted a pose (23/33 in probes) but the program stays 0/100 - the level lever falls when touched and the hand then jams on the hinge housing; needs the rotate family's in-motion handling, not a start pose. Every other contact task's knowledge is unchanged except a new 'candidates' list the program does not read (checked by re-learning all 32). **Study: 40/50 pass; linear family 6/6.**
 - **2026-12-09 (late night):** **handle-pull env bug fixed, task back in the study (50 tasks).** The bug is in Meta-World's scripted expert (installed `metaworld` package, not llfbench): `SawyerHandlePullV2Policy._desired_pos` returns `pos_handle[2]` (a number) instead of `pos_handle`; llfbench calls the expert every step for its feedback, so the step crashed. `mw_env.py` now replaces that method at import with the same logic returning the vector (40/40 probe episodes crashed before, 0/600 steps after). Removed from `mw_tasks.EXCLUDED`; old play (collected while crashing) moved aside; rebuilt with `mw_build.sh` + `pose_grid` (seeds 13800-14199) and `pose_approach` (14200-14599) probes. **Not solved: 0/100.** The learned contact pose swings with the data: 5 cm above the handle point (play counted the handle springing back as following a lift) -> 0/100; 2 cm under it, gripper closed, approached from -x -> **91/100** (55/70 perturbed); after re-running the guided rounds with that pose, 4.5 cm above (during a real lift the hand is above the handle point, which lies below the grip bar; at rest that pose lands on top of the bar) -> 0/100. The contact model cannot say 'come in from the side under the bar' - the same open problem as handle-pull-side. Kept in `analyze_mw.learn_contact`: a pose whose median position at the object's rest height is below the learned floor is not a candidate (it was only seen with the object already raised); this changes only handle-pull and handle-pull-side (all other tasks' knowledge byte-identical, checked). Tried and reverted: ignoring moves where the object springs back toward its start (changed 9 other tasks' poses); a world x, y side-offset learner for vertical pushes (never triggered: too few moves per 1 cm cell). Study: **38/50 pass**.
 - **2026-12-09 (night):** **perturbed gate lowered to 90%** of undisturbed episodes (user; `bench_programs.GATE`). Same bench, now **38/49 pass**: assembly 22/24 (92%) and bin-picking 68/75 (91%) pass; next below the line are pick-out-of-hole 42/48 (87.5%), basketball 20/23 (87%), plate-slide-back 25/30, -back-side 38/46, coffee-pull 21/35. **Orientation checked: not available.** The LLF observation gives positions only (e.g. assembly: hand_pos, gripper, wrench_pos, peg_pos; box-close's box_pos is x, y only), so a program limited to what the agent sees cannot read the wrench's / peg's / hammer's / stick's turn. Only indirect inference is left (how the object's position moves relative to the hand while held), which `grasp_shift` already partly does.

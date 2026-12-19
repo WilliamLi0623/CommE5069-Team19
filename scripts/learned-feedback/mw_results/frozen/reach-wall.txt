@@ -138,40 +138,22 @@ Steps left: 28.
 --- t=2 direction
 Stage 1/1 - reach: bring the hand to the target point.
 hand_pos is 0.04 sideways from the target point (x = goal_pos x, y = goal_pos y, z = goal_pos z +0.04) and +0.11 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: move the hand by y +0.04 from hand_pos; open the gripper.
+Next: move the hand by y +0.04, z -0.11 from hand_pos; open the gripper.
 Note: Progress: hand_pos got closer to the target point (0.28 -> 0.12).
 Steps left: 28.
 --- t=2 action
 Stage 1/1 - reach: bring the hand to the target point.
 hand_pos is 0.04 sideways from the target point (x = goal_pos x, y = goal_pos y, z = goal_pos z +0.04) and +0.11 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: move the hand by y +0.04 from hand_pos; open the gripper.
-Suggested next action: [-0.04, 0.86, 0.21, -1]
+Next: move the hand by y +0.04, z -0.11 from hand_pos; open the gripper.
+Suggested next action: [-0.04, 0.86, 0.10, -1]
 Note: Progress: hand_pos got closer to the target point (0.28 -> 0.12).
 Steps left: 28.
 --- t=3 facts
-Stage 1/1 - reach: bring the hand to the target point.
-hand_pos is 0.01 sideways from the target point (x = goal_pos x, y = goal_pos y, z = goal_pos z +0.04) and +0.11 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Note: Progress: hand_pos got closer to the target point (0.16 -> 0.11).
-Steps left: 27.
+Task complete: hand_pos is 0.048 from the target point (success needs < 0.05).
 --- t=3 direction
-Stage 1/1 - reach: bring the hand to the target point.
-hand_pos is 0.01 sideways from the target point (x = goal_pos x, y = goal_pos y, z = goal_pos z +0.04) and +0.11 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: move the hand by y +0.01, z -0.11 from hand_pos; open the gripper.
-Note: Progress: hand_pos got closer to the target point (0.16 -> 0.11).
-Steps left: 27.
+Task complete: hand_pos is 0.048 from the target point (success needs < 0.05).
 --- t=3 action
-Stage 1/1 - reach: bring the hand to the target point.
-hand_pos is 0.01 sideways from the target point (x = goal_pos x, y = goal_pos y, z = goal_pos z +0.04) and +0.11 from it in z; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: move the hand by y +0.01, z -0.11 from hand_pos; open the gripper.
-Suggested next action: [-0.04, 0.86, 0.10, -1]
-Note: Progress: hand_pos got closer to the target point (0.16 -> 0.11).
-Steps left: 27.
---- t=4 facts
-Task complete: hand_pos is 0.044 from the target point (success needs < 0.05).
---- t=4 direction
-Task complete: hand_pos is 0.044 from the target point (success needs < 0.05).
---- t=4 action
-Task complete: hand_pos is 0.044 from the target point (success needs < 0.05).
+Task complete: hand_pos is 0.048 from the target point (success needs < 0.05).
 === seed 79
 --- t=0 facts
 Stage 1/1 - reach: bring the hand to the target point.

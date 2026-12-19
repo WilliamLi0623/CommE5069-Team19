@@ -6,13 +6,13 @@ Steps left: 30.
 --- t=0 direction
 Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
 The hand is 0.18 sideways from peg_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: move the hand by z +0.07 from hand_pos; open the gripper.
+Next: move the hand by z +0.10 from hand_pos; open the gripper.
 Steps left: 30.
 --- t=0 action
 Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
 The hand is 0.18 sideways from peg_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: move the hand by z +0.07 from hand_pos; open the gripper.
-Suggested next action: [0.01, 0.60, 0.26, -1]
+Next: move the hand by z +0.10 from hand_pos; open the gripper.
+Suggested next action: [0.01, 0.60, 0.29, -1]
 Steps left: 30.
 --- t=1 facts
 Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
@@ -27,62 +27,65 @@ Steps left: 29.
 Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
 The hand is 0.19 sideways from peg_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
 Next: move the hand by x -0.12, y +0.14 from hand_pos; open the gripper.
-Suggested next action: [-0.11, 0.74, 0.27, -1]
+Suggested next action: [-0.11, 0.74, 0.30, -1]
 Steps left: 29.
 --- t=2 facts
 Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
-The open hand is over peg_pos, 0.14 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+The open hand is over peg_pos, 0.17 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
 Steps left: 28.
 --- t=2 direction
 Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
-The open hand is over peg_pos, 0.14 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: move the hand by z -0.15 from hand_pos; open the gripper.
+The open hand is over peg_pos, 0.17 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.18 from hand_pos; open the gripper.
 Steps left: 28.
 --- t=2 action
 Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
-The open hand is over peg_pos, 0.14 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: move the hand by z -0.15 from hand_pos; open the gripper.
+The open hand is over peg_pos, 0.17 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.18 from hand_pos; open the gripper.
 Suggested next action: [-0.11, 0.74, 0.12, -1]
 Steps left: 28.
 --- t=3 facts
 Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
-The open hand is over peg_pos, 0.00 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+The open hand is over peg_pos, 0.02 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Your target was 0.18 away; the hand covers at most about 0.27 per step, so it is still on its way.
 Steps left: 27.
 --- t=3 direction
 Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
-The open hand is over peg_pos, 0.00 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: move the hand by x +0.01, z -0.01 from hand_pos; close the gripper.
+The open hand is over peg_pos, 0.02 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.03 from hand_pos; close the gripper.
+Note: Your target was 0.18 away; the hand covers at most about 0.27 per step, so it is still on its way.
 Steps left: 27.
 --- t=3 action
 Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
-The open hand is over peg_pos, 0.00 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: move the hand by x +0.01, z -0.01 from hand_pos; close the gripper.
-Suggested next action: [-0.11, 0.74, 0.11, 1]
+The open hand is over peg_pos, 0.02 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.03 from hand_pos; close the gripper.
+Suggested next action: [-0.11, 0.74, 0.12, 1]
+Note: Your target was 0.18 away; the hand covers at most about 0.27 per step, so it is still on its way.
 Steps left: 27.
 --- t=4 facts
 Stage 4/4 - place: bring the held peg onto the target point and keep it there.
-The peg is held; peg_pos is 0.10 sideways from the target point (x = peg_pos at the start x +0.11, y = peg_pos at the start y, z = 0.13) and -0.02 from it in z.
-Note: peg_pos has not moved toward the target point for 2 steps (distance 0.10).
+The peg is held; peg_pos is 0.11 sideways from the target point (x = peg_pos at the start x +0.11, y = peg_pos at the start y, z = 0.13) and -0.01 from it in z.
+Note: peg_pos has not moved toward the target point for 2 steps (distance 0.11).
 Steps left: 26.
 --- t=4 direction
 Stage 4/4 - place: bring the held peg onto the target point and keep it there.
-The peg is held; peg_pos is 0.10 sideways from the target point (x = peg_pos at the start x +0.11, y = peg_pos at the start y, z = 0.13) and -0.02 from it in z.
-Next: move the hand by x +0.10, z +0.02 from hand_pos; close the gripper.
-Note: peg_pos has not moved toward the target point for 2 steps (distance 0.10).
+The peg is held; peg_pos is 0.11 sideways from the target point (x = peg_pos at the start x +0.11, y = peg_pos at the start y, z = 0.13) and -0.01 from it in z.
+Next: move the hand by x +0.10 from hand_pos; close the gripper.
+Note: peg_pos has not moved toward the target point for 2 steps (distance 0.11).
 Steps left: 26.
 --- t=4 action
 Stage 4/4 - place: bring the held peg onto the target point and keep it there.
-The peg is held; peg_pos is 0.10 sideways from the target point (x = peg_pos at the start x +0.11, y = peg_pos at the start y, z = 0.13) and -0.02 from it in z.
-Next: move the hand by x +0.10, z +0.02 from hand_pos; close the gripper.
-Suggested next action: [-0.01, 0.74, 0.12, 1]
-Note: peg_pos has not moved toward the target point for 2 steps (distance 0.10).
+The peg is held; peg_pos is 0.11 sideways from the target point (x = peg_pos at the start x +0.11, y = peg_pos at the start y, z = 0.13) and -0.01 from it in z.
+Next: move the hand by x +0.10 from hand_pos; close the gripper.
+Suggested next action: [-0.00, 0.74, 0.12, 1]
+Note: peg_pos has not moved toward the target point for 2 steps (distance 0.11).
 Steps left: 26.
 --- t=5 facts
-Task complete: peg_pos is 0.012 from the target point (success needs < 0.07).
+Task complete: peg_pos is 0.049 from the target point (success needs < 0.07).
 --- t=5 direction
-Task complete: peg_pos is 0.012 from the target point (success needs < 0.07).
+Task complete: peg_pos is 0.049 from the target point (success needs < 0.07).
 --- t=5 action
-Task complete: peg_pos is 0.012 from the target point (success needs < 0.07).
+Task complete: peg_pos is 0.049 from the target point (success needs < 0.07).
 === seed 47
 --- t=0 facts
 Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
@@ -91,58 +94,61 @@ Steps left: 30.
 --- t=0 direction
 Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
 The hand is 0.09 sideways from peg_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: move the hand by z +0.07 from hand_pos; open the gripper.
+Next: move the hand by z +0.10 from hand_pos; open the gripper.
 Steps left: 30.
 --- t=0 action
 Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
 The hand is 0.09 sideways from peg_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: move the hand by z +0.07 from hand_pos; open the gripper.
-Suggested next action: [0.01, 0.60, 0.26, -1]
+Next: move the hand by z +0.10 from hand_pos; open the gripper.
+Suggested next action: [0.01, 0.60, 0.29, -1]
 Steps left: 30.
 --- t=1 facts
 Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
-The hand is 0.10 sideways from peg_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+The hand is 0.09 sideways from peg_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
 Steps left: 29.
 --- t=1 direction
 Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
-The hand is 0.10 sideways from peg_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+The hand is 0.09 sideways from peg_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
 Next: move the hand by x -0.09, y +0.02 from hand_pos; open the gripper.
 Steps left: 29.
 --- t=1 action
 Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
-The hand is 0.10 sideways from peg_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+The hand is 0.09 sideways from peg_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
 Next: move the hand by x -0.09, y +0.02 from hand_pos; open the gripper.
-Suggested next action: [-0.08, 0.62, 0.27, -1]
+Suggested next action: [-0.08, 0.62, 0.30, -1]
 Steps left: 29.
 --- t=2 facts
 Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
-The open hand is over peg_pos, 0.14 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+The open hand is over peg_pos, 0.17 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
 Steps left: 28.
 --- t=2 direction
 Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
-The open hand is over peg_pos, 0.14 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: move the hand by z -0.15 from hand_pos; open the gripper.
+The open hand is over peg_pos, 0.17 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.18 from hand_pos; open the gripper.
 Steps left: 28.
 --- t=2 action
 Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
-The open hand is over peg_pos, 0.14 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: move the hand by z -0.15 from hand_pos; open the gripper.
+The open hand is over peg_pos, 0.17 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.18 from hand_pos; open the gripper.
 Suggested next action: [-0.08, 0.62, 0.12, -1]
 Steps left: 28.
 --- t=3 facts
 Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
-The open hand is over peg_pos, -0.01 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+The open hand is over peg_pos, 0.01 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Your target was 0.18 away; the hand covers at most about 0.27 per step, so it is still on its way.
 Steps left: 27.
 --- t=3 direction
 Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
-The open hand is over peg_pos, -0.01 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: keep the hand where it is; close the gripper.
+The open hand is over peg_pos, 0.01 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.02 from hand_pos; close the gripper.
+Note: Your target was 0.18 away; the hand covers at most about 0.27 per step, so it is still on its way.
 Steps left: 27.
 --- t=3 action
 Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
-The open hand is over peg_pos, -0.01 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: keep the hand where it is; close the gripper.
+The open hand is over peg_pos, 0.01 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.02 from hand_pos; close the gripper.
 Suggested next action: [-0.08, 0.62, 0.12, 1]
+Note: Your target was 0.18 away; the hand covers at most about 0.27 per step, so it is still on its way.
 Steps left: 27.
 --- t=4 facts
 Stage 4/4 - place: bring the held peg onto the target point and keep it there.
@@ -152,13 +158,13 @@ Steps left: 26.
 --- t=4 direction
 Stage 4/4 - place: bring the held peg onto the target point and keep it there.
 The peg is held; peg_pos is 0.11 sideways from the target point (x = peg_pos at the start x +0.11, y = peg_pos at the start y, z = 0.13) and -0.01 from it in z.
-Next: move the hand by x +0.10 from hand_pos; close the gripper.
+Next: move the hand by x +0.11 from hand_pos; close the gripper.
 Note: peg_pos has not moved toward the target point for 2 steps (distance 0.11).
 Steps left: 26.
 --- t=4 action
 Stage 4/4 - place: bring the held peg onto the target point and keep it there.
 The peg is held; peg_pos is 0.11 sideways from the target point (x = peg_pos at the start x +0.11, y = peg_pos at the start y, z = 0.13) and -0.01 from it in z.
-Next: move the hand by x +0.10 from hand_pos; close the gripper.
+Next: move the hand by x +0.11 from hand_pos; close the gripper.
 Suggested next action: [0.03, 0.62, 0.12, 1]
 Note: peg_pos has not moved toward the target point for 2 steps (distance 0.11).
 Steps left: 26.
@@ -182,25 +188,25 @@ Note: The peg is no longer held: it did not move with the hand.
 Steps left: 25.
 --- t=6 facts
 Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
-The open hand is over peg_pos, 0.01 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+The open hand is over peg_pos, 0.02 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
 Steps left: 24.
 --- t=6 direction
 Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
-The open hand is over peg_pos, 0.01 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: move the hand by z -0.02 from hand_pos; close the gripper.
+The open hand is over peg_pos, 0.02 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.03 from hand_pos; close the gripper.
 Steps left: 24.
 --- t=6 action
 Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
-The open hand is over peg_pos, 0.01 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: move the hand by z -0.02 from hand_pos; close the gripper.
+The open hand is over peg_pos, 0.02 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.03 from hand_pos; close the gripper.
 Suggested next action: [-0.04, 0.61, 0.16, 1]
 Steps left: 24.
 --- t=7 facts
-Task complete: peg_pos is 0.051 from the target point (success needs < 0.07).
+Task complete: peg_pos is 0.050 from the target point (success needs < 0.07).
 --- t=7 direction
-Task complete: peg_pos is 0.051 from the target point (success needs < 0.07).
+Task complete: peg_pos is 0.050 from the target point (success needs < 0.07).
 --- t=7 action
-Task complete: peg_pos is 0.051 from the target point (success needs < 0.07).
+Task complete: peg_pos is 0.050 from the target point (success needs < 0.07).
 === seed 63
 --- t=0 facts
 Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
@@ -209,13 +215,13 @@ Steps left: 30.
 --- t=0 direction
 Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
 The hand is 0.13 sideways from peg_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: move the hand by z +0.07 from hand_pos; open the gripper.
+Next: move the hand by z +0.10 from hand_pos; open the gripper.
 Steps left: 30.
 --- t=0 action
 Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
 The hand is 0.13 sideways from peg_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: move the hand by z +0.07 from hand_pos; open the gripper.
-Suggested next action: [0.01, 0.60, 0.26, -1]
+Next: move the hand by z +0.10 from hand_pos; open the gripper.
+Suggested next action: [0.01, 0.60, 0.29, -1]
 Steps left: 30.
 --- t=1 facts
 Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
@@ -230,37 +236,40 @@ Steps left: 29.
 Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
 The hand is 0.13 sideways from peg_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
 Next: move the hand by x -0.12, y +0.05 from hand_pos; open the gripper.
-Suggested next action: [-0.11, 0.65, 0.27, -1]
+Suggested next action: [-0.11, 0.65, 0.30, -1]
 Steps left: 29.
 --- t=2 facts
 Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
-The open hand is over peg_pos, 0.14 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+The open hand is over peg_pos, 0.17 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
 Steps left: 28.
 --- t=2 direction
 Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
-The open hand is over peg_pos, 0.14 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: move the hand by x +0.01, z -0.15 from hand_pos; open the gripper.
+The open hand is over peg_pos, 0.17 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.02, z -0.18 from hand_pos; open the gripper.
 Steps left: 28.
 --- t=2 action
 Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
-The open hand is over peg_pos, 0.14 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: move the hand by x +0.01, z -0.15 from hand_pos; open the gripper.
+The open hand is over peg_pos, 0.17 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.02, z -0.18 from hand_pos; open the gripper.
 Suggested next action: [-0.11, 0.65, 0.12, -1]
 Steps left: 28.
 --- t=3 facts
 Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
-The open hand is over peg_pos, -0.01 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+The open hand is over peg_pos, 0.01 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Your target was 0.18 away; the hand covers at most about 0.27 per step, so it is still on its way.
 Steps left: 27.
 --- t=3 direction
 Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
-The open hand is over peg_pos, -0.01 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: keep the hand where it is; close the gripper.
+The open hand is over peg_pos, 0.01 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.02 from hand_pos; close the gripper.
+Note: Your target was 0.18 away; the hand covers at most about 0.27 per step, so it is still on its way.
 Steps left: 27.
 --- t=3 action
 Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
-The open hand is over peg_pos, -0.01 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: keep the hand where it is; close the gripper.
+The open hand is over peg_pos, 0.01 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.02 from hand_pos; close the gripper.
 Suggested next action: [-0.11, 0.65, 0.12, 1]
+Note: Your target was 0.18 away; the hand covers at most about 0.27 per step, so it is still on its way.
 Steps left: 27.
 --- t=4 facts
 Stage 4/4 - place: bring the held peg onto the target point and keep it there.
@@ -281,32 +290,11 @@ Suggested next action: [-0.00, 0.65, 0.12, 1]
 Note: peg_pos has not moved toward the target point for 2 steps (distance 0.11).
 Steps left: 26.
 --- t=5 facts
-Stage 4/4 - place: bring the held peg onto the target point and keep it there.
-The peg is held; peg_pos is 0.07 sideways from the target point (x = peg_pos at the start x +0.11, y = peg_pos at the start y, z = 0.13) and -0.01 from it in z.
-Note: Your target was 0.11 away; the hand covers at most about 0.27 per step, so it is still on its way.
-Note: Progress: peg_pos got closer to the target point (0.11 -> 0.08).
-Steps left: 25.
+Task complete: peg_pos is 0.058 from the target point (success needs < 0.07).
 --- t=5 direction
-Stage 4/4 - place: bring the held peg onto the target point and keep it there.
-The peg is held; peg_pos is 0.07 sideways from the target point (x = peg_pos at the start x +0.11, y = peg_pos at the start y, z = 0.13) and -0.01 from it in z.
-Next: move the hand by x +0.07 from hand_pos; close the gripper.
-Note: Your target was 0.11 away; the hand covers at most about 0.27 per step, so it is still on its way.
-Note: Progress: peg_pos got closer to the target point (0.11 -> 0.08).
-Steps left: 25.
+Task complete: peg_pos is 0.058 from the target point (success needs < 0.07).
 --- t=5 action
-Stage 4/4 - place: bring the held peg onto the target point and keep it there.
-The peg is held; peg_pos is 0.07 sideways from the target point (x = peg_pos at the start x +0.11, y = peg_pos at the start y, z = 0.13) and -0.01 from it in z.
-Next: move the hand by x +0.07 from hand_pos; close the gripper.
-Suggested next action: [0.01, 0.65, 0.13, 1]
-Note: Your target was 0.11 away; the hand covers at most about 0.27 per step, so it is still on its way.
-Note: Progress: peg_pos got closer to the target point (0.11 -> 0.08).
-Steps left: 25.
---- t=6 facts
-Task complete: peg_pos is 0.025 from the target point (success needs < 0.07).
---- t=6 direction
-Task complete: peg_pos is 0.025 from the target point (success needs < 0.07).
---- t=6 action
-Task complete: peg_pos is 0.025 from the target point (success needs < 0.07).
+Task complete: peg_pos is 0.058 from the target point (success needs < 0.07).
 === seed 79
 --- t=0 facts
 Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
@@ -315,13 +303,13 @@ Steps left: 30.
 --- t=0 direction
 Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
 The hand is 0.13 sideways from peg_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: move the hand by z +0.07 from hand_pos; open the gripper.
+Next: move the hand by z +0.10 from hand_pos; open the gripper.
 Steps left: 30.
 --- t=0 action
 Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
 The hand is 0.13 sideways from peg_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: move the hand by z +0.07 from hand_pos; open the gripper.
-Suggested next action: [0.01, 0.60, 0.26, -1]
+Next: move the hand by z +0.10 from hand_pos; open the gripper.
+Suggested next action: [0.01, 0.60, 0.29, -1]
 Steps left: 30.
 --- t=1 facts
 Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
@@ -336,37 +324,173 @@ Steps left: 29.
 Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
 The hand is 0.13 sideways from peg_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
 Next: move the hand by x -0.08, y +0.10 from hand_pos; open the gripper.
-Suggested next action: [-0.07, 0.70, 0.27, -1]
+Suggested next action: [-0.07, 0.70, 0.30, -1]
 Steps left: 29.
 --- t=2 facts
 Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
-The open hand is over peg_pos, 0.14 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+The open hand is over peg_pos, 0.17 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
 Steps left: 28.
 --- t=2 direction
 Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
-The open hand is over peg_pos, 0.14 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: move the hand by z -0.15 from hand_pos; open the gripper.
+The open hand is over peg_pos, 0.17 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.18 from hand_pos; open the gripper.
 Steps left: 28.
 --- t=2 action
 Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
-The open hand is over peg_pos, 0.14 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: move the hand by z -0.15 from hand_pos; open the gripper.
+The open hand is over peg_pos, 0.17 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.18 from hand_pos; open the gripper.
 Suggested next action: [-0.07, 0.70, 0.12, -1]
 Steps left: 28.
 --- t=3 facts
 Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
-The open hand is over peg_pos, -0.01 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+The open hand is over peg_pos, 0.01 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Your target was 0.18 away; the hand covers at most about 0.27 per step, so it is still on its way.
 Steps left: 27.
 --- t=3 direction
 Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
-The open hand is over peg_pos, -0.01 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: keep the hand where it is; close the gripper.
+The open hand is over peg_pos, 0.01 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.02 from hand_pos; close the gripper.
+Note: Your target was 0.18 away; the hand covers at most about 0.27 per step, so it is still on its way.
 Steps left: 27.
 --- t=3 action
 Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
-The open hand is over peg_pos, -0.01 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: keep the hand where it is; close the gripper.
+The open hand is over peg_pos, 0.01 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.02 from hand_pos; close the gripper.
 Suggested next action: [-0.07, 0.70, 0.12, 1]
+Note: Your target was 0.18 away; the hand covers at most about 0.27 per step, so it is still on its way.
+Steps left: 27.
+--- t=4 facts
+Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
+The hand is 0.00 sideways from peg_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 26.
+--- t=4 direction
+Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
+The hand is 0.00 sideways from peg_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.06 from hand_pos; open the gripper.
+Steps left: 26.
+--- t=4 action
+Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
+The hand is 0.00 sideways from peg_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.06 from hand_pos; open the gripper.
+Suggested next action: [-0.07, 0.70, 0.17, -1]
+Steps left: 26.
+--- t=5 facts
+Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
+The open hand is over peg_pos, 0.05 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 25.
+--- t=5 direction
+Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
+The open hand is over peg_pos, 0.05 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.06 from hand_pos; open the gripper.
+Steps left: 25.
+--- t=5 action
+Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
+The open hand is over peg_pos, 0.05 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.06 from hand_pos; open the gripper.
+Suggested next action: [-0.07, 0.70, 0.12, -1]
+Steps left: 25.
+--- t=6 facts
+Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
+The open hand is over peg_pos, -0.00 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 24.
+--- t=6 direction
+Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
+The open hand is over peg_pos, -0.00 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: keep the hand where it is; close the gripper.
+Steps left: 24.
+--- t=6 action
+Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
+The open hand is over peg_pos, -0.00 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: keep the hand where it is; close the gripper.
+Suggested next action: [-0.07, 0.70, 0.11, 1]
+Steps left: 24.
+--- t=7 facts
+Stage 4/4 - place: bring the held peg onto the target point and keep it there.
+The peg is held; peg_pos is 0.10 sideways from the target point (x = peg_pos at the start x +0.11, y = peg_pos at the start y, z = 0.13) and -0.01 from it in z.
+Note: peg_pos has not moved toward the target point for 2 steps (distance 0.10).
+Steps left: 23.
+--- t=7 direction
+Stage 4/4 - place: bring the held peg onto the target point and keep it there.
+The peg is held; peg_pos is 0.10 sideways from the target point (x = peg_pos at the start x +0.11, y = peg_pos at the start y, z = 0.13) and -0.01 from it in z.
+Next: move the hand by x +0.10, z +0.01 from hand_pos; close the gripper.
+Note: peg_pos has not moved toward the target point for 2 steps (distance 0.10).
+Steps left: 23.
+--- t=7 action
+Stage 4/4 - place: bring the held peg onto the target point and keep it there.
+The peg is held; peg_pos is 0.10 sideways from the target point (x = peg_pos at the start x +0.11, y = peg_pos at the start y, z = 0.13) and -0.01 from it in z.
+Next: move the hand by x +0.10, z +0.01 from hand_pos; close the gripper.
+Suggested next action: [0.03, 0.70, 0.12, 1]
+Note: peg_pos has not moved toward the target point for 2 steps (distance 0.10).
+Steps left: 23.
+--- t=8 facts
+Task complete: peg_pos is 0.012 from the target point (success needs < 0.07).
+--- t=8 direction
+Task complete: peg_pos is 0.012 from the target point (success needs < 0.07).
+--- t=8 action
+Task complete: peg_pos is 0.012 from the target point (success needs < 0.07).
+=== seed 95
+--- t=0 facts
+Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
+The hand is 0.17 sideways from peg_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 30.
+--- t=0 direction
+Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
+The hand is 0.17 sideways from peg_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.10 from hand_pos; open the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
+The hand is 0.17 sideways from peg_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.10 from hand_pos; open the gripper.
+Suggested next action: [0.01, 0.60, 0.29, -1]
+Steps left: 30.
+--- t=1 facts
+Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
+The hand is 0.17 sideways from peg_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 29.
+--- t=1 direction
+Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
+The hand is 0.17 sideways from peg_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.09, y +0.14 from hand_pos; open the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
+The hand is 0.17 sideways from peg_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.09, y +0.14 from hand_pos; open the gripper.
+Suggested next action: [-0.08, 0.74, 0.30, -1]
+Steps left: 29.
+--- t=2 facts
+Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
+The open hand is over peg_pos, 0.17 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 28.
+--- t=2 direction
+Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
+The open hand is over peg_pos, 0.17 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.18 from hand_pos; open the gripper.
+Steps left: 28.
+--- t=2 action
+Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
+The open hand is over peg_pos, 0.17 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.18 from hand_pos; open the gripper.
+Suggested next action: [-0.08, 0.74, 0.12, -1]
+Steps left: 28.
+--- t=3 facts
+Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
+The open hand is over peg_pos, 0.02 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Your target was 0.18 away; the hand covers at most about 0.27 per step, so it is still on its way.
+Steps left: 27.
+--- t=3 direction
+Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
+The open hand is over peg_pos, 0.02 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.03 from hand_pos; close the gripper.
+Note: Your target was 0.18 away; the hand covers at most about 0.27 per step, so it is still on its way.
+Steps left: 27.
+--- t=3 action
+Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
+The open hand is over peg_pos, 0.02 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.03 from hand_pos; close the gripper.
+Suggested next action: [-0.08, 0.74, 0.12, 1]
+Note: Your target was 0.18 away; the hand covers at most about 0.27 per step, so it is still on its way.
 Steps left: 27.
 --- t=4 facts
 Stage 4/4 - place: bring the held peg onto the target point and keep it there.
@@ -383,25 +507,25 @@ Steps left: 26.
 Stage 4/4 - place: bring the held peg onto the target point and keep it there.
 The peg is held; peg_pos is 0.11 sideways from the target point (x = peg_pos at the start x +0.11, y = peg_pos at the start y, z = 0.13) and -0.01 from it in z.
 Next: move the hand by x +0.11 from hand_pos; close the gripper.
-Suggested next action: [0.04, 0.70, 0.12, 1]
+Suggested next action: [0.03, 0.74, 0.12, 1]
 Note: peg_pos has not moved toward the target point for 2 steps (distance 0.11).
 Steps left: 26.
 --- t=5 facts
 Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
-The hand is 0.02 sideways from peg_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+The hand is 0.03 sideways from peg_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
 Note: The peg is no longer held: it did not move with the hand.
 Steps left: 25.
 --- t=5 direction
 Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
-The hand is 0.02 sideways from peg_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
-Next: move the hand by x -0.02, z +0.05 from hand_pos; open the gripper.
+The hand is 0.03 sideways from peg_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.03, z +0.05 from hand_pos; open the gripper.
 Note: The peg is no longer held: it did not move with the hand.
 Steps left: 25.
 --- t=5 action
 Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
-The hand is 0.02 sideways from peg_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
-Next: move the hand by x -0.02, z +0.05 from hand_pos; open the gripper.
-Suggested next action: [-0.04, 0.70, 0.18, -1]
+The hand is 0.03 sideways from peg_pos; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.03, z +0.05 from hand_pos; open the gripper.
+Suggested next action: [-0.05, 0.74, 0.18, -1]
 Note: The peg is no longer held: it did not move with the hand.
 Steps left: 25.
 --- t=6 facts
@@ -417,99 +541,11 @@ Steps left: 24.
 Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
 The open hand is over peg_pos, 0.02 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
 Next: move the hand by x +0.01, z -0.03 from hand_pos; close the gripper.
-Suggested next action: [-0.03, 0.69, 0.15, 1]
+Suggested next action: [-0.04, 0.74, 0.15, 1]
 Steps left: 24.
 --- t=7 facts
-Task complete: peg_pos is 0.052 from the target point (success needs < 0.07).
+Task complete: peg_pos is 0.049 from the target point (success needs < 0.07).
 --- t=7 direction
-Task complete: peg_pos is 0.052 from the target point (success needs < 0.07).
+Task complete: peg_pos is 0.049 from the target point (success needs < 0.07).
 --- t=7 action
-Task complete: peg_pos is 0.052 from the target point (success needs < 0.07).
-=== seed 95
---- t=0 facts
-Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
-The hand is 0.17 sideways from peg_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Steps left: 30.
---- t=0 direction
-Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
-The hand is 0.17 sideways from peg_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: move the hand by z +0.07 from hand_pos; open the gripper.
-Steps left: 30.
---- t=0 action
-Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
-The hand is 0.17 sideways from peg_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: move the hand by z +0.07 from hand_pos; open the gripper.
-Suggested next action: [0.01, 0.60, 0.26, -1]
-Steps left: 30.
---- t=1 facts
-Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
-The hand is 0.17 sideways from peg_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Steps left: 29.
---- t=1 direction
-Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
-The hand is 0.17 sideways from peg_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: move the hand by x -0.10, y +0.14 from hand_pos; open the gripper.
-Steps left: 29.
---- t=1 action
-Stage 1/4 - approach: open the gripper and bring the hand above peg_pos.
-The hand is 0.17 sideways from peg_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: move the hand by x -0.10, y +0.14 from hand_pos; open the gripper.
-Suggested next action: [-0.08, 0.74, 0.27, -1]
-Steps left: 29.
---- t=2 facts
-Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
-The open hand is over peg_pos, 0.14 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Steps left: 28.
---- t=2 direction
-Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
-The open hand is over peg_pos, 0.14 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: move the hand by z -0.15 from hand_pos; open the gripper.
-Steps left: 28.
---- t=2 action
-Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
-The open hand is over peg_pos, 0.14 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: move the hand by z -0.15 from hand_pos; open the gripper.
-Suggested next action: [-0.08, 0.74, 0.12, -1]
-Steps left: 28.
---- t=3 facts
-Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
-The open hand is over peg_pos, 0.02 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Note: Your target was 0.15 away; the hand covers at most about 0.27 per step, so it is still on its way.
-Steps left: 27.
---- t=3 direction
-Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
-The open hand is over peg_pos, 0.02 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: move the hand by z -0.03 from hand_pos; close the gripper.
-Note: Your target was 0.15 away; the hand covers at most about 0.27 per step, so it is still on its way.
-Steps left: 27.
---- t=3 action
-Stage 2/4 - grasp: lower the open hand onto peg_pos and close the gripper.
-The open hand is over peg_pos, 0.02 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
-Next: move the hand by z -0.03 from hand_pos; close the gripper.
-Suggested next action: [-0.08, 0.74, 0.11, 1]
-Note: Your target was 0.15 away; the hand covers at most about 0.27 per step, so it is still on its way.
-Steps left: 27.
---- t=4 facts
-Stage 4/4 - place: bring the held peg onto the target point and keep it there.
-The peg is held; peg_pos is 0.10 sideways from the target point (x = peg_pos at the start x +0.11, y = peg_pos at the start y, z = 0.13) and -0.02 from it in z.
-Note: peg_pos has not moved toward the target point for 2 steps (distance 0.10).
-Steps left: 26.
---- t=4 direction
-Stage 4/4 - place: bring the held peg onto the target point and keep it there.
-The peg is held; peg_pos is 0.10 sideways from the target point (x = peg_pos at the start x +0.11, y = peg_pos at the start y, z = 0.13) and -0.02 from it in z.
-Next: move the hand by x +0.10, z +0.02 from hand_pos; close the gripper.
-Note: peg_pos has not moved toward the target point for 2 steps (distance 0.10).
-Steps left: 26.
---- t=4 action
-Stage 4/4 - place: bring the held peg onto the target point and keep it there.
-The peg is held; peg_pos is 0.10 sideways from the target point (x = peg_pos at the start x +0.11, y = peg_pos at the start y, z = 0.13) and -0.02 from it in z.
-Next: move the hand by x +0.10, z +0.02 from hand_pos; close the gripper.
-Suggested next action: [0.02, 0.74, 0.12, 1]
-Note: peg_pos has not moved toward the target point for 2 steps (distance 0.10).
-Steps left: 26.
---- t=5 facts
-Task complete: peg_pos is 0.029 from the target point (success needs < 0.07).
---- t=5 direction
-Task complete: peg_pos is 0.029 from the target point (success needs < 0.07).
---- t=5 action
-Task complete: peg_pos is 0.029 from the target point (success needs < 0.07).
+Task complete: peg_pos is 0.049 from the target point (success needs < 0.07).

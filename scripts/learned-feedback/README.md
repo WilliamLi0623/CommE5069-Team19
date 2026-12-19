@@ -48,7 +48,12 @@ python eval_feedback_oracle.py --program feedback_pick_place_v1.py --env_name ll
 python optimize_meta.py --env_names pick-place --n_runs 30 --no_display --backend gemini \
     --feedback_program feedback_pick_place_v1.py --fb_level facts --instruction program \
     --runs_root runs_pick-place_v1_facts_gemini-3.5-flash-lite
+# 6. the full grid (original, action, direction, facts; seeds 101-130) for a list of tasks, one condition at a time;
+#    finished episodes are skipped, so it can be stopped and re-launched. Gemini keys come from GEMINI_KEYS.
+GEMINI_KEYS=... ./llm_queue.sh gemini reach push pick-place      # or: THINK=off ./llm_queue.sh qwen3.5:9b reach
 ```
+
+LLM results (success counts per task, model and condition) are in the tables of `PROJECT_STATUS.md`.
 
 `play_data/`, `play_mw/` and `runs_*` are not in git (raw logs). Each run folder holds `meta.json` (model, level, program
 hash) and `steps.jsonl` per seed.

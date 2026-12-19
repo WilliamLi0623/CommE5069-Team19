@@ -1,0 +1,434 @@
+=== seed 31
+--- t=0 facts
+Stage 1/4 - approach: open the gripper and bring the hand above cube_pos.
+The hand is 0.07 sideways from cube_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 30.
+--- t=0 direction
+Stage 1/4 - approach: open the gripper and bring the hand above cube_pos.
+The hand is 0.07 sideways from cube_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.07 from hand_pos; open the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/4 - approach: open the gripper and bring the hand above cube_pos.
+The hand is 0.07 sideways from cube_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.07 from hand_pos; open the gripper.
+Suggested next action: [0.01, 0.67, 0.19, -1]
+Steps left: 30.
+--- t=1 facts
+Stage 2/4 - grasp: lower the open hand onto cube_pos and close the gripper.
+The open hand is over cube_pos, 0.12 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 29.
+--- t=1 direction
+Stage 2/4 - grasp: lower the open hand onto cube_pos and close the gripper.
+The open hand is over cube_pos, 0.12 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y -0.01, z -0.11 from hand_pos; open the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 2/4 - grasp: lower the open hand onto cube_pos and close the gripper.
+The open hand is over cube_pos, 0.12 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y -0.01, z -0.11 from hand_pos; open the gripper.
+Suggested next action: [0.01, 0.67, 0.08, -1]
+Steps left: 29.
+--- t=2 facts
+Stage 2/4 - grasp: lower the open hand onto cube_pos and close the gripper.
+The open hand is over cube_pos, 0.02 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 28.
+--- t=2 direction
+Stage 2/4 - grasp: lower the open hand onto cube_pos and close the gripper.
+The open hand is over cube_pos, 0.02 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.01 from hand_pos; close the gripper.
+Steps left: 28.
+--- t=2 action
+Stage 2/4 - grasp: lower the open hand onto cube_pos and close the gripper.
+The open hand is over cube_pos, 0.02 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.01 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.67, 0.08, 1]
+Steps left: 28.
+--- t=3 facts
+Stage 3/4 - carry: lift the held cube (gripper closed) and carry it toward the target point.
+The cube is held; cube_pos is 0.17 sideways from the target point (x = 0.00, y = 0.84, z = -0.34) and +0.00 from it in z.
+Note: cube_pos has not moved toward the target point for 2 steps (distance 0.45).
+Steps left: 27.
+--- t=3 direction
+Stage 3/4 - carry: lift the held cube (gripper closed) and carry it toward the target point.
+The cube is held; cube_pos is 0.17 sideways from the target point (x = 0.00, y = 0.84, z = -0.34) and +0.00 from it in z.
+Next: move the hand by y +0.14 from hand_pos; close the gripper.
+Note: cube_pos has not moved toward the target point for 2 steps (distance 0.45).
+Steps left: 27.
+--- t=3 action
+Stage 3/4 - carry: lift the held cube (gripper closed) and carry it toward the target point.
+The cube is held; cube_pos is 0.17 sideways from the target point (x = 0.00, y = 0.84, z = -0.34) and +0.00 from it in z.
+Next: move the hand by y +0.14 from hand_pos; close the gripper.
+Suggested next action: [0.00, 0.81, 0.09, 1]
+Note: cube_pos has not moved toward the target point for 2 steps (distance 0.45).
+Steps left: 27.
+--- t=4 facts
+Stage 4/4 - place: bring the held cube onto the target point and keep it there.
+The cube is held; cube_pos is 0.11 sideways from the target point (x = 0.00, y = 0.84, z = -0.34) and +0.00 from it in z.
+Note: Your target was 0.14 away; the hand covers at most about 0.20 per step, so it is still on its way.
+Note: Progress: cube_pos got closer to the target point (0.45 -> 0.43).
+Steps left: 26.
+--- t=4 direction
+Stage 4/4 - place: bring the held cube onto the target point and keep it there.
+The cube is held; cube_pos is 0.11 sideways from the target point (x = 0.00, y = 0.84, z = -0.34) and +0.00 from it in z.
+Next: move the hand by x +0.02, y +0.10 from hand_pos; close the gripper.
+Note: Your target was 0.14 away; the hand covers at most about 0.20 per step, so it is still on its way.
+Note: Progress: cube_pos got closer to the target point (0.45 -> 0.43).
+Steps left: 26.
+--- t=4 action
+Stage 4/4 - place: bring the held cube onto the target point and keep it there.
+The cube is held; cube_pos is 0.11 sideways from the target point (x = 0.00, y = 0.84, z = -0.34) and +0.00 from it in z.
+Next: move the hand by x +0.02, y +0.10 from hand_pos; close the gripper.
+Suggested next action: [0.00, 0.85, 0.09, 1]
+Note: Your target was 0.14 away; the hand covers at most about 0.20 per step, so it is still on its way.
+Note: Progress: cube_pos got closer to the target point (0.45 -> 0.43).
+Steps left: 26.
+--- t=5 facts
+Task complete: cube_pos is 1.569 from the target point (success needs < 0.05).
+--- t=5 direction
+Task complete: cube_pos is 1.569 from the target point (success needs < 0.05).
+--- t=5 action
+Task complete: cube_pos is 1.569 from the target point (success needs < 0.05).
+=== seed 47
+--- t=0 facts
+Stage 1/4 - approach: open the gripper and bring the hand above cube_pos.
+The hand is 0.05 sideways from cube_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 30.
+--- t=0 direction
+Stage 1/4 - approach: open the gripper and bring the hand above cube_pos.
+The hand is 0.05 sideways from cube_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.02, y +0.04 from hand_pos; open the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/4 - approach: open the gripper and bring the hand above cube_pos.
+The hand is 0.05 sideways from cube_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.02, y +0.04 from hand_pos; open the gripper.
+Suggested next action: [0.03, 0.64, 0.19, -1]
+Steps left: 30.
+--- t=1 facts
+Stage 2/4 - grasp: lower the open hand onto cube_pos and close the gripper.
+The open hand is over cube_pos, 0.12 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 29.
+--- t=1 direction
+Stage 2/4 - grasp: lower the open hand onto cube_pos and close the gripper.
+The open hand is over cube_pos, 0.12 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.11 from hand_pos; open the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 2/4 - grasp: lower the open hand onto cube_pos and close the gripper.
+The open hand is over cube_pos, 0.12 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.11 from hand_pos; open the gripper.
+Suggested next action: [0.03, 0.64, 0.08, -1]
+Steps left: 29.
+--- t=2 facts
+Stage 2/4 - grasp: lower the open hand onto cube_pos and close the gripper.
+The open hand is over cube_pos, 0.02 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 28.
+--- t=2 direction
+Stage 2/4 - grasp: lower the open hand onto cube_pos and close the gripper.
+The open hand is over cube_pos, 0.02 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.01, z -0.01 from hand_pos; close the gripper.
+Steps left: 28.
+--- t=2 action
+Stage 2/4 - grasp: lower the open hand onto cube_pos and close the gripper.
+The open hand is over cube_pos, 0.02 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.01, z -0.01 from hand_pos; close the gripper.
+Suggested next action: [0.03, 0.64, 0.08, 1]
+Steps left: 28.
+--- t=3 facts
+Stage 3/4 - carry: lift the held cube (gripper closed) and carry it toward the target point.
+The cube is held; cube_pos is 0.20 sideways from the target point (x = 0.00, y = 0.84, z = -0.34) and +0.00 from it in z.
+Note: cube_pos has not moved toward the target point for 2 steps (distance 0.46).
+Steps left: 27.
+--- t=3 direction
+Stage 3/4 - carry: lift the held cube (gripper closed) and carry it toward the target point.
+The cube is held; cube_pos is 0.20 sideways from the target point (x = 0.00, y = 0.84, z = -0.34) and +0.00 from it in z.
+Next: move the hand by x -0.02, y +0.14 from hand_pos; close the gripper.
+Note: cube_pos has not moved toward the target point for 2 steps (distance 0.46).
+Steps left: 27.
+--- t=3 action
+Stage 3/4 - carry: lift the held cube (gripper closed) and carry it toward the target point.
+The cube is held; cube_pos is 0.20 sideways from the target point (x = 0.00, y = 0.84, z = -0.34) and +0.00 from it in z.
+Next: move the hand by x -0.02, y +0.14 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.78, 0.09, 1]
+Note: cube_pos has not moved toward the target point for 2 steps (distance 0.46).
+Steps left: 27.
+--- t=4 facts
+Stage 4/4 - place: bring the held cube onto the target point and keep it there.
+The cube is held; cube_pos is 0.13 sideways from the target point (x = 0.00, y = 0.84, z = -0.34) and +0.00 from it in z.
+Note: Your target was 0.15 away; the hand covers at most about 0.20 per step, so it is still on its way.
+Note: Progress: cube_pos got closer to the target point (0.46 -> 0.43).
+Steps left: 26.
+--- t=4 direction
+Stage 4/4 - place: bring the held cube onto the target point and keep it there.
+The cube is held; cube_pos is 0.13 sideways from the target point (x = 0.00, y = 0.84, z = -0.34) and +0.00 from it in z.
+Next: move the hand by x +0.01, y +0.13 from hand_pos; close the gripper.
+Note: Your target was 0.15 away; the hand covers at most about 0.20 per step, so it is still on its way.
+Note: Progress: cube_pos got closer to the target point (0.46 -> 0.43).
+Steps left: 26.
+--- t=4 action
+Stage 4/4 - place: bring the held cube onto the target point and keep it there.
+The cube is held; cube_pos is 0.13 sideways from the target point (x = 0.00, y = 0.84, z = -0.34) and +0.00 from it in z.
+Next: move the hand by x +0.01, y +0.13 from hand_pos; close the gripper.
+Suggested next action: [-0.00, 0.85, 0.10, 1]
+Note: Your target was 0.15 away; the hand covers at most about 0.20 per step, so it is still on its way.
+Note: Progress: cube_pos got closer to the target point (0.46 -> 0.43).
+Steps left: 26.
+--- t=5 facts
+Task complete: cube_pos is 1.115 from the target point (success needs < 0.05).
+--- t=5 direction
+Task complete: cube_pos is 1.115 from the target point (success needs < 0.05).
+--- t=5 action
+Task complete: cube_pos is 1.115 from the target point (success needs < 0.05).
+=== seed 63
+--- t=0 facts
+Stage 1/4 - approach: open the gripper and bring the hand above cube_pos.
+The hand is 0.06 sideways from cube_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 30.
+--- t=0 direction
+Stage 1/4 - approach: open the gripper and bring the hand above cube_pos.
+The hand is 0.06 sideways from cube_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.05, y +0.02 from hand_pos; open the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/4 - approach: open the gripper and bring the hand above cube_pos.
+The hand is 0.06 sideways from cube_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.05, y +0.02 from hand_pos; open the gripper.
+Suggested next action: [0.06, 0.62, 0.19, -1]
+Steps left: 30.
+--- t=1 facts
+Stage 2/4 - grasp: lower the open hand onto cube_pos and close the gripper.
+The open hand is over cube_pos, 0.12 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 29.
+--- t=1 direction
+Stage 2/4 - grasp: lower the open hand onto cube_pos and close the gripper.
+The open hand is over cube_pos, 0.12 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.11 from hand_pos; open the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 2/4 - grasp: lower the open hand onto cube_pos and close the gripper.
+The open hand is over cube_pos, 0.12 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.11 from hand_pos; open the gripper.
+Suggested next action: [0.06, 0.62, 0.08, -1]
+Steps left: 29.
+--- t=2 facts
+Stage 2/4 - grasp: lower the open hand onto cube_pos and close the gripper.
+The open hand is over cube_pos, 0.02 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 28.
+--- t=2 direction
+Stage 2/4 - grasp: lower the open hand onto cube_pos and close the gripper.
+The open hand is over cube_pos, 0.02 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.01, z -0.01 from hand_pos; close the gripper.
+Steps left: 28.
+--- t=2 action
+Stage 2/4 - grasp: lower the open hand onto cube_pos and close the gripper.
+The open hand is over cube_pos, 0.02 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.01, z -0.01 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.62, 0.08, 1]
+Steps left: 28.
+--- t=3 facts
+Stage 3/4 - carry: lift the held cube (gripper closed) and carry it toward the target point.
+The cube is held; cube_pos is 0.23 sideways from the target point (x = 0.00, y = 0.84, z = -0.34) and +0.00 from it in z.
+Note: cube_pos has not moved toward the target point for 2 steps (distance 0.47).
+Steps left: 27.
+--- t=3 direction
+Stage 3/4 - carry: lift the held cube (gripper closed) and carry it toward the target point.
+The cube is held; cube_pos is 0.23 sideways from the target point (x = 0.00, y = 0.84, z = -0.34) and +0.00 from it in z.
+Next: move the hand by x -0.04, y +0.14 from hand_pos; close the gripper.
+Note: cube_pos has not moved toward the target point for 2 steps (distance 0.47).
+Steps left: 27.
+--- t=3 action
+Stage 3/4 - carry: lift the held cube (gripper closed) and carry it toward the target point.
+The cube is held; cube_pos is 0.23 sideways from the target point (x = 0.00, y = 0.84, z = -0.34) and +0.00 from it in z.
+Next: move the hand by x -0.04, y +0.14 from hand_pos; close the gripper.
+Suggested next action: [0.02, 0.75, 0.09, 1]
+Note: cube_pos has not moved toward the target point for 2 steps (distance 0.47).
+Steps left: 27.
+--- t=4 facts
+Stage 3/4 - carry: lift the held cube (gripper closed) and carry it toward the target point.
+The cube is held; cube_pos is 0.15 sideways from the target point (x = 0.00, y = 0.84, z = -0.34) and +0.00 from it in z.
+Note: Progress: cube_pos got closer to the target point (0.47 -> 0.44).
+Steps left: 26.
+--- t=4 direction
+Stage 3/4 - carry: lift the held cube (gripper closed) and carry it toward the target point.
+The cube is held; cube_pos is 0.15 sideways from the target point (x = 0.00, y = 0.84, z = -0.34) and +0.00 from it in z.
+Next: move the hand by y +0.14 from hand_pos; close the gripper.
+Note: Progress: cube_pos got closer to the target point (0.47 -> 0.44).
+Steps left: 26.
+--- t=4 action
+Stage 3/4 - carry: lift the held cube (gripper closed) and carry it toward the target point.
+The cube is held; cube_pos is 0.15 sideways from the target point (x = 0.00, y = 0.84, z = -0.34) and +0.00 from it in z.
+Next: move the hand by y +0.14 from hand_pos; close the gripper.
+Suggested next action: [-0.01, 0.84, 0.10, 1]
+Note: Progress: cube_pos got closer to the target point (0.47 -> 0.44).
+Steps left: 26.
+--- t=5 facts
+Task complete: cube_pos is 0.649 from the target point (success needs < 0.05).
+--- t=5 direction
+Task complete: cube_pos is 0.649 from the target point (success needs < 0.05).
+--- t=5 action
+Task complete: cube_pos is 0.649 from the target point (success needs < 0.05).
+=== seed 79
+--- t=0 facts
+Stage 1/4 - approach: open the gripper and bring the hand above cube_pos.
+The hand is 0.07 sideways from cube_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 30.
+--- t=0 direction
+Stage 1/4 - approach: open the gripper and bring the hand above cube_pos.
+The hand is 0.07 sideways from cube_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.07, y +0.01 from hand_pos; open the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/4 - approach: open the gripper and bring the hand above cube_pos.
+The hand is 0.07 sideways from cube_pos; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.07, y +0.01 from hand_pos; open the gripper.
+Suggested next action: [-0.07, 0.61, 0.19, -1]
+Steps left: 30.
+--- t=1 facts
+Stage 2/4 - grasp: lower the open hand onto cube_pos and close the gripper.
+The open hand is over cube_pos, 0.12 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 29.
+--- t=1 direction
+Stage 2/4 - grasp: lower the open hand onto cube_pos and close the gripper.
+The open hand is over cube_pos, 0.12 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.11 from hand_pos; open the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 2/4 - grasp: lower the open hand onto cube_pos and close the gripper.
+The open hand is over cube_pos, 0.12 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.11 from hand_pos; open the gripper.
+Suggested next action: [-0.07, 0.61, 0.08, -1]
+Steps left: 29.
+--- t=2 facts
+Stage 2/4 - grasp: lower the open hand onto cube_pos and close the gripper.
+The open hand is over cube_pos, 0.02 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 28.
+--- t=2 direction
+Stage 2/4 - grasp: lower the open hand onto cube_pos and close the gripper.
+The open hand is over cube_pos, 0.02 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.01 from hand_pos; close the gripper.
+Steps left: 28.
+--- t=2 action
+Stage 2/4 - grasp: lower the open hand onto cube_pos and close the gripper.
+The open hand is over cube_pos, 0.02 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.01 from hand_pos; close the gripper.
+Suggested next action: [-0.07, 0.61, 0.08, 1]
+Steps left: 28.
+--- t=3 facts
+Stage 3/4 - carry: lift the held cube (gripper closed) and carry it toward the target point.
+The cube is held; cube_pos is 0.24 sideways from the target point (x = 0.00, y = 0.84, z = -0.34) and +0.00 from it in z.
+Note: cube_pos has not moved toward the target point for 2 steps (distance 0.48).
+Steps left: 27.
+--- t=3 direction
+Stage 3/4 - carry: lift the held cube (gripper closed) and carry it toward the target point.
+The cube is held; cube_pos is 0.24 sideways from the target point (x = 0.00, y = 0.84, z = -0.34) and +0.00 from it in z.
+Next: move the hand by x +0.04, y +0.14 from hand_pos; close the gripper.
+Note: cube_pos has not moved toward the target point for 2 steps (distance 0.48).
+Steps left: 27.
+--- t=3 action
+Stage 3/4 - carry: lift the held cube (gripper closed) and carry it toward the target point.
+The cube is held; cube_pos is 0.24 sideways from the target point (x = 0.00, y = 0.84, z = -0.34) and +0.00 from it in z.
+Next: move the hand by x +0.04, y +0.14 from hand_pos; close the gripper.
+Suggested next action: [-0.03, 0.74, 0.09, 1]
+Note: cube_pos has not moved toward the target point for 2 steps (distance 0.48).
+Steps left: 27.
+--- t=4 facts
+Stage 3/4 - carry: lift the held cube (gripper closed) and carry it toward the target point.
+The cube is held; cube_pos is 0.16 sideways from the target point (x = 0.00, y = 0.84, z = -0.34) and +0.00 from it in z.
+Note: Your target was 0.14 away; the hand covers at most about 0.20 per step, so it is still on its way.
+Note: Progress: cube_pos got closer to the target point (0.48 -> 0.45).
+Steps left: 26.
+--- t=4 direction
+Stage 3/4 - carry: lift the held cube (gripper closed) and carry it toward the target point.
+The cube is held; cube_pos is 0.16 sideways from the target point (x = 0.00, y = 0.84, z = -0.34) and +0.00 from it in z.
+Next: move the hand by x +0.02, y +0.14 from hand_pos; close the gripper.
+Note: Your target was 0.14 away; the hand covers at most about 0.20 per step, so it is still on its way.
+Note: Progress: cube_pos got closer to the target point (0.48 -> 0.45).
+Steps left: 26.
+--- t=4 action
+Stage 3/4 - carry: lift the held cube (gripper closed) and carry it toward the target point.
+The cube is held; cube_pos is 0.16 sideways from the target point (x = 0.00, y = 0.84, z = -0.34) and +0.00 from it in z.
+Next: move the hand by x +0.02, y +0.14 from hand_pos; close the gripper.
+Suggested next action: [0.00, 0.82, 0.09, 1]
+Note: Your target was 0.14 away; the hand covers at most about 0.20 per step, so it is still on its way.
+Note: Progress: cube_pos got closer to the target point (0.48 -> 0.45).
+Steps left: 26.
+--- t=5 facts
+Task complete: cube_pos is 0.579 from the target point (success needs < 0.05).
+--- t=5 direction
+Task complete: cube_pos is 0.579 from the target point (success needs < 0.05).
+--- t=5 action
+Task complete: cube_pos is 0.579 from the target point (success needs < 0.05).
+=== seed 95
+--- t=0 facts
+Stage 2/4 - grasp: lower the open hand onto cube_pos and close the gripper.
+The open hand is over cube_pos, 0.12 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 30.
+--- t=0 direction
+Stage 2/4 - grasp: lower the open hand onto cube_pos and close the gripper.
+The open hand is over cube_pos, 0.12 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.02, z -0.11 from hand_pos; open the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 2/4 - grasp: lower the open hand onto cube_pos and close the gripper.
+The open hand is over cube_pos, 0.12 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.02, z -0.11 from hand_pos; open the gripper.
+Suggested next action: [0.00, 0.62, 0.08, -1]
+Steps left: 30.
+--- t=1 facts
+Stage 2/4 - grasp: lower the open hand onto cube_pos and close the gripper.
+The open hand is over cube_pos, 0.02 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 29.
+--- t=1 direction
+Stage 2/4 - grasp: lower the open hand onto cube_pos and close the gripper.
+The open hand is over cube_pos, 0.02 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.01 from hand_pos; close the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 2/4 - grasp: lower the open hand onto cube_pos and close the gripper.
+The open hand is over cube_pos, 0.02 above it; gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.01 from hand_pos; close the gripper.
+Suggested next action: [0.00, 0.62, 0.08, 1]
+Steps left: 29.
+--- t=2 facts
+Stage 3/4 - carry: lift the held cube (gripper closed) and carry it toward the target point.
+The cube is held; cube_pos is 0.22 sideways from the target point (x = 0.00, y = 0.84, z = -0.34) and +0.00 from it in z.
+Note: cube_pos has not moved toward the target point for 2 steps (distance 0.47).
+Steps left: 28.
+--- t=2 direction
+Stage 3/4 - carry: lift the held cube (gripper closed) and carry it toward the target point.
+The cube is held; cube_pos is 0.22 sideways from the target point (x = 0.00, y = 0.84, z = -0.34) and +0.00 from it in z.
+Next: move the hand by y +0.14 from hand_pos; close the gripper.
+Note: cube_pos has not moved toward the target point for 2 steps (distance 0.47).
+Steps left: 28.
+--- t=2 action
+Stage 3/4 - carry: lift the held cube (gripper closed) and carry it toward the target point.
+The cube is held; cube_pos is 0.22 sideways from the target point (x = 0.00, y = 0.84, z = -0.34) and +0.00 from it in z.
+Next: move the hand by y +0.14 from hand_pos; close the gripper.
+Suggested next action: [0.00, 0.75, 0.09, 1]
+Note: cube_pos has not moved toward the target point for 2 steps (distance 0.47).
+Steps left: 28.
+--- t=3 facts
+Stage 3/4 - carry: lift the held cube (gripper closed) and carry it toward the target point.
+The cube is held; cube_pos is 0.17 sideways from the target point (x = 0.00, y = 0.84, z = -0.34) and +0.00 from it in z.
+Note: Progress: cube_pos got closer to the target point (0.47 -> 0.45).
+Steps left: 27.
+--- t=3 direction
+Stage 3/4 - carry: lift the held cube (gripper closed) and carry it toward the target point.
+The cube is held; cube_pos is 0.17 sideways from the target point (x = 0.00, y = 0.84, z = -0.34) and +0.00 from it in z.
+Next: move the hand by y +0.14 from hand_pos; close the gripper.
+Note: Progress: cube_pos got closer to the target point (0.47 -> 0.45).
+Steps left: 27.
+--- t=3 action
+Stage 3/4 - carry: lift the held cube (gripper closed) and carry it toward the target point.
+The cube is held; cube_pos is 0.17 sideways from the target point (x = 0.00, y = 0.84, z = -0.34) and +0.00 from it in z.
+Next: move the hand by y +0.14 from hand_pos; close the gripper.
+Suggested next action: [-0.00, 0.82, 0.09, 1]
+Note: Progress: cube_pos got closer to the target point (0.47 -> 0.45).
+Steps left: 27.
+--- t=4 facts
+Task complete: cube_pos is 0.647 from the target point (success needs < 0.05).
+--- t=4 direction
+Task complete: cube_pos is 0.647 from the target point (success needs < 0.05).
+--- t=4 action
+Task complete: cube_pos is 0.647 from the target point (success needs < 0.05).

@@ -1,0 +1,596 @@
+=== seed 31
+--- t=0 facts
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.10 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.13 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 30.
+--- t=0 direction
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.10 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.13 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.10, z -0.13 from hand_pos; close the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.10 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.13 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.10, z -0.13 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.70, 0.07, 1]
+Steps left: 30.
+--- t=1 facts
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 29.
+--- t=1 direction
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.07, z -0.01 from hand_pos; close the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.07, z -0.01 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.76, 0.07, 1]
+Steps left: 29.
+--- t=2 facts
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: dial_pos has not moved toward the target point for 2 steps (distance 0.09).
+Steps left: 28.
+--- t=2 direction
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06 from hand_pos; close the gripper.
+Note: dial_pos has not moved toward the target point for 2 steps (distance 0.09).
+Steps left: 28.
+--- t=2 action
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.76, 0.07, 1]
+Note: dial_pos has not moved toward the target point for 2 steps (distance 0.09).
+Steps left: 28.
+--- t=3 facts
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.02 sideways from the contact point (0.02 on the +x side of dial_pos, 0.07 above it) and +0.01 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: The hand stopped short of your target: it moved less than 0.01 and is still 0.05 from it, on its -y side; something is in the way there.
+Steps left: 27.
+--- t=3 direction
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.01 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.01 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.08 from hand_pos; close the gripper.
+Note: The hand stopped short of your target: it moved less than 0.01 and is still 0.05 from it, on its -y side; something is in the way there.
+Steps left: 27.
+--- t=3 action
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.01 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.01 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.08 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.71, 0.15, 1]
+Note: The hand stopped short of your target: it moved less than 0.01 and is still 0.05 from it, on its -y side; something is in the way there.
+Steps left: 27.
+--- t=4 facts
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: dial_pos has not moved toward the target point for 2 steps (distance 0.09).
+Steps left: 26.
+--- t=4 direction
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.04, y +0.02, z -0.01 from hand_pos; close the gripper.
+Note: dial_pos has not moved toward the target point for 2 steps (distance 0.09).
+Steps left: 26.
+--- t=4 action
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.04, y +0.02, z -0.01 from hand_pos; close the gripper.
+Suggested next action: [-0.03, 0.73, 0.07, 1]
+Note: dial_pos has not moved toward the target point for 2 steps (distance 0.09).
+Steps left: 26.
+--- t=5 facts
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.09 sideways from the contact point (0.03 on the -x side of dial_pos, 0.07 above it) and +0.11 from it in z; dial_pos is 0.07 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 25.
+--- t=5 direction
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.09 sideways from the contact point (0.03 on the -x side of dial_pos, 0.07 above it) and +0.11 from it in z; dial_pos is 0.07 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.04, y -0.08, z -0.11 from hand_pos; close the gripper.
+Steps left: 25.
+--- t=5 action
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.09 sideways from the contact point (0.03 on the -x side of dial_pos, 0.07 above it) and +0.11 from it in z; dial_pos is 0.07 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.04, y -0.08, z -0.11 from hand_pos; close the gripper.
+Suggested next action: [-0.07, 0.76, 0.07, 1]
+Steps left: 25.
+--- t=6 facts
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.06 sideways from the contact point (0.01 on the -x side and 0.01 on the -y side of dial_pos, 0.07 above it) and +0.00 from it in z; dial_pos is 0.07 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 24.
+--- t=6 direction
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.06 sideways from the contact point (0.01 on the -x side and 0.01 on the -y side of dial_pos, 0.07 above it) and +0.00 from it in z; dial_pos is 0.07 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.02, y -0.06 from hand_pos; close the gripper.
+Steps left: 24.
+--- t=6 action
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.06 sideways from the contact point (0.01 on the -x side and 0.01 on the -y side of dial_pos, 0.07 above it) and +0.00 from it in z; dial_pos is 0.07 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.02, y -0.06 from hand_pos; close the gripper.
+Suggested next action: [-0.05, 0.74, 0.07, 1]
+Steps left: 24.
+--- t=7 facts
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.07 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: dial_pos has not moved toward the target point for 2 steps (distance 0.08).
+Steps left: 23.
+--- t=7 direction
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.07 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.04, y +0.03 from hand_pos; close the gripper.
+Note: dial_pos has not moved toward the target point for 2 steps (distance 0.08).
+Steps left: 23.
+--- t=7 action
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.07 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.04, y +0.03 from hand_pos; close the gripper.
+Suggested next action: [-0.01, 0.77, 0.07, 1]
+Note: dial_pos has not moved toward the target point for 2 steps (distance 0.08).
+Steps left: 23.
+--- t=8 facts
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.04 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.00 from it in z; dial_pos is 0.08 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 22.
+--- t=8 direction
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.04 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.00 from it in z; dial_pos is 0.08 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.01, y -0.04 from hand_pos; close the gripper.
+Steps left: 22.
+--- t=8 action
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.04 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.00 from it in z; dial_pos is 0.08 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.01, y -0.04 from hand_pos; close the gripper.
+Suggested next action: [-0.04, 0.72, 0.07, 1]
+Steps left: 22.
+--- t=9 facts
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: dial_pos has not moved toward the target point for 2 steps (distance 0.08).
+Steps left: 21.
+--- t=9 direction
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.02, y +0.06 from hand_pos; close the gripper.
+Note: dial_pos has not moved toward the target point for 2 steps (distance 0.08).
+Steps left: 21.
+--- t=9 action
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.02, y +0.06 from hand_pos; close the gripper.
+Suggested next action: [0.03, 0.76, 0.07, 1]
+Note: dial_pos has not moved toward the target point for 2 steps (distance 0.08).
+Steps left: 21.
+--- t=10 facts
+Task complete: dial_pos is 0.043 from the target point (success needs < 0.07).
+--- t=10 direction
+Task complete: dial_pos is 0.043 from the target point (success needs < 0.07).
+--- t=10 action
+Task complete: dial_pos is 0.043 from the target point (success needs < 0.07).
+=== seed 47
+--- t=0 facts
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.07 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.13 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 30.
+--- t=0 direction
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.07 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.13 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.06, y +0.04, z -0.13 from hand_pos; close the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.07 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.13 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.06, y +0.04, z -0.13 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.64, 0.07, 1]
+Steps left: 30.
+--- t=1 facts
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 29.
+--- t=1 direction
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06, z -0.02 from hand_pos; close the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06, z -0.02 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.70, 0.07, 1]
+Steps left: 29.
+--- t=2 facts
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: dial_pos has not moved toward the target point for 2 steps (distance 0.09).
+Steps left: 28.
+--- t=2 direction
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.05, z -0.01 from hand_pos; close the gripper.
+Note: dial_pos has not moved toward the target point for 2 steps (distance 0.09).
+Steps left: 28.
+--- t=2 action
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.05, z -0.01 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.70, 0.07, 1]
+Note: dial_pos has not moved toward the target point for 2 steps (distance 0.09).
+Steps left: 28.
+--- t=3 facts
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.03 sideways from the contact point (0.02 on the +x side of dial_pos, 0.07 above it) and +0.01 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: The hand stopped short of your target: it moved less than 0.01 and is still 0.05 from it, on its -y side; something is in the way there.
+Steps left: 27.
+--- t=3 direction
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.01 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.01 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.07 from hand_pos; close the gripper.
+Note: The hand stopped short of your target: it moved less than 0.01 and is still 0.05 from it, on its -y side; something is in the way there.
+Steps left: 27.
+--- t=3 action
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.01 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.01 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.07 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.65, 0.15, 1]
+Note: The hand stopped short of your target: it moved less than 0.01 and is still 0.05 from it, on its -y side; something is in the way there.
+Steps left: 27.
+--- t=4 facts
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.03 sideways from the contact point (0.02 on the +x side of dial_pos, 0.07 above it) and +0.02 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: The hand stopped short of your target: it moved less than 0.01 and is still 0.06 from it, below it; something is in the way there.
+Steps left: 26.
+--- t=4 direction
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.05, z -0.02 from hand_pos; close the gripper.
+Note: dial_pos has not moved toward the target point for 2 steps (distance 0.09).
+Steps left: 26.
+--- t=4 action
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.03 sideways from the contact point (0.02 on the +x side of dial_pos, 0.07 above it) and +0.02 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.02, y +0.01, z -0.02 from hand_pos; close the gripper.
+Suggested next action: [0.08, 0.66, 0.07, 1]
+Note: The hand stopped short of your target: it moved less than 0.01 and is still 0.06 from it, below it; something is in the way there.
+Steps left: 26.
+--- t=5 facts
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.01 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.03 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 25.
+--- t=5 direction
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.01 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.03 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.01, z -0.03 from hand_pos; close the gripper.
+Steps left: 25.
+--- t=5 action
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.01 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.03 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.01, z -0.03 from hand_pos; close the gripper.
+Suggested next action: [0.09, 0.64, 0.07, 1]
+Steps left: 25.
+--- t=6 facts
+Task complete: dial_pos is 0.062 from the target point (success needs < 0.07).
+--- t=6 direction
+Task complete: dial_pos is 0.062 from the target point (success needs < 0.07).
+--- t=6 action
+Task complete: dial_pos is 0.062 from the target point (success needs < 0.07).
+=== seed 63
+--- t=0 facts
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.06 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.13 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 30.
+--- t=0 direction
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.06 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.13 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06, z -0.13 from hand_pos; close the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.06 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.13 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06, z -0.13 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.66, 0.07, 1]
+Steps left: 30.
+--- t=1 facts
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 29.
+--- t=1 direction
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06, z -0.02 from hand_pos; close the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06, z -0.02 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.72, 0.07, 1]
+Steps left: 29.
+--- t=2 facts
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: dial_pos has not moved toward the target point for 2 steps (distance 0.09).
+Steps left: 28.
+--- t=2 direction
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.05, z -0.01 from hand_pos; close the gripper.
+Note: dial_pos has not moved toward the target point for 2 steps (distance 0.09).
+Steps left: 28.
+--- t=2 action
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.05, z -0.01 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.72, 0.07, 1]
+Note: dial_pos has not moved toward the target point for 2 steps (distance 0.09).
+Steps left: 28.
+--- t=3 facts
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.02 sideways from the contact point (0.02 on the +x side of dial_pos, 0.07 above it) and +0.02 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: The hand stopped short of your target: it moved less than 0.01 and is still 0.06 from it, on its -y side and above it; something is in the way there.
+Steps left: 27.
+--- t=3 direction
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.01 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.02 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.06 from hand_pos; close the gripper.
+Note: The hand stopped short of your target: it moved less than 0.01 and is still 0.06 from it, on its -y side and above it; something is in the way there.
+Steps left: 27.
+--- t=3 action
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.01 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.02 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.06 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.66, 0.15, 1]
+Note: The hand stopped short of your target: it moved less than 0.01 and is still 0.06 from it, on its -y side and above it; something is in the way there.
+Steps left: 27.
+--- t=4 facts
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.02 sideways from the contact point (0.02 on the +x side of dial_pos, 0.07 above it) and +0.02 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: The hand stopped short of your target: it moved less than 0.01 and is still 0.06 from it, below it; something is in the way there.
+Steps left: 26.
+--- t=4 direction
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.05, z -0.02 from hand_pos; close the gripper.
+Note: dial_pos has not moved toward the target point for 2 steps (distance 0.09).
+Steps left: 26.
+--- t=4 action
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.02 sideways from the contact point (0.02 on the +x side of dial_pos, 0.07 above it) and +0.02 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.02, y +0.01, z -0.02 from hand_pos; close the gripper.
+Suggested next action: [0.03, 0.68, 0.07, 1]
+Note: The hand stopped short of your target: it moved less than 0.01 and is still 0.06 from it, below it; something is in the way there.
+Steps left: 26.
+--- t=5 facts
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.01 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.03 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 25.
+--- t=5 direction
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.01 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.03 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.03 from hand_pos; close the gripper.
+Steps left: 25.
+--- t=5 action
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.01 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.03 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.03 from hand_pos; close the gripper.
+Suggested next action: [0.03, 0.66, 0.07, 1]
+Steps left: 25.
+--- t=6 facts
+Task complete: dial_pos is 0.062 from the target point (success needs < 0.07).
+--- t=6 direction
+Task complete: dial_pos is 0.062 from the target point (success needs < 0.07).
+--- t=6 action
+Task complete: dial_pos is 0.062 from the target point (success needs < 0.07).
+=== seed 79
+--- t=0 facts
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.12 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.13 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 30.
+--- t=0 direction
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.12 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.13 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.08, y +0.08, z -0.13 from hand_pos; close the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.12 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.13 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.08, y +0.08, z -0.13 from hand_pos; close the gripper.
+Suggested next action: [0.09, 0.68, 0.07, 1]
+Steps left: 30.
+--- t=1 facts
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 29.
+--- t=1 direction
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06, z -0.01 from hand_pos; close the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06, z -0.01 from hand_pos; close the gripper.
+Suggested next action: [0.09, 0.74, 0.07, 1]
+Steps left: 29.
+--- t=2 facts
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: dial_pos has not moved toward the target point for 2 steps (distance 0.09).
+Steps left: 28.
+--- t=2 direction
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06 from hand_pos; close the gripper.
+Note: dial_pos has not moved toward the target point for 2 steps (distance 0.09).
+Steps left: 28.
+--- t=2 action
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06 from hand_pos; close the gripper.
+Suggested next action: [0.09, 0.74, 0.07, 1]
+Note: dial_pos has not moved toward the target point for 2 steps (distance 0.09).
+Steps left: 28.
+--- t=3 facts
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.02 sideways from the contact point (0.02 on the +x side of dial_pos, 0.07 above it) and +0.01 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: The hand stopped short of your target: it moved less than 0.01 and is still 0.05 from it, on its -y side; something is in the way there.
+Steps left: 27.
+--- t=3 direction
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.01 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.01 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.08 from hand_pos; close the gripper.
+Note: The hand stopped short of your target: it moved less than 0.01 and is still 0.05 from it, on its -y side; something is in the way there.
+Steps left: 27.
+--- t=3 action
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.01 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.01 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.08 from hand_pos; close the gripper.
+Suggested next action: [0.09, 0.69, 0.15, 1]
+Note: The hand stopped short of your target: it moved less than 0.01 and is still 0.05 from it, on its -y side; something is in the way there.
+Steps left: 27.
+--- t=4 facts
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.02 sideways from the contact point (0.02 on the +x side of dial_pos, 0.07 above it) and +0.01 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: The hand stopped short of your target: it moved less than 0.01 and is still 0.07 from it, below it; something is in the way there.
+Steps left: 26.
+--- t=4 direction
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.05, z -0.01 from hand_pos; close the gripper.
+Note: dial_pos has not moved toward the target point for 2 steps (distance 0.09).
+Steps left: 26.
+--- t=4 action
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.02 sideways from the contact point (0.02 on the +x side of dial_pos, 0.07 above it) and +0.01 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.02, y +0.01, z -0.01 from hand_pos; close the gripper.
+Suggested next action: [0.11, 0.70, 0.07, 1]
+Note: The hand stopped short of your target: it moved less than 0.01 and is still 0.07 from it, below it; something is in the way there.
+Steps left: 26.
+--- t=5 facts
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.01 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.03 from it in z; dial_pos is 0.08 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 25.
+--- t=5 direction
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.01 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.03 from it in z; dial_pos is 0.08 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.03 from hand_pos; close the gripper.
+Steps left: 25.
+--- t=5 action
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.01 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.03 from it in z; dial_pos is 0.08 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.03 from hand_pos; close the gripper.
+Suggested next action: [0.11, 0.69, 0.07, 1]
+Steps left: 25.
+--- t=6 facts
+Task complete: dial_pos is 0.062 from the target point (success needs < 0.07).
+--- t=6 direction
+Task complete: dial_pos is 0.062 from the target point (success needs < 0.07).
+--- t=6 action
+Task complete: dial_pos is 0.062 from the target point (success needs < 0.07).
+=== seed 95
+--- t=0 facts
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.11 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.13 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 30.
+--- t=0 direction
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.11 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.13 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.06, y +0.10, z -0.13 from hand_pos; close the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.11 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.13 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.06, y +0.10, z -0.13 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.70, 0.07, 1]
+Steps left: 30.
+--- t=1 facts
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 29.
+--- t=1 direction
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06, z -0.01 from hand_pos; close the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06, z -0.01 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.76, 0.07, 1]
+Steps left: 29.
+--- t=2 facts
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: dial_pos has not moved toward the target point for 2 steps (distance 0.09).
+Steps left: 28.
+--- t=2 direction
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06 from hand_pos; close the gripper.
+Note: dial_pos has not moved toward the target point for 2 steps (distance 0.09).
+Steps left: 28.
+--- t=2 action
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.76, 0.07, 1]
+Note: dial_pos has not moved toward the target point for 2 steps (distance 0.09).
+Steps left: 28.
+--- t=3 facts
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.02 sideways from the contact point (0.02 on the +x side of dial_pos, 0.07 above it) and +0.01 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: The hand stopped short of your target: it moved less than 0.01 and is still 0.05 from it, on its -y side; something is in the way there.
+Steps left: 27.
+--- t=3 direction
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.01 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.01 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.08 from hand_pos; close the gripper.
+Note: The hand stopped short of your target: it moved less than 0.01 and is still 0.05 from it, on its -y side; something is in the way there.
+Steps left: 27.
+--- t=3 action
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.01 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.01 from it in z; dial_pos is 0.09 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.08 from hand_pos; close the gripper.
+Suggested next action: [0.06, 0.71, 0.15, 1]
+Note: The hand stopped short of your target: it moved less than 0.01 and is still 0.05 from it, on its -y side; something is in the way there.
+Steps left: 27.
+--- t=4 facts
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.02 sideways from the contact point (0.02 on the +x side of dial_pos, 0.07 above it) and +0.01 from it in z; dial_pos is 0.08 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: The hand stopped short of your target: it moved less than 0.01 and is still 0.07 from it, below it; something is in the way there.
+Steps left: 26.
+--- t=4 direction
+Stage 2/2 - turn: turn dial_pos to the target point by moving the hand against it.
+dial_pos is 0.08 sideways from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03) and -0.03 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.05, z -0.01 from hand_pos; close the gripper.
+Note: dial_pos has not moved toward the target point for 2 steps (distance 0.08).
+Steps left: 26.
+--- t=4 action
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.02 sideways from the contact point (0.02 on the +x side of dial_pos, 0.07 above it) and +0.01 from it in z; dial_pos is 0.08 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.02, y +0.01, z -0.01 from hand_pos; close the gripper.
+Suggested next action: [0.08, 0.72, 0.07, 1]
+Note: The hand stopped short of your target: it moved less than 0.01 and is still 0.07 from it, below it; something is in the way there.
+Steps left: 26.
+--- t=5 facts
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.01 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.03 from it in z; dial_pos is 0.08 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 25.
+--- t=5 direction
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.01 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.03 from it in z; dial_pos is 0.08 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.03 from hand_pos; close the gripper.
+Steps left: 25.
+--- t=5 action
+Stage 1/2 - position: bring the hand to the contact point beside dial_pos.
+The hand is 0.01 sideways from the contact point (0.02 on the -y side of dial_pos, 0.07 above it) and +0.03 from it in z; dial_pos is 0.08 from the target point (x = dial_pos at the start x, y = dial_pos at the start y +0.08, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.03 from hand_pos; close the gripper.
+Suggested next action: [0.07, 0.70, 0.07, 1]
+Steps left: 25.
+--- t=6 facts
+Task complete: dial_pos is 0.050 from the target point (success needs < 0.07).
+--- t=6 direction
+Task complete: dial_pos is 0.050 from the target point (success needs < 0.07).
+--- t=6 action
+Task complete: dial_pos is 0.050 from the target point (success needs < 0.07).

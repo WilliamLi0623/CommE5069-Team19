@@ -20,12 +20,40 @@ def load_feedback_program(path):
     sys.path.insert(0, str(path.parent))          # lets the program import sibling helper files
     spec = importlib.util.spec_from_file_location(path.stem, path)
     mod = importlib.util.module_from_spec(spec)
+    before = set(sys.modules)
     spec.loader.exec_module(mod)
+    global PROG_FILES
+    PROG_FILES = program_files(path, set(sys.modules) - before)
     missing = [n for n in REQUIRED_API if not hasattr(mod, n)]
     if missing:
         raise SystemExit(f"{path.name} is missing required names: {missing}")
-    sha = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+    # the hash covers every local file the program loaded (a program split into a package, e.g. feedback_mw.py ->
+    # mw_feedback/, changes when any of them does); a single-file program keeps its old file-only hash
+    files = PROG_FILES
+    if files == [path]:
+        sha = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+    else:
+        h = hashlib.sha256()
+        for f in files:
+            h.update(str(f.relative_to(path.parent)).encode() + b"\0" + f.read_bytes() + b"\0")
+        sha = h.hexdigest()[:12]
     return mod, str(path), sha
+
+
+PROG_FILES = []
+
+
+def program_files(path, loaded):
+    """The program file plus the modules it loaded (names in `loaded`) from its folder or below it."""
+    out = {path}
+    for name in loaded:
+        f = getattr(sys.modules.get(name), "__file__", None)
+        if not f:
+            continue
+        f = pathlib.Path(f).resolve()
+        if f.suffix == ".py" and path.parent in f.parents and f != pathlib.Path(__file__).resolve():
+            out.add(f)
+    return sorted(out)
 
 # ---------------- Arguments ----------------
 parser = argparse.ArgumentParser(description="Run an LLM agent on LLF-Bench Meta-World tasks.")
@@ -96,6 +124,13 @@ if args.feedback_program:
     snap = RUNS_ROOT / f"feedback_program_{PROG_SHA}.py"
     if not snap.exists():
         shutil.copy(PROG_PATH, snap)
+    _pp = pathlib.Path(PROG_PATH)
+    for f in PROG_FILES:                          # its local modules too (mw_feedback/, mw_tasks.py)
+        if f != _pp:
+            d = RUNS_ROOT / f"feedback_program_{PROG_SHA}_files" / f.relative_to(_pp.parent)
+            if not d.exists():
+                d.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy(f, d)
     # ...and the learned knowledge it reads, if any (it changes as more play is analyzed)
     if hasattr(PROG, "knowledge_path"):
         for e in ENV_NAMES:
@@ -126,7 +161,26 @@ def save_frame(frame, path):
 if BACKEND == "gemini":
     from google import genai
     from google.genai import types
-    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+    # Key pool: GEMINI_KEYS (comma/space separated) if set, starting at GEMINI_API_KEY; a per-minute 429 moves to
+    # the next key, a daily-quota 429 drops the key. Keys are never printed.
+    _keys = [k for k in re.split(r"[,\s]+", os.environ.get("GEMINI_KEYS", "")) if k] or [os.environ["GEMINI_API_KEY"]]
+    _ki = _keys.index(os.environ["GEMINI_API_KEY"]) if os.environ.get("GEMINI_API_KEY") in _keys else 0
+    _dead = set()
+    _clients = {}
+    def _client():
+        if _ki not in _clients:
+            _clients[_ki] = genai.Client(api_key=_keys[_ki])
+        return _clients[_ki]
+    def _next_key(drop=False):
+        """Move to the next live key; returns False when every key is out of daily quota."""
+        global _ki
+        if drop:
+            _dead.add(_ki)
+        live = [i for i in range(len(_keys)) if i not in _dead]
+        if not live:
+            return False
+        _ki = min((i for i in live if i > _ki), default=live[0])
+        return True
     MODEL_INFO = dict(backend="gemini")
 else:
     import requests
@@ -259,32 +313,74 @@ def call_gemini(contents, max_retries=30):
     global _last_call
     contents = [types.Part.from_bytes(data=c, mime_type="image/jpeg") if isinstance(c, bytes) else c
                 for c in contents]
-    for attempt in range(max_retries):
+    tried = 0          # keys tried since the last wait
+    waits = 0
+    empty_tries = 0
+    while waits < max_retries:
         wait = MIN_INTERVAL - (time.time() - _last_call)
         if wait > 0:
             time.sleep(wait)
         _last_call = time.time()
         try:
-            resp = client.models.generate_content(
+            resp = _client().models.generate_content(
                 model=MODEL,
                 contents=contents,
                 config=types.GenerateContentConfig(system_instruction=SYSTEM, temperature=0),
             )
-            return (resp.text or "").strip()
+            text = (resp.text or "").strip()
+            if not text and empty_tries < 2:      # an empty answer is usually transient: ask again (max 2x)
+                empty_tries += 1
+                print(f"Gemini returned an empty reply; asking again ({empty_tries}/2)", flush=True)
+                time.sleep(5)
+                continue
+            return text
         except Exception as e:
             msg = str(e)
+            for k in _keys:
+                msg = msg.replace(k, "<key>")
             if "PerDay" in msg or "per day" in msg.lower():
                 m = re.search(r"retry in ([\w.]+)", msg)
-                raise RuntimeError(f"Daily Gemini quota exhausted (resets in {m.group(1) if m else '?'}); "
-                                   f"re-run the same command later - finished seeds are skipped.")
-            if "429" in msg or "RESOURCE_EXHAUSTED" in msg:
-                m = re.search(r"retry in ([\d.]+)s", msg)
-                wait = float(m.group(1)) + 1 if m else min(15 * (1 + attempt // 5), 60)
-                print(f"Rate limited (attempt {attempt + 1}/{max_retries}); waiting {wait:.0f}s", flush=True)
-                time.sleep(wait)
+                print(f"Key {_ki + 1}/{len(_keys)}: daily quota exhausted; dropping it", flush=True)
+                if not _next_key(drop=True):
+                    raise RuntimeError(f"Daily Gemini quota exhausted on every key (resets in {m.group(1) if m else '?'}); "
+                                       f"re-run the same command later - finished seeds are skipped.")
+                tried = 0
                 continue
-            print("Gemini error:", e)
-            return ""
+            code = msg[:3]
+            if (code in ("401", "403") or "UNAUTHENTICATED" in msg or "PERMISSION_DENIED" in msg
+                    or "API_KEY_INVALID" in msg or "ACCOUNT_STATE_INVALID" in msg):
+                # disabled or invalid key: drop it for good instead of feeding the agent empty replies
+                print(f"Key {_ki + 1}/{len(_keys)}: rejected ({msg[:40]}...); dropping it", flush=True)
+                if not _next_key(drop=True):
+                    raise RuntimeError("Every Gemini key is out of quota or rejected; stopping.")
+                tried = 0
+                continue
+            if code in ("500", "503") or "UNAVAILABLE" in msg:
+                # server overloaded: wait and ask again rather than give the agent an empty reply
+                waits += 1
+                print(f"Gemini busy (wait {waits}/{max_retries}); waiting 20s", flush=True)
+                time.sleep(20)
+                continue
+            if "429" in msg or "RESOURCE_EXHAUSTED" in msg:
+                live = len(_keys) - len(_dead)
+                tried += 1
+                if tried < live:          # another key may still have per-minute room
+                    _next_key()
+                    continue
+                m = re.search(r"retry in ([\d.]+)s", msg)
+                wait = float(m.group(1)) + 1 if m else min(15 * (1 + waits // 5), 60)
+                waits += 1
+                print(f"Rate limited on all {live} keys (wait {waits}/{max_retries}); waiting {wait:.0f}s", flush=True)
+                time.sleep(wait)
+                tried = 0
+                _next_key()
+                continue
+            # anything else (network timeout, connection reset, ...): wait and ask again; never hand the agent
+            # an empty reply. Gives up after max_retries waits (the episode is then redone on the next run).
+            waits += 1
+            print(f"Gemini error (wait {waits}/{max_retries}); waiting 20s:", msg[:200], flush=True)
+            time.sleep(20)
+            continue
     raise RuntimeError("Still rate limited after retries; stopping instead of wasting env steps.")
 
 def get_frame(env, observation):
@@ -315,7 +411,7 @@ def run_episode(env, env_name, run_dir, seed, run_idx):
 
     prog = PROG
 
-    observation, info = env.reset(seed=seed)
+    observation, info = __import__("mw_env").reset(env, seed)   # as the bench: also clears physics left by the last episode
     env_instruction = str(observation['instruction'])
     first_instruction = env_instruction
 

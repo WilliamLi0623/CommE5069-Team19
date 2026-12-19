@@ -1,0 +1,1010 @@
+=== seed 31
+--- t=0 facts
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.12 from it in z; puck_pos is 0.28 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 30.
+--- t=0 direction
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.12 from it in z; puck_pos is 0.28 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y -0.01, z -0.12 from hand_pos; close the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.12 from it in z; puck_pos is 0.28 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y -0.01, z -0.12 from hand_pos; close the gripper.
+Suggested next action: [-0.00, 0.59, 0.07, 1]
+Steps left: 30.
+--- t=1 facts
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.01 from it in z; puck_pos is 0.27 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 29.
+--- t=1 direction
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.01 from it in z; puck_pos is 0.27 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: keep the hand where it is; close the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.01 from it in z; puck_pos is 0.27 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: keep the hand where it is; close the gripper.
+Suggested next action: [-0.00, 0.59, 0.07, 1]
+Steps left: 29.
+--- t=2 facts
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.28 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 28.
+--- t=2 direction
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.28 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: keep the hand where it is; close the gripper.
+Steps left: 28.
+--- t=2 action
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.28 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: keep the hand where it is; close the gripper.
+Suggested next action: [-0.00, 0.58, 0.07, 1]
+Steps left: 28.
+--- t=3 facts
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.03 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.28 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 27.
+--- t=3 direction
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.03 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.28 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.08 from hand_pos; close the gripper.
+Steps left: 27.
+--- t=3 action
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.03 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.28 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.08 from hand_pos; close the gripper.
+Suggested next action: [-0.00, 0.58, 0.15, 1]
+Steps left: 27.
+--- t=4 facts
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.27 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Progress: puck_pos got closer to the target point (0.28 -> 0.27).
+Steps left: 26.
+--- t=4 direction
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.27 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.07, z -0.07 from hand_pos; close the gripper.
+Note: Progress: puck_pos got closer to the target point (0.28 -> 0.27).
+Steps left: 26.
+--- t=4 action
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.27 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.07, z -0.07 from hand_pos; close the gripper.
+Suggested next action: [-0.00, 0.64, 0.07, 1]
+Note: Progress: puck_pos got closer to the target point (0.28 -> 0.27).
+Steps left: 26.
+--- t=5 facts
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.07 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.27 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 25.
+--- t=5 direction
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.07 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.27 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.08 from hand_pos; close the gripper.
+Steps left: 25.
+--- t=5 action
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.07 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.27 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.08 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.64, 0.15, 1]
+Steps left: 25.
+--- t=6 facts
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.07 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.07 from it in z; puck_pos is 0.26 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 24.
+--- t=6 direction
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.07 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.07 from it in z; puck_pos is 0.26 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.01, y -0.06 from hand_pos; close the gripper.
+Steps left: 24.
+--- t=6 action
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.07 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.07 from it in z; puck_pos is 0.26 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.01, y -0.06 from hand_pos; close the gripper.
+Suggested next action: [-0.01, 0.58, 0.15, 1]
+Steps left: 24.
+--- t=7 facts
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.08 from it in z; puck_pos is 0.26 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 23.
+--- t=7 direction
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.08 from it in z; puck_pos is 0.26 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.08 from hand_pos; close the gripper.
+Steps left: 23.
+--- t=7 action
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.08 from it in z; puck_pos is 0.26 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.08 from hand_pos; close the gripper.
+Suggested next action: [-0.01, 0.58, 0.07, 1]
+Steps left: 23.
+--- t=8 facts
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.26 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: puck_pos has not moved toward the target point for 2 steps (distance 0.27).
+Steps left: 22.
+--- t=8 direction
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.26 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06 from hand_pos; close the gripper.
+Note: puck_pos has not moved toward the target point for 2 steps (distance 0.27).
+Steps left: 22.
+--- t=8 action
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.26 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06 from hand_pos; close the gripper.
+Suggested next action: [-0.00, 0.65, 0.07, 1]
+Note: puck_pos has not moved toward the target point for 2 steps (distance 0.27).
+Steps left: 22.
+--- t=9 facts
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.20 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Progress: puck_pos got closer to the target point (0.27 -> 0.21).
+Steps left: 21.
+--- t=9 direction
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.20 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06 from hand_pos; close the gripper.
+Note: Progress: puck_pos got closer to the target point (0.27 -> 0.21).
+Steps left: 21.
+--- t=9 action
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.20 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06 from hand_pos; close the gripper.
+Suggested next action: [0.00, 0.71, 0.07, 1]
+Note: Progress: puck_pos got closer to the target point (0.27 -> 0.21).
+Steps left: 21.
+--- t=10 facts
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.14 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Progress: puck_pos got closer to the target point (0.27 -> 0.14).
+Steps left: 20.
+--- t=10 direction
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.14 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06 from hand_pos; close the gripper.
+Note: Progress: puck_pos got closer to the target point (0.27 -> 0.14).
+Steps left: 20.
+--- t=10 action
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.14 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06 from hand_pos; close the gripper.
+Suggested next action: [0.00, 0.77, 0.07, 1]
+Note: Progress: puck_pos got closer to the target point (0.27 -> 0.14).
+Steps left: 20.
+--- t=11 facts
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.09 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Progress: puck_pos got closer to the target point (0.21 -> 0.10).
+Steps left: 19.
+--- t=11 direction
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.09 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06 from hand_pos; close the gripper.
+Note: Progress: puck_pos got closer to the target point (0.21 -> 0.10).
+Steps left: 19.
+--- t=11 action
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.09 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06 from hand_pos; close the gripper.
+Suggested next action: [0.00, 0.82, 0.07, 1]
+Note: Progress: puck_pos got closer to the target point (0.21 -> 0.10).
+Steps left: 19.
+--- t=12 facts
+Task complete: puck_pos is 0.041 from the target point (success needs < 0.07).
+--- t=12 direction
+Task complete: puck_pos is 0.041 from the target point (success needs < 0.07).
+--- t=12 action
+Task complete: puck_pos is 0.041 from the target point (success needs < 0.07).
+=== seed 47
+--- t=0 facts
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.12 from it in z; puck_pos is 0.28 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 30.
+--- t=0 direction
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.12 from it in z; puck_pos is 0.28 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y -0.01, z -0.12 from hand_pos; close the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.12 from it in z; puck_pos is 0.28 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y -0.01, z -0.12 from hand_pos; close the gripper.
+Suggested next action: [-0.00, 0.59, 0.07, 1]
+Steps left: 30.
+--- t=1 facts
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.01 from it in z; puck_pos is 0.28 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 29.
+--- t=1 direction
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.01 from it in z; puck_pos is 0.28 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: keep the hand where it is; close the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.01 from it in z; puck_pos is 0.28 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: keep the hand where it is; close the gripper.
+Suggested next action: [-0.00, 0.59, 0.07, 1]
+Steps left: 29.
+--- t=2 facts
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.29 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 28.
+--- t=2 direction
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.29 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: keep the hand where it is; close the gripper.
+Steps left: 28.
+--- t=2 action
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.29 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: keep the hand where it is; close the gripper.
+Suggested next action: [-0.00, 0.58, 0.07, 1]
+Steps left: 28.
+--- t=3 facts
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.03 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.29 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 27.
+--- t=3 direction
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.03 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.29 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.08 from hand_pos; close the gripper.
+Steps left: 27.
+--- t=3 action
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.03 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.29 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.08 from hand_pos; close the gripper.
+Suggested next action: [-0.00, 0.58, 0.15, 1]
+Steps left: 27.
+--- t=4 facts
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.28 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Progress: puck_pos got closer to the target point (0.28 -> 0.27).
+Steps left: 26.
+--- t=4 direction
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.28 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.07, z -0.07 from hand_pos; close the gripper.
+Note: Progress: puck_pos got closer to the target point (0.28 -> 0.27).
+Steps left: 26.
+--- t=4 action
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.28 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.07, z -0.07 from hand_pos; close the gripper.
+Suggested next action: [0.00, 0.64, 0.07, 1]
+Note: Progress: puck_pos got closer to the target point (0.28 -> 0.27).
+Steps left: 26.
+--- t=5 facts
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.07 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.27 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 25.
+--- t=5 direction
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.07 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.27 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.08 from hand_pos; close the gripper.
+Steps left: 25.
+--- t=5 action
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.07 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.27 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.08 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.64, 0.15, 1]
+Steps left: 25.
+--- t=6 facts
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.07 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.07 from it in z; puck_pos is 0.27 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 24.
+--- t=6 direction
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.07 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.07 from it in z; puck_pos is 0.27 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.01, y -0.06 from hand_pos; close the gripper.
+Steps left: 24.
+--- t=6 action
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.07 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.07 from it in z; puck_pos is 0.27 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.01, y -0.06 from hand_pos; close the gripper.
+Suggested next action: [-0.01, 0.58, 0.15, 1]
+Steps left: 24.
+--- t=7 facts
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.08 from it in z; puck_pos is 0.27 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 23.
+--- t=7 direction
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.08 from it in z; puck_pos is 0.27 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.08 from hand_pos; close the gripper.
+Steps left: 23.
+--- t=7 action
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.08 from it in z; puck_pos is 0.27 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.08 from hand_pos; close the gripper.
+Suggested next action: [-0.01, 0.58, 0.07, 1]
+Steps left: 23.
+--- t=8 facts
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.27 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: puck_pos has not moved toward the target point for 2 steps (distance 0.27).
+Steps left: 22.
+--- t=8 direction
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.27 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06 from hand_pos; close the gripper.
+Note: puck_pos has not moved toward the target point for 2 steps (distance 0.27).
+Steps left: 22.
+--- t=8 action
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.27 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06 from hand_pos; close the gripper.
+Suggested next action: [-0.00, 0.65, 0.07, 1]
+Note: puck_pos has not moved toward the target point for 2 steps (distance 0.27).
+Steps left: 22.
+--- t=9 facts
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.21 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Progress: puck_pos got closer to the target point (0.27 -> 0.21).
+Steps left: 21.
+--- t=9 direction
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.21 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06 from hand_pos; close the gripper.
+Note: Progress: puck_pos got closer to the target point (0.27 -> 0.21).
+Steps left: 21.
+--- t=9 action
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.21 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06 from hand_pos; close the gripper.
+Suggested next action: [0.00, 0.71, 0.07, 1]
+Note: Progress: puck_pos got closer to the target point (0.27 -> 0.21).
+Steps left: 21.
+--- t=10 facts
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.15 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Progress: puck_pos got closer to the target point (0.27 -> 0.14).
+Steps left: 20.
+--- t=10 direction
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.15 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06 from hand_pos; close the gripper.
+Note: Progress: puck_pos got closer to the target point (0.27 -> 0.14).
+Steps left: 20.
+--- t=10 action
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.15 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.77, 0.07, 1]
+Note: Progress: puck_pos got closer to the target point (0.27 -> 0.14).
+Steps left: 20.
+--- t=11 facts
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.09 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Progress: puck_pos got closer to the target point (0.21 -> 0.09).
+Steps left: 19.
+--- t=11 direction
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.09 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06 from hand_pos; close the gripper.
+Note: Progress: puck_pos got closer to the target point (0.21 -> 0.09).
+Steps left: 19.
+--- t=11 action
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.09 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.82, 0.07, 1]
+Note: Progress: puck_pos got closer to the target point (0.21 -> 0.09).
+Steps left: 19.
+--- t=12 facts
+Task complete: puck_pos is 0.051 from the target point (success needs < 0.07).
+--- t=12 direction
+Task complete: puck_pos is 0.051 from the target point (success needs < 0.07).
+--- t=12 action
+Task complete: puck_pos is 0.051 from the target point (success needs < 0.07).
+=== seed 63
+--- t=0 facts
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.12 from it in z; puck_pos is 0.29 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 30.
+--- t=0 direction
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.12 from it in z; puck_pos is 0.29 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y -0.01, z -0.12 from hand_pos; close the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.12 from it in z; puck_pos is 0.29 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y -0.01, z -0.12 from hand_pos; close the gripper.
+Suggested next action: [0.00, 0.59, 0.07, 1]
+Steps left: 30.
+--- t=1 facts
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.01 from it in z; puck_pos is 0.28 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 29.
+--- t=1 direction
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.01 from it in z; puck_pos is 0.28 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: keep the hand where it is; close the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.01 from it in z; puck_pos is 0.28 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: keep the hand where it is; close the gripper.
+Suggested next action: [0.00, 0.59, 0.07, 1]
+Steps left: 29.
+--- t=2 facts
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.28 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 28.
+--- t=2 direction
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.28 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: keep the hand where it is; close the gripper.
+Steps left: 28.
+--- t=2 action
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.28 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: keep the hand where it is; close the gripper.
+Suggested next action: [0.00, 0.58, 0.07, 1]
+Steps left: 28.
+--- t=3 facts
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.03 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.29 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 27.
+--- t=3 direction
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.03 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.29 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.08 from hand_pos; close the gripper.
+Steps left: 27.
+--- t=3 action
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.03 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.29 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.08 from hand_pos; close the gripper.
+Suggested next action: [-0.00, 0.58, 0.15, 1]
+Steps left: 27.
+--- t=4 facts
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.27 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Progress: puck_pos got closer to the target point (0.30 -> 0.29).
+Steps left: 26.
+--- t=4 direction
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.27 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.01, y +0.06, z -0.07 from hand_pos; close the gripper.
+Note: Progress: puck_pos got closer to the target point (0.30 -> 0.29).
+Steps left: 26.
+--- t=4 action
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.27 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.01, y +0.06, z -0.07 from hand_pos; close the gripper.
+Suggested next action: [-0.01, 0.64, 0.07, 1]
+Note: Progress: puck_pos got closer to the target point (0.30 -> 0.29).
+Steps left: 26.
+--- t=5 facts
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.06 sideways from the contact point (0.01 on the +x side and 0.03 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.27 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 25.
+--- t=5 direction
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.06 sideways from the contact point (0.01 on the +x side and 0.03 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.27 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.08 from hand_pos; close the gripper.
+Steps left: 25.
+--- t=5 action
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.06 sideways from the contact point (0.01 on the +x side and 0.03 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.27 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.08 from hand_pos; close the gripper.
+Suggested next action: [-0.00, 0.64, 0.15, 1]
+Steps left: 25.
+--- t=6 facts
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.06 sideways from the contact point (0.01 on the +x side and 0.03 on the -y side of puck_pos, 0.06 above it) and +0.07 from it in z; puck_pos is 0.26 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 24.
+--- t=6 direction
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.06 sideways from the contact point (0.01 on the +x side and 0.03 on the -y side of puck_pos, 0.06 above it) and +0.07 from it in z; puck_pos is 0.26 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.01, y -0.06 from hand_pos; close the gripper.
+Steps left: 24.
+--- t=6 action
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.06 sideways from the contact point (0.01 on the +x side and 0.03 on the -y side of puck_pos, 0.06 above it) and +0.07 from it in z; puck_pos is 0.26 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x +0.01, y -0.06 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.58, 0.15, 1]
+Steps left: 24.
+--- t=7 facts
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.00 sideways from the contact point (0.01 on the +x side and 0.03 on the -y side of puck_pos, 0.06 above it) and +0.08 from it in z; puck_pos is 0.26 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 23.
+--- t=7 direction
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.00 sideways from the contact point (0.01 on the +x side and 0.03 on the -y side of puck_pos, 0.06 above it) and +0.08 from it in z; puck_pos is 0.26 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.08 from hand_pos; close the gripper.
+Steps left: 23.
+--- t=7 action
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.00 sideways from the contact point (0.01 on the +x side and 0.03 on the -y side of puck_pos, 0.06 above it) and +0.08 from it in z; puck_pos is 0.26 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.08 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.58, 0.07, 1]
+Steps left: 23.
+--- t=8 facts
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.26 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: puck_pos has not moved toward the target point for 2 steps (distance 0.28).
+Steps left: 22.
+--- t=8 direction
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.26 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.03, y +0.07 from hand_pos; close the gripper.
+Note: puck_pos has not moved toward the target point for 2 steps (distance 0.28).
+Steps left: 22.
+--- t=8 action
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.26 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.03, y +0.07 from hand_pos; close the gripper.
+Suggested next action: [-0.01, 0.65, 0.07, 1]
+Note: puck_pos has not moved toward the target point for 2 steps (distance 0.28).
+Steps left: 22.
+--- t=9 facts
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.20 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Progress: puck_pos got closer to the target point (0.28 -> 0.21).
+Steps left: 21.
+--- t=9 direction
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.20 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.03, y +0.06 from hand_pos; close the gripper.
+Note: Progress: puck_pos got closer to the target point (0.28 -> 0.21).
+Steps left: 21.
+--- t=9 action
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.20 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.03, y +0.06 from hand_pos; close the gripper.
+Suggested next action: [-0.04, 0.71, 0.07, 1]
+Note: Progress: puck_pos got closer to the target point (0.28 -> 0.21).
+Steps left: 21.
+--- t=10 facts
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.13 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Progress: puck_pos got closer to the target point (0.28 -> 0.15).
+Steps left: 20.
+--- t=10 direction
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.13 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.03, y +0.07 from hand_pos; close the gripper.
+Note: Progress: puck_pos got closer to the target point (0.28 -> 0.15).
+Steps left: 20.
+--- t=10 action
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.13 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.03, y +0.07 from hand_pos; close the gripper.
+Suggested next action: [-0.06, 0.77, 0.07, 1]
+Note: Progress: puck_pos got closer to the target point (0.28 -> 0.15).
+Steps left: 20.
+--- t=11 facts
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.08 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Progress: puck_pos got closer to the target point (0.21 -> 0.10).
+Steps left: 19.
+--- t=11 direction
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.08 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.03, y +0.07 from hand_pos; close the gripper.
+Note: Progress: puck_pos got closer to the target point (0.21 -> 0.10).
+Steps left: 19.
+--- t=11 action
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.08 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.03, y +0.07 from hand_pos; close the gripper.
+Suggested next action: [-0.08, 0.81, 0.07, 1]
+Note: Progress: puck_pos got closer to the target point (0.21 -> 0.10).
+Steps left: 19.
+--- t=12 facts
+Task complete: puck_pos is 0.031 from the target point (success needs < 0.07).
+--- t=12 direction
+Task complete: puck_pos is 0.031 from the target point (success needs < 0.07).
+--- t=12 action
+Task complete: puck_pos is 0.031 from the target point (success needs < 0.07).
+=== seed 79
+--- t=0 facts
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.12 from it in z; puck_pos is 0.28 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 30.
+--- t=0 direction
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.12 from it in z; puck_pos is 0.28 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y -0.01, z -0.12 from hand_pos; close the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.12 from it in z; puck_pos is 0.28 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y -0.01, z -0.12 from hand_pos; close the gripper.
+Suggested next action: [0.00, 0.59, 0.07, 1]
+Steps left: 30.
+--- t=1 facts
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.01 from it in z; puck_pos is 0.28 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 29.
+--- t=1 direction
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.01 from it in z; puck_pos is 0.28 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: keep the hand where it is; close the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.01 from it in z; puck_pos is 0.28 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: keep the hand where it is; close the gripper.
+Suggested next action: [0.00, 0.59, 0.07, 1]
+Steps left: 29.
+--- t=2 facts
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.29 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 28.
+--- t=2 direction
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.29 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: keep the hand where it is; close the gripper.
+Steps left: 28.
+--- t=2 action
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.29 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: keep the hand where it is; close the gripper.
+Suggested next action: [-0.00, 0.58, 0.07, 1]
+Steps left: 28.
+--- t=3 facts
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.03 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.29 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 27.
+--- t=3 direction
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.03 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.29 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.08 from hand_pos; close the gripper.
+Steps left: 27.
+--- t=3 action
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.03 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.29 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.08 from hand_pos; close the gripper.
+Suggested next action: [-0.00, 0.58, 0.15, 1]
+Steps left: 27.
+--- t=4 facts
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.27 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Progress: puck_pos got closer to the target point (0.29 -> 0.28).
+Steps left: 26.
+--- t=4 direction
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.27 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06, z -0.07 from hand_pos; close the gripper.
+Note: Progress: puck_pos got closer to the target point (0.29 -> 0.28).
+Steps left: 26.
+--- t=4 action
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.27 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06, z -0.07 from hand_pos; close the gripper.
+Suggested next action: [-0.01, 0.64, 0.07, 1]
+Note: Progress: puck_pos got closer to the target point (0.29 -> 0.28).
+Steps left: 26.
+--- t=5 facts
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.07 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.27 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 25.
+--- t=5 direction
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.07 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.27 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.08 from hand_pos; close the gripper.
+Steps left: 25.
+--- t=5 action
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.07 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.27 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.08 from hand_pos; close the gripper.
+Suggested next action: [-0.00, 0.64, 0.15, 1]
+Steps left: 25.
+--- t=6 facts
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.06 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.07 from it in z; puck_pos is 0.27 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 24.
+--- t=6 direction
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.06 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.07 from it in z; puck_pos is 0.27 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y -0.06 from hand_pos; close the gripper.
+Steps left: 24.
+--- t=6 action
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.06 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.07 from it in z; puck_pos is 0.27 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y -0.06 from hand_pos; close the gripper.
+Suggested next action: [0.00, 0.58, 0.15, 1]
+Steps left: 24.
+--- t=7 facts
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.08 from it in z; puck_pos is 0.27 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 23.
+--- t=7 direction
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.08 from it in z; puck_pos is 0.27 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.08 from hand_pos; close the gripper.
+Steps left: 23.
+--- t=7 action
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.08 from it in z; puck_pos is 0.27 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.08 from hand_pos; close the gripper.
+Suggested next action: [0.00, 0.58, 0.07, 1]
+Steps left: 23.
+--- t=8 facts
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.27 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: puck_pos has not moved toward the target point for 2 steps (distance 0.27).
+Steps left: 22.
+--- t=8 direction
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.27 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.01, y +0.07 from hand_pos; close the gripper.
+Note: puck_pos has not moved toward the target point for 2 steps (distance 0.27).
+Steps left: 22.
+--- t=8 action
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.27 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.01, y +0.07 from hand_pos; close the gripper.
+Suggested next action: [-0.01, 0.65, 0.07, 1]
+Note: puck_pos has not moved toward the target point for 2 steps (distance 0.27).
+Steps left: 22.
+--- t=9 facts
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.21 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Progress: puck_pos got closer to the target point (0.27 -> 0.21).
+Steps left: 21.
+--- t=9 direction
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.21 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.01, y +0.07 from hand_pos; close the gripper.
+Note: Progress: puck_pos got closer to the target point (0.27 -> 0.21).
+Steps left: 21.
+--- t=9 action
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.21 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.01, y +0.07 from hand_pos; close the gripper.
+Suggested next action: [-0.02, 0.71, 0.07, 1]
+Note: Progress: puck_pos got closer to the target point (0.27 -> 0.21).
+Steps left: 21.
+--- t=10 facts
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.14 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Progress: puck_pos got closer to the target point (0.27 -> 0.14).
+Steps left: 20.
+--- t=10 direction
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.14 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.01, y +0.06 from hand_pos; close the gripper.
+Note: Progress: puck_pos got closer to the target point (0.27 -> 0.14).
+Steps left: 20.
+--- t=10 action
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.14 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.01, y +0.06 from hand_pos; close the gripper.
+Suggested next action: [-0.03, 0.77, 0.07, 1]
+Note: Progress: puck_pos got closer to the target point (0.27 -> 0.14).
+Steps left: 20.
+--- t=11 facts
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.09 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Progress: puck_pos got closer to the target point (0.21 -> 0.09).
+Steps left: 19.
+--- t=11 direction
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.09 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.01, y +0.07 from hand_pos; close the gripper.
+Note: Progress: puck_pos got closer to the target point (0.21 -> 0.09).
+Steps left: 19.
+--- t=11 action
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.09 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.01, y +0.07 from hand_pos; close the gripper.
+Suggested next action: [-0.04, 0.82, 0.07, 1]
+Note: Progress: puck_pos got closer to the target point (0.21 -> 0.09).
+Steps left: 19.
+--- t=12 facts
+Task complete: puck_pos is 0.039 from the target point (success needs < 0.07).
+--- t=12 direction
+Task complete: puck_pos is 0.039 from the target point (success needs < 0.07).
+--- t=12 action
+Task complete: puck_pos is 0.039 from the target point (success needs < 0.07).
+=== seed 95
+--- t=0 facts
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.12 from it in z; puck_pos is 0.29 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 30.
+--- t=0 direction
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.12 from it in z; puck_pos is 0.29 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y -0.01, z -0.12 from hand_pos; close the gripper.
+Steps left: 30.
+--- t=0 action
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.12 from it in z; puck_pos is 0.29 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper open by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y -0.01, z -0.12 from hand_pos; close the gripper.
+Suggested next action: [0.00, 0.59, 0.07, 1]
+Steps left: 30.
+--- t=1 facts
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.01 from it in z; puck_pos is 0.30 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 29.
+--- t=1 direction
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.01 from it in z; puck_pos is 0.30 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: keep the hand where it is; close the gripper.
+Steps left: 29.
+--- t=1 action
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.01 from it in z; puck_pos is 0.30 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: keep the hand where it is; close the gripper.
+Suggested next action: [0.00, 0.59, 0.07, 1]
+Steps left: 29.
+--- t=2 facts
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.31 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 28.
+--- t=2 direction
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.31 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: keep the hand where it is; close the gripper.
+Steps left: 28.
+--- t=2 action
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.01 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.31 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: keep the hand where it is; close the gripper.
+Suggested next action: [-0.00, 0.58, 0.07, 1]
+Steps left: 28.
+--- t=3 facts
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.03 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.31 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 27.
+--- t=3 direction
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.03 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.31 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.08 from hand_pos; close the gripper.
+Steps left: 27.
+--- t=3 action
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.03 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.31 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.08 from hand_pos; close the gripper.
+Suggested next action: [-0.00, 0.58, 0.15, 1]
+Steps left: 27.
+--- t=4 facts
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.30 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Progress: puck_pos got closer to the target point (0.29 -> 0.28).
+Steps left: 26.
+--- t=4 direction
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.30 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06, z -0.07 from hand_pos; close the gripper.
+Note: Progress: puck_pos got closer to the target point (0.29 -> 0.28).
+Steps left: 26.
+--- t=4 action
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.30 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y +0.06, z -0.07 from hand_pos; close the gripper.
+Suggested next action: [-0.01, 0.64, 0.07, 1]
+Note: Progress: puck_pos got closer to the target point (0.29 -> 0.28).
+Steps left: 26.
+--- t=5 facts
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.07 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.29 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 25.
+--- t=5 direction
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.07 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.29 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.08 from hand_pos; close the gripper.
+Steps left: 25.
+--- t=5 action
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.07 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.00 from it in z; puck_pos is 0.29 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z +0.08 from hand_pos; close the gripper.
+Suggested next action: [-0.00, 0.64, 0.15, 1]
+Steps left: 25.
+--- t=6 facts
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.06 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.07 from it in z; puck_pos is 0.29 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 24.
+--- t=6 direction
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.06 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.07 from it in z; puck_pos is 0.29 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y -0.06 from hand_pos; close the gripper.
+Steps left: 24.
+--- t=6 action
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.06 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.07 from it in z; puck_pos is 0.29 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by y -0.06 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.58, 0.15, 1]
+Steps left: 24.
+--- t=7 facts
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.08 from it in z; puck_pos is 0.29 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Steps left: 23.
+--- t=7 direction
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.08 from it in z; puck_pos is 0.29 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.08 from hand_pos; close the gripper.
+Steps left: 23.
+--- t=7 action
+Stage 1/2 - position: bring the hand to the contact point beside puck_pos.
+The hand is 0.01 sideways from the contact point (0.03 on the -y side of puck_pos, 0.06 above it) and +0.08 from it in z; puck_pos is 0.29 from the target point (x = shelf_x x, y = 0.88, z = 0.03); gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by z -0.08 from hand_pos; close the gripper.
+Suggested next action: [0.01, 0.58, 0.07, 1]
+Steps left: 23.
+--- t=8 facts
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.29 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: puck_pos has not moved toward the target point for 2 steps (distance 0.27).
+Steps left: 22.
+--- t=8 direction
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.29 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.03, y +0.07 from hand_pos; close the gripper.
+Note: puck_pos has not moved toward the target point for 2 steps (distance 0.27).
+Steps left: 22.
+--- t=8 action
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.29 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.03, y +0.07 from hand_pos; close the gripper.
+Suggested next action: [-0.01, 0.65, 0.07, 1]
+Note: puck_pos has not moved toward the target point for 2 steps (distance 0.27).
+Steps left: 22.
+--- t=9 facts
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.23 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Progress: puck_pos got closer to the target point (0.27 -> 0.21).
+Steps left: 21.
+--- t=9 direction
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.23 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.03, y +0.07 from hand_pos; close the gripper.
+Note: Progress: puck_pos got closer to the target point (0.27 -> 0.21).
+Steps left: 21.
+--- t=9 action
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.23 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.03, y +0.07 from hand_pos; close the gripper.
+Suggested next action: [-0.03, 0.71, 0.07, 1]
+Note: Progress: puck_pos got closer to the target point (0.27 -> 0.21).
+Steps left: 21.
+--- t=10 facts
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.16 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Progress: puck_pos got closer to the target point (0.27 -> 0.14).
+Steps left: 20.
+--- t=10 direction
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.16 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.02, y +0.06 from hand_pos; close the gripper.
+Note: Progress: puck_pos got closer to the target point (0.27 -> 0.14).
+Steps left: 20.
+--- t=10 action
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.16 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.02, y +0.06 from hand_pos; close the gripper.
+Suggested next action: [-0.05, 0.77, 0.07, 1]
+Note: Progress: puck_pos got closer to the target point (0.27 -> 0.14).
+Steps left: 20.
+--- t=11 facts
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.10 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Note: Progress: puck_pos got closer to the target point (0.21 -> 0.08).
+Steps left: 19.
+--- t=11 direction
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.10 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.02, y +0.07 from hand_pos; close the gripper.
+Note: Progress: puck_pos got closer to the target point (0.21 -> 0.08).
+Steps left: 19.
+--- t=11 action
+Stage 2/2 - push: push puck_pos to the target point by moving the hand against it.
+puck_pos is 0.10 sideways from the target point (x = shelf_x x, y = 0.88, z = 0.03) and -0.02 from it in z; gripper closed by your last action (no reading; actions: -1 opens, 1 closes).
+Next: move the hand by x -0.02, y +0.07 from hand_pos; close the gripper.
+Suggested next action: [-0.07, 0.83, 0.07, 1]
+Note: Progress: puck_pos got closer to the target point (0.21 -> 0.08).
+Steps left: 19.
+--- t=12 facts
+Task complete: puck_pos is 0.058 from the target point (success needs < 0.07).
+--- t=12 direction
+Task complete: puck_pos is 0.058 from the target point (success needs < 0.07).
+--- t=12 action
+Task complete: puck_pos is 0.058 from the target point (success needs < 0.07).
