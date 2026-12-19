@@ -24,6 +24,7 @@
 \definecolor{cnone}{HTML}{7F8C8D}
 \definecolor{cgen0}{HTML}{56B4E9}
 \definecolor{cgen1}{HTML}{0072B2}
+\hypersetup{colorlinks=true, citecolor=cgen1, linkcolor=cgen1, urlcolor=cgen1}
 \definecolor{cdir}{HTML}{009E73}
 \definecolor{cact}{HTML}{14213D}
 \definecolor{chn0}{HTML}{F4A582}
@@ -47,6 +48,13 @@
 }
 
 \newcommand{\sftrl}{\texttt{SFT$\to$RL}}
+
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
 
 \title{One Feedback Program, Three Uses:\\Action-Free Guidance, Distillation, and RL in Meta-World}
 
@@ -76,7 +84,7 @@ We build one closed-loop Python program, \texttt{feedback\_mw.py}, pairing eight
 One program serves three uses via nested \emph{facts}, \emph{direction}, and \emph{action} levels (Figure~\ref{fig:discrim}a). Staged spatial \emph{facts} guide frozen policies in context (Use~1); \emph{action} rollouts distill no-text LoRA~\citep{hu2022lora} policies without API calls (Use~2); and the same \emph{facts} condition online episodic Group Relative Policy Optimization (GRPO)~\citep{shao2024deepseekmath} under one scalar return (Use~3). The program alone outscores every policy that reads or imitates it ($537/540$ on the $27$ tasks, selected by a $\ge 99\%$ standalone gate, vs.\ $515$ for \texttt{Claude Opus 5.5} reading \texttt{Gen-1} and $433$ for the best student), so, like LLF-Bench's scripted expert, it serves as a fixed feedback source whose transfer to small policies we measure.
 
 Our contributions are as follows.
-\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=2pt]
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=1pt]
   \item \textbf{Scripted-expert-free feedback program:} We quantify $>99\%$ target-action disclosure in default LLF-Bench Meta-World feedback and fit a three-level program from $96{,}101$ play episodes that solves $925/1{,}000$ clean episodes on all $50$ tasks, above $t=0$ open-loop planning ($\le 790$) and one-shot \texttt{Claude Opus 5.5} code synthesis ($\le 862$).
   \item \textbf{Registered text revision and single-sentence sensitivity:} Revising four recurring \emph{facts} failure modes (\texttt{Gen-0} $\rightarrow$ \texttt{Gen-1}) is \emph{established} on $32$ layouts unused in text design for $3$ of $5$ open-weight models, but on $27$ tasks outside the revision only for \texttt{Qwen3.8-27B-FP8}. Reversing one sentence (\texttt{Gen-3}) flips whole tasks on step-reproducible models (\texttt{Qwen3.5-9B} \texttt{window-close}: $19$, $0$, $19$ of $20$ under \texttt{Gen-0}/\texttt{1}/\texttt{3}), yet no wording revision is established on every model.
   \item \textbf{API-free program distillation:} Program-taught no-text LoRA students solve $399$ (\texttt{Gemma-4-E4B-it}) and $433$ (\texttt{Qwen3.5-9B}) of $540$ episodes on the $27$ tasks, \emph{established} over untrained \texttt{Gen-1} readers and over $8$-task-expert and \texttt{27B}-taught students (task coverage and yield co-vary). Their $+36$ and $+67$ margins over \texttt{Opus}-taught students are \emph{not established}, and the gains are within-task ($0/60$ on held-out tasks).
@@ -129,9 +137,7 @@ On Original-8 (eight teammate-proposed tasks; $240$ ep/cell, seeds $101$--$130$,
 
 \begin{figure}[t]
 \centering
-\IfFileExists{figures/fig1_discrim.pdf}{%
-  \includegraphics[width=\linewidth]{figures/fig1_discrim.pdf}%
-}{%
+\resizebox{\linewidth}{!}{%
 \begin{tikzpicture}
 \begin{axis}[
     name=ax1,
@@ -139,7 +145,7 @@ On Original-8 (eight teammate-proposed tasks; $240$ ep/cell, seeds $101$--$130$,
     bar width=4.2pt,
     width=0.47\linewidth,
     height=3.95cm,
-    ymin=0, ymax=128,
+    ymin=0, ymax=135,
     ytick={0,25,50,75,100},
     ylabel={Solved episodes (\%)},
     ylabel style={font=\scriptsize},
@@ -162,12 +168,12 @@ On Original-8 (eight teammate-proposed tasks; $240$ ep/cell, seeds $101$--$130$,
 \legend{No fb, \texttt{G0} facts, \texttt{G0} dir., \texttt{G0} act.}
 \end{axis}
 \begin{axis}[
-    at={(ax1.east)}, anchor=west, xshift=0.72cm,
+    at={(ax1.east)}, anchor=west, xshift=0.95cm,
     ybar=0.9pt,
     bar width=3.5pt,
     width=0.55\linewidth,
     height=3.95cm,
-    ymin=0, ymax=128,
+    ymin=0, ymax=135,
     ytick={0,25,50,75,100},
     yticklabels={},
     title={\textbf{(b) 27 Tasks Outside Revision (\texttt{G0} vs.\ \texttt{G1}, $540$ ep)}},
@@ -178,21 +184,21 @@ On Original-8 (eight teammate-proposed tasks; $240$ ep/cell, seeds $101$--$130$,
     tick label style={font=\scriptsize},
     ymajorgrids=true,
     grid style={dashed, gray!35},
-    legend style={at={(0.5,1.03)}, anchor=south, legend columns=3, font=\tiny, draw=gray!35, fill=white, inner sep=1.2pt, column sep=5pt},
+    legend style={at={(0.5,1.03)}, anchor=south, legend columns=3, font=\tiny, draw=gray!35, fill=white, inner sep=1.2pt, column sep=3pt, /tikz/every even column/.append style={column sep=3pt}},
     nodes near coords={\pgfmathprintnumber[precision=0]{\pgfplotspointmeta}},
     every node near coord/.append style={rotate=90, anchor=west, font=\fontsize{4.6}{5}\selectfont, inner sep=0.8pt, xshift=0pt, yshift=0pt}
 ]
 \addplot[fill=cnone, draw=white, line width=0.2pt] coordinates {(1,26.9) (2,27.0)};
 \addplot[fill=cgen0, draw=white, line width=0.2pt] coordinates {(1,26.1) (2,34.6) (3,43.7) (4,67.6) (5.2,60.4) (6.2,93.0)};
 \addplot[fill=cgen1, draw=white, line width=0.2pt] coordinates {(1,30.6) (2,43.5) (3,64.8) (4,65.1) (5.2,67.8) (6.2,95.4)};
-\draw[densely dotted, thick, gray!80] (axis cs:4.58,0) -- (axis cs:4.58,128);
-\node[font=\tiny, text=black!75] at (axis cs:2.45,119) {Open-weight vLLM};
-\node[font=\tiny, text=black!75] at (axis cs:5.68,119) {API checks};
-\node[font=\scriptsize\bfseries, text=cgen1] at (axis cs:3.22,87) {$^*$};
+\draw[densely dotted, thick, gray!80] (axis cs:4.58,0) -- (axis cs:4.58,135);
+\node[font=\tiny, text=black!75] at (axis cs:2.45,125) {Open-weight vLLM};
+\node[font=\tiny, text=black!75] at (axis cs:5.68,125) {API checks};
+\node[font=\scriptsize\bfseries, text=cgen1] at (axis cs:3.22,83) {$^*$};
 \legend{No fb, \texttt{Gen-0}, \texttt{Gen-1}}
 \end{axis}
 \end{tikzpicture}%
-}
+}%
 \caption{\textbf{Program feedback across levels and tasks.} \textbf{(a)} Original-8 (seeds $101$--$130$, \texttt{Gen-0}). \textbf{(b)} $27$ tasks outside revision ($20$ layouts, \emph{facts} level; $^*$\emph{established} under T1--T3, T1 $p=0.0011$; models analyzed separately).}
 \label{fig:discrim}
 \end{figure}
@@ -212,7 +218,7 @@ Full closed-loop \texttt{feedback\_mw.py} (\texttt{CL\_Full}) solves \textbf{$92
 \caption{\textbf{All-$50$-task controller ablations} ($20$ distinct start layouts/task $= 1{,}000$ episodes/arm; $12{,}000$ episodes total). \emph{Noisy} adds $0.02$ Gaussian position jitter and $10\%$ gripper flips.}
 \label{tab:ablations}
 \footnotesize
-\setlength{\tabcolsep}{3.0pt}
+\setlength{\tabcolsep}{2.2pt}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
@@ -297,8 +303,7 @@ Model & \texttt{Gen-0} & \texttt{Gen-1} & Only G1 / only G0 & Sign-flip $p$ (Hol
 \bottomrule
 \end{tabular}%
 }
-\vspace{1pt}
-{\footnotesize $^\dagger$Two registered tests disagree at $0.05$. Holm $m=2$ (initial wave) and $m=3$ (larger-model wave, same $32$ layouts). Descriptive $9$-task sign-flip ($+/-/=$, $p$): \texttt{E4B} $2/4/3$ ($0.88$), \texttt{9B} $8/0/1$ ($0.0078$), \texttt{14B} $6/1/2$ ($0.094$), \texttt{27B} $5/1/3$ ($0.063$), \texttt{Qwen4} $5/2/2$ ($0.30$).}
+\par\vspace{2pt}\noindent\parbox{\linewidth}{\footnotesize\raggedright $^\dagger$Two registered tests disagree at $0.05$. Holm $m=2$ (initial wave) and $m=3$ (larger-model wave, same $32$ layouts). Descriptive $9$-task sign-flip ($+/-/=$, $p$): \texttt{E4B} $2/4/3$ ($0.88$), \texttt{9B} $8/0/1$ ($0.0078$), \texttt{14B} $6/1/2$ ($0.094$), \texttt{27B} $5/1/3$ ($0.063$), \texttt{Qwen4} $5/2/2$ ($0.30$).}
 \end{table}
 
 \paragraph{Task-held-out evaluation ($27$ tasks outside revision) and action-repetition drop.}
@@ -334,8 +339,7 @@ Model & Only G3 / only G1 & \multicolumn{2}{c}{Same-text $10$ tasks ($200$ pairs
 \bottomrule
 \end{tabular}%
 }
-\vspace{1pt}
-{\footnotesize $^\dagger$Run totals: G0 $362/371/362$, G1 $346/347/361$, G3 $358/347/345$. $^\ddagger$3-run majority vote. Holm ($m=2$) adjusts across models per wave (\texttt{E4B}+\texttt{9B}; \texttt{27B}+\texttt{Qwen4} run~1) and across \{\text{G1--G0}, \text{G3--G1}\} for the $3$-run \texttt{Qwen4} extension.}
+\par\vspace{2pt}\noindent\parbox{\linewidth}{\footnotesize\raggedright $^\dagger$Run totals: G0 $362/371/362$, G1 $346/347/361$, G3 $358/347/345$. $^\ddagger$3-run majority vote. Holm ($m=2$) adjusts across models per wave (\texttt{E4B}+\texttt{9B}; \texttt{27B}+\texttt{Qwen4} run~1) and across \{\text{G1--G0}, \text{G3--G1}\} for the $3$-run \texttt{Qwen4} extension.}
 \end{table}
 
 \paragraph{Single-sentence flips (\texttt{Gen-3}) and per-model family selection (\texttt{Gen-4}).}
@@ -362,8 +366,7 @@ Model & Switched families & G1 $\to$ G4 & Tasks ($+/-/=$) & Same div. & T1 (desc
 \bottomrule
 \end{tabular}%
 }
-\vspace{1pt}
-{\footnotesize $^\dagger$Three-replicate means (G1: $338, 336, 332$; G4: $336, 335, 339$; majority vote G1 $337$ vs.\ G4 $335$, G4/G1 discordant $38/40$). $^\ddagger$Only $5<6$ nonzero tasks (floor rule). On \texttt{Qwen3.5-9B}, $+34$ splits as \emph{linear} $+23$, \emph{push} $+7$, \emph{press} $+4$. \texttt{G1} sits lower here than in Table~\ref{tab:newtasks}a on all four models.}
+\par\vspace{2pt}\noindent\parbox{\linewidth}{\footnotesize\raggedright $^\dagger$Three-replicate means (G1: $338, 336, 332$; G4: $336, 335, 339$; majority vote G1 $337$ vs.\ G4 $335$, G4/G1 discordant $38/40$). $^\ddagger$Only $5<6$ nonzero tasks (floor rule). On \texttt{Qwen3.5-9B}, $+34$ splits as \emph{linear} $+23$, \emph{push} $+7$, \emph{press} $+4$. \texttt{G1} sits lower here than in Table~\ref{tab:newtasks}a on all four models.}
 \end{table}
 
 \paragraph{API checks on the $27$ tasks.}
@@ -432,9 +435,7 @@ For $r_t \ge 0$, Eq.~\eqref{eq:rl_return} enforces \textbf{strict terminal domin
 
 \begin{figure}[t]
 \centering
-\IfFileExists{figures/fig2_rl_mt3.pdf}{%
-  \includegraphics[width=\linewidth]{figures/fig2_rl_mt3.pdf}%
-}{%
+\resizebox{\linewidth}{!}{%
 \begin{tikzpicture}
 \begin{axis}[
     name=rl1,
@@ -453,7 +454,7 @@ For $r_t \ge 0$, Eq.~\eqref{eq:rl_return} enforces \textbf{strict terminal domin
     tick label style={font=\scriptsize},
     grid=both,
     grid style={dashed, gray!35},
-    legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, font=\tiny, draw=gray!35, fill=white, inner sep=1.1pt, column sep=2.5pt}
+    legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, font=\tiny, draw=gray!35, fill=white, inner sep=1.1pt, column sep=2.0pt}
 ]
 \addplot[color=cgen1, very thick, mark=*, mark size=1.5pt] coordinates {(0,58.33) (108,80.00) (216,86.67) (324,100.00) (432,95.00) (540,93.33) (648,93.33) (756,90.00) (864,88.33)};
 \addplot[color=cdir, thick, dash dot, mark=triangle*, mark size=1.6pt] coordinates {(0,58.33) (108,60.00) (216,95.00) (324,95.00) (432,98.33) (540,98.33) (648,98.33) (756,100.00) (864,100.00)};
@@ -468,7 +469,7 @@ For $r_t \ge 0$, Eq.~\eqref{eq:rl_return} enforces \textbf{strict terminal domin
 \legend{\emph{facts} (sh.), \emph{facts} (bin.), \emph{hn}, \emph{none}}
 \end{axis}
 \begin{axis}[
-    at={(rl1.east)}, anchor=west, xshift=0.72cm,
+    at={(rl1.east)}, anchor=west, xshift=0.90cm,
     width=0.49\linewidth,
     height=3.85cm,
     xmin=-100, xmax=2760,
@@ -482,7 +483,7 @@ For $r_t \ge 0$, Eq.~\eqref{eq:rl_return} enforces \textbf{strict terminal domin
     tick label style={font=\scriptsize},
     grid=both,
     grid style={dashed, gray!35},
-    legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, font=\tiny, draw=gray!35, fill=white, inner sep=1.1pt, column sep=2.5pt}
+    legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, font=\tiny, draw=gray!35, fill=white, inner sep=1.1pt, column sep=2.0pt}
 ]
 \addplot[color=cact, very thick, mark=triangle*, mark size=1.6pt] coordinates {(0,65.625) (288,65.00) (576,68.75) (864,71.875) (1152,78.75) (1440,78.75) (1728,78.75) (2016,80.625) (2304,76.875)};
 \addplot[color=cgen1, very thick, mark=*, mark size=1.5pt] coordinates {(0,28.125) (192,35.625) (384,40.00) (576,43.125) (768,52.50) (960,63.125) (1152,70.625) (1344,72.50) (1536,70.00)};
@@ -490,15 +491,15 @@ For $r_t \ge 0$, Eq.~\eqref{eq:rl_return} enforces \textbf{strict terminal domin
 \addplot[color=cnone, very thick, densely dashed, mark=diamond*, mark size=1.6pt] coordinates {(0,24.375) (192,25.625) (384,24.375) (576,25.00) (768,28.125) (960,28.125) (1152,30.00) (1344,28.125) (1536,27.50)};
 \node[font=\tiny\bfseries, text=black!80, anchor=west, fill=white, fill opacity=0.90, text opacity=1, inner sep=0.7pt] at (axis cs:20,9) {\texttt{it0} tie $45$};
 \node[font=\tiny\bfseries, text=cact, fill=white, fill opacity=0.88, text opacity=1, inner sep=0.6pt] at (axis cs:2016,92) {$129$};
-\node[font=\tiny\bfseries, text=cact, anchor=west, fill=white, fill opacity=0.88, text opacity=1, inner sep=0.6pt] at (axis cs:2350,76.5) {$123$};
+\node[font=\tiny\bfseries, text=cact, anchor=west, fill=white, fill opacity=0.88, text opacity=1, inner sep=0.6pt] at (axis cs:2400,76.5) {$123$};
 \node[font=\tiny\bfseries, text=cgen1, fill=white, fill opacity=0.88, text opacity=1, inner sep=0.6pt] at (axis cs:1250,59) {$116$};
-\node[font=\tiny\bfseries, text=cgen1, anchor=west, fill=white, fill opacity=0.88, text opacity=1, inner sep=0.6pt] at (axis cs:1580,66) {$112$};
-\node[font=\tiny, text=chn, anchor=west, fill=white, fill opacity=0.88, text opacity=1, inner sep=0.6pt] at (axis cs:1580,35.5) {$51$};
-\node[font=\tiny, text=cnone, anchor=west, fill=white, fill opacity=0.88, text opacity=1, inner sep=0.6pt] at (axis cs:1580,21) {$44$};
+\node[font=\tiny\bfseries, text=cgen1, anchor=west, fill=white, fill opacity=0.88, text opacity=1, inner sep=0.6pt] at (axis cs:1610,66) {$112$};
+\node[font=\tiny, text=chn, anchor=west, fill=white, fill opacity=0.88, text opacity=1, inner sep=0.6pt] at (axis cs:1610,35.5) {$51$};
+\node[font=\tiny, text=cnone, anchor=west, fill=white, fill opacity=0.88, text opacity=1, inner sep=0.6pt] at (axis cs:1610,21) {$44$};
 \legend{\sftrl{}, \emph{facts}, \emph{hn}, \emph{none}}
 \end{axis}
 \end{tikzpicture}%
-}
+}%
 \caption{\textbf{Eight-iteration episodic GRPO (\texttt{Gemma-4-E4B-it}, one seed, disjoint eval seeds).} \textbf{(a)} \texttt{MT3}: \emph{facts} end at $53$ (shaped) and $60/60$ (binary); \texttt{reach} sits at ceiling. \textbf{(b)} \texttt{Clean LLF-8}: \emph{facts} and \emph{hn} tie at $45/160$ then diverge ($112$ vs.\ $51, 44$); \sftrl{} ($288$ ep/iter) moves $105 \to 123/160$.}
 \label{fig:rl}
 \end{figure}
@@ -613,14 +614,14 @@ On \texttt{Claude Opus 5.5} ($1{,}007$ kept direct Anthropic SDK episodes, $\$40
 \caption{\textbf{Commercial and API reference checks} (each model analyzed separately without cross-model pooling).}
 \label{tab:api_full}
 \footnotesize
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{2.8pt}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}llcccccc@{}}
 \toprule
-Suite & Model (Backend / Setting) & Arm A & Arm B & Disc.\ (B/A) & Primary / Auxiliary Tests & Mean Steps (A$\to$B) & Reading \\
+Suite & Model (Backend / Setting) & Arm A & Arm B & \begin{tabular}[c]{@{}c@{}}Disc.\\(B/A)\end{tabular} & Primary / Auxiliary Tests & \begin{tabular}[c]{@{}c@{}}Mean Steps\\(A$\to$B)\end{tabular} & Reading \\
 \midrule
-$27$ Tasks ($540$) & \texttt{gpt-5.4-nano} (OpenAI, no thinking) & G0: $326$ & G1: $366$ & $88 / 48$ & T1 $0.092$, T2 $3.1\text{e-}4$, T3 $7.6\text{e-}4$ & $16.48 \to 14.66$ & Not established \\
-$27$ Tasks ($540$) & \texttt{Claude Opus 5.5} (Anthropic + Kiro) & G0: $502$ & G1: $515$ & $22 / 9$ & $5 < 6$ nonzero tasks (T1 $0.25^\dagger$) & $7.81 \to 6.96$ & \textbf{Floor rule} \\
+$27$ Tasks ($540$) & \begin{tabular}[c]{@{}l@{}}\texttt{gpt-5.4-nano}\\(OpenAI, no thinking)\end{tabular} & G0: $326$ & G1: $366$ & $88 / 48$ & \begin{tabular}[c]{@{}c@{}}T1 $0.092$,\\T2 $3.1\text{e-}4$, T3 $7.6\text{e-}4$\end{tabular} & $16.48 \to 14.66$ & Not established \\
+$27$ Tasks ($540$) & \begin{tabular}[c]{@{}l@{}}\texttt{Claude Opus 5.5}\\(Anthropic + Kiro)\end{tabular} & G0: $502$ & G1: $515$ & $22 / 9$ & \begin{tabular}[c]{@{}c@{}}$5 < 6$ nonzero tasks\\(T1 $0.25^\dagger$)\end{tabular} & $7.81 \to 6.96$ & \textbf{Floor rule} \\
 \midrule
 \texttt{MT10} ($10$, s401) & \texttt{Gemini 4 Hydrogen (Low)} & None: $7$ & G1: $10$ & $3 / 0$ & Descriptive probe (\texttt{MT3}: $2 \to 3$) & $11.50 \to 5.90$ & $+3$ solved \\
 \texttt{MT10} ($10$, s401) & \texttt{Claude Sonnet 5.5 (Low)} & None: $8$ & G1: $9$ & $1 / 0$ & Descriptive probe (\texttt{MT3}: $3 \to 3$) & $11.50 \to 8.40$ & $+1$ solved \\
@@ -630,8 +631,7 @@ $27$ Tasks ($540$) & \texttt{Claude Opus 5.5} (Anthropic + Kiro) & G0: $502$ & G
 \bottomrule
 \end{tabular}%
 }
-\vspace{1pt}
-{\footnotesize $^\dagger$Descriptive reference only: pre-registered floor rule skips test declaration when $<6$ tasks have $d_t \neq 0$.}
+\par\vspace{2pt}\noindent\parbox{\linewidth}{\footnotesize\raggedright $^\dagger$Descriptive reference only: pre-registered floor rule skips test declaration when $<6$ tasks have $d_t \neq 0$.}
 \end{table}
 
 \section{Start-Distance Generalization, Verification Audit, and Compute Accounting}
@@ -708,10 +708,13 @@ Arm & Trajectory \texttt{it0..8} ($/60$) & \texttt{it0} (\texttt{r/p/pp}) & Peak
 \toprule
 Arm & Trajectory \texttt{it0..8} ($/160$) & \texttt{it0} & Peak / \texttt{it8} & AUC & Steps ($0{\to}8$) & Tok / GPU-h & \texttt{it8} vs.\ \emph{facts} \\
 \midrule
-\emph{none} (sh.) & $39\!\to\!41\!\to\!39\!\to\!40\!\to\!45\!\to\!45\!\to\!48\!\to\!45\!\to\!44$ & $39$ ($24.4\%$) & $48$ (\texttt{it6}) / $44$ ($27.5\%$) & $27.1\%$ & $23.9\!\to\!22.9$ & $179.2\text{M}$/$4.77\text{h}$ & $7.2\text{e-}18$ ($71/3$) \\
-\emph{hn} (sh.) & $45\!\to\!47\!\to\!50\!\to\!52\!\to\!46\!\to\!51\!\to\!52\!\to\!52\!\to\!51$ & $45$ ($28.1\%$) & $52$ (\texttt{it3}) / $51$ ($31.9\%$) & $31.3\%$ & $23.1\!\to\!22.4$ & $209.9\text{M}$/$5.30\text{h}$ & $1.4\text{e-}17$ ($62/1$) \\
-\textbf{\emph{facts} (sh.)} & $\mathbf{45\!\to\!57\!\to\!64\!\to\!69\!\to\!84\!\to\!101\!\to\!113\!\to\!116\!\to\!112}$ & $\mathbf{45}$ ($\mathbf{28.1\%}$) & $\mathbf{116}$ (\texttt{it7}) / $\mathbf{112}$ ($\mathbf{70.0\%}$) & $\mathbf{55.9\%}$ & $\mathbf{23.6\!\to\!13.0}$ & $\mathbf{224.9}$\textbf{M}/$\mathbf{5.65\text{h}}$ & Ref. (\texttt{it7/0}: $1.0\text{e-}18$) \\
-\textbf{\sftrl{} (\emph{none})} & $\mathbf{105\!\to\!104\!\to\!110\!\to\!115\!\to\!126\!\to\!126\!\to\!126\!\to\!129\!\to\!123}$ & $\mathbf{105}$ ($\mathbf{65.6\%}$) & $\mathbf{129}$ (\texttt{it7}) / $\mathbf{123}$ ($\mathbf{76.9\%}$) & $\mathbf{74.9\%}$ & $\mathbf{14.6\!\to\!11.2}$ & $\mathbf{83.8}$\textbf{M}/$\mathbf{3.38\text{h}}$ & $2.7\text{e-}2$ ($5/16$) \\
+\emph{none} (sh.) & $39\!\to\!41\!\to\!39\!\to\!40\!\to\!45\!\to\!45\!\to\!48\!\to\!45\!\to\!44$ & $39$ ($24.4\%$) & \begin{tabular}[c]{@{}c@{}}$48$ (\texttt{it6}) /\\$44$ ($27.5\%$)\end{tabular} & $27.1\%$ & $23.9\!\to\!22.9$ & $179.2\text{M}$/$4.77\text{h}$ & $7.2\text{e-}18$ ($71/3$) \\
+\addlinespace[1.5pt]
+\emph{hn} (sh.) & $45\!\to\!47\!\to\!50\!\to\!52\!\to\!46\!\to\!51\!\to\!52\!\to\!52\!\to\!51$ & $45$ ($28.1\%$) & \begin{tabular}[c]{@{}c@{}}$52$ (\texttt{it3}) /\\$51$ ($31.9\%$)\end{tabular} & $31.3\%$ & $23.1\!\to\!22.4$ & $209.9\text{M}$/$5.30\text{h}$ & $1.4\text{e-}17$ ($62/1$) \\
+\addlinespace[1.5pt]
+\textbf{\emph{facts} (sh.)} & $\mathbf{45\!\to\!57\!\to\!64\!\to\!69\!\to\!84\!\to\!101\!\to\!113\!\to\!116\!\to\!112}$ & $\mathbf{45}$ ($\mathbf{28.1\%}$) & \begin{tabular}[c]{@{}c@{}}$\mathbf{116}$ (\texttt{it7}) /\\$\mathbf{112}$ ($\mathbf{70.0\%}$)\end{tabular} & $\mathbf{55.9\%}$ & $\mathbf{23.6\!\to\!13.0}$ & $\mathbf{224.9}$\textbf{M}/$\mathbf{5.65\text{h}}$ & \begin{tabular}[c]{@{}c@{}}Ref.\\(\texttt{it7/0}: $1.0\text{e-}18$)\end{tabular} \\
+\addlinespace[1.5pt]
+\textbf{\sftrl{} (\emph{none})} & $\mathbf{105\!\to\!104\!\to\!110\!\to\!115\!\to\!126\!\to\!126\!\to\!126\!\to\!129\!\to\!123}$ & $\mathbf{105}$ ($\mathbf{65.6\%}$) & \begin{tabular}[c]{@{}c@{}}$\mathbf{129}$ (\texttt{it7}) /\\$\mathbf{123}$ ($\mathbf{76.9\%}$)\end{tabular} & $\mathbf{74.9\%}$ & $\mathbf{14.6\!\to\!11.2}$ & $\mathbf{83.8}$\textbf{M}/$\mathbf{3.38\text{h}}$ & $2.7\text{e-}2$ ($5/16$) \\
 \bottomrule
 \end{tabular}%
 }
