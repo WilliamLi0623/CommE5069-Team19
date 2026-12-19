@@ -1,0 +1,259 @@
+{
+  "model": "Qwen4-35B-A3B-FP8",
+  "arm": "qwen4-35b-none-stay27",
+  "n_episodes": 540,
+  "finished_normally_all": true,
+  "tsv_file": "summary_qwen4-35b-none-stay27_1797671502.tsv",
+  "tsv_rows": 27,
+  "tsv_mismatches": [],
+  "solved": 235,
+  "solve_pct": 43.52,
+  "cov24_solved": 214,
+  "excl3_solved": 21,
+  "total_invalid": 37,
+  "total_steps": 11459,
+  "invalid_pct_steps": 0.323,
+  "prompt_tokens": 23962427,
+  "completion_tokens": 1226931,
+  "total_tokens": 25189358,
+  "eval_wall_s": 8882.0,
+  "slurm_jobs": {
+    "8811": "02:00:04 (TIMEOUT, 414/540)",
+    "9482": "00:34:58 (COMPLETED, 126/540 resumed)"
+  },
+  "slurm_total_gpu_h": 2.58,
+  "comparisons_outside_registered_holm": [
+    {
+      "label": "gen0_r1_vs_none",
+      "pairs": 540,
+      "arm_a": 362,
+      "arm_b": 235,
+      "diff": 127,
+      "only_a": 176,
+      "only_b": 49,
+      "tasks_pos_neg_eq": [
+        22,
+        5,
+        0
+      ],
+      "t1_task_sign_flip_p": 0.00020999895000524998,
+      "t2_layout_sign_flip_p": 1.9073486328125e-06,
+      "t3_mcnemar_p": 5.3461369939995196e-18
+    },
+    {
+      "label": "gen1_r1_vs_none",
+      "pairs": 540,
+      "arm_a": 346,
+      "arm_b": 235,
+      "diff": 111,
+      "only_a": 163,
+      "only_b": 52,
+      "tasks_pos_neg_eq": [
+        19,
+        7,
+        1
+      ],
+      "t1_task_sign_flip_p": 0.0020649896750516246,
+      "t2_layout_sign_flip_p": 1.9073486328125e-06,
+      "t3_mcnemar_p": 1.587605841241383e-14
+    },
+    {
+      "label": "gen0_maj3_vs_none",
+      "pairs": 540,
+      "arm_a": 363,
+      "arm_b": 235,
+      "diff": 128,
+      "only_a": 170,
+      "only_b": 42,
+      "tasks_pos_neg_eq": [
+        20,
+        4,
+        3
+      ],
+      "t1_task_sign_flip_p": 0.00018999905000474998,
+      "t2_layout_sign_flip_p": 1.9073486328125e-06,
+      "t3_mcnemar_p": 1.8642329859048196e-19
+    },
+    {
+      "label": "gen1_maj3_vs_none",
+      "pairs": 540,
+      "arm_a": 346,
+      "arm_b": 235,
+      "diff": 111,
+      "only_a": 160,
+      "only_b": 49,
+      "tasks_pos_neg_eq": [
+        18,
+        7,
+        2
+      ],
+      "t1_task_sign_flip_p": 0.00240998795006025,
+      "t2_layout_sign_flip_p": 1.9073486328125e-06,
+      "t3_mcnemar_p": 6.110209626154117e-15
+    }
+  ],
+  "per_task": {
+    "reach-wall": {
+      "solved": 18,
+      "n": 20,
+      "invalid": 2,
+      "steps": 220
+    },
+    "bin-picking": {
+      "solved": 0,
+      "n": 20,
+      "invalid": 0,
+      "steps": 600
+    },
+    "shelf-place": {
+      "solved": 0,
+      "n": 20,
+      "invalid": 1,
+      "steps": 600
+    },
+    "pick-out-of-hole": {
+      "solved": 1,
+      "n": 20,
+      "invalid": 0,
+      "steps": 597
+    },
+    "peg-insert-side": {
+      "solved": 0,
+      "n": 20,
+      "invalid": 0,
+      "steps": 600
+    },
+    "push-back": {
+      "solved": 2,
+      "n": 20,
+      "invalid": 3,
+      "steps": 555
+    },
+    "sweep": {
+      "solved": 2,
+      "n": 20,
+      "invalid": 0,
+      "steps": 571
+    },
+    "sweep-into": {
+      "solved": 9,
+      "n": 20,
+      "invalid": 2,
+      "steps": 388
+    },
+    "plate-slide": {
+      "solved": 1,
+      "n": 20,
+      "invalid": 2,
+      "steps": 598
+    },
+    "plate-slide-back": {
+      "solved": 10,
+      "n": 20,
+      "invalid": 0,
+      "steps": 405
+    },
+    "plate-slide-side": {
+      "solved": 8,
+      "n": 20,
+      "invalid": 0,
+      "steps": 508
+    },
+    "plate-slide-back-side": {
+      "solved": 3,
+      "n": 20,
+      "invalid": 1,
+      "steps": 575
+    },
+    "coffee-push": {
+      "solved": 1,
+      "n": 20,
+      "invalid": 2,
+      "steps": 573
+    },
+    "button-press": {
+      "solved": 12,
+      "n": 20,
+      "invalid": 0,
+      "steps": 302
+    },
+    "button-press-topdown-wall": {
+      "solved": 6,
+      "n": 20,
+      "invalid": 5,
+      "steps": 472
+    },
+    "button-press-wall": {
+      "solved": 8,
+      "n": 20,
+      "invalid": 1,
+      "steps": 429
+    },
+    "coffee-button": {
+      "solved": 20,
+      "n": 20,
+      "invalid": 0,
+      "steps": 65
+    },
+    "handle-press": {
+      "solved": 19,
+      "n": 20,
+      "invalid": 0,
+      "steps": 127
+    },
+    "handle-press-side": {
+      "solved": 12,
+      "n": 20,
+      "invalid": 2,
+      "steps": 448
+    },
+    "window-open": {
+      "solved": 12,
+      "n": 20,
+      "invalid": 6,
+      "steps": 391
+    },
+    "window-close": {
+      "solved": 20,
+      "n": 20,
+      "invalid": 0,
+      "steps": 152
+    },
+    "handle-pull": {
+      "solved": 16,
+      "n": 20,
+      "invalid": 2,
+      "steps": 349
+    },
+    "handle-pull-side": {
+      "solved": 6,
+      "n": 20,
+      "invalid": 0,
+      "steps": 545
+    },
+    "door-close": {
+      "solved": 18,
+      "n": 20,
+      "invalid": 1,
+      "steps": 116
+    },
+    "door-lock": {
+      "solved": 13,
+      "n": 20,
+      "invalid": 1,
+      "steps": 349
+    },
+    "faucet-open": {
+      "solved": 8,
+      "n": 20,
+      "invalid": 3,
+      "steps": 442
+    },
+    "faucet-close": {
+      "solved": 10,
+      "n": 20,
+      "invalid": 3,
+      "steps": 482
+    }
+  }
+}
