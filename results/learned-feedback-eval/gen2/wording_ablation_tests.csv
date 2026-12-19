@@ -1,0 +1,5 @@
+model,comparison,tasks,pairs,new_successes,old_successes,tasks_any_success,tasks_nonzero,sum_d,p_t1,p_t1_holm,p_t1_joint_holm,layouts,sum_layout_differences,p_t2,p_t2_holm,p_t2_joint_holm,only_new,only_old,p_t3_mcnemar,family_size,reading
+Qwen3.5-9B,wq1,27,540,230,235,26,21,-5,0.887602,1.000000,1.000000,20,-5,0.773090,0.773090,0.773090,63,68,0.726876,2,no difference shown
+Qwen3.5-9B,wq2,27,540,194,235,25,22,-41,0.101687,0.203375,0.406750,20,-41,0.001465,0.002930,0.005859,45,86,0.000431,2,not established
+Qwen3.8-27B-FP8,wq1,27,540,336,350,26,15,-14,0.585388,1.000000,1.000000,20,-14,0.116089,0.232178,0.232178,51,65,0.227275,2,no difference shown
+Qwen3.8-27B-FP8,wq2,27,540,320,350,25,19,-30,0.130104,0.203375,0.406750,20,-30,0.002987,0.002987,0.008961,32,62,0.002587,2,not established

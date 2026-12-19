@@ -29,6 +29,7 @@ PREAMBLE = r"""\documentclass{article}
 \definecolor{cact}{HTML}{14213D}
 \definecolor{chn0}{HTML}{F4A582}
 \definecolor{chn}{HTML}{D55E00}
+\newcommand{\sftrl}{\texttt{SFT$\to$RL}}
 \pagestyle{empty}
 \begin{document}
 \noindent\begin{minipage}{\textwidth}

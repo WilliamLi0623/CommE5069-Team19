@@ -338,7 +338,7 @@ Model & Only G3 / only G1 & \multicolumn{2}{c}{Same-text $10$ tasks ($200$ pairs
 \paragraph{Single-sentence flips (\texttt{Gen-3}) and per-model family selection (\texttt{Gen-4}).}
 Reversing the single position sentence (\texttt{Gen-3}, which changes sign and reference order together and was registered after \texttt{Gen-1} was read) flips whole tasks across \texttt{Gen-0}/\texttt{Gen-1}/\texttt{Gen-3}: on \texttt{Qwen3.5-9B}, \texttt{window-close} moves $19 \rightarrow 0 \rightarrow 19$ and \texttt{door-close} $10 \rightarrow 19 \rightarrow 2$; on \texttt{Gemma-4-E4B-it}, \texttt{window-close} moves $0 \rightarrow 20 \rightarrow 11$ (Appendix~\ref{app:gen3}).
 On the $10$ tasks without a position stage, \texttt{Gemma-4-E4B-it}, \texttt{Qwen3.5-9B}, and \texttt{Qwen3.8-27B-FP8} reproduce $200/200$ pairs step for step (Table~\ref{tab:newtasks}b), so the flips follow the text change, not rerun noise; which part of the change drives them is unidentified.
-Uniform \texttt{Gen-3} is established on no model (Table~\ref{tab:newtasks}b).
+Uniform \texttt{Gen-3} is established on no model (Table~\ref{tab:newtasks}b), and two pre-registered information-preserving paraphrases of \texttt{Gen-1} (\texttt{Gen-S} key-value, \texttt{Gen-O} alert-first order) yield \emph{no difference shown} (\texttt{Gen-S}: $230$, $336$ vs.\ $235$, $350$) and \emph{not established} (\texttt{Gen-O}: $194$, $320$ vs.\ $235$, $350$; Appendix~\ref{app:gen3}).
 Per-model family selection (\texttt{Gen-4} vs.\ \texttt{Gen-1}, Table~\ref{tab:gen4}) on $20$ fresh layouts is \emph{established: more} on $1/4$ models (\texttt{Qwen3.5-9B}: $218 \rightarrow 252$, \textbf{T2 Holm $p=0.00049$}, T3 $p=0.00111$), under a rule fixed for this wave that makes T1 descriptive ($p=0.165$); the earlier $27$-task rule would read \emph{not established}.
 
 \begin{table}[t]
@@ -546,6 +546,29 @@ Version & State line (opening clause) & First reply & Outcome \\
 \end{tabular}%
 }
 
+\paragraph{Information-preserving paraphrase controls (\texttt{Gen-S} and \texttt{Gen-O}).}
+To test whether surface formatting or line order alone shifts \texttt{Gen-1} outcomes on the $27$ tasks ($540$ pairs/model, internal commit \texttt{01fe2ce}, $0$ precheck errors, Holm $m=2$ per comparison), we ran two paraphrases of \texttt{Gen-1}: \texttt{Gen-S} (key-value layout, $0$ invalid replies on both models) and \texttt{Gen-O} (alert-and-state-first line order, $0$ invalid on \texttt{9B} and $1$ on \texttt{27B}, vs.\ $0$ and $3$ for \texttt{Gen-1}). Neither establishes a change under T1--T3 (Table~\ref{tab:wording_ablation}): \texttt{Gen-S} shows no difference, while \texttt{Gen-O} trends lower on T2/T3 without clearing primary T1.
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Pre-registered information-preserving paraphrase controls vs.\ \texttt{Gen-1}} on the $27$ tasks ($540$ paired episodes/model; Holm $m=2$ across models per comparison).}
+\label{tab:wording_ablation}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Model & Variant (\texttt{new} vs.\ \texttt{Gen-1}) & Solved ($/540$) & Nonzero & T1 Raw (Holm) & T2 Raw (Holm) & T3 (Disc.) & Reading \\
+\midrule
+\texttt{Qwen3.5-9B} & \texttt{Gen-S} (key-value) & $230$ vs.\ $235$ ($-5$) & $21$ & $0.8876$ ($1.0000$) & $0.7731$ ($0.7731$) & $0.7269$ ($63/68$) & No diff.\ shown \\
+\texttt{Qwen3.5-9B} & \texttt{Gen-O} (line order) & $194$ vs.\ $235$ ($-41$) & $22$ & $0.1017$ ($0.2034$) & $0.0015$ ($0.0029$) & $0.0004$ ($45/86$) & Not established \\
+\texttt{Qwen3.8-27B-FP8} & \texttt{Gen-S} (key-value) & $336$ vs.\ $350$ ($-14$) & $15$ & $0.5854$ ($1.0000$) & $0.1161$ ($0.2322$) & $0.2273$ ($51/65$) & No diff.\ shown \\
+\texttt{Qwen3.8-27B-FP8} & \texttt{Gen-O} (line order) & $320$ vs.\ $350$ ($-30$) & $19$ & $0.1301$ ($0.2034$) & $0.0030$ ($0.0030$) & $0.0026$ ($32/62$) & Not established \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
 \section{All-50-Task Family Breakdown for Open-Loop and One-Shot Synthesis Ablations}
 \label{app:ablations}
 
@@ -612,8 +635,8 @@ $27$ Tasks ($540$) & \texttt{Claude Opus 5.5} (Anthropic + Kiro) & G0: $502$ & G
 \label{app:compute}
 
 Table~\ref{tab:dnn} stratifies solved rates across the $480$ \emph{Cov-24} evaluation episodes by nearest-neighbor 3D Euclidean start distance $d_{\text{NN}}$ to the $32$-task training set ($0$ identical within-task starts). Under a looser per-coordinate criterion ($L_\infty < 5\text{ mm}$, vs.\ Euclidean $d_{\text{NN}} < 5\text{ mm}$ with $n=63$), $68/480$ \emph{Cov-24} evaluation starts lie within $5\text{ mm}$ per coordinate of a training demo, and $11$ \texttt{button-press-topdown}/\texttt{-wall} training demos match a sibling-task evaluation start ($5$ on the $27$-task suite).
-Automated raw-log recomputations (internal registration commits include \texttt{4afce67}, \texttt{87d2d31}, and \texttt{eebee1e}) verified $0$ mismatches across all waves (blind from \texttt{Gen-3} onward: $2{,}573$ main-table, $1{,}087$ follow-up, $246+374$ \texttt{Opus}-teacher, and $80+90$ large-model \texttt{Gen-4} checks; minor pre-completion peeks occurred on $3$ running episodes of one job and on one \texttt{Gemma} job before its paired job finished). These scripts were drafted with AI coding assistance (Appendix~\ref{app:disclosure}) and check reported values against raw logs, not the design of the pipeline.
-Registered GPU usage totaled $5.12\text{ h}$ (\texttt{Gen-2} gate/$32$-layout) $+ 6.78\text{ h}$ ($32$-layout extension) $+ 3.02\text{ h}$ (parser) $+ 1.32\text{ h}$ (\texttt{Gen-3} gate) $+ 18.70\text{ h}$ ($27$-task $4\times 3$) $+ 10.74\text{ h}$ (\texttt{Qwen4} reps) $+ 10.44\text{ h}$ (program LoRA) $+ 14.75\text{ h}$ (\texttt{27B}/test-text/small \texttt{Gen-4}) $+ 5.16\text{ h}$ (\texttt{Opus} LoRA) $+ 13.46\text{ h}$ (large \texttt{Gen-4}) $= 89.49$ GPU-hours ($84.37\text{ h}$ extensions, plus $20.77\text{ h}$ earlier $12$-task sweep), plus $15.81$ GPU-hours across the five L40S \texttt{Gemma-4-E4B-it} \texttt{MT3} GRPO arms ($11.95\text{ h}$ for \emph{none}, \emph{hn}, and shaped and binary \emph{facts}; $3.00\text{ h}$ before a timeout plus $0.86\text{ h}$ resumed for \emph{hint}-only; the Colab A100 replicate is not included), $12.08$ L40S GPU-hours for \texttt{Qwen3.5-9B} \texttt{MT3} ($2.99+4.29+4.71+0.09\text{ h}$ rounded; $12.07\text{ h}$ unrounded), $14.02$ GPU-hours for \texttt{Qwen3-14B} \texttt{MT3} ($4.30\text{ h}$ L40S plus $4.60\text{ h}$ and $5.12\text{ h}$ Colab A100 for \emph{facts} and \emph{hn}), and $19.10$ GPU-hours on \texttt{Clean LLF-8} GRPO ($4.77+5.30+5.65+3.38\text{ h}$ rounded; $19.11\text{ h}$ unrounded; all four arms verified with $0$ JSONL mismatches). Program-student SFT takes $1.03$ (\texttt{Gemma-4-E4B-it}) and $1.96$ (\texttt{Qwen3.5-9B}) training GPU-hours and amortizes against \texttt{Gen-1} evaluation in $\sim 1{,}121$ and $\sim 2{,}373$ episodes.
+Automated raw-log recomputations (internal registration commits include \texttt{4afce67}, \texttt{87d2d31}, \texttt{eebee1e}, and \texttt{01fe2ce}) verified $0$ mismatches across all waves (blind from \texttt{Gen-3} onward: $2{,}573$ main-table, $1{,}087$ follow-up, $246+374$ \texttt{Opus}-teacher, and $80+90$ large-model \texttt{Gen-4} checks; minor pre-completion peeks occurred on $3$ running episodes of one job and on one \texttt{Gemma} job before its paired job finished). These scripts were drafted with AI coding assistance (Appendix~\ref{app:disclosure}) and check reported values against raw logs, not the design of the pipeline.
+Registered GPU usage totaled $5.12\text{ h}$ (\texttt{Gen-2} gate/$32$-layout) $+ 6.78\text{ h}$ ($32$-layout extension) $+ 3.02\text{ h}$ (parser) $+ 1.32\text{ h}$ (\texttt{Gen-3} gate) $+ 18.70\text{ h}$ ($27$-task $4\times 3$) $+ 10.74\text{ h}$ (\texttt{Qwen4} reps) $+ 10.44\text{ h}$ (program LoRA) $+ 14.75\text{ h}$ (\texttt{27B}/test-text/small \texttt{Gen-4}) $+ 5.16\text{ h}$ (\texttt{Opus} LoRA) $+ 13.46\text{ h}$ (large \texttt{Gen-4}) $= 89.49$ GPU-hours ($84.37\text{ h}$ extensions, plus $20.77\text{ h}$ earlier $12$-task sweep), plus $15.81$ GPU-hours across the five L40S \texttt{Gemma-4-E4B-it} \texttt{MT3} GRPO arms ($11.95\text{ h}$ for \emph{none}, \emph{hn}, and shaped and binary \emph{facts}; $3.00\text{ h}$ before a timeout plus $0.86\text{ h}$ resumed for \emph{hint}-only; the Colab A100 replicate is not included), $12.08$ L40S GPU-hours for \texttt{Qwen3.5-9B} \texttt{MT3} ($2.99+4.29+4.71+0.09\text{ h}$ rounded; $12.07\text{ h}$ unrounded), $14.02$ GPU-hours for \texttt{Qwen3-14B} \texttt{MT3} ($4.30\text{ h}$ L40S plus $4.60\text{ h}$ and $5.12\text{ h}$ Colab A100 for \emph{facts} and \emph{hn}), and $19.10$ GPU-hours on \texttt{Clean LLF-8} GRPO ($4.77+5.30+5.65+3.38\text{ h}$ rounded; $19.11\text{ h}$ unrounded; all four arms verified with $0$ JSONL mismatches), plus $6.21$ L40S GPU-hours for the \texttt{Gen-S}/\texttt{Gen-O} paraphrase controls ($1.32$, $1.40$, $1.72$, and $1.77\text{ h}$; $6.22\text{ h}$ incl.\ a $0.02\text{ h}$ cancelled launch). Program-student SFT takes $1.03$ (\texttt{Gemma-4-E4B-it}) and $1.96$ (\texttt{Qwen3.5-9B}) training GPU-hours and amortizes against \texttt{Gen-1} evaluation in $\sim 1{,}121$ and $\sim 2{,}373$ episodes.
 
 \begin{table}[ht]
 \centering
