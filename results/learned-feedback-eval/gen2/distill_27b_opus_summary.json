@@ -1,0 +1,28 @@
+{
+  "jobs": {
+    "9489": {"name": "tlf-mt-sft-27b-opus", "state": "COMPLETED", "elapsed": "04:59:34", "gpu_hours": 4.993, "val_loss_after": 0.0933, "peak_vram_gb": 68.65},
+    "9490": {"name": "tlf-mt-ev-27b-opus", "state": "TIMEOUT_AFTER_RC0", "elapsed": "02:30:17", "gpu_hours": 2.505, "finished_rc0_utc": "2026-12-20T01:29:57Z"}
+  },
+  "total_gpu_hours": 7.498,
+  "tsv": "runs_opus_teacher/qwen3.8-27b-opus55-stay27/summary_qwen3.8-27b-opus55-stay27_1797730186.tsv",
+  "audit_mismatches": 0,
+  "non_normal_terminations": 0,
+  "arms": {
+    "27b_opus": {"all27": 403, "cov24": 399, "excl3": 4, "invalid": 0, "tokens_m": 9.55},
+    "27b_m32":  {"all27": 464, "cov24": 464, "excl3": 0, "invalid": 0, "tokens_m": 6.20},
+    "27b_none": {"all27": 142, "cov24": 130, "excl3": 12, "invalid": 0, "tokens_m": 27.87},
+    "27b_gen1": {"all27": 350, "cov24": 315, "excl3": 35, "invalid": 3, "tokens_m": 33.37},
+    "27b_gen0": {"all27": 236, "cov24": 208, "excl3": 28, "invalid": 0, "tokens_m": 46.67}
+  },
+  "contrasts_all27": {
+    "27b_m32_vs_opus":  {"n": 540, "a": 464, "b": 403, "diff": 61, "newcombe95_pp": [8.0, 14.7], "plus": 76, "minus": 15, "tasks": [10, 6, 11], "T1": 0.08868, "T2": 1e-5, "T3": 5.477e-11, "h": 0.287},
+    "27b_opus_vs_gen1": {"n": 540, "a": 403, "b": 350, "diff": 53, "newcombe95_pp": [4.5, 15.0], "plus": 135, "minus": 82, "tasks": [16, 8, 3], "T1": 0.3191, "T2": 0.0001221, "T3": 0.0003913, "h": 0.214},
+    "27b_opus_vs_gen0": {"n": 540, "a": 403, "b": 236, "diff": 167, "newcombe95_pp": [25.8, 35.8], "plus": 206, "minus": 39, "tasks": [19, 6, 2], "T1": 0.002415, "T2": 1e-5, "T3": 1.313e-28, "h": 0.641},
+    "27b_opus_vs_none": {"n": 540, "a": 403, "b": 142, "diff": 261, "newcombe95_pp": [43.0, 53.2], "plus": 291, "minus": 30, "tasks": [20, 3, 4], "T1": 0.000105, "T2": 1e-5, "T3": 7.609e-55, "h": 1.009},
+    "27b_m32_vs_gen1":  {"n": 540, "a": 464, "b": 350, "diff": 114, "newcombe95_pp": [16.1, 26.0], "plus": 161, "minus": 47, "tasks": [17, 5, 5], "T1": 0.02588, "T2": 1e-5, "T3": 8.375e-16, "h": 0.501},
+    "27b_m32_vs_none":  {"n": 540, "a": 464, "b": 142, "diff": 322, "newcombe95_pp": [54.7, 64.0], "plus": 338, "minus": 16, "tasks": [22, 1, 4], "T1": 1e-5, "T2": 1e-5, "T3": 1.179e-79, "h": 1.296}
+  },
+  "contrasts_cov24": {
+    "27b_m32_vs_opus":  {"n": 480, "a": 464, "b": 399, "diff": 65, "newcombe95_pp": [10.0, 17.3], "plus": 76, "minus": 11, "tasks": [10, 5, 9], "T1": 0.05237, "T2": 1e-5, "T3": 4.211e-13, "h": 0.479}
+  }
+}
