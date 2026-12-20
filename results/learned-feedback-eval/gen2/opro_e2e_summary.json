@@ -1,0 +1,37 @@
+{
+  "jobs": {
+    "9516": {"name": "tlf-mt-opro-opt", "state": "COMPLETED", "elapsed": "02:53:27", "gpu_hours": 2.891},
+    "9517": {"name": "tlf-mt-opro-eval-9b", "state": "COMPLETED", "elapsed": "02:00:15", "gpu_hours": 2.004},
+    "9518": {"name": "tlf-mt-opro-eval-27b", "state": "COMPLETED", "elapsed": "03:09:31", "gpu_hours": 3.159}
+  },
+  "total_gpu_hours": 8.054,
+  "audit_mismatches": 0,
+  "non_normal_terminations": 0,
+  "selected_candidate": {
+    "id": "r2_c0",
+    "dev_solved": 70,
+    "dev_n": 162,
+    "gap_format": "default",
+    "warn": "Avoid repetitive motions that do not change state.",
+    "sha1": "3d958626d9450f000d7c3ad54d9c6484d8e2b2fc"
+  },
+  "dev_history": {
+    "dev_g0": 69, "dev_r1_c0": 53, "dev_r1_c1": 68, "dev_r2_c0": 70, "dev_r2_c1": 54, "dev_r3_c0": 65, "dev_r3_c1": 65
+  },
+  "arms": {
+    "9b_fresh32":  {"gen0": 112, "opro": 110, "gen1": 133, "n": 288, "opro_invalid": 0, "opro_tokens_m": 26.72},
+    "9b_stay27":   {"gen0": 187, "opro": 229, "gen1": 235, "n": 540, "opro_invalid": 0, "opro_tokens_m": 47.80},
+    "27b_fresh32": {"gen0": 149, "opro": 156, "gen1": 195, "n": 288, "opro_invalid": 0, "opro_tokens_m": 21.02},
+    "27b_stay27":  {"gen0": 236, "opro": 241, "gen1": 350, "n": 540, "opro_invalid": 0, "opro_tokens_m": 46.89}
+  },
+  "contrasts": {
+    "9b_f32_gen1_vs_opro":  {"n": 288, "a": 133, "b": 110, "diff": 23, "newcombe95_pp": [3.5, 12.4], "plus": 34, "minus": 11, "tasks": [7, 0, 2], "T1": 0.01562, "T2": 0.008425, "T3": 0.0008241, "h": 0.162},
+    "9b_f32_opro_vs_gen0":  {"n": 288, "a": 110, "b": 112, "diff": -2, "newcombe95_pp": [-3.2, 1.9], "plus": 6, "minus": 8, "tasks": [2, 2, 5], "T1": 0.875, "T2": 0.8066, "T3": 0.7905, "h": -0.014},
+    "9b_s27_gen1_vs_opro":  {"n": 540, "a": 235, "b": 229, "diff": 6, "newcombe95_pp": [-3.4, 5.6], "plus": 81, "minus": 75, "tasks": [12, 10, 5], "T1": 0.88, "T2": 0.6123, "T3": 0.6891, "h": 0.022},
+    "9b_s27_opro_vs_gen0":  {"n": 540, "a": 229, "b": 187, "diff": 42, "newcombe95_pp": [4.6, 10.9], "plus": 60, "minus": 18, "tasks": [14, 6, 7], "T1": 0.04061, "T2": 0.0001068, "T3": 1.973e-6, "h": 0.160},
+    "27b_f32_gen1_vs_opro": {"n": 288, "a": 195, "b": 156, "diff": 39, "newcombe95_pp": [8.8, 18.2], "plus": 46, "minus": 7, "tasks": [5, 2, 2], "T1": 0.1094, "T2": 5e-6, "T3": 4.003e-8, "h": 0.279},
+    "27b_f32_opro_vs_gen0": {"n": 288, "a": 156, "b": 149, "diff": 7, "newcombe95_pp": [-1.3, 6.2], "plus": 19, "minus": 12, "tasks": [4, 2, 3], "T1": 0.3125, "T2": 0.3003, "T3": 0.281, "h": 0.049},
+    "27b_s27_gen1_vs_opro": {"n": 540, "a": 350, "b": 241, "diff": 109, "newcombe95_pp": [15.6, 24.6], "plus": 143, "minus": 34, "tasks": [18, 3, 6], "T1": 0.00061, "T2": 1e-5, "T3": 4.193e-17, "h": 0.408},
+    "27b_s27_opro_vs_gen0": {"n": 540, "a": 241, "b": 236, "diff": 5, "newcombe95_pp": [-1.9, 3.7], "plus": 33, "minus": 28, "tasks": [6, 8, 13], "T1": 0.7509, "T2": 0.5905, "T3": 0.6089, "h": 0.019}
+  }
+}
