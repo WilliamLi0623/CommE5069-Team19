@@ -29,4 +29,25 @@ Verified by AST inspection to contain **zero privileged attribute accesses** (`b
 | **`feedback_gridworld.py` (`action`, online BFS)** | **`40`** | **`100` (`100.0%`)** | **`0`** | **`15.69`** |
 | **`feedback_gridworld.py` (`action`, online BFS)** | **`60`** | **`100` (`100.0%`)** | **`0`** | **`15.69`** |
 
-Queued GPU evaluation suite: SLURM Job **`9503`** (`tlf-mt-gridworld`, chained `afterany:9495`), evaluating `Gemma-4-E4B-it` and `Qwen3.5-9B` across `none`, `default_fp`, `hn`, `gen0_facts`, `gen1_facts`, `direction`, and `action` on `seeds 101..200`.
+## 3. GPU LLM Evaluation (`SLURM Job 9503`, `00:19:33 = 0.33 h` L40S, `0` Summary Mismatches)
+
+Held-out `seeds 101..200` (`100` episodes/arm, `horizon=20`, standalone online program ceiling `75/100`):
+
+| Feedback Arm | `Gemma-4-E4B-it` (`/100`, inv, steps) | `Qwen3.5-9B` (`/100`, inv, steps) |
+|---|---:|---:|
+| `none` (no feedback) | `37` (`1`, `15.55`) | `48` (`0`, `15.14`) |
+| `hn` (LLF-Bench hindsight) | `37` (`33`, `16.59`) | `40` (`13`, `16.51`) |
+| `gen0_facts` | `46` (`0`, `15.23`) | `53` (`0`, `14.57`) |
+| **`gen1_facts`** | **`68` (`0`, `14.47`)** | **`74` (`3`, `14.03`)** |
+| `direction` | `67` (`60`, `14.70`) | `75` (`0`, `14.26`) |
+| `action` | `75` (`0`, `14.26`) | `73` (`0`, `14.45`) |
+| `default_fp` (`92.45%` leak) | `99` (`0`, `6.07`) | `100` (`0`, `6.19`) |
+
+**Paired exact McNemar contrasts (`n=100`):**
+- `gen1_facts vs gen0_facts`: `E4B` **`+22` (`+22.0 [+10.8,+32.3]` pp, `29/7`, `p=3.13e-4`, `h=+0.448`)**; `9B` **`+21` (`+21.0 [+9.2,+31.9]` pp, `30/9`, `p=1.07e-3`, `h=+0.441`)**.
+- `gen1_facts vs hn`: `E4B` **`+31` (`+31.0 [+18.1,+42.3]` pp, `40/9`, `p=9.26e-6`, `h=+0.631`)**; `9B` **`+34` (`+34.0 [+22.3,+44.3]` pp, `39/5`, `p=1.41e-7`, `h=+0.702`)**.
+- `gen1_facts vs none`: `E4B` **`+31` (`40/9`, `p=9.26e-6`, `h=+0.631`)**; `9B` **`+26` (`34/8`, `p=6.88e-5`, `h=+0.541`)**.
+- `direction vs gen1_facts`: `E4B` `-1` (`11/12`, `p=1.0`); `9B` `+1` (`9/8`, `p=1.0`).
+- `action vs direction`: `E4B` `+8` (`8/0`, `p=0.0078`); `9B` `-2` (`0/2`, `p=0.50`).
+
+Default `fp` leaks the shortest path on `92.45%` of steps and saturates both models (`99–100/100`). Our strictly online action-free `gen1_facts` substantially beats both `gen0_facts` (`+22/+21`, `p<=1.07e-3`) and `hn` (`+31/+34`, `p<=9.26e-6`), approaching the `75/100` online program ceiling on both models.
