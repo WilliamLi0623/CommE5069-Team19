@@ -1,0 +1,45 @@
+{
+  "job_id": 9503,
+  "job_name": "tlf-mt-gridworld",
+  "state": "COMPLETED",
+  "elapsed": "00:19:33",
+  "gpu_hours": 0.326,
+  "seeds": "101..200",
+  "horizon": 20,
+  "online_program_ceiling": 75,
+  "audit_mismatches": 0,
+  "models": {
+    "e4b-it": {
+      "none":       {"solved": 37, "n": 100, "invalid": 1,  "mean_steps": 15.55},
+      "default_fp": {"solved": 99, "n": 100, "invalid": 0,  "mean_steps": 6.07},
+      "hn":         {"solved": 37, "n": 100, "invalid": 33, "mean_steps": 16.59},
+      "gen0_facts": {"solved": 46, "n": 100, "invalid": 0,  "mean_steps": 15.23},
+      "gen1_facts": {"solved": 68, "n": 100, "invalid": 0,  "mean_steps": 14.47},
+      "direction":  {"solved": 67, "n": 100, "invalid": 60, "mean_steps": 14.70},
+      "action":     {"solved": 75, "n": 100, "invalid": 0,  "mean_steps": 14.26},
+      "contrasts": {
+        "gen1_vs_gen0": {"diff": 22, "newcombe95_pp": [10.8, 32.3], "plus": 29, "minus": 7, "exact_mcnemar_p": 0.0003126, "h": 0.448},
+        "gen1_vs_hn":   {"diff": 31, "newcombe95_pp": [18.1, 42.3], "plus": 40, "minus": 9, "exact_mcnemar_p": 9.264e-6,  "h": 0.631},
+        "gen1_vs_none": {"diff": 31, "newcombe95_pp": [18.1, 42.3], "plus": 40, "minus": 9, "exact_mcnemar_p": 9.264e-6,  "h": 0.631},
+        "dir_vs_gen1":  {"diff": -1, "newcombe95_pp": [-10.3, 8.3], "plus": 11, "minus": 12, "exact_mcnemar_p": 1.0,      "h": -0.021},
+        "act_vs_dir":   {"diff": 8,  "newcombe95_pp": [2.7, 13.5],  "plus": 8,  "minus": 0,  "exact_mcnemar_p": 0.007812, "h": 0.177}
+      }
+    },
+    "qwen3.5-9b": {
+      "none":       {"solved": 48, "n": 100, "invalid": 0,  "mean_steps": 15.14},
+      "default_fp": {"solved": 100, "n": 100, "invalid": 0, "mean_steps": 6.19},
+      "hn":         {"solved": 40, "n": 100, "invalid": 13, "mean_steps": 16.51},
+      "gen0_facts": {"solved": 53, "n": 100, "invalid": 0,  "mean_steps": 14.57},
+      "gen1_facts": {"solved": 74, "n": 100, "invalid": 3,  "mean_steps": 14.03},
+      "direction":  {"solved": 75, "n": 100, "invalid": 0,  "mean_steps": 14.26},
+      "action":     {"solved": 73, "n": 100, "invalid": 0,  "mean_steps": 14.45},
+      "contrasts": {
+        "gen1_vs_gen0": {"diff": 21, "newcombe95_pp": [9.2, 31.9],  "plus": 30, "minus": 9, "exact_mcnemar_p": 0.001065, "h": 0.441},
+        "gen1_vs_hn":   {"diff": 34, "newcombe95_pp": [22.3, 44.3], "plus": 39, "minus": 5, "exact_mcnemar_p": 1.405e-7, "h": 0.702},
+        "gen1_vs_none": {"diff": 26, "newcombe95_pp": [14.0, 36.9], "plus": 34, "minus": 8, "exact_mcnemar_p": 6.877e-5, "h": 0.541},
+        "dir_vs_gen1":  {"diff": 1,  "newcombe95_pp": [-7.1, 9.1],  "plus": 9,  "minus": 8, "exact_mcnemar_p": 1.0,      "h": 0.023},
+        "act_vs_dir":   {"diff": -2, "newcombe95_pp": [-5.3, 1.1],  "plus": 0,  "minus": 2, "exact_mcnemar_p": 0.5,      "h": -0.046}
+      }
+    }
+  }
+}

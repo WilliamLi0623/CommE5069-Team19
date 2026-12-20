@@ -1,0 +1,33 @@
+{
+  "design": "single_edit_add_ons_to_gen0",
+  "jobs": {
+    "9493": {"name": "tlf-mt-loo-27b-g1a", "state": "TIMEOUT", "elapsed": "01:30:25", "gpu_hours": 1.507, "saved": 436},
+    "9525": {"name": "tlf-mt-loo-27b-g1a-res", "state": "COMPLETED", "elapsed": "00:32:16", "gpu_hours": 0.538, "resumed": 104},
+    "9494": {"name": "tlf-mt-loo-27b-g1b", "state": "COMPLETED", "elapsed": "01:46:50", "gpu_hours": 1.781},
+    "9495": {"name": "tlf-mt-loo-27b-g1c", "state": "COMPLETED", "elapsed": "02:10:40", "gpu_hours": 2.178}
+  },
+  "total_gpu_hours": 6.004,
+  "audit_mismatches": 0,
+  "non_normal_terminations": 0,
+  "arms": {
+    "gen0": {"solved": 236, "n": 540, "invalid": 0, "tokens_m": 46.67},
+    "g1a":  {"solved": 270, "n": 540, "invalid": 1, "tokens_m": 42.65, "program": "feedback_mw_gen1a_signed.py", "sha": "8ad2b90e4c9b"},
+    "g1b":  {"solved": 324, "n": 540, "invalid": 0, "tokens_m": 34.89, "program": "feedback_mw_gen1b_contact.py", "sha": "748389dcf069"},
+    "g1c":  {"solved": 244, "n": 540, "invalid": 0, "tokens_m": 46.47, "program": "feedback_mw_gen1c_notes.py", "sha": "f8f94b3dec47"},
+    "gen1": {"solved": 350, "n": 540, "invalid": 3, "tokens_m": 33.37}
+  },
+  "holm_m3_vs_gen0_T1": {
+    "g1b": 0.0009155,
+    "g1a": 0.4284,
+    "g1c": 0.4941
+  },
+  "contrasts": {
+    "g1a_vs_gen0":  {"a": 270, "b": 236, "diff": 34, "newcombe95_pp": [1.9, 10.6], "plus": 90, "minus": 56, "tasks": [10, 10, 7], "T1": 0.2142, "T2": 0.007812, "T3": 0.006119, "h": 0.126},
+    "g1b_vs_gen0":  {"a": 324, "b": 236, "diff": 88, "newcombe95_pp": [12.5, 20.0], "plus": 106, "minus": 18, "tasks": [14, 1, 12], "T1": 0.0003052, "T2": 1e-5, "T3": 2.314e-16, "h": 0.328},
+    "g1c_vs_gen0":  {"a": 244, "b": 236, "diff": 8, "newcombe95_pp": [-0.7, 3.7], "plus": 23, "minus": 15, "tasks": [4, 6, 17], "T1": 0.4941, "T2": 0.2848, "T3": 0.2559, "h": 0.030},
+    "gen1_vs_g1b":  {"a": 350, "b": 324, "diff": 26, "newcombe95_pp": [0.7, 8.9], "plus": 79, "minus": 53, "tasks": [12, 8, 7], "T1": 0.2760, "T2": 0.02463, "T3": 0.02917, "h": 0.099},
+    "gen1_vs_g1a":  {"a": 350, "b": 270, "diff": 80, "newcombe95_pp": [11.2, 18.4], "plus": 96, "minus": 16, "tasks": [17, 1, 9], "T1": 0.000267, "T2": 1e-5, "T3": 4.378e-15, "h": 0.301},
+    "gen1_vs_g1c":  {"a": 350, "b": 244, "diff": 106, "newcombe95_pp": [15.0, 24.1], "plus": 144, "minus": 38, "tasks": [17, 4, 6], "T1": 0.001805, "T2": 1e-5, "T3": 1.004e-15, "h": 0.397},
+    "gen1_vs_gen0": {"a": 350, "b": 236, "diff": 114, "newcombe95_pp": [16.3, 25.7], "plus": 154, "minus": 40, "tasks": [16, 3, 8], "T1": 0.001015, "T2": 1e-5, "T3": 5.64e-17, "h": 0.427}
+  }
+}
