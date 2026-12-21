@@ -1,0 +1,47 @@
+{
+  "jobs": {
+    "9519": {"name": "tlf-rl-llf8-s102-facts", "elapsed": "04:37:24", "gpu_hours": 4.623},
+    "9520": {"name": "tlf-rl-llf8-s102-hn",    "elapsed": "04:25:38", "gpu_hours": 4.427},
+    "9521": {"name": "tlf-rl-llf8-s102-none",  "elapsed": "04:09:14", "gpu_hours": 4.154},
+    "9522": {"name": "tlf-rl-llf8-s202-facts", "elapsed": "04:31:17", "gpu_hours": 4.521},
+    "9523": {"name": "tlf-rl-llf8-s202-hn",    "elapsed": "04:17:45", "gpu_hours": 4.296},
+    "9524": {"name": "tlf-rl-llf8-s202-none",  "elapsed": "03:56:02", "gpu_hours": 3.934}
+  },
+  "new_total_gpu_hours": 25.955,
+  "feedback_program_sha": "5356fb6a3d51",
+  "audit_mismatches": 0,
+  "total_eval_invalid": 0,
+  "total_rollout_invalid": 0,
+  "runs": {
+    "s42_none":   {"traj": [39,41,39,40,45,45,48,45,44], "auc": 27.1, "tok_m": 179.2, "disj": [17,20,72]},
+    "s42_hn":     {"traj": [45,47,50,52,46,51,52,52,51], "auc": 31.3, "tok_m": 209.9, "disj": [21,22,72]},
+    "s42_facts":  {"traj": [45,57,64,69,84,101,113,116,112], "auc": 55.9, "tok_m": 224.9, "disj": [18,53,72]},
+    "s102_none":  {"traj": [40,39,37,42,38,42,43,44,51], "auc": 26.2, "tok_m": 184.3, "disj": [14,18,56]},
+    "s102_hn":    {"traj": [43,52,49,48,49,51,51,53,52], "auc": 31.6, "tok_m": 212.0, "disj": [16,19,56]},
+    "s102_facts": {"traj": [50,61,72,87,82,96,95,90,100], "auc": 53.4, "tok_m": 227.0, "disj": [16,33,56]},
+    "s202_none":  {"traj": [39,39,39,41,39,39,48,50,54], "auc": 27.3, "tok_m": 182.5, "disj": [13,22,56]},
+    "s202_hn":    {"traj": [46,47,45,44,50,55,59,58,60], "auc": 32.7, "tok_m": 209.7, "disj": [16,24,56]},
+    "s202_facts": {"traj": [50,64,68,84,91,96,103,106,110], "auc": 56.4, "tok_m": 226.9, "disj": [17,38,56]}
+  },
+  "aggregates_3seed": {
+    "none":  {"it0_mean": 39.3, "it0_sd": 0.6, "it8_mean": 49.7, "it8_sd": 5.1, "it8_pct_mean": 31.0, "it8_pct_sd": 3.2, "gain_mean": 10.3, "gain_sd": 5.0, "auc_mean": 26.9, "auc_sd": 0.5, "disj_pct_mean": 33.1, "disj_pct_sd": 5.8},
+    "hn":    {"it0_mean": 44.7, "it0_sd": 1.5, "it8_mean": 54.3, "it8_sd": 4.9, "it8_pct_mean": 34.0, "it8_pct_sd": 3.1, "gain_mean": 9.7,  "gain_sd": 4.0, "auc_mean": 31.9, "auc_sd": 0.7, "disj_pct_mean": 35.8, "disj_pct_sd": 6.4},
+    "facts": {"it0_mean": 48.3, "it0_sd": 2.9, "it8_mean": 107.3, "it8_sd": 6.4, "it8_pct_mean": 67.1, "it8_pct_sd": 4.0, "gain_mean": 59.0, "gain_sd": 8.5, "auc_mean": 55.2, "auc_sd": 1.6, "disj_pct_mean": 66.8, "disj_pct_sd": 7.4}
+  },
+  "margins_3seed": {
+    "facts_minus_hn":   {"per_seed": [61, 48, 50], "mean": 53.0, "sd": 7.0, "pp_mean": 33.1, "pp_sd": 4.4},
+    "facts_minus_none": {"per_seed": [68, 49, 56], "mean": 57.7, "sd": 9.6, "pp_mean": 36.0, "pp_sd": 6.0}
+  },
+  "per_seed_contrasts": {
+    "s102_facts_it8_vs_it0":  {"a": 100, "b": 50, "diff": 50, "newcombe95_pp": [23.4, 38.4], "plus": 52, "minus": 2, "p": 1.65e-13, "h": 0.637},
+    "s102_facts_vs_hn_it8":   {"a": 100, "b": 52, "diff": 48, "newcombe95_pp": [21.6, 37.6], "plus": 53, "minus": 5, "p": 3.496e-11, "h": 0.610},
+    "s102_facts_vs_none_it8": {"a": 100, "b": 51, "diff": 49, "newcombe95_pp": [22.2, 38.3], "plus": 54, "minus": 5, "p": 1.907e-11, "h": 0.624},
+    "s102_facts_vs_hn_disj":  {"a": 33,  "b": 19, "n": 56, "diff": 14, "newcombe95_pp": [11.2, 37.1], "plus": 16, "minus": 2, "p": 0.001312, "h": 0.507},
+    "s102_facts_vs_none_disj":{"a": 33,  "b": 18, "n": 56, "diff": 15, "newcombe95_pp": [13.7, 38.2], "plus": 16, "minus": 1, "p": 0.0002747, "h": 0.545},
+    "s202_facts_it8_vs_it0":  {"a": 110, "b": 50, "diff": 60, "newcombe95_pp": [29.4, 44.7], "plus": 61, "minus": 1, "p": 2.732e-17, "h": 0.769},
+    "s202_facts_vs_hn_it8":   {"a": 110, "b": 60, "diff": 50, "newcombe95_pp": [22.6, 39.1], "plus": 56, "minus": 6, "p": 2.973e-11, "h": 0.637},
+    "s202_facts_vs_none_it8": {"a": 110, "b": 54, "diff": 56, "newcombe95_pp": [26.1, 43.0], "plus": 62, "minus": 6, "p": 8.182e-13, "h": 0.715},
+    "s202_facts_vs_hn_disj":  {"a": 38,  "b": 24, "n": 56, "diff": 14, "newcombe95_pp": [10.3, 37.9], "plus": 17, "minus": 3, "p": 0.002577, "h": 0.509},
+    "s202_facts_vs_none_disj":{"a": 38,  "b": 22, "n": 56, "diff": 16, "newcombe95_pp": [14.2, 40.9], "plus": 18, "minus": 2, "p": 0.0004025, "h": 0.581}
+  }
+}
