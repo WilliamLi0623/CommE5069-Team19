@@ -5,7 +5,7 @@
 \item {\bf Claims}
     \item[] Question: Do the main claims made in the abstract and introduction accurately reflect the paper's contributions and scope?
     \item[] Answer: \answerYes{}
-    \item[] Justification: The abstract and Section~\ref{sec:intro} match our empirical results in Sections~\ref{sec:program}--\ref{sec:conclusion}, explicitly noting null, non-established, and floor-rule verdicts, within-task scope for distillation, and the single-seed limitation of GRPO.
+    \item[] Justification: The abstract and Section~\ref{sec:intro} match our empirical results in Sections~\ref{sec:program}--\ref{sec:conclusion}, explicitly noting null, non-established, and floor-rule verdicts, within-task scope for distillation, and 3-seed GRPO on \texttt{Clean LLF-8} alongside single-seed RL on \texttt{MT3}.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the abstract and introduction do not include the claims made in the paper.
@@ -17,7 +17,7 @@
 \item {\bf Limitations}
     \item[] Question: Does the paper discuss the limitations of the work performed by the authors?
     \item[] Answer: \answerYes{}
-    \item[] Justification: Section~\ref{sec:conclusion} includes a dedicated Limitations paragraph covering privileged simulator signals, unlogged play CPU time, calibration/task/layout overlaps, internal registration multiplicity, rerun drift, and single-seed RL constraints.
+    \item[] Justification: Section~\ref{sec:conclusion} includes a dedicated Limitations paragraph covering privileged simulator signals, unlogged play CPU time, calibration/task/layout overlaps, internal registration multiplicity, rerun drift, and 3-seed \texttt{Clean LLF-8} / single-seed \texttt{MT3} RL constraints.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the paper has no limitation while the answer \answerNo{} means that the paper has limitations, but those are not discussed in the paper.
@@ -93,7 +93,7 @@
 \item {\bf Experiment statistical significance}
     \item[] Question: Does the paper report error bars suitably and correctly defined or other appropriate information about the statistical significance of the experiments?
     \item[] Answer: \answerYes{}
-    \item[] Justification: Exact paired two-sided tests (task sign-flip, layout sign-flip, and McNemar) with Holm adjustments, Newcombe paired 95\% CIs, 20,000-resample cluster bootstrap CIs, Cohen's $h$, and repeat greedy evaluation noise floors are reported in Sections~\ref{sec:protocol}--\ref{sec:res_rl} and Appendices~\ref{app:compute}--\ref{app:rl}; single-seed RL variance is explicitly flagged.
+    \item[] Justification: Exact paired two-sided tests (task sign-flip, layout sign-flip, and McNemar) with Holm adjustments, Newcombe paired 95\% CIs, 20,000-resample cluster bootstrap CIs, Cohen's $h$, and repeat greedy evaluation noise floors are reported in Sections~\ref{sec:protocol}--\ref{sec:res_rl} and Appendices~\ref{app:compute}--\ref{app:rl}; 3-seed mean $\pm$ SD is reported for \texttt{Clean LLF-8} GRPO and single-seed variance is flagged for \texttt{MT3} and Use~2.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the paper does not include experiments.
@@ -110,7 +110,7 @@
 \item {\bf Experiments compute resources}
     \item[] Question: For each experiment, does the paper provide sufficient information on the computer resources (type of compute workers, memory, time of execution) needed to reproduce the experiments?
     \item[] Answer: \answerYes{}
-    \item[] Justification: Appendix~\ref{app:compute} itemizes L40S and A100 GPU-hours per wave and API spend (USD and CLI credits), including failed/aborted launches; unlogged self-play CPU time is disclosed in Section~\ref{sec:conclusion}.
+    \item[] Justification: Appendix~\ref{app:compute} itemizes L40S and A100 GPU-hours per wave (including failed/aborted launches); Appendix~\ref{app:api} reports API spend (USD and CLI credits) for \texttt{Opus} evaluation and \texttt{IterCode}; unlogged self-play CPU time is disclosed in Section~\ref{sec:conclusion}.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the paper does not include experiments.
@@ -159,7 +159,7 @@
 \item {\bf Licenses for existing assets}
     \item[] Question: Are the creators or original owners of assets (e.g., code, data, models), used in the paper, properly credited and are the license and terms of use explicitly mentioned and properly respected?
     \item[] Answer: \answerYes{}
-    \item[] Justification: Meta-World~\citep{yu2020metaworld}, LLF-Bench~\citep{cheng2023llfbench}, Trace~\citep{cheng2024trace}, and vLLM~\citep{kwon2023efficient} are cited and used under their respective open-source licenses (MIT / Apache-2.0); open-weight model checkpoints are used under their HuggingFace license terms (Table~\ref{tab:repro}).
+    \item[] Justification: Meta-World~\citep{yu2020metaworld}, LLF-Bench~\citep{cheng2023llfbench}, and Trace~\citep{cheng2024trace} (MIT) and vLLM~\citep{kwon2023efficient} (Apache-2.0) are cited and used under their respective licenses; open-weight checkpoints use Gemma Terms of Use (\texttt{Gemma}) and Apache-2.0 (\texttt{Qwen} series), as summarized in Table~\ref{tab:repro}.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the paper does not use existing assets.
