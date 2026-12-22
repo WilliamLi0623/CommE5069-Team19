@@ -1,0 +1,3556 @@
+{
+  "generated_utc": "2026-12-22T13:06:41Z",
+  "total_wall_s": 1665.5,
+  "unified_controllers": {
+    "wall_s": 1230.6,
+    "harness": "canonical Table 1: mw_env.make(env_name), env.reset(seed=sd), default_rng(0) per (task, arm, mode), 30 steps, N(0,0.02)+10% flip, round 3 dec",
+    "repro_mismatches_vs_published_table1": {},
+    "runtime_errors": {
+      "OneShot_PerTask_clean": 0,
+      "OneShot_PerTask_noisy": 0,
+      "OneShot_Universal_clean": 0,
+      "OneShot_Universal_noisy": 0,
+      "IterCode_4x_clean": 0,
+      "IterCode_4x_noisy": 0,
+      "OL_Direct_clean": 0,
+      "OL_Direct_noisy": 0,
+      "OL_InternalSim_clean": 0,
+      "OL_InternalSim_noisy": 0,
+      "CL_NoRecovery_clean": 0,
+      "CL_NoRecovery_noisy": 0,
+      "CL_Full_clean": 0,
+      "CL_Full_noisy": 0
+    },
+    "totals": {
+      "OneShot_PerTask": {
+        "clean": {
+          "all50": 631,
+          "gate27": 349,
+          "nongate23": 282,
+          "ge_18_20": 29,
+          "mean_steps": 14.72
+        },
+        "noisy": {
+          "all50": 579,
+          "gate27": 321,
+          "nongate23": 258,
+          "ge_18_20": 20,
+          "mean_steps": 18.0
+        }
+      },
+      "OneShot_Universal": {
+        "clean": {
+          "all50": 744,
+          "gate27": 401,
+          "nongate23": 343,
+          "ge_18_20": 34,
+          "mean_steps": 17.09
+        },
+        "noisy": {
+          "all50": 492,
+          "gate27": 291,
+          "nongate23": 201,
+          "ge_18_20": 14,
+          "mean_steps": 22.01
+        }
+      },
+      "IterCode_4x": {
+        "clean": {
+          "all50": 895,
+          "gate27": 510,
+          "nongate23": 385,
+          "ge_18_20": 43,
+          "mean_steps": 14.33
+        },
+        "noisy": {
+          "all50": 553,
+          "gate27": 360,
+          "nongate23": 193,
+          "ge_18_20": 19,
+          "mean_steps": 21.63
+        }
+      },
+      "OL_Direct": {
+        "clean": {
+          "all50": 687,
+          "gate27": 366,
+          "nongate23": 321,
+          "ge_18_20": 31,
+          "mean_steps": 15.76
+        },
+        "noisy": {
+          "all50": 449,
+          "gate27": 265,
+          "nongate23": 184,
+          "ge_18_20": 9,
+          "mean_steps": 20.53
+        }
+      },
+      "OL_InternalSim": {
+        "clean": {
+          "all50": 790,
+          "gate27": 458,
+          "nongate23": 332,
+          "ge_18_20": 36,
+          "mean_steps": 11.12
+        },
+        "noisy": {
+          "all50": 514,
+          "gate27": 302,
+          "nongate23": 212,
+          "ge_18_20": 11,
+          "mean_steps": 17.86
+        }
+      },
+      "CL_NoRecovery": {
+        "clean": {
+          "all50": 864,
+          "gate27": 495,
+          "nongate23": 369,
+          "ge_18_20": 38,
+          "mean_steps": 9.73
+        },
+        "noisy": {
+          "all50": 757,
+          "gate27": 416,
+          "nongate23": 341,
+          "ge_18_20": 23,
+          "mean_steps": 15.52
+        }
+      },
+      "CL_Full": {
+        "clean": {
+          "all50": 925,
+          "gate27": 537,
+          "nongate23": 388,
+          "ge_18_20": 45,
+          "mean_steps": 8.49
+        },
+        "noisy": {
+          "all50": 775,
+          "gate27": 428,
+          "nongate23": 347,
+          "ge_18_20": 25,
+          "mean_steps": 15.17
+        }
+      }
+    },
+    "contrasts": {
+      "CL_Full_vs_IterCode_4x_clean_all50": {
+        "n_episodes": 1000,
+        "n_tasks": 50,
+        "a_solved": 925,
+        "b_solved": 895,
+        "diff": 30,
+        "a_pct": 92.5,
+        "b_pct": 89.5,
+        "diff_pp": 3.0,
+        "only_a": 75,
+        "only_b": 45,
+        "mcnemar_p": 0.007846593122439764,
+        "task_sign_flip_p": 0.50830078125,
+        "tasks_up_down_eq": [
+          8,
+          5,
+          37
+        ],
+        "newcombe_95ci_pp": [
+          0.85,
+          5.18
+        ],
+        "cohens_h": 0.1052
+      },
+      "CL_Full_vs_IterCode_4x_clean_gate27": {
+        "n_episodes": 540,
+        "n_tasks": 27,
+        "a_solved": 537,
+        "b_solved": 510,
+        "diff": 27,
+        "a_pct": 99.44,
+        "b_pct": 94.44,
+        "diff_pp": 5.0,
+        "only_a": 30,
+        "only_b": 3,
+        "mcnemar_p": 1.4011748135089874e-06,
+        "task_sign_flip_p": 0.3125,
+        "tasks_up_down_eq": [
+          4,
+          2,
+          21
+        ],
+        "newcombe_95ci_pp": [
+          3.05,
+          7.29
+        ],
+        "cohens_h": 0.3267
+      },
+      "CL_Full_vs_IterCode_4x_clean_nongate23": {
+        "n_episodes": 460,
+        "n_tasks": 23,
+        "a_solved": 388,
+        "b_solved": 385,
+        "diff": 3,
+        "a_pct": 84.35,
+        "b_pct": 83.7,
+        "diff_pp": 0.65,
+        "only_a": 45,
+        "only_b": 42,
+        "mcnemar_p": 0.8303730096857538,
+        "task_sign_flip_p": 0.984375,
+        "tasks_up_down_eq": [
+          4,
+          3,
+          16
+        ],
+        "newcombe_95ci_pp": [
+          -3.37,
+          4.67
+        ],
+        "cohens_h": 0.0178
+      },
+      "CL_Full_vs_IterCode_4x_noisy_all50": {
+        "n_episodes": 1000,
+        "n_tasks": 50,
+        "a_solved": 775,
+        "b_solved": 553,
+        "diff": 222,
+        "a_pct": 77.5,
+        "b_pct": 55.3,
+        "diff_pp": 22.2,
+        "only_a": 309,
+        "only_b": 87,
+        "mcnemar_p": 2.9633470404918058e-30,
+        "task_sign_flip_p": 0.00017999910000449998,
+        "tasks_up_down_eq": [
+          33,
+          9,
+          8
+        ],
+        "newcombe_95ci_pp": [
+          18.51,
+          25.81
+        ],
+        "cohens_h": 0.4762
+      },
+      "CL_Full_vs_IterCode_4x_noisy_gate27": {
+        "n_episodes": 540,
+        "n_tasks": 27,
+        "a_solved": 428,
+        "b_solved": 360,
+        "diff": 68,
+        "a_pct": 79.26,
+        "b_pct": 66.67,
+        "diff_pp": 12.59,
+        "only_a": 139,
+        "only_b": 71,
+        "mcnemar_p": 3.127342900041443e-06,
+        "task_sign_flip_p": 0.1372043139784301,
+        "tasks_up_down_eq": [
+          16,
+          8,
+          3
+        ],
+        "newcombe_95ci_pp": [
+          7.39,
+          17.71
+        ],
+        "cohens_h": 0.2853
+      },
+      "CL_Full_vs_IterCode_4x_noisy_nongate23": {
+        "n_episodes": 460,
+        "n_tasks": 23,
+        "a_solved": 347,
+        "b_solved": 193,
+        "diff": 154,
+        "a_pct": 75.43,
+        "b_pct": 41.96,
+        "diff_pp": 33.48,
+        "only_a": 170,
+        "only_b": 16,
+        "mcnemar_p": 1.135218171778601e-33,
+        "task_sign_flip_p": 4.57763671875e-05,
+        "tasks_up_down_eq": [
+          17,
+          1,
+          5
+        ],
+        "newcombe_95ci_pp": [
+          28.38,
+          38.27
+        ],
+        "cohens_h": 0.6952
+      },
+      "CL_Full_vs_OneShot_Universal_clean_all50": {
+        "n_episodes": 1000,
+        "n_tasks": 50,
+        "a_solved": 925,
+        "b_solved": 743,
+        "diff": 182,
+        "a_pct": 92.5,
+        "b_pct": 74.3,
+        "diff_pp": 18.2,
+        "only_a": 210,
+        "only_b": 28,
+        "mcnemar_p": 1.146451174565487e-35,
+        "task_sign_flip_p": 0.001964569091796875,
+        "tasks_up_down_eq": [
+          16,
+          4,
+          30
+        ],
+        "newcombe_95ci_pp": [
+          15.4,
+          21.04
+        ],
+        "cohens_h": 0.5085
+      },
+      "CL_Full_vs_OneShot_Universal_clean_gate27": {
+        "n_episodes": 540,
+        "n_tasks": 27,
+        "a_solved": 537,
+        "b_solved": 401,
+        "diff": 136,
+        "a_pct": 99.44,
+        "b_pct": 74.26,
+        "diff_pp": 25.19,
+        "only_a": 139,
+        "only_b": 3,
+        "mcnemar_p": 1.712351746995257e-37,
+        "task_sign_flip_p": 0.00341796875,
+        "tasks_up_down_eq": [
+          10,
+          2,
+          15
+        ],
+        "newcombe_95ci_pp": [
+          21.5,
+          29.06
+        ],
+        "cohens_h": 0.915
+      },
+      "CL_Full_vs_OneShot_Universal_clean_nongate23": {
+        "n_episodes": 460,
+        "n_tasks": 23,
+        "a_solved": 388,
+        "b_solved": 342,
+        "diff": 46,
+        "a_pct": 84.35,
+        "b_pct": 74.35,
+        "diff_pp": 10.0,
+        "only_a": 71,
+        "only_b": 25,
+        "mcnemar_p": 2.8675552580223227e-06,
+        "task_sign_flip_p": 0.2578125,
+        "tasks_up_down_eq": [
+          6,
+          2,
+          15
+        ],
+        "newcombe_95ci_pp": [
+          5.9,
+          14.12
+        ],
+        "cohens_h": 0.2487
+      },
+      "CL_Full_vs_OneShot_Universal_noisy_all50": {
+        "n_episodes": 1000,
+        "n_tasks": 50,
+        "a_solved": 775,
+        "b_solved": 492,
+        "diff": 283,
+        "a_pct": 77.5,
+        "b_pct": 49.2,
+        "diff_pp": 28.3,
+        "only_a": 353,
+        "only_b": 70,
+        "mcnemar_p": 1.5788232695756487e-46,
+        "task_sign_flip_p": 4.9999750001249995e-06,
+        "tasks_up_down_eq": [
+          34,
+          8,
+          8
+        ],
+        "newcombe_95ci_pp": [
+          24.61,
+          31.87
+        ],
+        "cohens_h": 0.5984
+      },
+      "CL_Full_vs_OneShot_Universal_noisy_gate27": {
+        "n_episodes": 540,
+        "n_tasks": 27,
+        "a_solved": 428,
+        "b_solved": 291,
+        "diff": 137,
+        "a_pct": 79.26,
+        "b_pct": 53.89,
+        "diff_pp": 25.37,
+        "only_a": 192,
+        "only_b": 55,
+        "mcnemar_p": 5.725776231328529e-19,
+        "task_sign_flip_p": 0.005314973425132874,
+        "tasks_up_down_eq": [
+          17,
+          7,
+          3
+        ],
+        "newcombe_95ci_pp": [
+          19.98,
+          30.55
+        ],
+        "cohens_h": 0.5473
+      },
+      "CL_Full_vs_OneShot_Universal_noisy_nongate23": {
+        "n_episodes": 460,
+        "n_tasks": 23,
+        "a_solved": 347,
+        "b_solved": 201,
+        "diff": 146,
+        "a_pct": 75.43,
+        "b_pct": 43.7,
+        "diff_pp": 31.74,
+        "only_a": 161,
+        "only_b": 15,
+        "mcnemar_p": 4.584559752988367e-32,
+        "task_sign_flip_p": 9.918212890625e-05,
+        "tasks_up_down_eq": [
+          17,
+          1,
+          5
+        ],
+        "newcombe_95ci_pp": [
+          26.75,
+          36.46
+        ],
+        "cohens_h": 0.6601
+      },
+      "CL_Full_vs_OneShot_PerTask_clean_all50": {
+        "n_episodes": 1000,
+        "n_tasks": 50,
+        "a_solved": 925,
+        "b_solved": 631,
+        "diff": 294,
+        "a_pct": 92.5,
+        "b_pct": 63.1,
+        "diff_pp": 29.4,
+        "only_a": 310,
+        "only_b": 16,
+        "mcnemar_p": 8.251068688866197e-72,
+        "task_sign_flip_p": 3.4999825000875e-05,
+        "tasks_up_down_eq": [
+          20,
+          3,
+          27
+        ],
+        "newcombe_95ci_pp": [
+          26.35,
+          32.44
+        ],
+        "cohens_h": 0.7509
+      },
+      "CL_Full_vs_OneShot_PerTask_clean_gate27": {
+        "n_episodes": 540,
+        "n_tasks": 27,
+        "a_solved": 537,
+        "b_solved": 349,
+        "diff": 188,
+        "a_pct": 99.44,
+        "b_pct": 64.63,
+        "diff_pp": 34.81,
+        "only_a": 191,
+        "only_b": 3,
+        "mcnemar_p": 9.694442206814312e-53,
+        "task_sign_flip_p": 0.0006103515625,
+        "tasks_up_down_eq": [
+          12,
+          2,
+          13
+        ],
+        "newcombe_95ci_pp": [
+          30.73,
+          38.96
+        ],
+        "cohens_h": 1.1246
+      },
+      "CL_Full_vs_OneShot_PerTask_clean_nongate23": {
+        "n_episodes": 460,
+        "n_tasks": 23,
+        "a_solved": 388,
+        "b_solved": 282,
+        "diff": 106,
+        "a_pct": 84.35,
+        "b_pct": 61.3,
+        "diff_pp": 23.04,
+        "only_a": 119,
+        "only_b": 13,
+        "mcnemar_p": 1.3255152635342781e-22,
+        "task_sign_flip_p": 0.02734375,
+        "tasks_up_down_eq": [
+          8,
+          1,
+          14
+        ],
+        "newcombe_95ci_pp": [
+          18.57,
+          27.44
+        ],
+        "cohens_h": 0.5292
+      },
+      "CL_Full_vs_OneShot_PerTask_noisy_all50": {
+        "n_episodes": 1000,
+        "n_tasks": 50,
+        "a_solved": 775,
+        "b_solved": 579,
+        "diff": 196,
+        "a_pct": 77.5,
+        "b_pct": 57.9,
+        "diff_pp": 19.6,
+        "only_a": 272,
+        "only_b": 76,
+        "mcnemar_p": 5.2690545063870035e-27,
+        "task_sign_flip_p": 0.00026999865000674995,
+        "tasks_up_down_eq": [
+          30,
+          12,
+          8
+        ],
+        "newcombe_95ci_pp": [
+          16.12,
+          23.02
+        ],
+        "cohens_h": 0.4237
+      },
+      "CL_Full_vs_OneShot_PerTask_noisy_gate27": {
+        "n_episodes": 540,
+        "n_tasks": 27,
+        "a_solved": 428,
+        "b_solved": 321,
+        "diff": 107,
+        "a_pct": 79.26,
+        "b_pct": 59.44,
+        "diff_pp": 19.81,
+        "only_a": 159,
+        "only_b": 52,
+        "mcnemar_p": 8.410739895820163e-14,
+        "task_sign_flip_p": 0.018104909475452624,
+        "tasks_up_down_eq": [
+          16,
+          8,
+          3
+        ],
+        "newcombe_95ci_pp": [
+          14.74,
+          24.75
+        ],
+        "cohens_h": 0.4351
+      },
+      "CL_Full_vs_OneShot_PerTask_noisy_nongate23": {
+        "n_episodes": 460,
+        "n_tasks": 23,
+        "a_solved": 347,
+        "b_solved": 258,
+        "diff": 89,
+        "a_pct": 75.43,
+        "b_pct": 56.09,
+        "diff_pp": 19.35,
+        "only_a": 113,
+        "only_b": 24,
+        "mcnemar_p": 5.247371793292725e-15,
+        "task_sign_flip_p": 0.0038604736328125,
+        "tasks_up_down_eq": [
+          14,
+          4,
+          5
+        ],
+        "newcombe_95ci_pp": [
+          14.61,
+          23.95
+        ],
+        "cohens_h": 0.4116
+      },
+      "CL_Full_vs_CL_NoRecovery_clean_all50": {
+        "n_episodes": 1000,
+        "n_tasks": 50,
+        "a_solved": 925,
+        "b_solved": 864,
+        "diff": 61,
+        "a_pct": 92.5,
+        "b_pct": 86.4,
+        "diff_pp": 6.1,
+        "only_a": 64,
+        "only_b": 3,
+        "mcnemar_p": 6.801200228001569e-16,
+        "task_sign_flip_p": 0.015625,
+        "tasks_up_down_eq": [
+          7,
+          1,
+          42
+        ],
+        "newcombe_95ci_pp": [
+          4.57,
+          7.76
+        ],
+        "cohens_h": 0.2006
+      },
+      "CL_Full_vs_CL_NoRecovery_clean_gate27": {
+        "n_episodes": 540,
+        "n_tasks": 27,
+        "a_solved": 537,
+        "b_solved": 495,
+        "diff": 42,
+        "a_pct": 99.44,
+        "b_pct": 91.67,
+        "diff_pp": 7.78,
+        "only_a": 44,
+        "only_b": 2,
+        "mcnemar_p": 3.0752289603697136e-11,
+        "task_sign_flip_p": 0.0625,
+        "tasks_up_down_eq": [
+          5,
+          1,
+          21
+        ],
+        "newcombe_95ci_pp": [
+          5.49,
+          10.43
+        ],
+        "cohens_h": 0.4365
+      },
+      "CL_Full_vs_CL_NoRecovery_clean_nongate23": {
+        "n_episodes": 460,
+        "n_tasks": 23,
+        "a_solved": 388,
+        "b_solved": 369,
+        "diff": 19,
+        "a_pct": 84.35,
+        "b_pct": 80.22,
+        "diff_pp": 4.13,
+        "only_a": 20,
+        "only_b": 1,
+        "mcnemar_p": 2.09808349609375e-05,
+        "task_sign_flip_p": 0.5,
+        "tasks_up_down_eq": [
+          2,
+          0,
+          21
+        ],
+        "newcombe_95ci_pp": [
+          2.17,
+          6.22
+        ],
+        "cohens_h": 0.1083
+      },
+      "CL_Full_vs_CL_NoRecovery_noisy_all50": {
+        "n_episodes": 1000,
+        "n_tasks": 50,
+        "a_solved": 775,
+        "b_solved": 757,
+        "diff": 18,
+        "a_pct": 77.5,
+        "b_pct": 75.7,
+        "diff_pp": 1.8,
+        "only_a": 53,
+        "only_b": 35,
+        "mcnemar_p": 0.06934604368506442,
+        "task_sign_flip_p": 0.14430999755859375,
+        "tasks_up_down_eq": [
+          10,
+          8,
+          32
+        ],
+        "newcombe_95ci_pp": [
+          -0.05,
+          3.66
+        ],
+        "cohens_h": 0.0425
+      },
+      "CL_Full_vs_CL_NoRecovery_noisy_gate27": {
+        "n_episodes": 540,
+        "n_tasks": 27,
+        "a_solved": 428,
+        "b_solved": 416,
+        "diff": 12,
+        "a_pct": 79.26,
+        "b_pct": 77.04,
+        "diff_pp": 2.22,
+        "only_a": 44,
+        "only_b": 32,
+        "mcnemar_p": 0.20673684180839233,
+        "task_sign_flip_p": 0.3206787109375,
+        "tasks_up_down_eq": [
+          7,
+          7,
+          13
+        ],
+        "newcombe_95ci_pp": [
+          -0.97,
+          5.42
+        ],
+        "cohens_h": 0.0538
+      },
+      "CL_Full_vs_CL_NoRecovery_noisy_nongate23": {
+        "n_episodes": 460,
+        "n_tasks": 23,
+        "a_solved": 347,
+        "b_solved": 341,
+        "diff": 6,
+        "a_pct": 75.43,
+        "b_pct": 74.13,
+        "diff_pp": 1.3,
+        "only_a": 9,
+        "only_b": 3,
+        "mcnemar_p": 0.14599609375,
+        "task_sign_flip_p": 0.375,
+        "tasks_up_down_eq": [
+          3,
+          1,
+          19
+        ],
+        "newcombe_95ci_pp": [
+          -0.26,
+          2.9
+        ],
+        "cohens_h": 0.03
+      }
+    },
+    "alt_harness_crosscheck": {
+      "OneShot_Universal": {
+        "clean": {
+          "all50": 752,
+          "gate27": 401,
+          "nongate23": 351
+        },
+        "noisy": {
+          "all50": 485,
+          "gate27": 296,
+          "nongate23": 189
+        }
+      },
+      "IterCode_4x": {
+        "clean": {
+          "all50": 900,
+          "gate27": 511,
+          "nongate23": 389
+        },
+        "noisy": {
+          "all50": 550,
+          "gate27": 355,
+          "nongate23": 195
+        }
+      },
+      "CL_Full": {
+        "clean": {
+          "all50": 926,
+          "gate27": 539,
+          "nongate23": 387
+        },
+        "noisy": {
+          "all50": 772,
+          "gate27": 431,
+          "nongate23": 341
+        }
+      }
+    },
+    "per_task": [
+      {
+        "task": "assembly",
+        "split": "OTHER_23",
+        "OneShot_PerTask_clean": 0,
+        "OneShot_PerTask_noisy": 9,
+        "OneShot_Universal_clean": 20,
+        "OneShot_Universal_noisy": 1,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 2,
+        "OL_Direct_clean": 20,
+        "OL_Direct_noisy": 9,
+        "OL_InternalSim_clean": 20,
+        "OL_InternalSim_noisy": 11,
+        "CL_NoRecovery_clean": 20,
+        "CL_NoRecovery_noisy": 17,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 17
+      },
+      {
+        "task": "basketball",
+        "split": "OTHER_23",
+        "OneShot_PerTask_clean": 20,
+        "OneShot_PerTask_noisy": 3,
+        "OneShot_Universal_clean": 20,
+        "OneShot_Universal_noisy": 2,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 1,
+        "OL_Direct_clean": 20,
+        "OL_Direct_noisy": 5,
+        "OL_InternalSim_clean": 19,
+        "OL_InternalSim_noisy": 2,
+        "CL_NoRecovery_clean": 20,
+        "CL_NoRecovery_noisy": 3,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 3
+      },
+      {
+        "task": "bin-picking",
+        "split": "STAY_27",
+        "OneShot_PerTask_clean": 0,
+        "OneShot_PerTask_noisy": 3,
+        "OneShot_Universal_clean": 15,
+        "OneShot_Universal_noisy": 0,
+        "IterCode_4x_clean": 18,
+        "IterCode_4x_noisy": 0,
+        "OL_Direct_clean": 16,
+        "OL_Direct_noisy": 4,
+        "OL_InternalSim_clean": 12,
+        "OL_InternalSim_noisy": 6,
+        "CL_NoRecovery_clean": 20,
+        "CL_NoRecovery_noisy": 10,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 10
+      },
+      {
+        "task": "box-close",
+        "split": "OTHER_23",
+        "OneShot_PerTask_clean": 0,
+        "OneShot_PerTask_noisy": 0,
+        "OneShot_Universal_clean": 19,
+        "OneShot_Universal_noisy": 8,
+        "IterCode_4x_clean": 18,
+        "IterCode_4x_noisy": 8,
+        "OL_Direct_clean": 1,
+        "OL_Direct_noisy": 0,
+        "OL_InternalSim_clean": 0,
+        "OL_InternalSim_noisy": 3,
+        "CL_NoRecovery_clean": 9,
+        "CL_NoRecovery_noisy": 14,
+        "CL_Full_clean": 9,
+        "CL_Full_noisy": 17
+      },
+      {
+        "task": "button-press",
+        "split": "STAY_27",
+        "OneShot_PerTask_clean": 20,
+        "OneShot_PerTask_noisy": 20,
+        "OneShot_Universal_clean": 20,
+        "OneShot_Universal_noisy": 12,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 14,
+        "OL_Direct_clean": 20,
+        "OL_Direct_noisy": 10,
+        "OL_InternalSim_clean": 20,
+        "OL_InternalSim_noisy": 8,
+        "CL_NoRecovery_clean": 20,
+        "CL_NoRecovery_noisy": 17,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 19
+      },
+      {
+        "task": "button-press-topdown",
+        "split": "OTHER_23",
+        "OneShot_PerTask_clean": 20,
+        "OneShot_PerTask_noisy": 20,
+        "OneShot_Universal_clean": 20,
+        "OneShot_Universal_noisy": 20,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 20,
+        "OL_Direct_clean": 20,
+        "OL_Direct_noisy": 20,
+        "OL_InternalSim_clean": 20,
+        "OL_InternalSim_noisy": 19,
+        "CL_NoRecovery_clean": 20,
+        "CL_NoRecovery_noisy": 20,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 20
+      },
+      {
+        "task": "button-press-topdown-wall",
+        "split": "STAY_27",
+        "OneShot_PerTask_clean": 20,
+        "OneShot_PerTask_noisy": 20,
+        "OneShot_Universal_clean": 20,
+        "OneShot_Universal_noisy": 20,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 20,
+        "OL_Direct_clean": 20,
+        "OL_Direct_noisy": 20,
+        "OL_InternalSim_clean": 20,
+        "OL_InternalSim_noisy": 20,
+        "CL_NoRecovery_clean": 20,
+        "CL_NoRecovery_noisy": 19,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 19
+      },
+      {
+        "task": "button-press-wall",
+        "split": "STAY_27",
+        "OneShot_PerTask_clean": 9,
+        "OneShot_PerTask_noisy": 9,
+        "OneShot_Universal_clean": 9,
+        "OneShot_Universal_noisy": 9,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 20,
+        "OL_Direct_clean": 20,
+        "OL_Direct_noisy": 7,
+        "OL_InternalSim_clean": 15,
+        "OL_InternalSim_noisy": 4,
+        "CL_NoRecovery_clean": 14,
+        "CL_NoRecovery_noisy": 7,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 6
+      },
+      {
+        "task": "coffee-button",
+        "split": "STAY_27",
+        "OneShot_PerTask_clean": 5,
+        "OneShot_PerTask_noisy": 18,
+        "OneShot_Universal_clean": 20,
+        "OneShot_Universal_noisy": 20,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 20,
+        "OL_Direct_clean": 0,
+        "OL_Direct_noisy": 16,
+        "OL_InternalSim_clean": 20,
+        "OL_InternalSim_noisy": 20,
+        "CL_NoRecovery_clean": 0,
+        "CL_NoRecovery_noisy": 13,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 19
+      },
+      {
+        "task": "coffee-pull",
+        "split": "OTHER_23",
+        "OneShot_PerTask_clean": 18,
+        "OneShot_PerTask_noisy": 13,
+        "OneShot_Universal_clean": 19,
+        "OneShot_Universal_noisy": 4,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 2,
+        "OL_Direct_clean": 0,
+        "OL_Direct_noisy": 0,
+        "OL_InternalSim_clean": 19,
+        "OL_InternalSim_noisy": 9,
+        "CL_NoRecovery_clean": 20,
+        "CL_NoRecovery_noisy": 11,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 12
+      },
+      {
+        "task": "coffee-push",
+        "split": "STAY_27",
+        "OneShot_PerTask_clean": 20,
+        "OneShot_PerTask_noisy": 18,
+        "OneShot_Universal_clean": 20,
+        "OneShot_Universal_noisy": 7,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 2,
+        "OL_Direct_clean": 17,
+        "OL_Direct_noisy": 8,
+        "OL_InternalSim_clean": 15,
+        "OL_InternalSim_noisy": 11,
+        "CL_NoRecovery_clean": 19,
+        "CL_NoRecovery_noisy": 19,
+        "CL_Full_clean": 19,
+        "CL_Full_noisy": 19
+      },
+      {
+        "task": "dial-turn",
+        "split": "OTHER_23",
+        "OneShot_PerTask_clean": 20,
+        "OneShot_PerTask_noisy": 20,
+        "OneShot_Universal_clean": 5,
+        "OneShot_Universal_noisy": 18,
+        "IterCode_4x_clean": 3,
+        "IterCode_4x_noisy": 18,
+        "OL_Direct_clean": 0,
+        "OL_Direct_noisy": 1,
+        "OL_InternalSim_clean": 20,
+        "OL_InternalSim_noisy": 19,
+        "CL_NoRecovery_clean": 9,
+        "CL_NoRecovery_noisy": 20,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 20
+      },
+      {
+        "task": "disassemble",
+        "split": "OTHER_23",
+        "OneShot_PerTask_clean": 19,
+        "OneShot_PerTask_noisy": 17,
+        "OneShot_Universal_clean": 19,
+        "OneShot_Universal_noisy": 10,
+        "IterCode_4x_clean": 19,
+        "IterCode_4x_noisy": 14,
+        "OL_Direct_clean": 18,
+        "OL_Direct_noisy": 7,
+        "OL_InternalSim_clean": 10,
+        "OL_InternalSim_noisy": 9,
+        "CL_NoRecovery_clean": 19,
+        "CL_NoRecovery_noisy": 18,
+        "CL_Full_clean": 19,
+        "CL_Full_noisy": 18
+      },
+      {
+        "task": "door-close",
+        "split": "STAY_27",
+        "OneShot_PerTask_clean": 0,
+        "OneShot_PerTask_noisy": 0,
+        "OneShot_Universal_clean": 20,
+        "OneShot_Universal_noisy": 20,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 18,
+        "OL_Direct_clean": 0,
+        "OL_Direct_noisy": 0,
+        "OL_InternalSim_clean": 0,
+        "OL_InternalSim_noisy": 2,
+        "CL_NoRecovery_clean": 20,
+        "CL_NoRecovery_noisy": 20,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 20
+      },
+      {
+        "task": "door-lock",
+        "split": "STAY_27",
+        "OneShot_PerTask_clean": 20,
+        "OneShot_PerTask_noisy": 20,
+        "OneShot_Universal_clean": 0,
+        "OneShot_Universal_noisy": 9,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 18,
+        "OL_Direct_clean": 20,
+        "OL_Direct_noisy": 18,
+        "OL_InternalSim_clean": 20,
+        "OL_InternalSim_noisy": 16,
+        "CL_NoRecovery_clean": 20,
+        "CL_NoRecovery_noisy": 20,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 19
+      },
+      {
+        "task": "door-open",
+        "split": "OTHER_23",
+        "OneShot_PerTask_clean": 0,
+        "OneShot_PerTask_noisy": 0,
+        "OneShot_Universal_clean": 0,
+        "OneShot_Universal_noisy": 3,
+        "IterCode_4x_clean": 0,
+        "IterCode_4x_noisy": 0,
+        "OL_Direct_clean": 20,
+        "OL_Direct_noisy": 17,
+        "OL_InternalSim_clean": 0,
+        "OL_InternalSim_noisy": 0,
+        "CL_NoRecovery_clean": 20,
+        "CL_NoRecovery_noisy": 20,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 20
+      },
+      {
+        "task": "door-unlock",
+        "split": "OTHER_23",
+        "OneShot_PerTask_clean": 20,
+        "OneShot_PerTask_noisy": 17,
+        "OneShot_Universal_clean": 0,
+        "OneShot_Universal_noisy": 7,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 15,
+        "OL_Direct_clean": 14,
+        "OL_Direct_noisy": 11,
+        "OL_InternalSim_clean": 12,
+        "OL_InternalSim_noisy": 12,
+        "CL_NoRecovery_clean": 12,
+        "CL_NoRecovery_noisy": 15,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 18
+      },
+      {
+        "task": "drawer-close",
+        "split": "OTHER_23",
+        "OneShot_PerTask_clean": 20,
+        "OneShot_PerTask_noisy": 20,
+        "OneShot_Universal_clean": 20,
+        "OneShot_Universal_noisy": 20,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 20,
+        "OL_Direct_clean": 20,
+        "OL_Direct_noisy": 20,
+        "OL_InternalSim_clean": 20,
+        "OL_InternalSim_noisy": 20,
+        "CL_NoRecovery_clean": 20,
+        "CL_NoRecovery_noisy": 20,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 20
+      },
+      {
+        "task": "drawer-open",
+        "split": "OTHER_23",
+        "OneShot_PerTask_clean": 20,
+        "OneShot_PerTask_noisy": 18,
+        "OneShot_Universal_clean": 20,
+        "OneShot_Universal_noisy": 20,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 20,
+        "OL_Direct_clean": 20,
+        "OL_Direct_noisy": 15,
+        "OL_InternalSim_clean": 19,
+        "OL_InternalSim_noisy": 12,
+        "CL_NoRecovery_clean": 20,
+        "CL_NoRecovery_noisy": 20,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 20
+      },
+      {
+        "task": "faucet-close",
+        "split": "STAY_27",
+        "OneShot_PerTask_clean": 20,
+        "OneShot_PerTask_noisy": 20,
+        "OneShot_Universal_clean": 0,
+        "OneShot_Universal_noisy": 0,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 20,
+        "OL_Direct_clean": 20,
+        "OL_Direct_noisy": 8,
+        "OL_InternalSim_clean": 20,
+        "OL_InternalSim_noisy": 20,
+        "CL_NoRecovery_clean": 20,
+        "CL_NoRecovery_noisy": 20,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 20
+      },
+      {
+        "task": "faucet-open",
+        "split": "STAY_27",
+        "OneShot_PerTask_clean": 20,
+        "OneShot_PerTask_noisy": 20,
+        "OneShot_Universal_clean": 0,
+        "OneShot_Universal_noisy": 0,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 20,
+        "OL_Direct_clean": 20,
+        "OL_Direct_noisy": 10,
+        "OL_InternalSim_clean": 20,
+        "OL_InternalSim_noisy": 17,
+        "CL_NoRecovery_clean": 20,
+        "CL_NoRecovery_noisy": 12,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 12
+      },
+      {
+        "task": "hammer",
+        "split": "OTHER_23",
+        "OneShot_PerTask_clean": 20,
+        "OneShot_PerTask_noisy": 20,
+        "OneShot_Universal_clean": 20,
+        "OneShot_Universal_noisy": 15,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 10,
+        "OL_Direct_clean": 0,
+        "OL_Direct_noisy": 0,
+        "OL_InternalSim_clean": 5,
+        "OL_InternalSim_noisy": 9,
+        "CL_NoRecovery_clean": 7,
+        "CL_NoRecovery_noisy": 16,
+        "CL_Full_clean": 7,
+        "CL_Full_noisy": 16
+      },
+      {
+        "task": "hand-insert",
+        "split": "OTHER_23",
+        "OneShot_PerTask_clean": 20,
+        "OneShot_PerTask_noisy": 18,
+        "OneShot_Universal_clean": 14,
+        "OneShot_Universal_noisy": 4,
+        "IterCode_4x_clean": 17,
+        "IterCode_4x_noisy": 6,
+        "OL_Direct_clean": 20,
+        "OL_Direct_noisy": 9,
+        "OL_InternalSim_clean": 19,
+        "OL_InternalSim_noisy": 13,
+        "CL_NoRecovery_clean": 20,
+        "CL_NoRecovery_noisy": 20,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 20
+      },
+      {
+        "task": "handle-press",
+        "split": "STAY_27",
+        "OneShot_PerTask_clean": 11,
+        "OneShot_PerTask_noisy": 10,
+        "OneShot_Universal_clean": 0,
+        "OneShot_Universal_noisy": 15,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 15,
+        "OL_Direct_clean": 20,
+        "OL_Direct_noisy": 19,
+        "OL_InternalSim_clean": 20,
+        "OL_InternalSim_noisy": 20,
+        "CL_NoRecovery_clean": 20,
+        "CL_NoRecovery_noisy": 17,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 17
+      },
+      {
+        "task": "handle-press-side",
+        "split": "STAY_27",
+        "OneShot_PerTask_clean": 3,
+        "OneShot_PerTask_noisy": 15,
+        "OneShot_Universal_clean": 20,
+        "OneShot_Universal_noisy": 10,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 9,
+        "OL_Direct_clean": 20,
+        "OL_Direct_noisy": 20,
+        "OL_InternalSim_clean": 20,
+        "OL_InternalSim_noisy": 19,
+        "CL_NoRecovery_clean": 20,
+        "CL_NoRecovery_noisy": 19,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 17
+      },
+      {
+        "task": "handle-pull",
+        "split": "STAY_27",
+        "OneShot_PerTask_clean": 17,
+        "OneShot_PerTask_noisy": 3,
+        "OneShot_Universal_clean": 19,
+        "OneShot_Universal_noisy": 20,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 20,
+        "OL_Direct_clean": 0,
+        "OL_Direct_noisy": 1,
+        "OL_InternalSim_clean": 20,
+        "OL_InternalSim_noisy": 5,
+        "CL_NoRecovery_clean": 20,
+        "CL_NoRecovery_noisy": 4,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 4
+      },
+      {
+        "task": "handle-pull-side",
+        "split": "STAY_27",
+        "OneShot_PerTask_clean": 20,
+        "OneShot_PerTask_noisy": 2,
+        "OneShot_Universal_clean": 2,
+        "OneShot_Universal_noisy": 7,
+        "IterCode_4x_clean": 2,
+        "IterCode_4x_noisy": 7,
+        "OL_Direct_clean": 0,
+        "OL_Direct_noisy": 1,
+        "OL_InternalSim_clean": 20,
+        "OL_InternalSim_noisy": 3,
+        "CL_NoRecovery_clean": 20,
+        "CL_NoRecovery_noisy": 9,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 8
+      },
+      {
+        "task": "lever-pull",
+        "split": "OTHER_23",
+        "OneShot_PerTask_clean": 0,
+        "OneShot_PerTask_noisy": 0,
+        "OneShot_Universal_clean": 0,
+        "OneShot_Universal_noisy": 0,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 4,
+        "OL_Direct_clean": 0,
+        "OL_Direct_noisy": 0,
+        "OL_InternalSim_clean": 0,
+        "OL_InternalSim_noisy": 0,
+        "CL_NoRecovery_clean": 0,
+        "CL_NoRecovery_noisy": 1,
+        "CL_Full_clean": 0,
+        "CL_Full_noisy": 1
+      },
+      {
+        "task": "peg-insert-side",
+        "split": "STAY_27",
+        "OneShot_PerTask_clean": 20,
+        "OneShot_PerTask_noisy": 16,
+        "OneShot_Universal_clean": 20,
+        "OneShot_Universal_noisy": 7,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 4,
+        "OL_Direct_clean": 0,
+        "OL_Direct_noisy": 0,
+        "OL_InternalSim_clean": 20,
+        "OL_InternalSim_noisy": 12,
+        "CL_NoRecovery_clean": 20,
+        "CL_NoRecovery_noisy": 16,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 17
+      },
+      {
+        "task": "peg-unplug-side",
+        "split": "OTHER_23",
+        "OneShot_PerTask_clean": 20,
+        "OneShot_PerTask_noisy": 7,
+        "OneShot_Universal_clean": 20,
+        "OneShot_Universal_noisy": 9,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 6,
+        "OL_Direct_clean": 18,
+        "OL_Direct_noisy": 9,
+        "OL_InternalSim_clean": 20,
+        "OL_InternalSim_noisy": 11,
+        "CL_NoRecovery_clean": 20,
+        "CL_NoRecovery_noisy": 19,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 19
+      },
+      {
+        "task": "pick-out-of-hole",
+        "split": "STAY_27",
+        "OneShot_PerTask_clean": 20,
+        "OneShot_PerTask_noisy": 8,
+        "OneShot_Universal_clean": 20,
+        "OneShot_Universal_noisy": 2,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 2,
+        "OL_Direct_clean": 20,
+        "OL_Direct_noisy": 2,
+        "OL_InternalSim_clean": 20,
+        "OL_InternalSim_noisy": 2,
+        "CL_NoRecovery_clean": 20,
+        "CL_NoRecovery_noisy": 10,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 10
+      },
+      {
+        "task": "pick-place",
+        "split": "OTHER_23",
+        "OneShot_PerTask_clean": 0,
+        "OneShot_PerTask_noisy": 11,
+        "OneShot_Universal_clean": 20,
+        "OneShot_Universal_noisy": 4,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 4,
+        "OL_Direct_clean": 20,
+        "OL_Direct_noisy": 7,
+        "OL_InternalSim_clean": 18,
+        "OL_InternalSim_noisy": 5,
+        "CL_NoRecovery_clean": 20,
+        "CL_NoRecovery_noisy": 14,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 14
+      },
+      {
+        "task": "pick-place-wall",
+        "split": "OTHER_23",
+        "OneShot_PerTask_clean": 0,
+        "OneShot_PerTask_noisy": 5,
+        "OneShot_Universal_clean": 20,
+        "OneShot_Universal_noisy": 5,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 6,
+        "OL_Direct_clean": 20,
+        "OL_Direct_noisy": 5,
+        "OL_InternalSim_clean": 20,
+        "OL_InternalSim_noisy": 4,
+        "CL_NoRecovery_clean": 20,
+        "CL_NoRecovery_noisy": 12,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 12
+      },
+      {
+        "task": "plate-slide",
+        "split": "STAY_27",
+        "OneShot_PerTask_clean": 20,
+        "OneShot_PerTask_noisy": 19,
+        "OneShot_Universal_clean": 20,
+        "OneShot_Universal_noisy": 19,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 20,
+        "OL_Direct_clean": 1,
+        "OL_Direct_noisy": 8,
+        "OL_InternalSim_clean": 20,
+        "OL_InternalSim_noisy": 9,
+        "CL_NoRecovery_clean": 15,
+        "CL_NoRecovery_noisy": 12,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 10
+      },
+      {
+        "task": "plate-slide-back",
+        "split": "STAY_27",
+        "OneShot_PerTask_clean": 4,
+        "OneShot_PerTask_noisy": 6,
+        "OneShot_Universal_clean": 0,
+        "OneShot_Universal_noisy": 0,
+        "IterCode_4x_clean": 11,
+        "IterCode_4x_noisy": 7,
+        "OL_Direct_clean": 0,
+        "OL_Direct_noisy": 9,
+        "OL_InternalSim_clean": 0,
+        "OL_InternalSim_noisy": 0,
+        "CL_NoRecovery_clean": 12,
+        "CL_NoRecovery_noisy": 11,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 17
+      },
+      {
+        "task": "plate-slide-back-side",
+        "split": "STAY_27",
+        "OneShot_PerTask_clean": 0,
+        "OneShot_PerTask_noisy": 0,
+        "OneShot_Universal_clean": 16,
+        "OneShot_Universal_noisy": 13,
+        "IterCode_4x_clean": 19,
+        "IterCode_4x_noisy": 18,
+        "OL_Direct_clean": 0,
+        "OL_Direct_noisy": 3,
+        "OL_InternalSim_clean": 0,
+        "OL_InternalSim_noisy": 1,
+        "CL_NoRecovery_clean": 16,
+        "CL_NoRecovery_noisy": 17,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 20
+      },
+      {
+        "task": "plate-slide-side",
+        "split": "STAY_27",
+        "OneShot_PerTask_clean": 20,
+        "OneShot_PerTask_noisy": 19,
+        "OneShot_Universal_clean": 20,
+        "OneShot_Universal_noisy": 19,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 18,
+        "OL_Direct_clean": 20,
+        "OL_Direct_noisy": 14,
+        "OL_InternalSim_clean": 20,
+        "OL_InternalSim_noisy": 15,
+        "CL_NoRecovery_clean": 19,
+        "CL_NoRecovery_noisy": 18,
+        "CL_Full_clean": 18,
+        "CL_Full_noisy": 17
+      },
+      {
+        "task": "push",
+        "split": "OTHER_23",
+        "OneShot_PerTask_clean": 20,
+        "OneShot_PerTask_noisy": 15,
+        "OneShot_Universal_clean": 20,
+        "OneShot_Universal_noisy": 7,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 5,
+        "OL_Direct_clean": 20,
+        "OL_Direct_noisy": 8,
+        "OL_InternalSim_clean": 20,
+        "OL_InternalSim_noisy": 10,
+        "CL_NoRecovery_clean": 20,
+        "CL_NoRecovery_noisy": 20,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 19
+      },
+      {
+        "task": "push-back",
+        "split": "STAY_27",
+        "OneShot_PerTask_clean": 0,
+        "OneShot_PerTask_noisy": 0,
+        "OneShot_Universal_clean": 20,
+        "OneShot_Universal_noisy": 17,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 17,
+        "OL_Direct_clean": 20,
+        "OL_Direct_noisy": 15,
+        "OL_InternalSim_clean": 20,
+        "OL_InternalSim_noisy": 13,
+        "CL_NoRecovery_clean": 20,
+        "CL_NoRecovery_noisy": 20,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 20
+      },
+      {
+        "task": "push-wall",
+        "split": "OTHER_23",
+        "OneShot_PerTask_clean": 0,
+        "OneShot_PerTask_noisy": 1,
+        "OneShot_Universal_clean": 20,
+        "OneShot_Universal_noisy": 5,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 1,
+        "OL_Direct_clean": 20,
+        "OL_Direct_noisy": 8,
+        "OL_InternalSim_clean": 20,
+        "OL_InternalSim_noisy": 8,
+        "CL_NoRecovery_clean": 20,
+        "CL_NoRecovery_noisy": 15,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 15
+      },
+      {
+        "task": "reach",
+        "split": "OTHER_23",
+        "OneShot_PerTask_clean": 20,
+        "OneShot_PerTask_noisy": 20,
+        "OneShot_Universal_clean": 20,
+        "OneShot_Universal_noisy": 20,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 20,
+        "OL_Direct_clean": 20,
+        "OL_Direct_noisy": 20,
+        "OL_InternalSim_clean": 20,
+        "OL_InternalSim_noisy": 20,
+        "CL_NoRecovery_clean": 20,
+        "CL_NoRecovery_noisy": 20,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 20
+      },
+      {
+        "task": "reach-wall",
+        "split": "STAY_27",
+        "OneShot_PerTask_clean": 20,
+        "OneShot_PerTask_noisy": 20,
+        "OneShot_Universal_clean": 20,
+        "OneShot_Universal_noisy": 20,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 20,
+        "OL_Direct_clean": 20,
+        "OL_Direct_noisy": 20,
+        "OL_InternalSim_clean": 20,
+        "OL_InternalSim_noisy": 20,
+        "CL_NoRecovery_clean": 20,
+        "CL_NoRecovery_noisy": 20,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 20
+      },
+      {
+        "task": "shelf-place",
+        "split": "STAY_27",
+        "OneShot_PerTask_clean": 20,
+        "OneShot_PerTask_noisy": 8,
+        "OneShot_Universal_clean": 20,
+        "OneShot_Universal_noisy": 0,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 0,
+        "OL_Direct_clean": 20,
+        "OL_Direct_noisy": 6,
+        "OL_InternalSim_clean": 18,
+        "OL_InternalSim_noisy": 7,
+        "CL_NoRecovery_clean": 20,
+        "CL_NoRecovery_noisy": 14,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 12
+      },
+      {
+        "task": "soccer",
+        "split": "OTHER_23",
+        "OneShot_PerTask_clean": 5,
+        "OneShot_PerTask_noisy": 3,
+        "OneShot_Universal_clean": 7,
+        "OneShot_Universal_noisy": 10,
+        "IterCode_4x_clean": 8,
+        "IterCode_4x_noisy": 5,
+        "OL_Direct_clean": 10,
+        "OL_Direct_noisy": 5,
+        "OL_InternalSim_clean": 12,
+        "OL_InternalSim_noisy": 5,
+        "CL_NoRecovery_clean": 13,
+        "CL_NoRecovery_noisy": 7,
+        "CL_Full_clean": 13,
+        "CL_Full_noisy": 7
+      },
+      {
+        "task": "stick-pull",
+        "split": "OTHER_23",
+        "OneShot_PerTask_clean": 0,
+        "OneShot_PerTask_noisy": 1,
+        "OneShot_Universal_clean": 0,
+        "OneShot_Universal_noisy": 0,
+        "IterCode_4x_clean": 0,
+        "IterCode_4x_noisy": 0,
+        "OL_Direct_clean": 0,
+        "OL_Direct_noisy": 0,
+        "OL_InternalSim_clean": 0,
+        "OL_InternalSim_noisy": 0,
+        "CL_NoRecovery_clean": 0,
+        "CL_NoRecovery_noisy": 0,
+        "CL_Full_clean": 0,
+        "CL_Full_noisy": 0
+      },
+      {
+        "task": "stick-push",
+        "split": "OTHER_23",
+        "OneShot_PerTask_clean": 20,
+        "OneShot_PerTask_noisy": 20,
+        "OneShot_Universal_clean": 20,
+        "OneShot_Universal_noisy": 9,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 6,
+        "OL_Direct_clean": 20,
+        "OL_Direct_noisy": 8,
+        "OL_InternalSim_clean": 19,
+        "OL_InternalSim_noisy": 11,
+        "CL_NoRecovery_clean": 20,
+        "CL_NoRecovery_noisy": 19,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 19
+      },
+      {
+        "task": "sweep",
+        "split": "STAY_27",
+        "OneShot_PerTask_clean": 0,
+        "OneShot_PerTask_noisy": 4,
+        "OneShot_Universal_clean": 20,
+        "OneShot_Universal_noisy": 3,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 6,
+        "OL_Direct_clean": 20,
+        "OL_Direct_noisy": 5,
+        "OL_InternalSim_clean": 19,
+        "OL_InternalSim_noisy": 8,
+        "CL_NoRecovery_clean": 20,
+        "CL_NoRecovery_noisy": 19,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 19
+      },
+      {
+        "task": "sweep-into",
+        "split": "STAY_27",
+        "OneShot_PerTask_clean": 0,
+        "OneShot_PerTask_noisy": 3,
+        "OneShot_Universal_clean": 20,
+        "OneShot_Universal_noisy": 2,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 5,
+        "OL_Direct_clean": 20,
+        "OL_Direct_noisy": 7,
+        "OL_InternalSim_clean": 19,
+        "OL_InternalSim_noisy": 14,
+        "CL_NoRecovery_clean": 20,
+        "CL_NoRecovery_noisy": 19,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 20
+      },
+      {
+        "task": "window-close",
+        "split": "STAY_27",
+        "OneShot_PerTask_clean": 20,
+        "OneShot_PerTask_noisy": 20,
+        "OneShot_Universal_clean": 20,
+        "OneShot_Universal_noisy": 20,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 20,
+        "OL_Direct_clean": 12,
+        "OL_Direct_noisy": 14,
+        "OL_InternalSim_clean": 20,
+        "OL_InternalSim_noisy": 10,
+        "CL_NoRecovery_clean": 20,
+        "CL_NoRecovery_noisy": 14,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 17
+      },
+      {
+        "task": "window-open",
+        "split": "STAY_27",
+        "OneShot_PerTask_clean": 20,
+        "OneShot_PerTask_noisy": 20,
+        "OneShot_Universal_clean": 20,
+        "OneShot_Universal_noisy": 20,
+        "IterCode_4x_clean": 20,
+        "IterCode_4x_noisy": 20,
+        "OL_Direct_clean": 20,
+        "OL_Direct_noisy": 20,
+        "OL_InternalSim_clean": 20,
+        "OL_InternalSim_noisy": 20,
+        "CL_NoRecovery_clean": 20,
+        "CL_NoRecovery_noisy": 20,
+        "CL_Full_clean": 20,
+        "CL_Full_noisy": 20
+      }
+    ],
+    "fresh_env_box_close_verified": {
+      "OneShot_Universal_clean": "19/20 (reused-env gave 18/20; fresh-env reproduces published 744/492)",
+      "OL_Direct_clean": "1/20 (reused-env gave 0/20; fresh-env reproduces published 687/449)",
+      "IterCode_4x_clean_noisy": "18/20 clean, 8/20 noisy (matches reused-env identically; total 895/553)"
+    },
+    "family_breakdown_clean_noisy": {
+      "grasp": {
+        "OneShot_PerTask": [
+          122,
+          98
+        ],
+        "OneShot_Universal": [
+          283,
+          76
+        ],
+        "IterCode_4x": [
+          303,
+          88
+        ],
+        "OL_Direct": [
+          237,
+          93
+        ],
+        "OL_InternalSim": [
+          243,
+          105
+        ],
+        "CL_NoRecovery": [
+          297,
+          229
+        ],
+        "CL_Full": [
+          309,
+          240
+        ]
+      },
+      "rotate": {
+        "OneShot_PerTask": [
+          100,
+          97
+        ],
+        "OneShot_Universal": [
+          25,
+          57
+        ],
+        "IterCode_4x": [
+          123,
+          113
+        ],
+        "OL_Direct": [
+          94,
+          65
+        ],
+        "OL_InternalSim": [
+          92,
+          86
+        ],
+        "CL_NoRecovery": [
+          121,
+          128
+        ],
+        "CL_Full": [
+          140,
+          130
+        ]
+      },
+      "press": {
+        "OneShot_PerTask": [
+          88,
+          112
+        ],
+        "OneShot_Universal": [
+          109,
+          106
+        ],
+        "IterCode_4x": [
+          140,
+          118
+        ],
+        "OL_Direct": [
+          120,
+          112
+        ],
+        "OL_InternalSim": [
+          135,
+          110
+        ],
+        "CL_NoRecovery": [
+          114,
+          112
+        ],
+        "CL_Full": [
+          140,
+          117
+        ]
+      },
+      "linear": {
+        "OneShot_PerTask": [
+          117,
+          83
+        ],
+        "OneShot_Universal": [
+          101,
+          107
+        ],
+        "IterCode_4x": [
+          102,
+          107
+        ],
+        "OL_Direct": [
+          72,
+          71
+        ],
+        "OL_InternalSim": [
+          119,
+          70
+        ],
+        "CL_NoRecovery": [
+          120,
+          87
+        ],
+        "CL_Full": [
+          120,
+          89
+        ]
+      },
+      "insert": {
+        "OneShot_PerTask": [
+          79,
+          69
+        ],
+        "OneShot_Universal": [
+          99,
+          42
+        ],
+        "IterCode_4x": [
+          99,
+          36
+        ],
+        "OL_Direct": [
+          56,
+          25
+        ],
+        "OL_InternalSim": [
+          75,
+          52
+        ],
+        "CL_NoRecovery": [
+          86,
+          86
+        ],
+        "CL_Full": [
+          86,
+          87
+        ]
+      },
+      "push": {
+        "OneShot_PerTask": [
+          65,
+          59
+        ],
+        "OneShot_Universal": [
+          67,
+          55
+        ],
+        "IterCode_4x": [
+          68,
+          45
+        ],
+        "OL_Direct": [
+          48,
+          35
+        ],
+        "OL_InternalSim": [
+          67,
+          40
+        ],
+        "CL_NoRecovery": [
+          66,
+          56
+        ],
+        "CL_Full": [
+          70,
+          53
+        ]
+      },
+      "reach": {
+        "OneShot_PerTask": [
+          40,
+          40
+        ],
+        "OneShot_Universal": [
+          40,
+          40
+        ],
+        "IterCode_4x": [
+          40,
+          40
+        ],
+        "OL_Direct": [
+          40,
+          40
+        ],
+        "OL_InternalSim": [
+          40,
+          40
+        ],
+        "CL_NoRecovery": [
+          40,
+          40
+        ],
+        "CL_Full": [
+          40,
+          40
+        ]
+      },
+      "tool": {
+        "OneShot_PerTask": [
+          20,
+          21
+        ],
+        "OneShot_Universal": [
+          20,
+          9
+        ],
+        "IterCode_4x": [
+          20,
+          6
+        ],
+        "OL_Direct": [
+          20,
+          8
+        ],
+        "OL_InternalSim": [
+          19,
+          11
+        ],
+        "CL_NoRecovery": [
+          20,
+          19
+        ],
+        "CL_Full": [
+          20,
+          19
+        ]
+      }
+    }
+  },
+  "rl_program_ceilings": {
+    "gen0": {
+      "mt3_solved": 60,
+      "mt3_n": 60,
+      "mt3_pct": 100.0,
+      "llf8_solved": 160,
+      "llf8_n": 160,
+      "llf8_pct": 100.0,
+      "per_task": {
+        "reach": {
+          "solved": 20,
+          "n": 20,
+          "mean_solved_steps": 2.4
+        },
+        "push": {
+          "solved": 20,
+          "n": 20,
+          "mean_solved_steps": 5.05
+        },
+        "pick-place": {
+          "solved": 20,
+          "n": 20,
+          "mean_solved_steps": 4.7
+        },
+        "button-press-wall": {
+          "solved": 20,
+          "n": 20,
+          "mean_solved_steps": 11.45
+        },
+        "bin-picking": {
+          "solved": 20,
+          "n": 20,
+          "mean_solved_steps": 8.0
+        },
+        "hand-insert": {
+          "solved": 20,
+          "n": 20,
+          "mean_solved_steps": 6.0
+        },
+        "faucet-open": {
+          "solved": 20,
+          "n": 20,
+          "mean_solved_steps": 7.45
+        },
+        "assembly": {
+          "solved": 20,
+          "n": 20,
+          "mean_solved_steps": 7.05
+        }
+      }
+    },
+    "gen1": {
+      "mt3_solved": 60,
+      "mt3_n": 60,
+      "mt3_pct": 100.0,
+      "llf8_solved": 160,
+      "llf8_n": 160,
+      "llf8_pct": 100.0,
+      "per_task": {
+        "reach": {
+          "solved": 20,
+          "n": 20,
+          "mean_solved_steps": 2.4
+        },
+        "push": {
+          "solved": 20,
+          "n": 20,
+          "mean_solved_steps": 5.05
+        },
+        "pick-place": {
+          "solved": 20,
+          "n": 20,
+          "mean_solved_steps": 4.7
+        },
+        "button-press-wall": {
+          "solved": 20,
+          "n": 20,
+          "mean_solved_steps": 11.45
+        },
+        "bin-picking": {
+          "solved": 20,
+          "n": 20,
+          "mean_solved_steps": 8.0
+        },
+        "hand-insert": {
+          "solved": 20,
+          "n": 20,
+          "mean_solved_steps": 6.0
+        },
+        "faucet-open": {
+          "solved": 20,
+          "n": 20,
+          "mean_solved_steps": 7.45
+        },
+        "assembly": {
+          "solved": 20,
+          "n": 20,
+          "mean_solved_steps": 7.05
+        }
+      }
+    }
+  },
+  "gap_vs_direction_multitol_cosine": {
+    "rev9_q9b_gen1": {
+      "total_all_nonterm_states": 5657,
+      "skipped_no_gap_or_dir": 311,
+      "skipped_by_stage": {
+        "grasp": 311
+      },
+      "n_parsed_states": 5346,
+      "n_clamped": 11,
+      "n_unclamped": 5335,
+      "n_zero_norm": 29,
+      "linf_neg_by_tol": {
+        "0.005": {
+          "cnt": 302,
+          "pct": 5.6
+        },
+        "0.01": {
+          "cnt": 429,
+          "pct": 8.0
+        },
+        "0.02": {
+          "cnt": 441,
+          "pct": 8.2
+        },
+        "0.05": {
+          "cnt": 684,
+          "pct": 12.8
+        }
+      },
+      "linf_pos_by_tol": {
+        "0.005": {
+          "cnt": 0,
+          "pct": 0.0
+        },
+        "0.01": {
+          "cnt": 4,
+          "pct": 0.1
+        },
+        "0.02": {
+          "cnt": 9,
+          "pct": 0.2
+        },
+        "0.05": {
+          "cnt": 237,
+          "pct": 4.4
+        }
+      },
+      "unclamped_linf_neg_by_tol": {
+        "0.005": {
+          "cnt": 302,
+          "pct": 5.7
+        },
+        "0.01": {
+          "cnt": 429,
+          "pct": 8.0
+        },
+        "0.02": {
+          "cnt": 441,
+          "pct": 8.3
+        },
+        "0.05": {
+          "cnt": 684,
+          "pct": 12.8
+        }
+      },
+      "unclamped_linf_pos_by_tol": {
+        "0.005": {
+          "cnt": 0,
+          "pct": 0.0
+        },
+        "0.01": {
+          "cnt": 4,
+          "pct": 0.1
+        },
+        "0.02": {
+          "cnt": 9,
+          "pct": 0.2
+        },
+        "0.05": {
+          "cnt": 237,
+          "pct": 4.4
+        }
+      },
+      "cos_neg": {
+        "n": 5317,
+        "ge_90_cnt": 939,
+        "ge_95_cnt": 601,
+        "ge_99_cnt": 388,
+        "ge_90_pct": 17.7,
+        "ge_95_pct": 11.3,
+        "ge_99_pct": 7.3,
+        "median": 0.3098,
+        "mean": 0.3169
+      },
+      "cos_pos": {
+        "n": 5317,
+        "ge_90_cnt": 9,
+        "ge_95_cnt": 8,
+        "ge_99_cnt": 8,
+        "ge_90_pct": 0.2,
+        "ge_95_pct": 0.2,
+        "ge_99_pct": 0.2,
+        "median": -0.3098,
+        "mean": -0.3169
+      },
+      "dom_axis_neg": {
+        "cnt": 1532,
+        "n": 5317,
+        "pct": 28.8
+      },
+      "dom_axis_pos": {
+        "cnt": 93,
+        "n": 5317,
+        "pct": 1.7
+      },
+      "all_axis_sign_neg": {
+        "cnt": 419,
+        "n": 5317,
+        "pct": 7.9
+      },
+      "all_axis_sign_pos": {
+        "cnt": 9,
+        "n": 5317,
+        "pct": 0.2
+      },
+      "by_stage": {
+        "approach": {
+          "n": 1203,
+          "neg_01_cnt": 0,
+          "neg_01_pct": 0.0,
+          "pos_01_pct": 0.3,
+          "cos_neg_ge_95_pct": 0.7,
+          "dom_neg_pct": 9.5
+        },
+        "carry": {
+          "n": 940,
+          "neg_01_cnt": 0,
+          "neg_01_pct": 0.0,
+          "pos_01_pct": 0.0,
+          "cos_neg_ge_95_pct": 0.6,
+          "dom_neg_pct": 18.3
+        },
+        "place": {
+          "n": 33,
+          "neg_01_cnt": 9,
+          "neg_01_pct": 27.3,
+          "pos_01_pct": 0.0,
+          "cos_neg_ge_95_pct": 100.0,
+          "dom_neg_pct": 100.0
+        },
+        "position": {
+          "n": 2836,
+          "neg_01_cnt": 321,
+          "neg_01_pct": 11.3,
+          "pos_01_pct": 0.0,
+          "cos_neg_ge_95_pct": 15.0,
+          "dom_neg_pct": 35.9
+        },
+        "press": {
+          "n": 74,
+          "neg_01_cnt": 0,
+          "neg_01_pct": 0.0,
+          "pos_01_pct": 0.0,
+          "cos_neg_ge_95_pct": 41.1,
+          "dom_neg_pct": 42.5
+        },
+        "reach": {
+          "n": 99,
+          "neg_01_cnt": 99,
+          "neg_01_pct": 100.0,
+          "pos_01_pct": 0.0,
+          "cos_neg_ge_95_pct": 100.0,
+          "dom_neg_pct": 100.0
+        },
+        "slide": {
+          "n": 125,
+          "neg_01_cnt": 0,
+          "neg_01_pct": 0.0,
+          "pos_01_pct": 0.0,
+          "cos_neg_ge_95_pct": 3.2,
+          "dom_neg_pct": 51.2
+        },
+        "turn": {
+          "n": 36,
+          "neg_01_cnt": 0,
+          "neg_01_pct": 0.0,
+          "pos_01_pct": 0.0,
+          "cos_neg_ge_95_pct": 58.3,
+          "dom_neg_pct": 75.0
+        }
+      }
+    },
+    "rev9_q27b_gen1": {
+      "total_all_nonterm_states": 3955,
+      "skipped_no_gap_or_dir": 449,
+      "skipped_by_stage": {
+        "grasp": 449
+      },
+      "n_parsed_states": 3506,
+      "n_clamped": 0,
+      "n_unclamped": 3506,
+      "n_zero_norm": 25,
+      "linf_neg_by_tol": {
+        "0.005": {
+          "cnt": 326,
+          "pct": 9.3
+        },
+        "0.01": {
+          "cnt": 967,
+          "pct": 27.6
+        },
+        "0.02": {
+          "cnt": 968,
+          "pct": 27.6
+        },
+        "0.05": {
+          "cnt": 1371,
+          "pct": 39.1
+        }
+      },
+      "linf_pos_by_tol": {
+        "0.005": {
+          "cnt": 0,
+          "pct": 0.0
+        },
+        "0.01": {
+          "cnt": 7,
+          "pct": 0.2
+        },
+        "0.02": {
+          "cnt": 21,
+          "pct": 0.6
+        },
+        "0.05": {
+          "cnt": 69,
+          "pct": 2.0
+        }
+      },
+      "unclamped_linf_neg_by_tol": {
+        "0.005": {
+          "cnt": 326,
+          "pct": 9.3
+        },
+        "0.01": {
+          "cnt": 967,
+          "pct": 27.6
+        },
+        "0.02": {
+          "cnt": 968,
+          "pct": 27.6
+        },
+        "0.05": {
+          "cnt": 1371,
+          "pct": 39.1
+        }
+      },
+      "unclamped_linf_pos_by_tol": {
+        "0.005": {
+          "cnt": 0,
+          "pct": 0.0
+        },
+        "0.01": {
+          "cnt": 7,
+          "pct": 0.2
+        },
+        "0.02": {
+          "cnt": 21,
+          "pct": 0.6
+        },
+        "0.05": {
+          "cnt": 69,
+          "pct": 2.0
+        }
+      },
+      "cos_neg": {
+        "n": 3481,
+        "ge_90_cnt": 1847,
+        "ge_95_cnt": 1699,
+        "ge_99_cnt": 964,
+        "ge_90_pct": 53.1,
+        "ge_95_pct": 48.8,
+        "ge_99_pct": 27.7,
+        "median": 0.9339,
+        "mean": 0.5715
+      },
+      "cos_pos": {
+        "n": 3481,
+        "ge_90_cnt": 3,
+        "ge_95_cnt": 2,
+        "ge_99_cnt": 1,
+        "ge_90_pct": 0.1,
+        "ge_95_pct": 0.1,
+        "ge_99_pct": 0.0,
+        "median": -0.9339,
+        "mean": -0.5715
+      },
+      "dom_axis_neg": {
+        "cnt": 1989,
+        "n": 3481,
+        "pct": 57.1
+      },
+      "dom_axis_pos": {
+        "cnt": 75,
+        "n": 3481,
+        "pct": 2.2
+      },
+      "all_axis_sign_neg": {
+        "cnt": 1085,
+        "n": 3481,
+        "pct": 31.2
+      },
+      "all_axis_sign_pos": {
+        "cnt": 1,
+        "n": 3481,
+        "pct": 0.0
+      },
+      "by_stage": {
+        "approach": {
+          "n": 605,
+          "neg_01_cnt": 0,
+          "neg_01_pct": 0.0,
+          "pos_01_pct": 0.2,
+          "cos_neg_ge_95_pct": 48.6,
+          "dom_neg_pct": 57.8
+        },
+        "carry": {
+          "n": 541,
+          "neg_01_cnt": 0,
+          "neg_01_pct": 0.0,
+          "pos_01_pct": 0.0,
+          "cos_neg_ge_95_pct": 2.2,
+          "dom_neg_pct": 21.4
+        },
+        "place": {
+          "n": 87,
+          "neg_01_cnt": 77,
+          "neg_01_pct": 88.5,
+          "pos_01_pct": 6.9,
+          "cos_neg_ge_95_pct": 85.9,
+          "dom_neg_pct": 95.8
+        },
+        "position": {
+          "n": 1650,
+          "neg_01_cnt": 809,
+          "neg_01_pct": 49.0,
+          "pos_01_pct": 0.0,
+          "cos_neg_ge_95_pct": 50.9,
+          "dom_neg_pct": 52.9
+        },
+        "press": {
+          "n": 39,
+          "neg_01_cnt": 5,
+          "neg_01_pct": 12.8,
+          "pos_01_pct": 0.0,
+          "cos_neg_ge_95_pct": 51.3,
+          "dom_neg_pct": 79.5
+        },
+        "reach": {
+          "n": 76,
+          "neg_01_cnt": 76,
+          "neg_01_pct": 100.0,
+          "pos_01_pct": 0.0,
+          "cos_neg_ge_95_pct": 100.0,
+          "dom_neg_pct": 100.0
+        },
+        "slide": {
+          "n": 489,
+          "neg_01_cnt": 0,
+          "neg_01_pct": 0.0,
+          "pos_01_pct": 0.0,
+          "cos_neg_ge_95_pct": 81.8,
+          "dom_neg_pct": 98.2
+        },
+        "turn": {
+          "n": 19,
+          "neg_01_cnt": 0,
+          "neg_01_pct": 0.0,
+          "pos_01_pct": 0.0,
+          "cos_neg_ge_95_pct": 0.0,
+          "dom_neg_pct": 0.0
+        }
+      }
+    },
+    "stay27_q27b_gen1": {
+      "total_all_nonterm_states": 8454,
+      "skipped_no_gap_or_dir": 1376,
+      "skipped_by_stage": {
+        "grasp": 1376
+      },
+      "n_parsed_states": 7078,
+      "n_clamped": 540,
+      "n_unclamped": 6538,
+      "n_zero_norm": 112,
+      "linf_neg_by_tol": {
+        "0.005": {
+          "cnt": 356,
+          "pct": 5.0
+        },
+        "0.01": {
+          "cnt": 558,
+          "pct": 7.9
+        },
+        "0.02": {
+          "cnt": 692,
+          "pct": 9.8
+        },
+        "0.05": {
+          "cnt": 1128,
+          "pct": 15.9
+        }
+      },
+      "linf_pos_by_tol": {
+        "0.005": {
+          "cnt": 17,
+          "pct": 0.2
+        },
+        "0.01": {
+          "cnt": 54,
+          "pct": 0.8
+        },
+        "0.02": {
+          "cnt": 113,
+          "pct": 1.6
+        },
+        "0.05": {
+          "cnt": 292,
+          "pct": 4.1
+        }
+      },
+      "unclamped_linf_neg_by_tol": {
+        "0.005": {
+          "cnt": 356,
+          "pct": 5.4
+        },
+        "0.01": {
+          "cnt": 558,
+          "pct": 8.5
+        },
+        "0.02": {
+          "cnt": 692,
+          "pct": 10.6
+        },
+        "0.05": {
+          "cnt": 1128,
+          "pct": 17.3
+        }
+      },
+      "unclamped_linf_pos_by_tol": {
+        "0.005": {
+          "cnt": 17,
+          "pct": 0.3
+        },
+        "0.01": {
+          "cnt": 54,
+          "pct": 0.8
+        },
+        "0.02": {
+          "cnt": 113,
+          "pct": 1.7
+        },
+        "0.05": {
+          "cnt": 292,
+          "pct": 4.5
+        }
+      },
+      "cos_neg": {
+        "n": 6966,
+        "ge_90_cnt": 2080,
+        "ge_95_cnt": 1902,
+        "ge_99_cnt": 1360,
+        "ge_90_pct": 29.9,
+        "ge_95_pct": 27.3,
+        "ge_99_pct": 19.5,
+        "median": 0.4838,
+        "mean": 0.3699
+      },
+      "cos_pos": {
+        "n": 6966,
+        "ge_90_cnt": 42,
+        "ge_95_cnt": 33,
+        "ge_99_cnt": 15,
+        "ge_90_pct": 0.6,
+        "ge_95_pct": 0.5,
+        "ge_99_pct": 0.2,
+        "median": -0.4838,
+        "mean": -0.3699
+      },
+      "dom_axis_neg": {
+        "cnt": 2960,
+        "n": 6966,
+        "pct": 42.5
+      },
+      "dom_axis_pos": {
+        "cnt": 233,
+        "n": 6966,
+        "pct": 3.3
+      },
+      "all_axis_sign_neg": {
+        "cnt": 1195,
+        "n": 6966,
+        "pct": 17.2
+      },
+      "all_axis_sign_pos": {
+        "cnt": 16,
+        "n": 6966,
+        "pct": 0.2
+      },
+      "by_stage": {
+        "approach": {
+          "n": 1980,
+          "neg_01_cnt": 0,
+          "neg_01_pct": 0.0,
+          "pos_01_pct": 0.6,
+          "cos_neg_ge_95_pct": 3.7,
+          "dom_neg_pct": 35.6
+        },
+        "carry": {
+          "n": 407,
+          "neg_01_cnt": 0,
+          "neg_01_pct": 0.0,
+          "pos_01_pct": 0.0,
+          "cos_neg_ge_95_pct": 7.9,
+          "dom_neg_pct": 20.1
+        },
+        "place": {
+          "n": 60,
+          "neg_01_cnt": 60,
+          "neg_01_pct": 100.0,
+          "pos_01_pct": 0.0,
+          "cos_neg_ge_95_pct": 100.0,
+          "dom_neg_pct": 100.0
+        },
+        "position": {
+          "n": 2692,
+          "neg_01_cnt": 369,
+          "neg_01_pct": 13.7,
+          "pos_01_pct": 1.6,
+          "cos_neg_ge_95_pct": 12.1,
+          "dom_neg_pct": 19.3
+        },
+        "press": {
+          "n": 301,
+          "neg_01_cnt": 55,
+          "neg_01_pct": 18.3,
+          "pos_01_pct": 0.0,
+          "cos_neg_ge_95_pct": 88.9,
+          "dom_neg_pct": 95.6
+        },
+        "push": {
+          "n": 317,
+          "neg_01_cnt": 13,
+          "neg_01_pct": 4.1,
+          "pos_01_pct": 0.0,
+          "cos_neg_ge_95_pct": 90.5,
+          "dom_neg_pct": 89.6
+        },
+        "reach": {
+          "n": 87,
+          "neg_01_cnt": 36,
+          "neg_01_pct": 41.4,
+          "pos_01_pct": 0.0,
+          "cos_neg_ge_95_pct": 51.7,
+          "dom_neg_pct": 52.9
+        },
+        "slide": {
+          "n": 811,
+          "neg_01_cnt": 22,
+          "neg_01_pct": 2.7,
+          "pos_01_pct": 0.0,
+          "cos_neg_ge_95_pct": 72.8,
+          "dom_neg_pct": 86.1
+        },
+        "turn": {
+          "n": 423,
+          "neg_01_cnt": 3,
+          "neg_01_pct": 0.7,
+          "pos_01_pct": 0.0,
+          "cos_neg_ge_95_pct": 62.4,
+          "dom_neg_pct": 78.7
+        }
+      },
+      "step_reconciliation": {
+        "episodes": 540,
+        "total_logged_rows": 8994,
+        "solved_terminal_rows": 350,
+        "unsolved_final_step30_rows": 190,
+        "nonterm_unsolved_rows": 8454,
+        "all_unsolved_rows": 8644,
+        "triple_free_grasp_rows": 1376,
+        "parsed_coordinate_triple_rows": 7078
+      }
+    },
+    "stay27_q27b_gen3": {
+      "total_all_nonterm_states": 8720,
+      "skipped_no_gap_or_dir": 1376,
+      "skipped_by_stage": {
+        "grasp": 1376
+      },
+      "n_parsed_states": 7344,
+      "n_clamped": 540,
+      "n_unclamped": 6804,
+      "n_zero_norm": 136,
+      "linf_neg_by_tol": {
+        "0.005": {
+          "cnt": 113,
+          "pct": 1.5
+        },
+        "0.01": {
+          "cnt": 234,
+          "pct": 3.2
+        },
+        "0.02": {
+          "cnt": 429,
+          "pct": 5.8
+        },
+        "0.05": {
+          "cnt": 994,
+          "pct": 13.5
+        }
+      },
+      "linf_pos_by_tol": {
+        "0.005": {
+          "cnt": 220,
+          "pct": 3.0
+        },
+        "0.01": {
+          "cnt": 348,
+          "pct": 4.7
+        },
+        "0.02": {
+          "cnt": 362,
+          "pct": 4.9
+        },
+        "0.05": {
+          "cnt": 445,
+          "pct": 6.1
+        }
+      },
+      "unclamped_linf_neg_by_tol": {
+        "0.005": {
+          "cnt": 113,
+          "pct": 1.7
+        },
+        "0.01": {
+          "cnt": 234,
+          "pct": 3.4
+        },
+        "0.02": {
+          "cnt": 429,
+          "pct": 6.3
+        },
+        "0.05": {
+          "cnt": 994,
+          "pct": 14.6
+        }
+      },
+      "unclamped_linf_pos_by_tol": {
+        "0.005": {
+          "cnt": 220,
+          "pct": 3.2
+        },
+        "0.01": {
+          "cnt": 348,
+          "pct": 5.1
+        },
+        "0.02": {
+          "cnt": 362,
+          "pct": 5.3
+        },
+        "0.05": {
+          "cnt": 445,
+          "pct": 6.5
+        }
+      },
+      "cos_neg": {
+        "n": 7208,
+        "ge_90_cnt": 1883,
+        "ge_95_cnt": 1637,
+        "ge_99_cnt": 1090,
+        "ge_90_pct": 26.1,
+        "ge_95_pct": 22.7,
+        "ge_99_pct": 15.1,
+        "median": 0.0,
+        "mean": 0.2031
+      },
+      "cos_pos": {
+        "n": 7208,
+        "ge_90_cnt": 422,
+        "ge_95_cnt": 353,
+        "ge_99_cnt": 304,
+        "ge_90_pct": 5.9,
+        "ge_95_pct": 4.9,
+        "ge_99_pct": 4.2,
+        "median": 0.0,
+        "mean": -0.2031
+      },
+      "dom_axis_neg": {
+        "cnt": 2659,
+        "n": 7208,
+        "pct": 36.9
+      },
+      "dom_axis_pos": {
+        "cnt": 792,
+        "n": 7208,
+        "pct": 11.0
+      },
+      "all_axis_sign_neg": {
+        "cnt": 1012,
+        "n": 7208,
+        "pct": 14.0
+      },
+      "all_axis_sign_pos": {
+        "cnt": 247,
+        "n": 7208,
+        "pct": 3.4
+      },
+      "by_stage": {
+        "approach": {
+          "n": 1980,
+          "neg_01_cnt": 0,
+          "neg_01_pct": 0.0,
+          "pos_01_pct": 0.6,
+          "cos_neg_ge_95_pct": 3.7,
+          "dom_neg_pct": 35.6
+        },
+        "carry": {
+          "n": 407,
+          "neg_01_cnt": 0,
+          "neg_01_pct": 0.0,
+          "pos_01_pct": 0.0,
+          "cos_neg_ge_95_pct": 7.9,
+          "dom_neg_pct": 20.1
+        },
+        "place": {
+          "n": 60,
+          "neg_01_cnt": 60,
+          "neg_01_pct": 100.0,
+          "pos_01_pct": 0.0,
+          "cos_neg_ge_95_pct": 100.0,
+          "dom_neg_pct": 100.0
+        },
+        "position": {
+          "n": 2737,
+          "neg_01_cnt": 23,
+          "neg_01_pct": 0.8,
+          "pos_01_pct": 12.3,
+          "cos_neg_ge_95_pct": 0.2,
+          "dom_neg_pct": 1.1
+        },
+        "press": {
+          "n": 258,
+          "neg_01_cnt": 60,
+          "neg_01_pct": 23.3,
+          "pos_01_pct": 0.0,
+          "cos_neg_ge_95_pct": 87.0,
+          "dom_neg_pct": 95.9
+        },
+        "push": {
+          "n": 393,
+          "neg_01_cnt": 22,
+          "neg_01_pct": 5.6,
+          "pos_01_pct": 0.0,
+          "cos_neg_ge_95_pct": 88.5,
+          "dom_neg_pct": 92.6
+        },
+        "reach": {
+          "n": 87,
+          "neg_01_cnt": 36,
+          "neg_01_pct": 41.4,
+          "pos_01_pct": 0.0,
+          "cos_neg_ge_95_pct": 51.7,
+          "dom_neg_pct": 52.9
+        },
+        "slide": {
+          "n": 844,
+          "neg_01_cnt": 25,
+          "neg_01_pct": 3.0,
+          "pos_01_pct": 0.0,
+          "cos_neg_ge_95_pct": 65.4,
+          "dom_neg_pct": 87.9
+        },
+        "turn": {
+          "n": 578,
+          "neg_01_cnt": 8,
+          "neg_01_pct": 1.4,
+          "pos_01_pct": 0.0,
+          "cos_neg_ge_95_pct": 57.8,
+          "dom_neg_pct": 74.9
+        }
+      }
+    },
+    "stay27_q9b_gen4_fresh": {
+      "total_all_nonterm_states": 10295,
+      "skipped_no_gap_or_dir": 721,
+      "skipped_by_stage": {
+        "grasp": 721
+      },
+      "n_parsed_states": 9574,
+      "n_clamped": 7,
+      "n_unclamped": 9567,
+      "n_zero_norm": 51,
+      "linf_neg_by_tol": {
+        "0.005": {
+          "cnt": 327,
+          "pct": 3.4
+        },
+        "0.01": {
+          "cnt": 438,
+          "pct": 4.6
+        },
+        "0.02": {
+          "cnt": 512,
+          "pct": 5.3
+        },
+        "0.05": {
+          "cnt": 1349,
+          "pct": 14.1
+        }
+      },
+      "linf_pos_by_tol": {
+        "0.005": {
+          "cnt": 961,
+          "pct": 10.0
+        },
+        "0.01": {
+          "cnt": 1039,
+          "pct": 10.9
+        },
+        "0.02": {
+          "cnt": 1052,
+          "pct": 11.0
+        },
+        "0.05": {
+          "cnt": 1277,
+          "pct": 13.3
+        }
+      },
+      "unclamped_linf_neg_by_tol": {
+        "0.005": {
+          "cnt": 327,
+          "pct": 3.4
+        },
+        "0.01": {
+          "cnt": 438,
+          "pct": 4.6
+        },
+        "0.02": {
+          "cnt": 512,
+          "pct": 5.4
+        },
+        "0.05": {
+          "cnt": 1349,
+          "pct": 14.1
+        }
+      },
+      "unclamped_linf_pos_by_tol": {
+        "0.005": {
+          "cnt": 961,
+          "pct": 10.0
+        },
+        "0.01": {
+          "cnt": 1039,
+          "pct": 10.9
+        },
+        "0.02": {
+          "cnt": 1052,
+          "pct": 11.0
+        },
+        "0.05": {
+          "cnt": 1277,
+          "pct": 13.3
+        }
+      },
+      "cos_neg": {
+        "n": 9523,
+        "ge_90_cnt": 1524,
+        "ge_95_cnt": 1227,
+        "ge_99_cnt": 887,
+        "ge_90_pct": 16.0,
+        "ge_95_pct": 12.9,
+        "ge_99_pct": 9.3,
+        "median": 0.0,
+        "mean": 0.0615
+      },
+      "cos_pos": {
+        "n": 9523,
+        "ge_90_cnt": 1218,
+        "ge_95_cnt": 1136,
+        "ge_99_cnt": 1017,
+        "ge_90_pct": 12.8,
+        "ge_95_pct": 11.9,
+        "ge_99_pct": 10.7,
+        "median": 0.0,
+        "mean": -0.0615
+      },
+      "dom_axis_neg": {
+        "cnt": 1914,
+        "n": 9523,
+        "pct": 20.1
+      },
+      "dom_axis_pos": {
+        "cnt": 1580,
+        "n": 9523,
+        "pct": 16.6
+      },
+      "all_axis_sign_neg": {
+        "cnt": 1157,
+        "n": 9523,
+        "pct": 12.1
+      },
+      "all_axis_sign_pos": {
+        "cnt": 970,
+        "n": 9523,
+        "pct": 10.2
+      },
+      "by_stage": {
+        "approach": {
+          "n": 2612,
+          "neg_01_cnt": 0,
+          "neg_01_pct": 0.0,
+          "pos_01_pct": 0.0,
+          "cos_neg_ge_95_pct": 3.9,
+          "dom_neg_pct": 10.9
+        },
+        "carry": {
+          "n": 606,
+          "neg_01_cnt": 0,
+          "neg_01_pct": 0.0,
+          "pos_01_pct": 0.0,
+          "cos_neg_ge_95_pct": 18.3,
+          "dom_neg_pct": 23.6
+        },
+        "place": {
+          "n": 25,
+          "neg_01_cnt": 25,
+          "neg_01_pct": 100.0,
+          "pos_01_pct": 0.0,
+          "cos_neg_ge_95_pct": 100.0,
+          "dom_neg_pct": 100.0
+        },
+        "position": {
+          "n": 5292,
+          "neg_01_cnt": 270,
+          "neg_01_pct": 5.1,
+          "pos_01_pct": 19.6,
+          "cos_neg_ge_95_pct": 6.5,
+          "dom_neg_pct": 13.2
+        },
+        "press": {
+          "n": 257,
+          "neg_01_cnt": 56,
+          "neg_01_pct": 21.8,
+          "pos_01_pct": 0.4,
+          "cos_neg_ge_95_pct": 78.5,
+          "dom_neg_pct": 89.4
+        },
+        "push": {
+          "n": 157,
+          "neg_01_cnt": 3,
+          "neg_01_pct": 1.9,
+          "pos_01_pct": 0.0,
+          "cos_neg_ge_95_pct": 98.1,
+          "dom_neg_pct": 98.7
+        },
+        "reach": {
+          "n": 187,
+          "neg_01_cnt": 80,
+          "neg_01_pct": 42.8,
+          "pos_01_pct": 0.0,
+          "cos_neg_ge_95_pct": 44.9,
+          "dom_neg_pct": 46.5
+        },
+        "slide": {
+          "n": 343,
+          "neg_01_cnt": 4,
+          "neg_01_pct": 1.2,
+          "pos_01_pct": 0.0,
+          "cos_neg_ge_95_pct": 56.6,
+          "dom_neg_pct": 79.8
+        },
+        "turn": {
+          "n": 95,
+          "neg_01_cnt": 0,
+          "neg_01_pct": 0.0,
+          "pos_01_pct": 0.0,
+          "cos_neg_ge_95_pct": 25.3,
+          "dom_neg_pct": 35.8
+        }
+      }
+    }
+  },
+  "facts_fidelity_audit": {
+    "stay27_q27b_gen1": {
+      "no_leak_cmd_checks": {
+        "n": 8454,
+        "ok": 8454
+      },
+      "stage_checks": {
+        "n": 8454,
+        "ok": 8454
+      },
+      "steps_left_checks": {
+        "n": 8454,
+        "ok": 8454
+      },
+      "numeric_text_vs_internal_state": {
+        "axis_gap_linf": {
+          "n": 7078,
+          "ok_005": 7078,
+          "ok_005_pct": 100.0,
+          "ok_010": 7078,
+          "ok_010_pct": 100.0,
+          "max_err": 0.005,
+          "fail_tasks": {}
+        },
+        "grasp_above_z": {
+          "n": 1376,
+          "ok_005": 1376,
+          "ok_005_pct": 100.0,
+          "ok_010": 1376,
+          "ok_010_pct": 100.0,
+          "max_err": 0.005,
+          "fail_tasks": {}
+        },
+        "gripper_reading": {
+          "n": 2603,
+          "ok_005": 2603,
+          "ok_005_pct": 100.0,
+          "ok_010": 2603,
+          "ok_010_pct": 100.0,
+          "max_err": 0.005,
+          "fail_tasks": {}
+        },
+        "position_mover_to_target_dist": {
+          "n": 2674,
+          "ok_005": 2674,
+          "ok_005_pct": 100.0,
+          "ok_010": 2674,
+          "ok_010_pct": 100.0,
+          "max_err": 0.005,
+          "fail_tasks": {}
+        }
+      },
+      "scale_anomalies": {
+        "sweep-into": [
+          55.466,
+          55.465,
+          1.0
+        ]
+      },
+      "target_point_vs_obj_to_target_residuals": {
+        "bin-picking": {
+          "n": 398,
+          "mean_err": 0.0003,
+          "median_err": 0.0003,
+          "p95_err": 0.0005,
+          "max_err": 0.0007
+        },
+        "button-press": {
+          "n": 105,
+          "mean_err": 0.0004,
+          "median_err": 0.0004,
+          "p95_err": 0.0007,
+          "max_err": 0.001
+        },
+        "button-press-topdown-wall": {
+          "n": 76,
+          "mean_err": 0.0002,
+          "median_err": 0.0001,
+          "p95_err": 0.0007,
+          "max_err": 0.0008
+        },
+        "button-press-wall": {
+          "n": 62,
+          "mean_err": 0.0004,
+          "median_err": 0.0004,
+          "p95_err": 0.0006,
+          "max_err": 0.001
+        },
+        "coffee-button": {
+          "n": 219,
+          "mean_err": 0.0,
+          "median_err": 0.0,
+          "p95_err": 0.0,
+          "max_err": 0.0002
+        },
+        "coffee-push": {
+          "n": 356,
+          "mean_err": 0.0003,
+          "median_err": 0.0003,
+          "p95_err": 0.0008,
+          "max_err": 0.0011
+        },
+        "door-close": {
+          "n": 92,
+          "mean_err": 0.0004,
+          "median_err": 0.0004,
+          "p95_err": 0.0007,
+          "max_err": 0.001
+        },
+        "door-lock": {
+          "n": 365,
+          "mean_err": 0.0022,
+          "median_err": 0.0012,
+          "p95_err": 0.0085,
+          "max_err": 0.0099
+        },
+        "faucet-close": {
+          "n": 406,
+          "mean_err": 0.0003,
+          "median_err": 0.0002,
+          "p95_err": 0.0006,
+          "max_err": 0.0011
+        },
+        "faucet-open": {
+          "n": 386,
+          "mean_err": 0.0004,
+          "median_err": 0.0003,
+          "p95_err": 0.0007,
+          "max_err": 0.001
+        },
+        "handle-press": {
+          "n": 23,
+          "mean_err": 0.0004,
+          "median_err": 0.0003,
+          "p95_err": 0.0007,
+          "max_err": 0.0009
+        },
+        "handle-press-side": {
+          "n": 103,
+          "mean_err": 0.0003,
+          "median_err": 0.0003,
+          "p95_err": 0.0007,
+          "max_err": 0.0009
+        },
+        "handle-pull": {
+          "n": 378,
+          "mean_err": 0.0004,
+          "median_err": 0.0003,
+          "p95_err": 0.0008,
+          "max_err": 0.001
+        },
+        "handle-pull-side": {
+          "n": 565,
+          "mean_err": 0.0002,
+          "median_err": 0.0002,
+          "p95_err": 0.0005,
+          "max_err": 0.0006
+        },
+        "pick-out-of-hole": {
+          "n": 580,
+          "mean_err": 0.0002,
+          "median_err": 0.0002,
+          "p95_err": 0.0004,
+          "max_err": 0.0006
+        },
+        "plate-slide": {
+          "n": 347,
+          "mean_err": 0.0002,
+          "median_err": 0.0002,
+          "p95_err": 0.0005,
+          "max_err": 0.0007
+        },
+        "plate-slide-back": {
+          "n": 313,
+          "mean_err": 0.0009,
+          "median_err": 0.0002,
+          "p95_err": 0.0062,
+          "max_err": 0.0106
+        },
+        "plate-slide-back-side": {
+          "n": 580,
+          "mean_err": 0.0002,
+          "median_err": 0.0002,
+          "p95_err": 0.0004,
+          "max_err": 0.0006
+        },
+        "plate-slide-side": {
+          "n": 81,
+          "mean_err": 0.0005,
+          "median_err": 0.0004,
+          "p95_err": 0.0015,
+          "max_err": 0.0018
+        },
+        "push-back": {
+          "n": 167,
+          "mean_err": 0.0003,
+          "median_err": 0.0003,
+          "p95_err": 0.0007,
+          "max_err": 0.001
+        },
+        "reach-wall": {
+          "n": 67,
+          "mean_err": 0.1814,
+          "median_err": 0.1866,
+          "p95_err": 0.2826,
+          "max_err": 0.3643
+        },
+        "shelf-place": {
+          "n": 428,
+          "mean_err": 0.0002,
+          "median_err": 0.0002,
+          "p95_err": 0.0006,
+          "max_err": 0.0009
+        },
+        "sweep": {
+          "n": 398,
+          "mean_err": 0.0002,
+          "median_err": 0.0002,
+          "p95_err": 0.0005,
+          "max_err": 0.0006
+        },
+        "sweep-into": {
+          "n": 216,
+          "mean_err": 11.9066,
+          "median_err": 10.3431,
+          "p95_err": 32.5458,
+          "max_err": 34.1334
+        },
+        "window-close": {
+          "n": 402,
+          "mean_err": 0.0001,
+          "median_err": 0.0,
+          "p95_err": 0.0005,
+          "max_err": 0.0005
+        },
+        "window-open": {
+          "n": 238,
+          "mean_err": 0.0003,
+          "median_err": 0.0002,
+          "p95_err": 0.0007,
+          "max_err": 0.0009
+        }
+      },
+      "note": "Verified with copy.deepcopy(traj) before decide() so make_feedback()'s in-place traj[-1].stage update does not flip door-lock/faucet-open on a second decide() call."
+    },
+    "rev9_q9b_gen1": {
+      "no_leak_cmd_checks": {
+        "n": 5657,
+        "ok": 5657
+      },
+      "stage_checks": {
+        "n": 5657,
+        "ok": 5657
+      },
+      "steps_left_checks": {
+        "n": 5657,
+        "ok": 5657
+      },
+      "numeric_text_vs_internal_state": {
+        "axis_gap_linf": {
+          "n": 5346,
+          "ok_005": 5346,
+          "ok_005_pct": 100.0,
+          "ok_010": 5346,
+          "ok_010_pct": 100.0,
+          "max_err": 0.005,
+          "fail_tasks": {}
+        },
+        "grasp_above_z": {
+          "n": 311,
+          "ok_005": 311,
+          "ok_005_pct": 100.0,
+          "ok_010": 311,
+          "ok_010_pct": 100.0,
+          "max_err": 0.005,
+          "fail_tasks": {}
+        },
+        "gripper_reading": {
+          "n": 3334,
+          "ok_005": 3334,
+          "ok_005_pct": 100.0,
+          "ok_010": 3334,
+          "ok_010_pct": 100.0,
+          "max_err": 0.005,
+          "fail_tasks": {}
+        },
+        "position_mover_to_target_dist": {
+          "n": 2836,
+          "ok_005": 2836,
+          "ok_005_pct": 100.0,
+          "ok_010": 2836,
+          "ok_010_pct": 100.0,
+          "max_err": 0.005,
+          "fail_tasks": {}
+        }
+      },
+      "scale_anomalies": {},
+      "target_point_vs_obj_to_target_residuals": {
+        "button-press-topdown": {
+          "n": 880,
+          "mean_err": 0.0004,
+          "median_err": 0.0003,
+          "p95_err": 0.0008,
+          "max_err": 0.0009
+        },
+        "drawer-close": {
+          "n": 237,
+          "mean_err": 0.0002,
+          "median_err": 0.0002,
+          "p95_err": 0.0005,
+          "max_err": 0.0005
+        },
+        "drawer-open": {
+          "n": 908,
+          "mean_err": 0.0002,
+          "median_err": 0.0001,
+          "p95_err": 0.0005,
+          "max_err": 0.0005
+        },
+        "hand-insert": {
+          "n": 513,
+          "mean_err": 0.0003,
+          "median_err": 0.0002,
+          "p95_err": 0.0007,
+          "max_err": 0.0011
+        },
+        "push": {
+          "n": 352,
+          "mean_err": 0.0004,
+          "median_err": 0.0003,
+          "p95_err": 0.0009,
+          "max_err": 0.0009
+        },
+        "reach": {
+          "n": 67,
+          "mean_err": 0.2264,
+          "median_err": 0.2228,
+          "p95_err": 0.3403,
+          "max_err": 0.3681
+        }
+      }
+    }
+  },
+  "play_retime_cost_audit": {
+    "knowledge_mw_totals": {
+      "n_tasks": 50,
+      "sum_n_episodes": 96101,
+      "sum_n_transitions": 2247326,
+      "by_family": {
+        "grasp": {
+          "tasks": 8,
+          "episodes": 12400,
+          "transitions": 306392
+        },
+        "insert": {
+          "tasks": 5,
+          "episodes": 9700,
+          "transitions": 255819
+        },
+        "linear": {
+          "tasks": 6,
+          "episodes": 13601,
+          "transitions": 297699
+        },
+        "press": {
+          "tasks": 7,
+          "episodes": 11600,
+          "transitions": 192337
+        },
+        "push": {
+          "tasks": 12,
+          "episodes": 29200,
+          "transitions": 750695
+        },
+        "reach": {
+          "tasks": 2,
+          "episodes": 1600,
+          "transitions": 14100
+        },
+        "rotate": {
+          "tasks": 8,
+          "episodes": 15600,
+          "transitions": 366058
+        },
+        "tool": {
+          "tasks": 2,
+          "episodes": 2400,
+          "transitions": 64226
+        }
+      }
+    },
+    "play_mw_dir_exists_on_watgpu": false,
+    "timed_sample_total_episodes": 320,
+    "timed_samples": [
+      {
+        "task": "reach",
+        "mode": "explore",
+        "episodes": 20,
+        "steps": 319,
+        "wall_s": 12.82,
+        "s_per_ep": 0.641,
+        "ms_per_step": 40.189
+      },
+      {
+        "task": "reach",
+        "mode": "prog_noisy",
+        "episodes": 20,
+        "steps": 71,
+        "wall_s": 3.684,
+        "s_per_ep": 0.1842,
+        "ms_per_step": 51.889
+      },
+      {
+        "task": "pick-place",
+        "mode": "explore",
+        "episodes": 20,
+        "steps": 595,
+        "wall_s": 24.433,
+        "s_per_ep": 1.2217,
+        "ms_per_step": 41.064
+      },
+      {
+        "task": "pick-place",
+        "mode": "prog_noisy",
+        "episodes": 20,
+        "steps": 294,
+        "wall_s": 12.638,
+        "s_per_ep": 0.6319,
+        "ms_per_step": 42.987
+      },
+      {
+        "task": "assembly",
+        "mode": "explore",
+        "episodes": 20,
+        "steps": 620,
+        "wall_s": 21.75,
+        "s_per_ep": 1.0875,
+        "ms_per_step": 35.081
+      },
+      {
+        "task": "assembly",
+        "mode": "prog_noisy",
+        "episodes": 20,
+        "steps": 372,
+        "wall_s": 13.916,
+        "s_per_ep": 0.6958,
+        "ms_per_step": 37.409
+      },
+      {
+        "task": "push",
+        "mode": "explore",
+        "episodes": 20,
+        "steps": 595,
+        "wall_s": 23.335,
+        "s_per_ep": 1.1667,
+        "ms_per_step": 39.218
+      },
+      {
+        "task": "push",
+        "mode": "prog_noisy",
+        "episodes": 20,
+        "steps": 248,
+        "wall_s": 11.092,
+        "s_per_ep": 0.5546,
+        "ms_per_step": 44.725
+      },
+      {
+        "task": "button-press",
+        "mode": "explore",
+        "episodes": 20,
+        "steps": 567,
+        "wall_s": 17.928,
+        "s_per_ep": 0.8964,
+        "ms_per_step": 31.619
+      },
+      {
+        "task": "button-press",
+        "mode": "prog_noisy",
+        "episodes": 20,
+        "steps": 369,
+        "wall_s": 12.068,
+        "s_per_ep": 0.6034,
+        "ms_per_step": 32.705
+      },
+      {
+        "task": "drawer-open",
+        "mode": "explore",
+        "episodes": 20,
+        "steps": 586,
+        "wall_s": 18.58,
+        "s_per_ep": 0.929,
+        "ms_per_step": 31.706
+      },
+      {
+        "task": "drawer-open",
+        "mode": "prog_noisy",
+        "episodes": 20,
+        "steps": 278,
+        "wall_s": 9.095,
+        "s_per_ep": 0.4547,
+        "ms_per_step": 32.714
+      },
+      {
+        "task": "door-open",
+        "mode": "explore",
+        "episodes": 20,
+        "steps": 619,
+        "wall_s": 21.496,
+        "s_per_ep": 1.0748,
+        "ms_per_step": 34.727
+      },
+      {
+        "task": "door-open",
+        "mode": "prog_noisy",
+        "episodes": 20,
+        "steps": 221,
+        "wall_s": 11.251,
+        "s_per_ep": 0.5626,
+        "ms_per_step": 50.912
+      },
+      {
+        "task": "stick-push",
+        "mode": "explore",
+        "episodes": 20,
+        "steps": 620,
+        "wall_s": 21.451,
+        "s_per_ep": 1.0725,
+        "ms_per_step": 34.598
+      },
+      {
+        "task": "stick-push",
+        "mode": "prog_noisy",
+        "episodes": 20,
+        "steps": 358,
+        "wall_s": 14.521,
+        "s_per_ep": 0.7261,
+        "ms_per_step": 40.562
+      }
+    ],
+    "timing_summary": {
+      "explore_mean_s_per_ep": 1.0112,
+      "prog_noisy_mean_s_per_ep": 0.5517,
+      "overall_mean_s_per_ep": 0.7814,
+      "overall_min_s_per_ep": 0.1842,
+      "overall_max_s_per_ep": 1.2217,
+      "overall_mean_ms_per_step": 38.882
+    },
+    "extrapolated_for_96101_episodes": {
+      "single_core_cpu_h_mean": 20.86,
+      "single_core_cpu_h_range": [
+        4.92,
+        32.61
+      ],
+      "wall_h_12cores_mean": 1.74,
+      "explore_rate_cpu_h": 26.99,
+      "prog_noisy_rate_cpu_h": 14.73
+    },
+    "note": "Re-timed on watgpu CPU node; excludes one-time env startup amortization across longer runs (20 ep/call upper-bounds startup overhead slightly) and excludes offline analyze_mw.py fitting time."
+  }
+}

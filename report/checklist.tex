@@ -65,8 +65,8 @@
 
 \item {\bf Open access to data and code}
     \item[] Question: Does the paper provide open access to the data and code, with sufficient instructions to faithfully reproduce the main experimental results, as described in supplemental material?
-    \item[] Answer: \answerYes{}
-    \item[] Justification: Feedback programs, evaluation harnesses, summary ledgers, and blind-recomputation scripts are prepared for anonymized release with the submission.
+    \item[] Answer: \answerNo{}
+    \item[] Justification: An anonymized repository link and supplemental archive are not yet attached to this preprint draft; feedback programs, evaluation harnesses, summary ledgers, and blind-recomputation scripts are maintained locally and scheduled for anonymized release prior to camera-ready/archival submission.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that paper does not include experiments requiring code.
@@ -110,7 +110,7 @@
 \item {\bf Experiments compute resources}
     \item[] Question: For each experiment, does the paper provide sufficient information on the computer resources (type of compute workers, memory, time of execution) needed to reproduce the experiments?
     \item[] Answer: \answerYes{}
-    \item[] Justification: Appendix~\ref{app:compute} itemizes L40S and A100 GPU-hours per wave (including failed/aborted launches); Appendix~\ref{app:api} reports API spend (USD and CLI credits) for \texttt{Opus} evaluation and \texttt{IterCode}; unlogged self-play CPU time is disclosed in Section~\ref{sec:conclusion}.
+    \item[] Justification: Appendix~\ref{app:compute} itemizes GPU-hours per wave ($\sim 250+$ total L40S/A100 GPU-hours on an internal SLURM cluster plus Colab A100 replicates, including failed/aborted launches); Appendix~\ref{app:api} reports API spend (USD and CLI credits) for \texttt{Opus} evaluation and \texttt{IterCode}; the re-timed self-play CPU estimate ($\sim 20.9$ single-core CPU-h, $\sim 1.7$ wall-h on $12$ cores) is reported in Section~\ref{sec:conclusion}.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the paper does not include experiments.
@@ -133,7 +133,7 @@
 \item {\bf Broader impacts}
     \item[] Question: Does the paper discuss both potential positive societal impacts and negative societal impacts of the work performed?
     \item[] Answer: \answerNA{}
-    \item[] Justification: This paper analyzes feedback design, distillation, and RL in simulated control benchmarks with no direct real-world deployment or foreseeable high-risk misuse pathway.
+    \item[] Justification: This paper studies feedback design, distillation, and RL in simulated control benchmarks with no real-world actuation; potential misuse of privileged-feedback leakage audits is limited to synthetic benchmarks, and clearer reporting improves benchmark evaluation integrity.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that there is no societal impact of the work performed.
@@ -159,7 +159,7 @@
 \item {\bf Licenses for existing assets}
     \item[] Question: Are the creators or original owners of assets (e.g., code, data, models), used in the paper, properly credited and are the license and terms of use explicitly mentioned and properly respected?
     \item[] Answer: \answerYes{}
-    \item[] Justification: Meta-World~\citep{yu2020metaworld}, LLF-Bench~\citep{cheng2023llfbench}, and Trace~\citep{cheng2024trace} (MIT) and vLLM~\citep{kwon2023efficient} (Apache-2.0) are cited and used under their respective licenses; open-weight checkpoints use Gemma Terms of Use (\texttt{Gemma}) and Apache-2.0 (\texttt{Qwen} series), as summarized in Table~\ref{tab:repro}.
+    \item[] Justification: Meta-World~\citep{yu2020metaworld}, LLF-Bench~\citep{cheng2023llfbench}, and Trace~\citep{cheng2024trace} (MIT) and vLLM~\citep{kwon2023efficient} (Apache-2.0) are cited and used under their respective licenses; open-weight checkpoints use Gemma Terms of Use (\texttt{Gemma}) and Apache-2.0 (\texttt{Qwen} series), as listed in Table~\ref{tab:repro}.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the paper does not use existing assets.
