@@ -17,7 +17,7 @@
 \item {\bf Limitations}
     \item[] Question: Does the paper discuss the limitations of the work performed by the authors?
     \item[] Answer: \answerYes{}
-    \item[] Justification: Section~\ref{sec:conclusion} includes a dedicated Limitations paragraph covering privileged simulator signals, unlogged play CPU time, calibration/task/layout overlaps, internal registration multiplicity, rerun drift, and 3-seed \texttt{Clean LLF-8} / single-seed \texttt{MT3} RL constraints.
+    \item[] Justification: Section~\ref{sec:conclusion} includes a dedicated Limitations paragraph covering privileged simulator signals, noise-matched calibration, the re-timed estimate of originally unlogged play CPU time, calibration/task/layout overlaps, internal registration multiplicity, rerun drift, and 3-seed \texttt{Clean LLF-8} / single-seed \texttt{MT3} RL constraints.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the paper has no limitation while the answer \answerNo{} means that the paper has limitations, but those are not discussed in the paper.
@@ -33,7 +33,7 @@
 \item {\bf Theory assumptions and proofs}
     \item[] Question: For each theoretical result, does the paper provide the full set of assumptions and a complete (and correct) proof?
     \item[] Answer: \answerNA{}
-    \item[] Justification: This is an empirical study without theoretical theorems; the terminal-dominance bound on Eq.~\eqref{eq:rl_return} follows directly from $0.15\tanh(\bar r/5) < 0.15$ and is stated in Section~\ref{sec:res_rl} and Appendix~\ref{app:disclosure}.
+    \item[] Justification: This is an empirical study without theoretical theorems; the terminal-dominance bound on Eq.~\eqref{eq:rl_return} follows directly from $0.15\tanh(\bar r/5) < 0.15$ and is stated in Section~\ref{sec:res_rl}.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the paper does not include theoretical results.
@@ -66,7 +66,7 @@
 \item {\bf Open access to data and code}
     \item[] Question: Does the paper provide open access to the data and code, with sufficient instructions to faithfully reproduce the main experimental results, as described in supplemental material?
     \item[] Answer: \answerNo{}
-    \item[] Justification: An anonymized repository link and supplemental archive are not yet attached to this preprint draft; feedback programs, evaluation harnesses, summary ledgers, and blind-recomputation scripts are maintained locally and scheduled for anonymized release prior to camera-ready/archival submission.
+    \item[] Justification: An anonymized repository link and supplemental archive are not yet attached to this submission; feedback programs, evaluation setups, summary ledgers, and blind-recomputation scripts are maintained locally and scheduled for anonymized release prior to camera-ready/archival submission.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that paper does not include experiments requiring code.
@@ -93,7 +93,7 @@
 \item {\bf Experiment statistical significance}
     \item[] Question: Does the paper report error bars suitably and correctly defined or other appropriate information about the statistical significance of the experiments?
     \item[] Answer: \answerYes{}
-    \item[] Justification: Exact paired two-sided tests (task sign-flip, layout sign-flip, and McNemar) with Holm adjustments, Newcombe paired 95\% CIs, 20,000-resample cluster bootstrap CIs, Cohen's $h$, and repeat greedy evaluation noise floors are reported in Sections~\ref{sec:protocol}--\ref{sec:res_rl} and Appendices~\ref{app:compute}--\ref{app:rl}; 3-seed mean $\pm$ SD is reported for \texttt{Clean LLF-8} GRPO and single-seed variance is flagged for \texttt{MT3} and Use~2.
+    \item[] Justification: Exact paired two-sided tests (task sign-flip, layout sign-flip, and McNemar) with Holm adjustments, Newcombe paired 95\% CIs, 20,000-resample cluster bootstrap CIs, and repeat greedy evaluation noise floors are reported in Sections~\ref{sec:protocol}--\ref{sec:res_rl} and Appendices~\ref{app:compute}--\ref{app:rl}; Cohen's $h$ is archived in \texttt{p1\_paired\_cis\_effects.csv}. Three-seed mean $\pm$ SD is reported for \texttt{Clean LLF-8} GRPO and single-seed variance is flagged for \texttt{MT3} and Use~2.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the paper does not include experiments.
@@ -110,7 +110,7 @@
 \item {\bf Experiments compute resources}
     \item[] Question: For each experiment, does the paper provide sufficient information on the computer resources (type of compute workers, memory, time of execution) needed to reproduce the experiments?
     \item[] Answer: \answerYes{}
-    \item[] Justification: Appendix~\ref{app:compute} itemizes GPU-hours per wave ($\sim 270+$ total L40S/A100 GPU-hours on an internal SLURM cluster plus Colab A100 replicates, including failed/aborted launches); Appendix~\ref{app:api} reports API spend (USD and CLI credits) for \texttt{Opus} evaluation and \texttt{IterCode}; the re-timed self-play CPU estimate ($\sim 20.9$ single-core CPU-h, $\sim 1.7$ wall-h on $12$ cores) is reported in Section~\ref{sec:conclusion}.
+    \item[] Justification: Appendix~\ref{app:compute} itemizes GPU-hours per wave ($272.05$ total L40S/A100 GPU-hours on an internal SLURM cluster plus Colab A100 replicates, including failed/aborted launches); Section~\ref{sec:program} reports \texttt{IterCode} API spend ($\$2.20$) and Appendix~\ref{app:api} notes \texttt{Opus} evaluation billing (API spend for the $640$ \texttt{Opus} teacher rollouts, one-shot synthesis, \texttt{gpt-5.4-nano}, and \texttt{MT10} was not separately logged); the re-timed self-play CPU estimate ($\sim 20.9$ single-core CPU-h, $\sim 1.7$ wall-h on $12$ cores) is reported in Section~\ref{sec:conclusion}.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the paper does not include experiments.
@@ -147,7 +147,7 @@
 \item {\bf Safeguards}
     \item[] Question: Does the paper describe safeguards that have been put in place for responsible release of data or models that have a high risk for misuse (e.g., pre-trained language models, image generators, or scraped datasets)?
     \item[] Answer: \answerNA{}
-    \item[] Justification: No high-risk pretrained models or web-scraped datasets are released; released artifacts consist solely of simulation controller scripts, text templates, and benchmark evaluation logs.
+    \item[] Justification: No high-risk pretrained models or web-scraped datasets are released; planned camera-ready artifacts consist solely of simulation controller scripts, text templates, and benchmark evaluation logs.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the paper poses no such risks.
@@ -159,7 +159,7 @@
 \item {\bf Licenses for existing assets}
     \item[] Question: Are the creators or original owners of assets (e.g., code, data, models), used in the paper, properly credited and are the license and terms of use explicitly mentioned and properly respected?
     \item[] Answer: \answerYes{}
-    \item[] Justification: Meta-World~\citep{yu2020metaworld}, LLF-Bench~\citep{cheng2023llfbench}, and Trace~\citep{cheng2024trace} (MIT) and vLLM~\citep{kwon2023efficient} (Apache-2.0) are cited and used under their respective licenses; open-weight checkpoints use Gemma Terms of Use (\texttt{Gemma}) and Apache-2.0 (\texttt{Qwen} series), as listed in Table~\ref{tab:repro}.
+    \item[] Justification: Meta-World~\citep{yu2020metaworld}, MuJoCo~\citep{todorov2012mujoco}, LLF-Bench~\citep{cheng2023llfbench}, and Trace~\citep{cheng2024trace} (MIT), vLLM~\citep{kwon2023efficient} (Apache-2.0), and statistical methods~\citep{newcombe1998improved,cohen1988statistical} are cited and used under their respective licenses; open-weight model revisions and licenses (Gemma Terms of Use for \texttt{Gemma}, Apache-2.0 for \texttt{Qwen}) appear in Table~\ref{tab:repro}.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the paper does not use existing assets.
@@ -174,8 +174,8 @@
 
 \item {\bf New assets}
     \item[] Question: Are new assets introduced in the paper well documented and is the documentation provided alongside the assets?
-    \item[] Answer: \answerYes{}
-    \item[] Justification: The feedback program, text templates, distillation/RL scripts, and raw-log audit summaries are documented in Sections~\ref{sec:program}--\ref{sec:res_rl} and Appendices~\ref{app:compute}--\ref{app:disclosure} and prepared with MIT-licensed documentation.
+    \item[] Answer: \answerNA{}
+    \item[] Justification: No new artifacts are released with this submission (see Item~5); the feedback program, text templates, distillation/RL scripts, and raw-log audit summaries are documented in Sections~\ref{sec:program}--\ref{sec:res_rl} and Appendices~\ref{app:compute}--\ref{app:disclosure} and prepared for MIT-licensed release at camera-ready.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the paper does not release new assets.
