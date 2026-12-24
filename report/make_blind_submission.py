@@ -62,7 +62,7 @@ def main() -> int:
     blind = strip_author_block(blind)
 
     old_anon = "This manuscript uses \\texttt{[preprint]} for a course final report (team/institution visible) and will be anonymized before any double-blind submission."
-    new_anon = "This manuscript is compiled in double-blind submission format; anonymized code and audit scripts accompany the submission."
+    new_anon = "This manuscript is compiled in double-blind submission format; code and audit scripts are scheduled for anonymized release (Checklist Item~5)."
     if old_anon not in blind:
         raise ValueError("Expected [preprint] anonymity sentence in Appendix G")
     blind = blind.replace(old_anon, new_anon, 1)
