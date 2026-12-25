@@ -1,126 +1,81 @@
-# CommE5069 Team 19 — RL Final Project
+# One Feedback Program, Three Uses: Action-Withholding Guidance, Distillation, and RL in Meta-World
 
-Final project for **CommE5069 Reinforcement Learning** (NTU, Fall 2026).
+Audits default LLF-Bench Meta-World feedback, isolates action-withholding guidance across three transfer channels, and separates static task structure from per-step text.
 
-> **Status:** Assembly environment checks and paired feedback probes are available for development. Finished experiments include the G1 batch ([results/g1-batch](results/g1-batch/README.md)), the G2 batch ([results/g2-batch](results/g2-batch/README.md)), the multi-task distillation baseline ([results/mt-distill](results/mt-distill/README.md)), the cross-model learned-feedback vs. LoRA distillation sweep ([results/learned-feedback-eval](results/learned-feedback-eval/README.md)), and the Gen-1/Gen-2 fresh-layout retest ([results/learned-feedback-eval/gen2](results/learned-feedback-eval/gen2/README.md)).
+Final project repository for **CommE5069 Reinforcement Learning** (National Taiwan University, Fall 2026). Default [LLF-Bench](https://github.com/microsoft/LLF-Bench) Meta-World feedback states the target action vector on more than 99% of 26,405 audited steps (and 92.45% of 2,000 audited Gridworld steps). Holding one play-calibrated closed-loop controller (`feedback_mw.py`, reading no scripted expert at runtime) fixed across in-context guidance, distillation, and online RL, we find that most in-context and online RL gains trace to static stage and waypoint structure rather than per-step phrasing.
 
-Working direction (11/16 discussion): improve the text feedback that the
-[LLF-Bench](https://github.com/microsoft/LLF-Bench) environments give to an LLM agent, so that a
-small open-source model can solve the tasks. A stronger LLM reads agent trajectories and writes
-code that generates better feedback; we iterate on that code and measure the small agent.
+## Key results
+
+All headline numbers match the finalized report (`report/main.tex`, `272.05` itemized GPU-hours, `0` mismatches in raw-log recomputation audits).
+
+| Study | Setting | Key outcome |
+| :--- | :--- | :--- |
+| Leakage audit | Meta-World (`26,405` steps) / Gridworld (`2,000` steps) | Default feedback exposes target actions on `>99%` of Meta-World steps and directions on `92.45%` of Gridworld steps |
+| Controller ablations | 50 tasks x 20 layouts (`14,000` ep, clean / noisy) | `CL_Full` `925/775` (`Gate-27` `537/428`, `NonGate-23` `388/347`) vs. `IterCode_4x` `895/553`, `OneShot_Universal` `744/492`, `OL_InternalSim` `790/514`, `CL_NoRecovery` `864/757` |
+| Use 1: In-context `Gen-1` vs. `Gen-0` | 27 tasks outside revision (`540` pairs/model) | Task-level T1--T3 established only on `Qwen3.8-27B-FP8` (`236 -> 350`, T1 `p = 0.0011`; new `Gen-0` 20-layout replication `232 -> 325`, T1 `p = 0.0046`, `+64` w/o 7 siblings) |
+| Use 1: Single-edit & sensitivity | `Qwen3.8-27B-FP8` / `Qwen3.5-9B` | Contact-point formula add-on alone reaches `324/540` (`+88`); reversing one sentence (`Gen-3`) flips `window-close` `19 -> 0 -> 19` on `9B`; `Gen-4` lifts `9B` `218 -> 252` (T2 Holm `p = 4.9e-4`) |
+| Use 2: API-free distillation | 32 tasks / 640 demos, no test-time text | `Gemma-4-E4B-it` `399/540`, `Qwen3.5-9B` `433/540`, `Qwen3.8-27B-FP8` `464/540` at `0.16x`--`0.17x` eval tokens of untrained `Gen-1` readers; `0/60` on excluded `Excl-3` |
+| Use 3: Online GRPO (`Clean LLF-8`) | `Gemma-4-E4B-it`, 3 seeds `{42, 102, 202}` (`/160`) | *facts* `107.3 +/- 6.4` (`67.1%`) vs. `hn_prog` `97.7 +/- 1.2` (`61.0%`, closes `81.8%` of gap) vs. *hn* `54.3 +/- 4.9` (`34.0%`) vs. *none* `49.7 +/- 5.1` (`31.0%`); seed-42 `static_only` `94/160`, `hint` `44/160`, `SFT -> RL` `123/160` |
+| Use 3: Online GRPO (`MT3`) | Seed 42 (`/60`), `27,540` total RL eval ep | `E4B-it` `53/60` shaped / `60/60` binary; `Qwen3.5-9B` `60/60` (*facts* and *hn*); `Qwen3-14B` `47/60` (*facts*) |
+| Second domain: Gridworld | `llf-gridworld-v0` (100 ep, separate program) | Revised *facts* reach `68/100` (`E4B-it`) and `74/100` (`Qwen3.5-9B`) vs. `46/100` and `53/100` for `Gen-0` |
+
+- **Noisy margin caveat:** Outside `Gate-27`, `CL_Full` and `IterCode_4x` tie cleanly (`388` vs. `385/460`, T1 `p = 0.98`); `CL_Full` leads under noise (`+154` outside `Gate-27`, `+222` all-50), but self-play rollout noise (`sigma = 0.02`) matches the noisy test level whereas `IterCode_4x` calibrated on clean seeds `101--105`.
+- **Distillation baselines:** Program students show no established task-level lead over `Claude Opus 5.5` students (`363, 366, 403/540`) or the 32-task scripted-expert baseline (`357, 390/540`), and adding unseen `Gen-1` *facts* at test time hurts (`399 -> 243`, `433 -> 336`).
+- **RL text dependence:** Removing *facts* at test time returns every GRPO checkpoint to *none* (`0` gained episodes across all four tested arms).
+
+Detailed archives and pre-specified pilots live in:
+
+- **Main experimental wave archives:** [results/learned-feedback-eval/gen2/README.md](results/learned-feedback-eval/gen2/README.md) (includes `CPU-AUDITS-UNIFIED-RESULTS.md`, `GEN0-FRESH20-REPLICATION-RESULTS.md`, `RL-LLF8-HNPROG-MULTISEED-STATIC-RESULTS.md`, `GRIDWORLD-AUDIT-RESULTS.md`, and `OPRO-E2E-RESULTS.md`)
+- **Cross-model sweep & pilots:** [results/learned-feedback-eval/README.md](results/learned-feedback-eval/README.md), [results/g1-batch/README.md](results/g1-batch/README.md), [results/g2-batch/README.md](results/g2-batch/README.md), [results/mt-distill/README.md](results/mt-distill/README.md)
+
+## Pretrained LoRA adapters
+
+34 standard PEFT LoRA adapters (`2,666.7 MB` total) are published on Hugging Face, separated by base-model license:
+
+| Repository | Base model(s) | License | Adapters | Size |
+| :--- | :--- | :--- | :---: | :---: |
+| [williamli0623/llf-metaworld-gemma4-e4b-loras](https://huggingface.co/williamli0623/llf-metaworld-gemma4-e4b-loras) | `google/gemma-4-E4B-it` | `gemma` | 24 (4 SFT + 20 RL) | `1,745.9 MB` |
+| [williamli0623/llf-metaworld-qwen-loras](https://huggingface.co/williamli0623/llf-metaworld-qwen-loras) | `Qwen3.5-9B`, `Qwen3-14B`, `Qwen3.8-27B-FP8` | `apache-2.0` | 10 (6 SFT + 4 RL) | `920.7 MB` |
+
+Base-initialized GRPO checkpoints were exported directly from `lora_state.pt` to BF16 PEFT format; merged SFT checkpoints were recovered via rank-16 SVD (`max_abs <= 9.77e-04`, bit-identical non-target tensors `nz = 0`, including 128x128 blockwise FP8 dequantization on `Qwen3.8-27B-FP8`); `sft2rl` is stored as an exact rank-32 composition. Teacher-distilled checkpoints from `Claude Opus 5.5` and cancelled `Qwen3-4B-Instruct-2507` probes are excluded for provider-terms compliance.
+
+## Report quickstart
+
+The final report (`report/main.tex`) uses 100% inline TikZ/`pgfplots` (no external figure files) and builds cleanly with zero warnings under both `pdflatex` and `lualatex`:
+
+```bash
+cd report
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+bibtex main
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+```
+
+Output is `9` pages of main text (`20` pages total including `35` references and Appendices A--H). See [report/README.md](report/README.md) for the double-blind build (`make_blind_submission.py`, `27` pages with checklist and zero-leak check) and Overleaf sync instructions.
+
+## Repository layout
+
+```text
+envs/        environment wrappers (LLF-Bench, ALFWorld)
+feedback/    feedback generators, one module per version
+agents/      agent policies and prompting
+scripts/     evaluation, distillation, RL (scripts/rl-rloo), and blind-audit scripts
+configs/     experiment configs (one file per run family)
+results/     summary tables, plots, and Markdown experiment archives
+report/      NeurIPS 2026 LaTeX source, bibliography, checklist, and Overleaf sync
+```
 
 ## Team
 
 | Name | GitHub | Branch prefix |
-|---|---|---|
+| :--- | :--- | :--- |
 | 陳靖晏 | [@jinyan1454-bot](https://github.com/jinyan1454-bot) | `jinyan1454-bot/` |
 | 翁瑋廷 | [@waitingweng](https://github.com/waitingweng) | `waitingweng/` |
 | 李軒名 | [@WilliamLi0623](https://github.com/WilliamLi0623) | `williamli0623/` |
 | 郭彥均 | [@EzekielKuo](https://github.com/EzekielKuo) | `ezekielkuo/` |
 
-The branch prefix is your GitHub username in lowercase.
-
-## Key dates
-
-| Date | Deliverable |
-|---|---|
-| 11/19 (Thu) | Proposal, 5-minute talk |
-| 12/24 (Thu) | Final presentation, 5 minutes |
-| 12/30 (Wed) 23:59 | Report: English, at most 9 pages excluding references, NeurIPS 2026 template |
-
-## Assembly experiments
-
-The [Assembly runbook](scripts/assembly/RUN.md) covers setup, environment checks, matched feedback
-rollouts and the Gemini synthesis probes. The experiment definitions are in
-[configs/assembly](configs/assembly).
-
-## G1 batch results
-
-A finished, pre-registered experiment on a hint and a factual per-step feedback program (G1) for
-Qwen3.8-27B-FP8 and Qwen3-1.7B on MetaWorld Pick-place and Push. On 27B Pick-place (n = 50 instances per
-condition, this hint and this G1 version) success rose from 20/50 to 50/50 with hint + G1; the hint alone reached
-49/50, so the experiment cannot show whether the per-step sentences add anything (ceiling). Qwen3-1.7B was 0/50 in
-every cell, so nothing can be said about it. G1 is a hand-designed factual program, not an LLM-synthesised one;
-nothing here compares it with distillation or applies to other tasks or models. See [results/g1-batch/README.md](results/g1-batch/README.md); the program
-is in [feedback/g1](feedback/g1) and the summary script in [scripts/g1-batch](scripts/g1-batch).
-
-## G2 batch results
-
-A finished, pre-registered experiment on whether G2 (the G1 program plus one new sentence) adds anything to a short
-"simulator facts" hint, for Qwen3.8-27B-FP8 on MetaWorld Push (100 instances, each run once under every condition,
-with the hint in every condition). No improvement of the hint plus G2 over the hint alone was detected: 53/100
-against 54/100, difference -0.010 with a 95% interval of [-0.096, +0.076]. The interval is wide, so this is not
-evidence that G2 has no effect. It applies only to this model, this hint, this task and this G2 version. See
-[results/g2-batch/README.md](results/g2-batch/README.md); the program is in [feedback/g2](feedback/g2) and the summary
-script in [scripts/g2-batch](scripts/g2-batch).
-
-## Multi-task distillation baseline
-
-A finished, pre-registered experiment on a Qwen3-1.7B student fine-tuned on demonstrations of a scripted expert
-(8 training tasks, 283 training conversations), compared with the untrained Qwen3-1.7B on 10 held-out MetaWorld tasks
-(30 instances each, 300 pairs). On these tasks the distilled student was worse than the untrained model: 61/300
-against 83/300 successes, exact McNemar p = 0.0092. The task-level sign test did not pass (3 tasks ahead, 3 ties,
-4 behind, p = 1). The registered conclusion row is "student worse". It covers these 10 held-out tasks, one
-student, one training seed and this evaluation only; the records show fewer successes, not a mechanism, and
-one-line replies and a privileged scripted expert are further limits. No
-feedback-program arm was run, so nothing is concluded about a program compared with distillation. See
-[results/mt-distill/README.md](results/mt-distill/README.md) and the summary script in
-[scripts/mt-distill](scripts/mt-distill).
-
-## Learned-feedback evaluation & LoRA distillation
-
-A finished cross-model evaluation (Slurm jobs `8367–8372`, `8377–8384`, 20.77 GPU-hours total) comparing the
-generic MetaWorld feedback program (`feedback_mw.py` from `waitingweng/initial`, feedback modes `none`, `original`,
-`facts`, `direction`, and `action`) against matched-size scripted-expert distillation (`distill/none`, trained on
-`sft_expert_mt.jsonl`) on seeds `101–130` (`max_steps=30`, `enable_thinking=False`, 240 episodes per 8-task suite).
-Across matched model sizes on Original 8 / Cleaned 8:
-
-- `Qwen3-1.7B` (full SFT): `none` `6.7% / 9.2%` vs. `distill/none` `26.2% / 40.0%` vs. `facts` `7.9% / 15.8%`, `direction` `1.7% / 5.4%`, `action` `53.3% / 60.8%`.
-- `Gemma-4-E4B-it` (LoRA SFT): `none` `17.1% / 32.1%` vs. `distill/none` `42.1% / 44.2%` vs. `original` `65.8% / 82.5%`, `facts` `24.2% / 31.7%`, `direction` `43.8% / 55.4%`, `action` `84.6% / 86.2%`.
-- `Qwen3.5-9B` (LoRA SFT): `none` `15.4% / 32.5%` vs. `distill/none` `33.8% / 45.0%` vs. `original` `52.5% / 68.3%`, `facts` `39.2% / 49.2%`, `direction` `64.6% / 67.9%`, `action` `100.0% / 88.3%`.
-- `Qwen3-14B` (ICL only): `none` `11.2% / 18.3%`, `original` `69.6% / 78.3%`, `facts` `18.8% / 38.3%`, `direction` `53.8% / 56.2%`, `action` `91.7% / 84.2%`.
-
-See [results/learned-feedback-eval/README.md](results/learned-feedback-eval/README.md) and the evaluation/SFT scripts in [scripts/learned-feedback-eval](scripts/learned-feedback-eval).
-
-## Gen-1 and Gen-2 feedback evaluation on fresh layouts
-
-A finished pre-registered evaluation ([results/learned-feedback-eval/gen2/README.md](results/learned-feedback-eval/gen2/README.md), [protocol](results/learned-feedback-eval/gen2/PROTOCOL.md), [decision](results/learned-feedback-eval/gen2/DECISION.md)) comparing Gen-0 (`feedback_mw.py`) against Gen-1 (`feedback_mw_gen1.py`, designed from seeds `101–130` trajectories) at `facts` level on 32 fresh start layouts (`288` paired episodes across 9 tasks per model, temperature `0`, `enable_thinking=False`, one run per program):
-
-- `Qwen3.5-9B`: Gen-1 solved `133/288` episodes vs. `112/288` for Gen-0 (`33` Gen-1 only, `12` Gen-0 only; exact McNemar `p = 0.0025`, layout sign-flip `p = 0.012`).
-- `Gemma-4-E4B-it`: `82/288` under Gen-1 vs. `72/288` under Gen-0 (`39` Gen-1 only, `29` Gen-0 only; exact McNemar `p = 0.27`, layout sign-flip `p = 0.13`; no difference shown, combining `+23` on `button-press-topdown` and `-10` on `push`).
-- **Gen-2 sign-direction candidates:** Neither `gen2a` nor `gen2b` passed the development-seed gate on seeds `101–130` (`stick-push` dropped to `0/30` in all four candidate cells), so Gen-2 was not run on the fresh layouts.
-
-## Online episodic GRPO on MT3 (`Old Env` vs. `New Env`)
-
-A finished 8-iteration online LoRA GRPO experiment ([results/learned-feedback-eval/gen2/RL-MT3-RESULTS.md](results/learned-feedback-eval/gen2/RL-MT3-RESULTS.md), pipeline in [scripts/rl-rloo](scripts/rl-rloo/README.md)) on `Gemma-4-E4B-it` across Meta-World `MT3` (`reach`, `push`, `pick-place`; `108` disjoint training rollouts/iteration on `TRAIN_LAYOUTS=1000`, `60` paired greedy evaluation layouts/iteration on `EVAL_LAYOUTS=0`, Slurm jobs `9321`, `9366`, `9367`, `9371`, `9.66` GPU-hours total):
-
-- `Old Env (none)`: `21/60 (35.0%)` at `Iter 0` -> peak `29/60 (48.3%)` at `Iter 4` -> `26/60 (43.3%)` at `Iter 8` (`43.5%` post-RL mean; `0–1/20` on `pick-place`).
-- `Old Env (hn, non-oracle ['r','hp','hn'])`: `24/60 (40.0%)` at `Iter 0` -> peak `32/60 (53.3%)` at `Iter 5` -> `31/60 (51.7%)` at `Iter 8` (`48.8%` post-RL mean; `0/20` on `pick-place`).
-- `New Env (Gen-1 facts)`: `35/60 (58.3%)` at `Iter 0` -> `48/60 (80.0%)` at `Iter 1` -> **`60/60 (100.0%)` at `Iter 3`** (`20/20` on all three tasks, `5.28` mean steps) -> `53/60 (88.3%)` at `Iter 8` (`90.8%` post-RL mean; final `Iter 8` paired McNemar `p = 4.77e-7` vs. `Old-hn` and `p = 1.49e-8` vs. `Old-none`).
-
-## Repository layout
-
-```
-envs/        environment wrappers (LLF-Bench, ALFWorld, ...)
-feedback/    feedback generators, one module per version
-agents/      agent policies and prompting
-scripts/     experiment entry points, including the Assembly pilot
-configs/     experiment configs (one file per run family)
-results/     small summary tables and plots only; raw logs stay out of git
-report/      NeurIPS 2026 final report LaTeX source and Overleaf CLI sync (`report/README.md`)
-```
-
-## How we work
-
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before your first push. In short:
-
-- `main` is protected. Every change goes through a pull request; you can merge your own PR.
-- Branches are named `<your-prefix>/<topic>`, for example `alice/llf-alfworld-wrapper`.
-- Use `git worktree` to work on several branches at once; worktrees live in `.worktrees/`.
-- All commits must be signed. Set up commit signing before your first push.
-
-AI coding agents (Claude Code, Codex, Cursor, Copilot, ...) follow [AGENTS.md](AGENTS.md).
+Contributor workflow rules live in [CONTRIBUTING.md](CONTRIBUTING.md); instructions for AI coding agents live in [AGENTS.md](AGENTS.md).
 
 ## License
 
-[MIT](LICENSE)
+Repository code and documentation are released under [MIT](LICENSE). Pretrained base models and derived LoRA adapters follow their upstream licenses (`gemma` Terms of Use for Gemma derivatives, `apache-2.0` for Qwen derivatives).

@@ -1,36 +1,37 @@
-# CommE5069 Team 19 — Final Report (NeurIPS 2026 Template)
+# CommE5069 Team 19 Final Report (NeurIPS 2026 Template)
 
-Canonical Git-tracked LaTeX source for the **CommE5069 Reinforcement Learning (Fall 2026)** final report, synced with Overleaf project `6b212397c3b1694d967971d5`.
+Canonical Git-tracked LaTeX source for the **CommE5069 Reinforcement Learning (Fall 2026)** final report, *"One Feedback Program, Three Uses: Action-Withholding Guidance, Distillation, and RL in Meta-World"*.
 
-Keeping the LaTeX source in `report/` gives all four team members full Git version history, pull-request diffs, and unlimited collaboration without hitting Overleaf Free Tier's 1-collaborator limit or compile-time cap.
+## Directory contents
 
-## Directory Contents
+- `main.tex`: Self-contained NeurIPS 2026 `[preprint]` manuscript (`9` pages main text, `20` pages total including `35`-entry bibliography and Appendices A--H). Uses **100% inline TikZ / `pgfplots`** (zero external `\includegraphics` files) and conditionally loads `inputenc` only under pdfLaTeX so both pdfLaTeX and LuaLaTeX/XeLaTeX compile with zero warnings (`Overfull=0`, `Underfull=0`, `InputencWarn=0`, `BibWarn=0`, `LaTeXWarn=0`).
+- `references.bib`: `35` verified BibTeX entries (zero BibTeX warnings).
+- `neurips_2026.sty`: Official NeurIPS 2026 LaTeX style file.
+- `checklist.tex`: NeurIPS paper checklist (included automatically by `make_blind_submission.py`).
+- `make_blind_submission.py`: Builds the `27`-page double-blind submission file (`main_blind.tex`, appending `checklist.tex` and removing author/affiliation/course identifiers) with automated zero-anonymity-leak assertions.
+- `figures/`, `figures_src/`, `build_standalone_figures.py`: Optional standalone vector PDF figure sources retained for archive/slide export (not required to compile `main.tex`).
+- `sync_overleaf.py`: Two-way CLI synchronization (`status`, `pull`, `push`) with Overleaf Free Tier via `pyoverleaf` session cookies.
 
-- `main.tex` — Self-contained NeurIPS 2026 `[preprint]` manuscript (`<= 9.0` pages main text, `13` pages total including verified bibliography and Appendices A–F). Uses pre-compiled vector PDFs in `figures/` when present (`~2.5s` compile) with an automatic `\IfFileExists` inline `pgfplots` fallback.
-- `references.bib` — Programmatically verified BibTeX entries (22 entries cross-checked against arXiv, CrossRef, and OpenAlex).
-- `neurips_2026.sty` — Official NeurIPS 2026 LaTeX style file.
-- `checklist.tex` — Standalone NeurIPS paper checklist file from the Overleaf project.
-- `figures/` & `figures_src/` — Standalone vector PDFs (`fig1_discrim.pdf`, `fig2_rl_mt3.pdf`) compiled at exact `5.5in` NeurIPS `\textwidth` by `build_standalone_figures.py` so Overleaf compiles in `< 3s`.
-- `sync_overleaf.py` — Two-way CLI synchronization (`status`, `pull`, `push`) with Overleaf Free Tier via `pyoverleaf` session cookies (no paid Overleaf Git Bridge required).
-
-## 1. Local Compilation
+## Local compilation
 
 ```bash
 cd report
 
-# Optional: rebuild standalone vector PDF figures after editing tikzpicture source
-python build_standalone_figures.py
-
-# Compile manuscript (verifies <= 9.0 pages main text via \label{end:maintext})
+# Standard [preprint] build (9 pages main text, 20 pages total)
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
 bibtex main
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
+
+# Optional: generate double-blind submission source and run leak check
+python make_blind_submission.py
 ```
 
-## 2. Two-Way Sync with Overleaf Free Tier (`sync_overleaf.py`)
+`lualatex` also compiles `main.tex` cleanly with zero `inputenc` or box warnings on TeX Live 2026 (including Overleaf).
 
-Set up a local virtual environment once (never install globally):
+## Two-way sync with Overleaf (`sync_overleaf.py`)
+
+Install `pyoverleaf` inside a local virtual environment:
 
 ```bash
 python -m venv .venv
@@ -40,24 +41,17 @@ python -m venv .venv
 .venv/bin/pip install pyoverleaf
 ```
 
-Provide your Overleaf browser session cookie in a git-ignored `.env` file at the repository root (never commit cookies or tokens):
+Provide your Overleaf project ID and session cookie in a git-ignored `.env` file at the repository root (never commit cookies or tokens):
 
 ```ini
 OVERLEAF_PROJECT_ID=6b212397c3b1694d967971d5
 OVERLEAF_COOKIE="overleaf_session2=s%3A..."
 ```
 
-*(Alternatively, pass `--from-browser` if logged into Overleaf in local Chrome/Firefox supported by `pyoverleaf`.)*
-
 Then run:
 
 ```bash
-# 1. Compare local Git working tree against live Overleaf files (read-only)
 .venv/bin/python report/sync_overleaf.py status
-
-# 2. Pull any edits made in the Overleaf web UI into report/ (then inspect with `git diff`)
 .venv/bin/python report/sync_overleaf.py pull
-
-# 3. Push local Git-tracked LaTeX & vector PDF figures up to Overleaf
 .venv/bin/python report/sync_overleaf.py push
 ```
