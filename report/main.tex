@@ -33,6 +33,7 @@
 \renewcommand{\floatpagefraction}{0.70}
 
 \definecolor{cnone}{HTML}{7F8C8D}
+\definecolor{corig}{HTML}{8E44AD}
 \definecolor{cgen0}{HTML}{56B4E9}
 \definecolor{cgen1}{HTML}{0072B2}
 \hypersetup{colorlinks=true, citecolor=cgen1, linkcolor=cgen1, urlcolor=cgen1}
@@ -67,9 +68,9 @@
 \widowpenalty=10000
 \clubpenalty=10000
 \emergencystretch=1.5em
-\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
-\setlength{\floatsep}{8pt plus 2pt minus 2pt}
-\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{8pt plus 1.5pt minus 1.5pt}
+\setlength{\floatsep}{7pt plus 1.5pt minus 1.5pt}
+\setlength{\intextsep}{7pt plus 1.5pt minus 1.5pt}
 
 \title{One Feedback Program, Three Uses:\\Action-Withholding Guidance, Distillation, and RL in Meta-World}
 
@@ -84,7 +85,7 @@
 \maketitle
 
 \begin{abstract}
-Language-feedback benchmarks test whether agents turn verbal critiques into sequential control, but LLF-Bench Meta-World's default feedback states the target action on over $99\%$ of audited steps. We ask what small policies can do once that action is withheld. Our instrument is one play-calibrated closed-loop controller, \texttt{feedback\_mw.py}, which reads no scripted expert at runtime and stays fixed across three transfer channels. In context, its \emph{facts} omit numeric actions but still state waypoint formulas and signed gaps. A revised wording passes pre-specified $27$-task tests for \texttt{Gen-1} for only one of four models, and the contact-point add-on is the largest observed component. As an API-free teacher, it distills no-text students that outscore untrained readers at about one-sixth of their evaluation tokens, with no established task-level lead over students of \texttt{Claude Opus} or a scripted expert. In three-seed online GRPO, \emph{facts} outperform hindsight critiques nearly twofold ($67\%$ vs.\ $34\%$ solved), yet adding a static initial stage plan and contact formula to hindsight closes $82\%$ of that gap. Crediting gains to verbal feedback or online learning requires auditing what each channel discloses and separating static task structure from per-step text.
+Language-feedback benchmarks test whether agents turn verbal critiques into sequential control, but LLF-Bench Meta-World's default feedback states the target action on over $99\%$ of audited steps. We ask what small policies can do once that action is withheld. To isolate the role of disclosed control information, we hold a single closed-loop controller fixed across three transfer channels; its \emph{facts} provide waypoint formulas and signed gaps without explicit numeric actions. A revised wording passes pre-specified $27$-task tests for \texttt{Gen-1} for only one of four models, and the contact-point add-on is the largest observed component. As an API-free teacher, it distills feedback-free students that outscore untrained readers at about one-sixth of their evaluation tokens, with no established task-level lead over students of \texttt{Claude Opus} or a scripted expert. In three-seed online GRPO, \emph{facts} outperform hindsight critiques nearly twofold ($67\%$ vs.\ $34\%$ solved), yet adding a static initial stage plan and contact formula to hindsight closes $82\%$ of that gap. Crediting gains to verbal feedback or online learning requires auditing what each channel discloses and separating static task structure from per-step text.
 \end{abstract}
 
 \section{Introduction}
@@ -96,14 +97,14 @@ Withholding the action leaves little to learn from. Under reward and hindsight c
 We therefore ask how far feedback that withholds the numeric action vector lets small policies act and learn within a fixed budget.
 
 Our instrument is one closed-loop scripted controller, \texttt{feedback\_mw.py}, pairing eight hand-structured family state machines with $50$ self-play-calibrated task parameter files; at runtime it reads no scripted expert, LLF-Bench text, or simulator source.
-It emits three nested text levels (Figure~\ref{fig:discrim}a), \emph{facts}, \emph{direction}, and \emph{action}, used across three channels: in-context \emph{facts} for frozen policies (Use~1); \emph{action} rollouts for API-free LoRA~\citep{hu2022lora} distillation (Use~2); and \emph{facts} for online episodic Group Relative Policy Optimization (GRPO)~\citep{shao2024deepseekmath} (Use~3).
+It emits three nested text levels (Figure~\ref{fig:discrim}a), \emph{facts}, \emph{direction}, and \emph{action}. We examine three ways of transferring control knowledge to small policies: immediate in-context guidance with \emph{facts} for frozen policies (Use~1); offline policy distillation from \emph{action} rollouts into API-free LoRA~\citep{hu2022lora} students (Use~2); and online reinforcement learning with \emph{facts} under episodic Group Relative Policy Optimization (GRPO)~\citep{shao2024deepseekmath} (Use~3).
 Whereas Trace~\citep{cheng2024trace} optimizes agent code from LLF-Bench feedback, we hold the controller fixed and vary what each feedback channel discloses.
 
 Our central finding is that, once target actions are withheld, the evidence separates static task information from per-step text most clearly in online RL, while in-context transfer varies sharply by model and task. Our contributions are:
 \begin{itemize}[leftmargin=*,itemsep=1pt,topsep=1pt]
   \item \textbf{A play-calibrated feedback controller.} \texttt{feedback\_mw.py} solves $925/1{,}000$ clean and $775$ noisy episodes, outscoring open-loop planning and one-shot \texttt{Opus} code overall and beating \texttt{IterCode\_4x} on noisy execution ($775$ vs.\ $553$; noise-matched calibration caveat in Section~\ref{sec:program}).
   \item \textbf{Text revision and sensitivity.} Revised \texttt{Gen-1} \emph{facts} pass the pre-specified rule on tasks outside revision for \texttt{Qwen3.8-27B-FP8} across both $20$-layout pools, while reversing one sentence flips entire tasks (e.g., \texttt{window-close}).
-  \item \textbf{API-free distillation.} Program rollouts train no-text LoRA students ($399$ and $433/540$) at one-sixth the evaluation tokens of untrained readers, with no established task-level lead over \texttt{Opus} or a scripted expert and $0/60$ on excluded tasks.
+  \item \textbf{API-free distillation.} Program rollouts train feedback-free LoRA students ($399$ and $433/540$) at one-sixth the evaluation tokens of untrained readers, with no established task-level lead over \texttt{Opus} or a scripted expert and $0/60$ on excluded tasks.
   \item \textbf{Static vs.\ per-step RL.} Over three GRPO seeds on \texttt{Clean LLF-8}, \emph{facts} outperform hindsight (\emph{hn}) nearly twofold ($67\%$ vs.\ $34\%$); a static initial plan and formula plus \emph{hn} close $82\%$ of that gap, and static text alone reaches $94/160$ on seed~$42$.
 \end{itemize}
 
@@ -114,7 +115,7 @@ Our central finding is that, once target actions are withheld, the evidence sepa
 LLF-Bench~\citep{cheng2023llfbench} spans Meta-World~\citep{yu2020metaworld} (built on MuJoCo~\citep{todorov2012mujoco}), bandit, optimization, and text-game suites with natural-language instructions and critiques.
 Trace~\citep{cheng2024trace} optimizes agent code from LLF-Bench feedback on three Meta-World tasks, reused here as \texttt{MT3}; we instead vary the feedback source.
 Inner Monologue~\citep{huang2023inner} and Reflexion~\citep{shinn2023reflexion} guide frozen policies with scene or self-reflection text (like Use~1), whereas we hold one calibrated controller fixed across three transfer channels: in-context text, imitation, and RL.
-RL-VLM-F~\citep{wang2024rlvlmf} learns rewards from VLM preferences; we keep simulator rewards and vary only text.
+RL-VLM-F~\citep{wang2024rlvlmf} learns rewards from VLM preferences; we keep simulator rewards and vary only text. Our work complements these approaches by examining how the information disclosed through feedback affects the interpretation of agent performance.
 
 \paragraph{Programmatic control, code synthesis, and prompt sensitivity.}
 Code as Policies~\citep{liang2023code} synthesizes policy code in one pass (our \texttt{OneShot\_*} baselines), whereas Voyager~\citep{wang2024voyager} and Eureka~\citep{ma2024eureka} refine skill or reward code iteratively; we fit numeric parameters of eight fixed plans.
@@ -122,7 +123,7 @@ Text2Reward~\citep{xie2024text2reward} generates dense reward code; our program 
 ProTeGi~\citep{pryzant2023automatic}, OPRO~\citep{yang2024large}, TextGrad~\citep{yuksekgonul2025textgrad}, and DSPy~\citep{khattab2024dspy} optimize prompts against a metric; we freeze the controller, edit only \emph{facts} templates, and read held-out verdicts per model, echoing findings that surface formatting alone shifts LLM scores~\citep{sclar2024quantifying,mizrahi2024state} and related work on LLMs as in-context numeric pattern machines~\citep{mirchandani2023large}.
 
 \paragraph{Privileged distillation and multi-turn LLM RL.}
-Distilling a privileged controller into no-text LoRA~\citep{hu2022lora} students mirrors \emph{Learning by Cheating}~\citep{chen2020learning} and offline imitation (single-round behavioral cloning without interactive DAgger~\citep{ross2011reduction} relabeling).
+Distilling a privileged controller into feedback-free LoRA~\citep{hu2022lora} students mirrors \emph{Learning by Cheating}~\citep{chen2020learning} and offline imitation (single-round behavioral cloning without interactive DAgger~\citep{ross2011reduction} relabeling).
 GLAM~\citep{carta2023grounding}, TWOSOME~\citep{tan2024true}, and RL4VLM~\citep{zhai2024fine} fine-tune interactive language/VLM policies with online RL (e.g., PPO~\citep{schulman2017proximal}).
 Like RLOO~\mbox{\citep{ahmadian2024back}} and GRPO~\mbox{\citep{shao2024deepseekmath}}, we replace a learned critic (cf.\ ArCHer~\mbox{\citep{zhou2024archer}}) with episode-level group baselines and weight episodes equally.
 Unlike potential-based shaping~\mbox{\citep{ng1999policy}}, we bound a non-potential bonus below every solve; because few-run point estimates are unreliable~\mbox{\citep{agarwal2021deep}}, we run three seeds on \texttt{Clean LLF-8} and flag \texttt{MT3} as single-seed.
@@ -147,7 +148,7 @@ Every level shares a program task instruction stating the play-learned target, a
 Auditing \texttt{Gen-1} gaps against \emph{direction} moves shows that signed gaps partly reveal the move direction: within $\pm 0.01$, negated gaps match on $8.0\%$ (\texttt{9B}) and $27.6\%$ (\texttt{27B}) of states on the $9$ revision tasks and $7.9\%$ (\texttt{27B}) on the $27$ tasks ($\cos\ge 0.95$: $11.3\%/48.8\%/27.3\%$; dominant-axis sign: $28.8\%/57.1\%/42.5\%$; text-to-state fidelity $100.0\%$ within $0.005\text{ m}$; Appendix~\ref{app:gen3}).
 (ii) \textbf{Direction:} Facts plus \texttt{"Next: move the hand by dx, dy, dz from hand\_pos; open/close the gripper"}.
 (iii) \textbf{Action:} Direction plus \texttt{"Suggested next action: [x, y, z, g]"}, used as our distillation teacher (Section~\ref{sec:res_distill}).
-On Original-8 ($240$ ep/cell, seeds $101$--$130$, \texttt{Gen-0}, $0$ invalid replies; Figure~\ref{fig:discrim}a), solve rates rise monotonically across \emph{none}, \emph{facts}, \emph{direction}, and \emph{action} for every model $\ge 4$B (\texttt{Qwen3.5-9B}: $15.4\% \rightarrow 39.2\% \rightarrow 64.6\% \rightarrow 100.0\%$), while \texttt{Qwen3-1.7B} drops to $1.7\%$ under \emph{direction}. Switching from \emph{none} to \emph{facts} updates both instruction and step text. Seeds $101$--$130$ later served as \texttt{Gen-1} design seeds.
+On Original-8 ($240$ ep/cell, seeds $101$--$130$, \texttt{Gen-0}, $0$ invalid open-weight replies; Figure~\ref{fig:discrim}a), solve rates rise monotonically across \emph{none}, \emph{facts}, \emph{direction}, and \emph{action} for every model $\ge 4$B (\texttt{Qwen3.5-9B}: $15.4\% \rightarrow 39.2\% \rightarrow 64.6\% \rightarrow 100.0\%$; \texttt{Gemini}: $38\% \rightarrow 75\% \rightarrow 99\% \rightarrow 100\%$), while action-leaking \emph{Orig} exceeds \texttt{Gen-0} \emph{facts} on open-weight models and \texttt{Qwen3-1.7B} drops to $1.7\%$ under \emph{direction}. Switching from \emph{none} to \emph{facts} updates both instruction and step text. Seeds $101$--$130$ later served as \texttt{Gen-1} design seeds.
 
 
 \begin{figure}[b]
@@ -156,39 +157,40 @@ On Original-8 ($240$ ep/cell, seeds $101$--$130$, \texttt{Gen-0}, $0$ invalid re
 \begin{tikzpicture}
 \begin{axis}[
     name=ax1,
-    ybar=1.0pt,
-    bar width=4.2pt,
-    width=0.47\linewidth,
-    height=3.55cm,
+    ybar=0.65pt,
+    bar width=3.1pt,
+    width=0.52\linewidth,
+    height=3.20cm,
     ymin=0, ymax=135,
     ytick={0,25,50,75,100},
     ylabel={Solved episodes (\%)},
     ylabel style={font=\scriptsize},
     title={\textbf{(a) Original-8 Across Levels ($240$ ep/cell)}},
     title style={font=\scriptsize, yshift=14pt},
-    symbolic x coords={1.7B,E4B-it,9B,14B},
+    symbolic x coords={1.7B,E4B-it,9B,14B,Gemini},
     xtick=data,
-    xticklabels={\strut 1.7B,\strut E4B-it,\strut 9B,\strut 14B},
-    enlarge x limits=0.18,
+    xticklabels={\strut 1.7B,\strut E4B-it,\strut 9B,\strut 14B,\strut Gemini},
+    enlarge x limits=0.14,
     tick label style={font=\scriptsize},
     ymajorgrids=true,
     grid style={dashed, gray!35},
-    legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, font=\tiny, draw=gray!35, fill=white, inner sep=1.2pt, column sep=3pt, /tikz/every even column/.append style={column sep=3pt}},
+    legend style={at={(0.5,1.03)}, anchor=south, legend columns=5, font=\tiny, draw=gray!35, fill=white, inner sep=1.0pt, column sep=2.2pt, /tikz/every even column/.append style={column sep=2.2pt}},
     nodes near coords={\pgfmathprintnumber[precision=0]{\pgfplotspointmeta}},
-    every node near coord/.append style={rotate=90, anchor=west, font=\fontsize{5.8}{6.5}\selectfont, inner sep=0.6pt, xshift=0pt, yshift=0pt}
+    every node near coord/.append style={rotate=90, anchor=west, font=\fontsize{5.4}{6.0}\selectfont, inner sep=0.5pt, xshift=0pt, yshift=0pt}
 ]
-\addplot[fill=black!16, draw=black!65, line width=0.45pt] coordinates {(1.7B,6.7) (E4B-it,17.1) (9B,15.4) (14B,11.2)};
-\addplot[fill=cgen0, draw=white, line width=0.2pt] coordinates {(1.7B,7.9) (E4B-it,24.2) (9B,39.2) (14B,18.8)};
-\addplot[fill=cdir,  draw=white, line width=0.2pt] coordinates {(1.7B,1.7) (E4B-it,43.8) (9B,64.6) (14B,53.8)};
-\addplot[fill=cact,  draw=white, line width=0.2pt] coordinates {(1.7B,53.3) (E4B-it,84.6) (9B,100.0) (14B,91.7)};
-\legend{\emph{none}, \texttt{G0} facts, \texttt{G0} dir., \texttt{G0} act.}
+\addplot[fill=black!16, draw=black!65, line width=0.45pt] coordinates {(1.7B,6.7) (E4B-it,17.1) (9B,15.4) (14B,11.2) (Gemini,38.0)};
+\addplot[fill=corig, draw=white, line width=0.2pt] coordinates {(1.7B,10.0) (E4B-it,65.8) (9B,52.5) (14B,69.6) (Gemini,69.6)};
+\addplot[fill=cgen0, draw=white, line width=0.2pt] coordinates {(1.7B,7.9) (E4B-it,24.2) (9B,39.2) (14B,18.8) (Gemini,75.0)};
+\addplot[fill=cdir,  draw=white, line width=0.2pt] coordinates {(1.7B,1.7) (E4B-it,43.8) (9B,64.6) (14B,53.8) (Gemini,98.8)};
+\addplot[fill=cact,  draw=white, line width=0.2pt] coordinates {(1.7B,53.3) (E4B-it,84.6) (9B,100.0) (14B,91.7) (Gemini,99.6)};
+\legend{\emph{none}, \emph{Orig}, \texttt{G0} facts, \texttt{G0} dir., \texttt{G0} act.}
 \end{axis}
 \begin{axis}[
-    at={(ax1.east)}, anchor=west, xshift=0.72cm,
+    at={(ax1.east)}, anchor=west, xshift=0.58cm,
     ybar=0.9pt,
     bar width=3.5pt,
-    width=0.55\linewidth,
-    height=3.55cm,
+    width=0.51\linewidth,
+    height=3.20cm,
     ymin=0, ymax=135,
     ytick={0,25,50,75,100},
     yticklabels={},
@@ -210,17 +212,17 @@ On Original-8 ($240$ ep/cell, seeds $101$--$130$, \texttt{Gen-0}, $0$ invalid re
 \draw[densely dotted, thick, gray!80] (axis cs:4.58,0) -- (axis cs:4.58,135);
 \node[font=\tiny, text=black!75] at (axis cs:2.45,125) {Open-weight vLLM};
 \node[font=\tiny, text=black!75] at (axis cs:5.68,125) {API checks};
-\node[font=\scriptsize\bfseries, text=cgen1] at (axis cs:3.22,85) {$^*$};
+\node[font=\scriptsize\bfseries, text=cgen1] at (axis cs:3.20,92) {$^*$};
 \legend{\emph{none}, \texttt{Gen-0}, \texttt{Gen-1}}
 \end{axis}
 \end{tikzpicture}%
 }%
-\caption{\textbf{Program feedback across levels and tasks.} \textbf{(a)} Original-8 (seeds $101$--$130$, \texttt{Gen-0}). \textbf{(b)} $27$ tasks outside revision ($20$ layouts, \emph{facts} level; $^*$\emph{established} under the task-level rule of Section~\ref{sec:protocol}, $p=0.0011$; models analyzed separately).}
+\caption{\textbf{Program feedback across levels and tasks.} \textbf{(a)} Original-8 (seeds $101$--$130$, \texttt{Gen-0}; \emph{Orig}: default LLF-Bench; \texttt{Gemini}: \texttt{gemini-3.5-flash-lite}). \textbf{(b)} $27$ tasks outside revision ($20$ layouts, \emph{facts}; $^*$\emph{established} under Section~\ref{sec:protocol}'s task-level rule, $p=0.0011$; models analyzed separately).}
 \label{fig:discrim}
 \end{figure}
 
 \paragraph{Closed-loop play-calibrated feedback vs.\ open-loop and one-shot alternatives.}
-We test two alternatives across all $50$ tasks on $20$ start layouts/task ($1{,}000$ ep/arm, horizon $30$, disjoint from \texttt{seed=1}; $15/20$ overlap standalone seeds $1$--$100$) under clean and noisy execution ($7$ arms, $14{,}000$ episodes; Table~\ref{tab:ablations}, Appendix~\ref{app:ablations}).
+To assess whether our controller is a reliable foundation for downstream transfer, we test two alternatives across all $50$ tasks on $20$ start layouts/task ($1{,}000$ ep/arm, horizon $30$, disjoint from \texttt{seed=1}; $15/20$ overlap standalone seeds $1$--$100$) under clean and noisy execution ($7$ arms, $14{,}000$ episodes; Table~\ref{tab:ablations}, Appendix~\ref{app:ablations}).
 First, \emph{$t=0$ open-loop planning} uses the same \texttt{knowledge\_mw} constants via waypoint slicing (\texttt{OL\_Direct}) or $30$-step kinematic-surrogate rollouts (\texttt{OL\_InternalSim}).
 Second, \emph{code synthesis} tests zero- and low-interaction priors: \texttt{Claude Opus 5.5} writes one $50$-task controller (\texttt{OneShot\_Universal}) or $50$ modules (\texttt{OneShot\_PerTask}; $51/51$ exception-free) from one \texttt{seed=1} snapshot, and \texttt{IterCode\_4x} refines \texttt{OneShot\_Universal} over $4$ rounds on \texttt{seeds 101--105} ($2{,}000$ cal.\ ep, $\$2.20$, $0$ errors; vs.\ $96{,}101$ play ep for \texttt{CL\_Full}).
 
@@ -441,14 +443,14 @@ Outside the family, the \texttt{27B} program student solves \textbf{$464/540$} (
 
 \paragraph{Start-distance generalization ($\ge 50\text{ mm}$) and test-time text interference.}
 On \emph{Cov-24} starts at least $50\text{ mm}$ from training in clean 3D \texttt{*\_pos} distance $d_{\text{NN}}$ ($n=38$, descriptive; Table~\ref{tab:dnn}), program students solve \textbf{$86.8\%$} (\texttt{E4B}), \textbf{$89.5\%$} (\texttt{9B}), and \textbf{$94.7\%$} (\texttt{27B}) vs.\ $10.5/13.2/7.9\%$ untrained (tying \texttt{Opus} students at $86.8\%$ and $89.5\%$); within-task median splits show no statistically reliable drop on farther starts (\texttt{E4B}: $87.9\% \to 78.3\%$, $p=0.080$; \texttt{27B}: $96.2\% \to 97.1\%$).
-On \emph{Excl-3}, no-text program students solve $0/60$ (\texttt{27B} drops from $12/60$ untrained), while the \texttt{E4B} student solves $19/20$ on \texttt{pick-place}, a \emph{grasp} task absent from its SFT data (Section~\ref{sec:res_rl}). Unseen \texttt{Gen-1} \emph{facts} lift \emph{Excl-3} ($31, 15/60$) yet are \emph{established: fewer} overall ($399 \rightarrow 243$, Holm $0.0021$; $433 \rightarrow 336$, $0.0098$; step-1 $L_2$ shift $0.115, 0.090$). Uses~1 and~2 do not compose at test time.
+On \emph{Excl-3}, feedback-free program students solve $0/60$ (\texttt{27B} drops from $12/60$ untrained), while the \texttt{E4B} student solves $19/20$ on \texttt{pick-place}, a \emph{grasp} task absent from its SFT data (Section~\ref{sec:res_rl}). Unseen \texttt{Gen-1} \emph{facts} lift \emph{Excl-3} ($31, 15/60$) yet are \emph{established: fewer} overall ($399 \rightarrow 243$, Holm $0.0021$; $433 \rightarrow 336$, $0.0098$; step-1 $L_2$ shift $0.115, 0.090$). Uses~1 and~2 do not compose at test time.
 
 \subsection{Use 3: Facts-Conditioned Online RL on \texttt{MT3} and \texttt{Clean LLF-8}}
 \label{sec:res_rl}
 
 \paragraph{Seed-disjoint episodic GRPO and terminal-dominant episode return.}
 We run online RL (three seeds on \texttt{Clean LLF-8} for \emph{none}, \emph{hn}, \emph{hn\_prog}, and \emph{facts}; single seed on \texttt{MT3}, \emph{hint}, \emph{static\_only}, \sftrl; each arm's feedback active at train and test time) with \texttt{Gemma-4-E4B-it} (LoRA $r=16, \alpha=32$, $\text{lr}=3\times 10^{-5}$, Kullback--Leibler (KL) penalty $\beta=0.02$, clip $\epsilon=0.2$, $8$ iterations). \texttt{MT3}~\citep{cheng2024trace} ($3$ tasks; $0/3$ use \texttt{info['obj\_to\_target']}) uses $6$ train seeds/task ($108$ ep/iter, $864$/arm) and $60$ eval ep. \texttt{Clean LLF-8} comprises $8$ LLF-Bench~\citep{cheng2023llfbench} tasks with action-free critiques (\texttt{reach}, \texttt{push}, \texttt{pick-place}, \texttt{button-press-wall}, \texttt{hand-insert}, \texttt{faucet-open}, \texttt{bin-picking}, \texttt{assembly}); $0/8$ lose solves without \texttt{info['obj\_to\_target']}. It uses $4$ train seeds/task ($192$ ep/iter, $1{,}536$/arm; $6$/task $=2{,}304$ for \sftrl) and $160$ eval ep.
-Six arms form a ladder of disclosed information. \emph{None} gives the native instruction and numeric state, and \emph{hn} adds LLF-Bench reward and hindsight critiques, checked at runtime to omit actions. \emph{Hint} swaps in the program's task instruction with no step text. \emph{Static\_only} adds the program's initial stage plan and contact formula once at $t=0$; \emph{hn\_prog} pairs that static block with per-step \emph{hn}, and \emph{facts} instead give the program's per-step stage and gap text (no \texttt{Next:} lines). A seventh arm, \sftrl{}, runs \emph{none} from Use~2's no-text student.
+Six arms form a ladder of disclosed information. \emph{None} gives the native instruction and numeric state, and \emph{hn} adds LLF-Bench reward and hindsight critiques, checked at runtime to omit actions. \emph{Hint} swaps in the program's task instruction with no step text. \emph{Static\_only} adds the program's initial stage plan and contact formula once at $t=0$; \emph{hn\_prog} pairs that static block with per-step \emph{hn}, and \emph{facts} instead give the program's per-step stage and gap text (no \texttt{Next:} lines). A seventh arm, \sftrl{}, runs \emph{none} from Use~2's feedback-free student.
 Standalone \texttt{feedback\_mw\_gen1.py} solves $60/60$ (\texttt{MT3}) and $160/160$ (\texttt{Clean LLF-8}). Training samples $G=6$ rollouts/group at temp $0.7$ and weights each episode's group-relative advantage equally (Appendix~\ref{app:disclosure}). Eval is greedy on seeds disjoint from training (layout-disjoint subsets: $72/160$ \texttt{Clean LLF-8} seed~$42$, $56/160$ seeds~$102/202$, $15/60$ \texttt{MT3}; Appendix~\ref{app:rl}).
 All arms optimize one scalar return of episode length $T \le T_{\max}=30$, mean simulator reward $\bar r=\frac{1}{T}\sum_t r_t$, invalid-reply count $N_{\text{inv}}$, and $\mathbb{I}[\text{success}]$:
 \begin{equation}
@@ -541,7 +543,7 @@ Back-to-back greedy repeats flip $\le 2/60$ \texttt{MT3} and $\le 3/160$ \texttt
 \paragraph{Multi-model \texttt{MT3} replication (\texttt{Qwen3.5-9B} and \texttt{Qwen3-14B}).}
 On \texttt{9B} (L40S; only \emph{facts} given a $24{,}576$-token context, after an \texttt{it0} overflow), \emph{facts} ($48 \rightarrow 60/60$) and \emph{hn} ($18 \rightarrow 60/60$) both saturate ($p=1.0$), and \emph{hn} gains more over its start (AUC$-$\texttt{it0}: $+45.2$ vs.\ $+18.5$); \emph{none} peaks at $41$ (\texttt{it3}) and falls to $20/60$ ($63$ invalids; Holm $3.64\text{e-}12$). On \texttt{MT3}, \texttt{9B} \emph{facts} use fewer tokens ($21.3\text{M}$ vs.\ $62.6\text{M}$ \emph{hn}, $68.9\text{M}$ \emph{none}); by contrast, on \texttt{Clean LLF-8}, \texttt{E4B-it} \emph{facts} are costliest ($224.9\text{M}$ vs.\ $209.9\text{M}$/$179.2\text{M}$). On \texttt{14B} ($0$ invalid; \emph{facts}/\emph{hn} A100, \emph{none} L40S), \emph{facts} ($29 \rightarrow 47/60$, AUC $69.6\%$) finish above \emph{hn} ($19 \rightarrow 27$, $38.5\%$, Holm $3.59\text{e-}5$) and \emph{none} ($14 \rightarrow 22$, $31.7\%$, Holm $1.19\text{e-}7$); final$-$\texttt{it0} gains are $+18$/$+8$/$+8$.
 
-\sftrl{} starts from Use~2's no-text student, which solves $105/160$ before any RL (\emph{facts} RL ends at $107.3\pm 6.4$), and reaches $123$ (repeat $122$) vs.\ $112/113/112$ for \emph{facts} ($p=0.027$--$0.064$). SFT covers $7/8$ tasks (\texttt{pick-place} unseen: $19/20$ at \texttt{it0}/\texttt{it8}) with $20/160$ exact layout overlap; the full $+18$ RL gain falls on SFT-layout-disjoint episodes ($90 \rightarrow 108/140$, $23/5$, $p=9.1\text{e-}4$; jointly disjoint $17 \rightarrow 22/28$, $p=0.063$).
+\sftrl{} starts from Use~2's feedback-free student, which solves $105/160$ before any RL (\emph{facts} RL ends at $107.3\pm 6.4$), and reaches $123$ (repeat $122$) vs.\ $112/113/112$ for \emph{facts} ($p=0.027$--$0.064$). SFT covers $7/8$ tasks (\texttt{pick-place} unseen: $19/20$ at \texttt{it0}/\texttt{it8}) with $20/160$ exact layout overlap; the full $+18$ RL gain falls on SFT-layout-disjoint episodes ($90 \rightarrow 108/140$, $23/5$, $p=9.1\text{e-}4$; jointly disjoint $17 \rightarrow 22/28$, $p=0.063$).
 
 \section{Limitations and Conclusion}
 \label{sec:conclusion}
@@ -552,7 +554,7 @@ On \texttt{9B} (L40S; only \emph{facts} given a $24{,}576$-token context, after 
 \emph{Inference.} Holm families are per wave; students are single-run; \texttt{LLF-8} runs $3$ seeds on $4$ arms (\emph{static\_only}, \emph{hint}, \sftrl{}, \texttt{MT3}: single-seed); Eq.~\eqref{eq:rl_return} is ablated on \texttt{MT3} \emph{facts} only; \texttt{Qwen4} uses newer vLLM.
 
 \paragraph{Conclusion.}
-Transfer depends on the channel. The contact-point add-on is the largest single-edit component (joint share unidentified). As a teacher, the controller trains no-text students at $\sim 1/6$ eval tokens without an established task-level lead over Opus or a scripted teacher. On Clean LLF-8, \emph{hn\_prog} recovers $82\%$ of the \emph{facts}--\emph{hn} gap ($67\%$ vs.\ $34\%$), with model- and task-dependent per-step effects. Gains credited to verbal feedback or online learning should audit channel disclosure and include a static-text control.\label{end:maintext}
+Transfer depends on the channel. The contact-point add-on is the largest single-edit component (joint share unidentified). As a teacher, the controller trains feedback-free students at $\sim 1/6$ eval tokens without an established task-level lead over Opus or a scripted teacher. On Clean LLF-8, \emph{hn\_prog} recovers $82\%$ of the \emph{facts}--\emph{hn} gap ($67\%$ vs.\ $34\%$), with model- and task-dependent per-step effects. Gains credited to verbal feedback or online learning should audit channel disclosure and include a static-text control.\label{end:maintext}
 
 \newpage
 \bibliographystyle{plainnat}
